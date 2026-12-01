@@ -44,12 +44,12 @@ export const S2: React.FC<ShotProps> = ({ t }) => {
     { f: 52, p: { headTilt: -2 } },
   ]);
   const h = headOf(p);
-  const peek = easeOut(clamp((t - 14) / 16));
+  const peek = easeOut(clamp((t - 18) / 14)); // out from behind the hood on "Padahal" (t 26)
   return (
     <g transform={camT(960, 520, 1.8)}>
       <Rooftop t={t + 70} sunX={1290} sunY={800} low={250} />
       <Cloud x={h.x - 70 - 80 * peek} y={h.y - 60 - 50 * peek} s={0.48} t={t} seed={2} />
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'happy'], [40, 'neutral']]) }} rimId="rimR" shadow={0} />
+      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'happy'], [44, 'neutral']]) }} rimId="rimR" shadow={0} />
     </g>
   );
 };
@@ -613,30 +613,35 @@ export const S20: React.FC<ShotProps> = ({ t, len }) => {
       <Soft k={1.5} ox={-470} oy={-180} blur={10} dim={0.35}>
         <Study t={t + 520} id="st20" night veil={0.5} />
       </Soft>
-      {storm > 0.5 ? <rect x={0} y={-400} width={1920} height={1900} fill="#FF2A3A" opacity={0.12 + 0.12 * (t >= 14 && t < 17 ? 1 : 0)} /> : null}
-      <Cloud x={950} y={500} s={2.1} t={t} rain={0.6} storm={storm} seed={11} rainLen={260} flash={t >= 14 && t < 17 ? 1 : 0} />
+      {storm > 0.5 ? <rect x={0} y={-400} width={1920} height={1900} fill="#FF2A3A" opacity={0.12 + 0.12 * (t >= 25 && t < 28 ? 1 : 0)} /> : null}
+      <Cloud x={950} y={500} s={2.1} t={t} rain={0.6} storm={storm} seed={11} rainLen={260} flash={t >= 25 && t < 28 ? 1 : 0} />
     </g>
   );
 };
 
 // ---------- S21: medium, low angle: under the storm, Raka slams the desk; the papers fly ----------
+const SLAM = 89; // the fists land in the pause after "sedih," (t 91), before "melainkan marah"
 export const S21: React.FC<ShotProps> = ({ t, len }) => {
-  const slam = clamp((t - 8) / 4);
+  const slam = clamp((t - SLAM) / 3);
+  const tense = breath(t, 28);
   const p = poseAt(t, [
-    { f: 0, p: { ...at(960, 640, 1.05), yaw: 0.1, tilt: 0, headTilt: 0, armL: { a: 150, b: 20 }, armR: { a: 150, b: 20 } } },
-    { f: 8, p: { armL: { a: 160, b: 24 }, armR: { a: 160, b: 24 }, squash: -0.03 } },
-    { f: 12, p: { armL: { a: 18, b: -30 }, armR: { a: 18, b: -30 }, tilt: 2, headTilt: 10, squash: 0.05 }, ease: easeOut },
-    { f: 20, p: { squash: 0 } },
+    { f: 0, p: { ...at(960, 640, 1.05), yaw: 0.1, tilt: 0, headTilt: 12, look: -0.2, armL: { a: 14, b: -24 }, armR: { a: 14, b: -24 } } },
+    { f: 60, p: { headTilt: 6 } },
+    { f: SLAM - 14, p: { headTilt: 2, look: 0 } },
+    { f: SLAM - 2, p: { armL: { a: 158, b: 24 }, armR: { a: 158, b: 24 }, squash: -0.03, headTilt: -4 }, ease: easeOut },
+    { f: SLAM + 2, p: { armL: { a: 18, b: -30 }, armR: { a: 18, b: -30 }, tilt: 2, headTilt: 10, squash: 0.05 }, ease: easeOut },
+    { f: SLAM + 10, p: { squash: 0 } },
   ]);
   const h = headOf(p);
-  const fly = clamp((t - 11) / 20);
-  const shk = t >= 12 && t < 22 ? Math.sin(t * 2.7) * 10 * (1 - (t - 12) / 10) : 0;
+  const fly = clamp((t - SLAM - 1) / 20);
+  const shk = t >= SLAM + 2 && t < SLAM + 12 ? Math.sin(t * 2.7) * 10 * (1 - (t - SLAM - 2) / 10) : 0;
+  const grow = kf(t, [[0, 0.95], [SLAM, 1.2]]);
   return (
-    <g transform={camT(960 + shk, kf(t, [[0, 600], [len, 590]]), kf(t, [[0, 2.0], [len, 2.1]]))}>
+    <g transform={camT(960 + shk, kf(t, [[0, 600], [len, 585]]), kf(t, [[0, 2.0], [len, 2.16]]))}>
       <Study t={t + 560} id="st21" night veil={0.55} />
-      <rect x={0} y={-400} width={1920} height={1900} fill="#FF2A3A" opacity={0.1} />
-      <Cloud x={h.x + 20} y={h.y - 230} s={1.15} t={t} rain={0.7} storm={1} seed={12} rainLen={150} />
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'angry']]) }} rimId="rimRed" shadow={0} />
+      <rect x={0} y={-400} width={1920} height={1900} fill="#FF2A3A" opacity={0.04 + 0.08 * clamp(t / SLAM)} />
+      <Cloud x={h.x + 20} y={h.y - 230} s={grow} t={t} rain={0.4 + 0.4 * clamp(t / SLAM)} storm={1} seed={12} rainLen={150} flash={t >= SLAM + 1 && t < SLAM + 4 ? 1 : 0} />
+      <Hero look={RAKA} pose={{ ...p, y: p.y + tense * 2, ...faceAt(t, [[0, 'sad'], [SLAM - 12, 'angry']]) }} rimId={t >= SLAM - 12 ? 'rimRed' : 'rimR'} shadow={0} />
       <Desk x0={620} x1={1300} y={700} lamp={false} laptop={false} />
       {[
         [720, 560, -40],
@@ -647,7 +652,7 @@ export const S21: React.FC<ShotProps> = ({ t, len }) => {
       ].map(([x, y, r], i) => (
         <Paper key={i} x={960 + (x - 960) * fly + (i - 2) * 40} y={690 + (y - 690) * Math.sin(Math.min(1, fly * 1.4) * Math.PI * 0.5) * (slam > 0 ? 1 : 0)} w={120} rot={r * fly} done={false} />
       ))}
-      <Glow x={h.x} y={h.y - 200} r={420} kind="red" o={0.35} />
+      <Glow x={h.x} y={h.y - 200} r={420} kind="red" o={0.15 + 0.2 * clamp(t / SLAM)} />
     </g>
   );
 };
@@ -660,7 +665,7 @@ export const S22: React.FC<ShotProps> = ({ t, len }) => (
     <Glow x={1000} y={300} r={520} kind="red" o={0.3} />
     <PaperStack x={760} y={260} n={4} w={240} />
     {/* the bottle on its side, a little spilt; the cap rolled away */}
-    <g transform="translate(980 600) rotate(-24)">
+    <g transform={`translate(980 600) rotate(${-24 + 6 * Math.exp(-Math.max(0, t - 12) / 4) * Math.sin(Math.max(0, t - 12) * 1.3) * (t >= 12 ? 1 : 0)})`}>
       <ellipse cx={10} cy={40} rx={150} ry={26} fill="#000" opacity={0.35} />
       <rect x={-130} y={-34} width={200} height={68} rx={22} fill="#3E6A4E" stroke="#121019" strokeWidth={5} />
       <rect x={66} y={-18} width={70} height={36} rx={8} fill="#3E6A4E" stroke="#121019" strokeWidth={5} />
@@ -675,7 +680,7 @@ export const S22: React.FC<ShotProps> = ({ t, len }) => (
 
 // ---------- S23: insert: "ugal-ugalan": a motorbike's speedometer at night, the needle swinging into the red ----------
 export const S23: React.FC<ShotProps> = ({ t, len }) => {
-  const needle = -120 + 215 * easeOut(clamp(t / 14));
+  const needle = -120 + 215 * easeOut(clamp((t - 14) / 14)); // swings into the red as "ugal-ugalan" ends
   const cx = 960;
   const cy = 540;
   return (
@@ -738,7 +743,7 @@ const PeoplePan: React.FC<{ woman?: boolean; cloudAt: number; counted: number; s
 
 // ---------- S24: schematic, close: the men's side; once the male-type symptoms count, a man's cloud shows ----------
 export const S24: React.FC<ShotProps> = ({ t, len }) => {
-  const counted = clamp((t - 14) / 6);
+  const counted = clamp((t - 44) / 6); // lights up in the pause after "dihitung"
   return (
     <g transform={camT(940, 520, kf(t, [[0, 3.2], [len, 3.35]]))}>
       <Schematic t={t} id="sc23" />
@@ -757,7 +762,7 @@ export const S24: React.FC<ShotProps> = ({ t, len }) => {
 
 // ---------- S25: schematic, wide: the same balance as S11, now with grown-ups: one in three on each side; level ----------
 export const S25: React.FC<ShotProps> = ({ t, len }) => {
-  const tilt = 5 * (1 - easeOut(clamp((t - 4) / 18)));
+  const tilt = 5 * (1 - easeOut(clamp((t - 28) / 16))); // level by "sama banyaknya" (t 43)
   return (
     <g transform={camT(950, 590, kf(t, [[0, 1.85], [len, 1.92]]))}>
       <Schematic t={t + 40} id="sc24" />
@@ -814,7 +819,7 @@ export const S27: React.FC<ShotProps> = ({ t, len }) => {
 
 // ---------- S28: schematic: 25 students; 21 walk to the controller, 4 to the speech bubble ----------
 export const S28: React.FC<ShotProps> = ({ t, len }) => {
-  const go = easeOut(clamp((t - 10) / 30));
+  const go = easeOut(clamp((t - 40) / 50)); // the students walk during "delapan puluh empat persen mahasiswa pria"
   const start = (i: number) => ({ x: 940 + ((i % 5) - 2) * 50, y: 560 + Math.floor(i / 5) * 80 });
   const end = (i: number) =>
     i < 21 ? { x: 850 + ((i % 7) - 3) * 38, y: 540 + Math.floor(i / 7) * 80 } : { x: 1080 + ((i - 21) % 2) * 44 - 22, y: 540 + Math.floor((i - 21) / 2) * 80 };
@@ -878,7 +883,7 @@ export const S29: React.FC<ShotProps> = ({ t, len }) => {
 
 // ---------- S30: insert: Raka's hand takes the controller from Dimas's ----------
 export const S30: React.FC<ShotProps> = ({ t, len }) => {
-  const take = easeOut(clamp((t - 6) / 14));
+  const take = easeOut(clamp((t - 30) / 13)); // the hand-over lands after "ngobrol"
   return (
     <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.86]]))}>
       <g filter="url(#blur6)">
@@ -971,14 +976,18 @@ export const S33: React.FC<ShotProps> = ({ t, len }) => {
   ]);
   const h = headOf(p);
   const drift = kf(t, [[0, 0], [len, 1]]);
+  const fade = clamp((t - (len - 16)) / 16);
   return (
+    <g>
     <g transform={camT(kf(t, [[0, 960], [len, 952]]), 540, kf(t, [[0, 1.8], [len, 1.92]]))}>
       <Soft k={1.3} ox={-380} oy={-160} blur={10} dim={0.32}>
         <Bedroom t={t + 780} id="b33" lamp={0.25} clock="00:31" crossed={0} veil={0.5} />
       </Soft>
       <Cloud x={h.x - 40 - 60 * drift} y={h.y - 250 - 40 * drift} s={0.24} t={t} seed={18} o={1 - 0.6 * drift} />
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'neutral'], [18, 'smile']]) }} rimId="rimBlue" shadow={0} />
+      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'neutral'], [82, 'smile']]) }} rimId="rimBlue" shadow={0} />
       <ellipse cx={1100} cy={520} rx={360} ry={420} fill="#7FB0FF" opacity={0.08} style={{ mixBlendMode: 'screen' }} />
+    </g>
+    {fade > 0 ? <rect x={0} y={-420} width={1920} height={1920} fill="#000" opacity={fade} /> : null}
     </g>
   );
 };

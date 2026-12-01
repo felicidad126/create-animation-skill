@@ -95,7 +95,7 @@
    "id": "S2",
    "size": "medium close-up, low angle",
    "set": "rooftop",
-   "key": 26,
+   "key": 30,
    "note": "Raka masih tertawa; dari balik tudung hoodienya, awan kelabu kecil mengintip keluar (token ditanam)"
   },
   {
@@ -221,42 +221,42 @@
    "id": "S20",
    "size": "insert",
    "set": "study",
-   "key": 15,
+   "key": 26,
    "note": "awan Raka menggelap jadi badai; kilat merah pertama"
   },
   {
    "id": "S21",
    "size": "medium, low angle",
    "set": "study",
-   "key": 34,
+   "key": 93,
    "note": "badai di atas meja: Raka menggebrak meja tepat di kata \"marah\", kertas beterbangan"
   },
   {
    "id": "S22",
    "size": "insert",
    "set": "study",
-   "key": 20,
+   "key": 16,
    "note": "\"mabuk\": botol terguling di meja di samping tangan Raka yang lemas; cahaya badai"
   },
   {
    "id": "S23",
    "size": "insert",
    "set": "jalan malam",
-   "key": 14,
+   "key": 30,
    "note": "\"ugal-ugalan\": speedometer motor di malam hari, jarumnya masuk zona merah"
   },
   {
    "id": "S24",
    "size": "schematic, close",
    "set": "schematic",
-   "key": 26,
+   "key": 52,
    "note": "piringan pria: awan merah (marah, mabuk, ugal-ugalan) muncul di atas kepala"
   },
   {
    "id": "S25",
    "size": "schematic, wide",
    "set": "schematic",
-   "key": 30,
+   "key": 50,
    "note": "timbangan yang sama kini seimbang: di tiap sisi satu dari tiga orang berawan"
   },
   {
@@ -277,7 +277,7 @@
    "id": "S28",
    "size": "schematic",
    "set": "schematic",
-   "key": 52,
+   "key": 100,
    "note": "25 mahasiswa: 21 berjalan ke sisi stik game, 4 ke sisi balon obrolan"
   },
   {
@@ -291,7 +291,7 @@
    "id": "S30",
    "size": "insert",
    "set": "bedroom",
-   "key": 24,
+   "key": 44,
    "note": "tangan Raka menerima stik dari tangan Dimas"
   },
   {
@@ -312,7 +312,7 @@
    "id": "S33",
    "size": "close-up",
    "set": "bedroom",
-   "key": 40,
+   "key": 90,
    "note": "close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya melayang naik dan memudar"
   }
  ],
@@ -453,37 +453,245 @@
  "fx": [],
  "sound": {
   "clips": {
-   "room_tone": {
-    "file": "library/sfx/room_tone-e711a45f.mp3"
+   "laugh": {
+    "file": "library/sfx/laugh-7d80a59f.mp3"
    },
-   "title_boom": {
-    "file": "library/sfx/title_boom-91f4f23e.mp3"
+   "class_murmur": {
+    "file": "library/sfx/class_murmur-9d579e51.mp3"
    },
-   "music": {
-    "file": "library/sfx/music-4cdabe20.mp3"
+   "ding": {
+    "file": "library/sfx/ding-a322cf81.mp3"
+   },
+   "pop": {
+    "file": "library/sfx/pop-99ba70e6.mp3"
+   },
+   "clink": {
+    "file": "library/sfx/clink-169430e3.mp3"
+   },
+   "drone_hit": {
+    "file": "library/sfx/drone_hit-75f05067.mp3"
+   },
+   "crack": {
+    "file": "library/sfx/crack-3cbd3c57.mp3"
+   },
+   "big_step": {
+    "file": "library/sfx/big_step-3a4b1795.mp3"
+   },
+   "paper_land": {
+    "file": "library/sfx/paper_land-e0d75d32.mp3"
+   },
+   "fall_whoosh": {
+    "file": "library/sfx/fall_whoosh-07978690.mp3"
+   },
+   "sparkle": {
+    "file": "library/sfx/sparkle-595dbfb7.mp3"
+   },
+   "catch": {
+    "file": "library/sfx/catch-ffb439cd.mp3"
+   },
+   "phone_buzz": {
+    "file": "library/sfx/phone_buzz.wav"
+   },
+   "radar_ping": {
+    "file": "library/sfx/radar_ping.wav"
+   },
+   "game_bleeps": {
+    "file": "library/sfx/game_bleeps.wav"
+   },
+   "amb_room": {
+    "file": "library/sfx/amb_room.wav"
+   },
+   "amb_wind": {
+    "file": "library/sfx/amb_wind.wav"
+   },
+   "amb_rain": {
+    "file": "library/sfx/amb_rain.wav"
+   },
+   "bgm": {
+    "file": "library/sfx/bgm_menyendiri.wav"
    }
   },
   "events": [
    [
-    "f:0",
-    "room_tone",
-    0.12,
-    "onset",
-    "S3"
+    "S3+3",
+    "ding",
+    0.18
    ],
    [
-    "S3",
-    "title_boom",
-    0.6,
+    "S6+18",
+    "pop",
+    0.25
+   ],
+   [
+    "S11+12",
+    "clink",
+    0.22
+   ],
+   [
+    "S14",
+    "phone_buzz",
+    0.08,
+    "onset",
+    "S15"
+   ],
+   [
+    "S16+2",
+    "radar_ping",
+    0.14,
+    "onset",
+    "S17"
+   ],
+   [
+    "S20+24",
+    "drone_hit",
+    0.4,
+    "onset",
+    "S21+2"
+   ],
+   [
+    "S20+25",
+    "crack",
+    0.4,
+    "onset",
+    "S21+2"
+   ],
+   [
+    "S21+91",
+    "big_step",
+    0.5,
+    "onset",
+    "S21+99"
+   ],
+   [
+    "S21+95",
+    "paper_land",
+    0.16,
+    "onset",
+    "S21+99"
+   ],
+   [
+    "S22+13",
+    "clink",
+    0.35
+   ],
+   [
+    "S23+27",
+    "fall_whoosh",
+    0.3,
     "peak"
+   ],
+   [
+    "S24+46",
+    "sparkle",
+    0.22
+   ],
+   [
+    "S30+47",
+    "catch",
+    0.2,
+    "onset",
+    "S31+2"
+   ]
+  ],
+  "repeats": [
+   {
+    "at": "S1+2",
+    "clip": "laugh",
+    "n": 2,
+    "every": 34,
+    "gain": [
+     0.11,
+     0.14
+    ],
+    "pitch": [
+     0.92,
+     1.06
+    ]
+   },
+   {
+    "at": "S10+4",
+    "clip": "laugh",
+    "n": 2,
+    "every": 18,
+    "gain": [
+     0.08,
+     0.1
+    ],
+    "pitch": [
+     1.2,
+     1.35
+    ]
+   }
+  ],
+  "beds": [
+   [
+    "f:0",
+    "amb_wind",
+    0.6,
+    "S5"
+   ],
+   [
+    "S5",
+    "amb_room",
+    0.8,
+    "S9"
+   ],
+   [
+    "S9",
+    "class_murmur",
+    0.5,
+    "S9+60"
+   ],
+   [
+    "S9+58",
+    "class_murmur",
+    0.5,
+    "S11"
+   ],
+   [
+    "S12",
+    "amb_room",
+    0.8,
+    "S13"
+   ],
+   [
+    "S13",
+    "amb_wind",
+    0.6,
+    "S14"
+   ],
+   [
+    "S14",
+    "amb_room",
+    0.8,
+    "S20"
+   ],
+   [
+    "S20",
+    "amb_rain",
+    0.55,
+    "S22"
+   ],
+   [
+    "S26",
+    "amb_room",
+    0.8,
+    "S31"
+   ],
+   [
+    "S31",
+    "game_bleeps",
+    0.2,
+    "S33+70"
    ]
   ],
   "music": {
-   "clip": "music"
+   "clip": "bgm"
   },
   "levels": {
-   "sfx_lu": 1.5,
-   "music_lu": -9.5
+   "sfx_lu": -3.5,
+   "music_lu": -13.0
   }
- }
+ },
+ "tail": 2.2
 }

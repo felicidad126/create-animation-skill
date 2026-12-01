@@ -1,7 +1,7 @@
 # Kenapa Cowok Suka Menyendiri? — naskah narasi, storyboard, dan referensi
 
 Video animasi pendek 9:16 (1080 × 1920, 30 fps), Bahasa Indonesia, gaya stick-figure dengan cahaya senja/malam,
-subtitle polos. Panjang sekitar **80 detik** (perkiraan; panjang akhir mengikuti rekaman suaramu).
+subtitle polos. Panjang **71,9 detik**, mengikuti rekaman narasi.
 
 ## 1. Ide dalam tiga kalimat
 
@@ -85,46 +85,47 @@ diri, sedangkan yang diukur studinya adalah perilaku berisiko, jadi dipakai "uga
 
 ## 3. Storyboard: 33 shot
 
-Gambar lengkapnya ada di `storyboard.jpg`. Waktu di bawah masih **perkiraan dari naskah**; begitu rekamanmu
-masuk, setiap potongan bergeser ke kata yang sama di rekaman.
+Gambar lengkapnya ada di `storyboard.jpg`. Waktu di bawah sudah mengikuti **rekaman narasi** (70,0 detik setelah jeda
+panjang dirapikan; film 71,9 detik termasuk 2,2 detik penutup).
 
 | # | Mulai | Durasi | Ukuran shot | Lokasi | Narasi | Gambar |
 |---|---|---|---|---|---|---|
-| 1 | 0.0 s | 2.3 s | wide | atap | Sore itu, Raka yang paling keras | sore di atap: tiga teman bercanda di pagar atap; Raka di tengah tertawa paling keras, badan mendongak |
-| 2 | 2.3 s | 2.1 s | medium close-up, low angle | atap | ketawa. Padahal paginya, | Raka masih tertawa; dari balik tudung hoodienya, awan kelabu kecil mengintip keluar (token ditanam) |
-| 3 | 4.4 s | 1.5 s | insert | atap | dia baru kena PHK. | tangan Raka di saku hoodie menggenggam HP; layarnya menyala: 'Surat PHK' |
-| 4 | 5.9 s | 2.6 s | close-up | atap | Kenapa cowok kalau ada masalah malah | tawa Raka surut; awan kecil di atas kepalanya mulai gerimis; teman-teman masih tertawa, buram di belakang |
-| 5 | 8.5 s | 1.7 s | wide, high angle | kamar Raka | menyendiri, dan selalu | malam, kamar gelap: Raka duduk sendirian di tepi kasur, awan menghujani dia pelan |
-| 6 | 10.3 s | 2.2 s | insert, top-down | kamar Raka | kelihatan baik-baik saja? | HP di tangan Raka: chat Dimas 'Ka, aman?'; Raka membalas 'aman' dengan jempol |
-| 7 | 12.5 s | 3.3 s | wide, high angle | tangga rumah | Sejak kecil, anak laki-laki sering dengar: | kilas balik (warna pudar): Raka kecil berseragam SD terduduk di anak tangga menangis; ayahnya di atas, telunjuk terangkat |
-| 8 | 15.8 s | 1.3 s | close-up, child eye level | tangga rumah | jangan cengeng. | close-up setinggi mata anak: Raka kecil menahan tangis dan menggenggam awan mungil erat-erat, menyembunyikannya; kaki ayahnya di depan kamera |
-| 9 | 17.1 s | 2.8 s | wide, from the back of the class | kelas | Riset pada dua puluh satu ribu anak: | kelas penuh anak dari belakang; Raka kecil di depan papan tulis |
-| 10 | 19.9 s | 4.0 s | medium close-up | kelas | anak laki-laki memang lebih jarang menampakkan sedih. | jawaban Raka kecil salah, sekelas tertawa; ia ikut nyengir, awan mungil disembunyikan di balik punggung |
-| 11 | 23.9 s | 2.0 s | schematic | diagram | Bedanya tipis, tapi ada. | timbangan: awan anak perempuan terlihat di atas kepalanya, awan anak laki-laki disimpan di dalam dada (garis putus-putus); timbangan miring tipis |
-| 12 | 26.0 s | 3.6 s | medium | ruang kerja | Dewasa, pesannya jadi: selesaikan sendiri. | malam di meja: Raka dewasa sendirian di depan laptop dan tumpukan lamaran kerja; awannya lebih besar |
-| 13 | 29.5 s | 3.4 s | medium | atap | Saat stres, perempuan lebih sering curhat. | Nadia di atap saat senja, cemas, video call dan bercerita ke temannya; awan di atasnya mengecil |
-| 14 | 32.9 s | 1.9 s | insert, top-down | ruang kerja | Laki-laki lebih jarang. | HP Raka tertelungkup di meja, bergetar (Dimas menelepon); tangan Raka menjauh |
-| 15 | 34.8 s | 2.3 s | top-down | kamar Raka | Menyendiri juga ada gunanya. | dari atas: Raka berbaring di bawah selimut, tenang menatap langit-langit; hujan dari awannya pelan |
-| 16 | 37.0 s | 2.3 s | schematic | diagram | Pengatur lalu lintas udara yang | layar radar penuh pesawat: hari kerja yang berat bagi pengatur lalu lintas udara |
-| 17 | 39.3 s | 2.3 s | medium | ruang kerja | diberi ruang oleh pasangannya, | di rumah: pengatur lalu lintas udara (headset di leher) rebah di kursi; pasangannya menaruh teh lalu pergi, memberi ruang |
-| 18 | 41.6 s | 3.0 s | close-up | ruang kerja | menarik diri setelah hari kerja berat. | close-up: sendirian, kepala bersandar, mata terpejam, napas pelan; teh mengepul |
-| 19 | 44.6 s | 3.0 s | close-up | kamar Raka | Itu bisa membantu tubuh kembali tenang. | Raka di bantal memejamkan mata, napas pelan; hujan dari awannya menipis |
-| 20 | 47.6 s | 1.3 s | insert | ruang kerja | Tapi hati-hati. | awan Raka menggelap jadi badai; kilat merah pertama |
-| 21 | 48.9 s | 5.1 s | medium, low angle | ruang kerja | Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah, | badai di atas meja: Raka menggebrak meja tepat di kata "marah", kertas beterbangan |
-| 22 | 54.0 s | 0.9 s | insert | ruang kerja | mabuk, atau | "mabuk": botol terguling di meja di samping tangan Raka yang lemas; cahaya badai |
-| 23 | 55.0 s | 1.1 s | insert | jalan malam | ugal-ugalan. | "ugal-ugalan": speedometer motor di malam hari, jarumnya masuk zona merah |
-| 24 | 56.1 s | 2.3 s | schematic, close | diagram | Kalau gejala itu ikut dihitung, | piringan pria: awan merah (marah, mabuk, ugal-ugalan) muncul di atas kepala |
-| 25 | 58.4 s | 3.9 s | schematic, wide | diagram | depresi pria ternyata sama banyaknya dengan wanita. | timbangan yang sama kini seimbang: di tiap sisi satu dari tiga orang berawan |
-| 26 | 62.4 s | 2.3 s | medium | tangga rumah | Jadi kalau temanmu menghilang, | Dimas di depan pintu kamar Raka yang tertutup, menatap HP: pesannya tak dibalas |
-| 27 | 64.7 s | 2.0 s | insert | tangga rumah | jangan paksa dia cerita. | kepalan Dimas berhenti sejengkal dari pintu, tidak jadi mengetuk |
-| 28 | 66.7 s | 4.5 s | schematic | diagram | Satu studi klasik: delapan puluh empat persen mahasiswa pria | 25 mahasiswa: 21 berjalan ke sisi stik game, 4 ke sisi balon obrolan |
-| 29 | 71.2 s | 2.8 s | wide | kamar Raka | lebih suka beraktivitas bareng teman, | Dimas masuk ke kamar sambil mengangkat dua stik game; Raka di kasur mendongak |
-| 30 | 74.0 s | 2.1 s | insert | kamar Raka | daripada sekadar ngobrol. | tangan Raka menerima stik dari tangan Dimas |
-| 31 | 76.1 s | 1.2 s | two-shot, from the TV | kamar Raka | Ajak dia main. | dari balik TV: Raka dan Dimas duduk bersebelahan main game, wajah disinari layar biru |
-| 32 | 77.3 s | 2.7 s | two-shot, side | kamar Raka | Kadang, ceritanya datang sendiri. | dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; awan Raka meneteskan sisa hujan dan mengecil, Dimas ternyata punya awan kecil juga |
-| 33 | 80.0 s | 4.8 s | close-up | kamar Raka | Kamu tipe yang menyendiri, atau yang langsung cerita? | close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya melayang naik dan memudar |
+| 1 | 0.0 s | 2.0 s | wide | atap | Sore itu, Raka yang paling keras | sore di atap: tiga teman bercanda di pagar atap; Raka di tengah tertawa paling keras, badan mendongak |
+| 2 | 2.0 s | 2.0 s | medium close-up, low angle | atap | ketawa. Padahal paginya, | Raka masih tertawa; dari balik tudung hoodienya, awan kelabu kecil mengintip keluar (token ditanam) |
+| 3 | 4.0 s | 1.6 s | insert | atap | dia baru kena PHK. | tangan Raka di saku hoodie menggenggam HP; layarnya menyala: 'Surat PHK' |
+| 4 | 5.6 s | 2.1 s | close-up | atap | Kenapa cowok kalau ada masalah malah | tawa Raka surut; awan kecil di atas kepalanya mulai gerimis; teman-teman masih tertawa, buram di belakang |
+| 5 | 7.7 s | 1.4 s | wide, high angle | kamar Raka | menyendiri, dan selalu | malam, kamar gelap: Raka duduk sendirian di tepi kasur, awan menghujani dia pelan |
+| 6 | 9.2 s | 1.8 s | insert, top-down | kamar Raka | kelihatan baik-baik saja? | HP di tangan Raka: chat Dimas 'Ka, aman?'; Raka membalas 'aman' dengan jempol |
+| 7 | 11.0 s | 2.8 s | wide, high angle | tangga rumah | Sejak kecil, anak laki-laki sering dengar: | kilas balik (warna pudar): Raka kecil berseragam SD terduduk di anak tangga menangis; ayahnya di atas, telunjuk terangkat |
+| 8 | 13.7 s | 1.0 s | close-up, child eye level | tangga rumah | jangan cengeng. | close-up setinggi mata anak: Raka kecil menahan tangis dan menggenggam awan mungil erat-erat, menyembunyikannya; kaki ayahnya di depan kamera |
+| 9 | 14.7 s | 1.7 s | wide, from the back of the class | kelas | Riset pada dua puluh satu ribu anak: | kelas penuh anak dari belakang; Raka kecil di depan papan tulis |
+| 10 | 16.4 s | 3.1 s | medium close-up | kelas | anak laki-laki memang lebih jarang menampakkan sedih. | jawaban Raka kecil salah, sekelas tertawa; ia ikut nyengir, awan mungil disembunyikan di balik punggung |
+| 11 | 19.4 s | 2.1 s | schematic | diagram | Bedanya tipis, tapi ada. | timbangan: awan anak perempuan terlihat di atas kepalanya, awan anak laki-laki disimpan di dalam dada (garis putus-putus); timbangan miring tipis |
+| 12 | 21.5 s | 3.4 s | medium | ruang kerja | Dewasa, pesannya jadi: selesaikan sendiri. | malam di meja: Raka dewasa sendirian di depan laptop dan tumpukan lamaran kerja; awannya lebih besar |
+| 13 | 24.9 s | 2.6 s | medium | atap | Saat stres, perempuan lebih sering curhat. | Nadia di atap saat senja, cemas, video call dan bercerita ke temannya; awan di atasnya mengecil |
+| 14 | 27.5 s | 1.5 s | insert, top-down | ruang kerja | Laki-laki lebih jarang. | HP Raka tertelungkup di meja, bergetar (Dimas menelepon); tangan Raka menjauh |
+| 15 | 29.0 s | 1.8 s | top-down | kamar Raka | Menyendiri juga ada gunanya. | dari atas: Raka berbaring di bawah selimut, tenang menatap langit-langit; hujan dari awannya pelan |
+| 16 | 30.9 s | 1.7 s | schematic | diagram | Pengatur lalu lintas udara yang | layar radar penuh pesawat: hari kerja yang berat bagi pengatur lalu lintas udara |
+| 17 | 32.6 s | 1.9 s | medium | ruang kerja | diberi ruang oleh pasangannya, | di rumah: pengatur lalu lintas udara (headset di leher) rebah di kursi; pasangannya menaruh teh lalu pergi, memberi ruang |
+| 18 | 34.5 s | 2.3 s | close-up | ruang kerja | menarik diri setelah hari kerja berat. | close-up: sendirian, kepala bersandar, mata terpejam, napas pelan; teh mengepul |
+| 19 | 36.7 s | 2.5 s | close-up | kamar Raka | Itu bisa membantu tubuh kembali tenang. | Raka di bantal memejamkan mata, napas pelan; hujan dari awannya menipis |
+| 20 | 39.2 s | 1.2 s | insert | ruang kerja | Tapi hati-hati. | awan Raka menggelap jadi badai; kilat merah pertama |
+| 21 | 40.4 s | 4.4 s | medium, low angle | ruang kerja | Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah, | badai di atas meja: Raka menggebrak meja tepat di kata "marah", kertas beterbangan |
+| 22 | 44.8 s | 0.8 s | insert | ruang kerja | mabuk, atau | "mabuk": botol terguling di meja di samping tangan Raka yang lemas; cahaya badai |
+| 23 | 45.6 s | 1.2 s | insert | jalan malam | ugal-ugalan. | "ugal-ugalan": speedometer motor di malam hari, jarumnya masuk zona merah |
+| 24 | 46.8 s | 1.9 s | schematic, close | diagram | Kalau gejala itu ikut dihitung, | piringan pria: awan merah (marah, mabuk, ugal-ugalan) muncul di atas kepala |
+| 25 | 48.7 s | 3.3 s | schematic, wide | diagram | depresi pria ternyata sama banyaknya dengan wanita. | timbangan yang sama kini seimbang: di tiap sisi satu dari tiga orang berawan |
+| 26 | 51.9 s | 1.8 s | medium | tangga rumah | Jadi kalau temanmu menghilang, | Dimas di depan pintu kamar Raka yang tertutup, menatap HP: pesannya tak dibalas |
+| 27 | 53.8 s | 1.7 s | insert | tangga rumah | jangan paksa dia cerita. | kepalan Dimas berhenti sejengkal dari pintu, tidak jadi mengetuk |
+| 28 | 55.5 s | 3.9 s | schematic | diagram | Satu studi klasik: delapan puluh empat persen mahasiswa pria | 25 mahasiswa: 21 berjalan ke sisi stik game, 4 ke sisi balon obrolan |
+| 29 | 59.3 s | 2.3 s | wide | kamar Raka | lebih suka beraktivitas bareng teman, | Dimas masuk ke kamar sambil mengangkat dua stik game; Raka di kasur mendongak |
+| 30 | 61.6 s | 1.7 s | insert | kamar Raka | daripada sekadar ngobrol. | tangan Raka menerima stik dari tangan Dimas |
+| 31 | 63.3 s | 1.2 s | two-shot, from the TV | kamar Raka | Ajak dia main. | dari balik TV: Raka dan Dimas duduk bersebelahan main game, wajah disinari layar biru |
+| 32 | 64.5 s | 2.4 s | two-shot, side | kamar Raka | Kadang, ceritanya datang sendiri. | dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; awan Raka meneteskan sisa hujan dan mengecil, Dimas ternyata punya awan kecil juga |
+| 33 | 66.9 s | 5.0 s | close-up | kamar Raka | Kamu tipe yang menyendiri, atau yang langsung cerita? | close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya melayang naik dan memudar |
 
-Tempo potongan (dari `plan.py`): 23 potongan per menit, median shot 2,3 detik, shot terpanjang 5,1 detik (S21, yang punya aksi di dalamnya: badai menebal lalu gebrakan meja tepat di kata "marah").
+Tempo potongan (dari `plan.py`, pada rekaman): 27 potongan per menit, median shot 1,9 detik, shot terpanjang
+4,4 detik (S21, yang punya aksi di dalamnya: badai menebal lalu gebrakan meja).
 Subtitle diletakkan di 74 % tinggi layar (di atas tombol-tombol TikTok/Reels/Shorts) dan dicek di beberapa frame
 supaya tidak pernah menutupi wajah.
 
