@@ -1,0 +1,274 @@
+{
+ "id": "FreezeTime",
+ "slug": "freeze-time",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Bagaimana kalau kamu bisa membekukan waktu 5 detik?",
+ "title": [
+  "BAGAIMANA KALAU",
+  "WAKTU BEKU 5 DETIK?"
+ ],
+ "script": [
+  {
+   "beat": "1 cold open: problem + power",
+   "text": "Mug kopimu jatuh. Beku!"
+  },
+  {
+   "beat": "2 premise + rule",
+   "text": "Kamu bisa menghentikan waktu. Lima detik saja."
+  },
+  {
+   "beat": "3 fun: the wins",
+   "text": "Mug selamat. Kue adikmu? Sekarang milikmu."
+  },
+  {
+   "beat": "4 turn: question/threat",
+   "text": "Tapi... kenapa adikmu berkedip?"
+  }
+ ],
+ "science": [
+  {
+   "claim": "No factual numbers in the script: 'lima detik' is the premise's own rule, not a claim.",
+   "working": "n/a",
+   "source": "n/a"
+  }
+ ],
+ "gaps": {
+  "word": 0.12,
+  "comma": 0.2,
+  "sentence": 0.3,
+  "question": 0.45,
+  "pairs": {
+   "milikmu|Tapi": 0.6,
+   "Tapi|kenapa": 0.45
+  }
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium, low, desk level",
+   "set": "study",
+   "key": 22,
+   "note": "cold open: the mug tips off the desk edge, coffee leaving it; the hero lunges, too late"
+  },
+  {
+   "id": "S2",
+   "size": "close-up, crash in",
+   "set": "study",
+   "key": 20,
+   "note": "'Beku!': hand up, eyes light cyan, the room behind turns grey-blue and still"
+  },
+  {
+   "id": "S3",
+   "size": "wide",
+   "set": "study",
+   "key": 30,
+   "note": "the frozen room: mug and coffee hang in the air, sister stuck mid-bite; only the hero (in colour) moves"
+  },
+  {
+   "id": "S4",
+   "size": "insert",
+   "set": "study",
+   "key": 12,
+   "note": "the desk clock is the power's timer: 0:05, then 0:04"
+  },
+  {
+   "id": "S5",
+   "size": "medium, high",
+   "set": "study",
+   "key": 26,
+   "note": "he plucks the mug out of the air and sets it upright"
+  },
+  {
+   "id": "S6",
+   "size": "two-shot",
+   "set": "study",
+   "key": 22,
+   "note": "he lifts the cookie out of his frozen sister's hand"
+  },
+  {
+   "id": "S7",
+   "size": "close-up",
+   "set": "study",
+   "key": 30,
+   "note": "a smug bite; crumbs stop dead in the air"
+  },
+  {
+   "id": "S8",
+   "size": "extreme close-up",
+   "set": "study",
+   "key": 56,
+   "note": "the frozen sister blinks; colour floods back into her; cyan eyes slide toward him"
+  },
+  {
+   "id": "S9",
+   "size": "close-up, crash in",
+   "set": "study",
+   "key": 14,
+   "note": "his take: shock; the cookie he lets go hangs in the air"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "Beku"
+  },
+  {
+   "shot": "S3",
+   "at": "Kamu"
+  },
+  {
+   "shot": "S4",
+   "at": "Lima"
+  },
+  {
+   "shot": "S5",
+   "at": "Mug"
+  },
+  {
+   "shot": "S6",
+   "at": "Kue"
+  },
+  {
+   "shot": "S7",
+   "at": "Sekarang"
+  },
+  {
+   "shot": "S8",
+   "at": "Tapi"
+  },
+  {
+   "shot": "S9",
+   "at": "+58"
+  },
+  {
+   "shot": "S8",
+   "at": "+40",
+   "from": 66
+  }
+ ],
+ "fx": [
+  {
+   "at": "S2+16",
+   "kind": "flash",
+   "color": "#E6FCFF"
+  }
+ ],
+ "sound": {
+  "clips": {
+   "room_tone": {
+    "file": "library/sfx/room_tone-e711a45f.mp3"
+   },
+   "music": {
+    "file": "library/sfx/music-4cdabe20.mp3"
+   },
+   "frozen_pad": {
+    "file": "library/sfx/frozen_pad.wav"
+   },
+   "clink": {
+    "file": "library/sfx/clink-169430e3.mp3"
+   },
+   "power_down": {
+    "file": "library/sfx/power_down-46ef6bed.mp3"
+   },
+   "counter_tick": {
+    "file": "library/sfx/counter_tick-37ca9370.mp3"
+   },
+   "catch": {
+    "file": "library/sfx/catch-ffb439cd.mp3"
+   },
+   "pop": {
+    "file": "library/sfx/pop-99ba70e6.mp3"
+   },
+   "cookie_crunch": {
+    "file": "library/sfx/cookie_crunch-265c6a17.mp3"
+   },
+   "drone_hit": {
+    "file": "library/sfx/drone_hit-75f05067.mp3"
+   },
+   "gasp": {
+    "file": "library/sfx/gasp-372b408b.mp3"
+   },
+   "freeze_score": {
+    "file": "library/sfx/freeze_score.wav"
+   }
+  },
+  "events": [
+   [
+    "f:0",
+    "room_tone",
+    0.12,
+    "onset",
+    "S2+16"
+   ],
+   [
+    "S1+12",
+    "clink",
+    0.45
+   ],
+   [
+    "S2+16",
+    "power_down",
+    0.45,
+    "onset",
+    "S3"
+   ],
+   [
+    "S4+34",
+    "counter_tick",
+    0.35,
+    "onset",
+    "S5"
+   ],
+   [
+    "S5+21",
+    "catch",
+    0.45
+   ],
+   [
+    "S5+32",
+    "clink",
+    0.35
+   ],
+   [
+    "S6+19",
+    "pop",
+    0.35
+   ],
+   [
+    "S7+28",
+    "cookie_crunch",
+    0.4
+   ],
+   [
+    "S8+52",
+    "drone_hit",
+    0.6,
+    "onset"
+   ],
+   [
+    "S8+52",
+    "power_down",
+    0.4,
+    "onset"
+   ],
+   [
+    "S9+2",
+    "gasp",
+    0.4
+   ]
+  ],
+  "music": {
+   "clip": "freeze_score"
+  },
+  "levels": {
+   "sfx_lu": -1.0,
+   "music_lu": -11.0
+  }
+ },
+ "end": "f:445"
+}

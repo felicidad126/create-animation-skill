@@ -1,0 +1,183 @@
+{
+ "slug": "freeze-time",
+ "title": "BAGAIMANA KALAU WAKTU BEKU 5 DETIK?",
+ "fps": 30,
+ "total": 445,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 52,
+   "t0": 0,
+   "t1": 52,
+   "line": "Mug kopimu jatuh."
+  },
+  {
+   "shot": "S2",
+   "a": 52,
+   "b": 79,
+   "t0": 0,
+   "t1": 27,
+   "line": "Beku!"
+  },
+  {
+   "shot": "S3",
+   "a": 79,
+   "b": 139,
+   "t0": 0,
+   "t1": 60,
+   "line": "Kamu bisa menghentikan waktu."
+  },
+  {
+   "shot": "S4",
+   "a": 139,
+   "b": 186,
+   "t0": 0,
+   "t1": 47,
+   "line": "Lima detik saja."
+  },
+  {
+   "shot": "S5",
+   "a": 186,
+   "b": 227,
+   "t0": 0,
+   "t1": 41,
+   "line": "Mug selamat."
+  },
+  {
+   "shot": "S6",
+   "a": 227,
+   "b": 261,
+   "t0": 0,
+   "t1": 34,
+   "line": "Kue adikmu?"
+  },
+  {
+   "shot": "S7",
+   "a": 261,
+   "b": 297,
+   "t0": 0,
+   "t1": 36,
+   "line": "Sekarang milikmu."
+  },
+  {
+   "shot": "S8",
+   "a": 297,
+   "b": 355,
+   "t0": 0,
+   "t1": 58,
+   "line": "Tapi... kenapa adikmu berkedip?"
+  },
+  {
+   "shot": "S9",
+   "a": 355,
+   "b": 395,
+   "t0": 0,
+   "t1": 40,
+   "line": ""
+  },
+  {
+   "shot": "S8",
+   "a": 395,
+   "b": 445,
+   "t0": 66,
+   "t1": 116,
+   "line": ""
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium, low, desk level",
+   "key": 22,
+   "len": 52,
+   "first": 0,
+   "line": "Mug kopimu jatuh.",
+   "note": "cold open: the mug tips off the desk edge, coffee leaving it; the hero lunges, too late"
+  },
+  {
+   "id": "S2",
+   "size": "close-up, crash in",
+   "key": 20,
+   "len": 27,
+   "first": 52,
+   "line": "Beku!",
+   "note": "'Beku!': hand up, eyes light cyan, the room behind turns grey-blue and still"
+  },
+  {
+   "id": "S3",
+   "size": "wide",
+   "key": 30,
+   "len": 60,
+   "first": 79,
+   "line": "Kamu bisa menghentikan waktu.",
+   "note": "the frozen room: mug and coffee hang in the air, sister stuck mid-bite; only the hero (in colour) moves"
+  },
+  {
+   "id": "S4",
+   "size": "insert",
+   "key": 12,
+   "len": 47,
+   "first": 139,
+   "line": "Lima detik saja.",
+   "note": "the desk clock is the power's timer: 0:05, then 0:04"
+  },
+  {
+   "id": "S5",
+   "size": "medium, high",
+   "key": 26,
+   "len": 41,
+   "first": 186,
+   "line": "Mug selamat.",
+   "note": "he plucks the mug out of the air and sets it upright"
+  },
+  {
+   "id": "S6",
+   "size": "two-shot",
+   "key": 22,
+   "len": 34,
+   "first": 227,
+   "line": "Kue adikmu?",
+   "note": "he lifts the cookie out of his frozen sister's hand"
+  },
+  {
+   "id": "S7",
+   "size": "close-up",
+   "key": 30,
+   "len": 36,
+   "first": 261,
+   "line": "Sekarang milikmu.",
+   "note": "a smug bite; crumbs stop dead in the air"
+  },
+  {
+   "id": "S8",
+   "size": "extreme close-up",
+   "key": 56,
+   "len": 116,
+   "first": 297,
+   "line": "Tapi... kenapa adikmu berkedip?",
+   "note": "the frozen sister blinks; colour floods back into her; cyan eyes slide toward him"
+  },
+  {
+   "id": "S9",
+   "size": "close-up, crash in",
+   "key": 14,
+   "len": 40,
+   "first": 355,
+   "line": "",
+   "note": "his take: shock; the cookie he lets go hangs in the air"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flash",
+   "color": "#E6FCFF",
+   "f": 68
+  }
+ ],
+ "audio": {
+  "voiceVol": 0.8,
+  "sfxVol": 0.7908,
+  "musicVol": 0.2203
+ }
+}
