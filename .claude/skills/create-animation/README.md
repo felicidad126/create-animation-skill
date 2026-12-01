@@ -110,10 +110,11 @@ Pengaturan bisa disimpan di `episode.json`:
 
   Kunci ditulis persis seperti di naskah (huruf besar-kecil berpengaruh). Whisper selalu menulis kata serapan dengan
   ejaan kamus, jadi hasil pelafalannya harus dicek dengan telinga.
-- **E pepet dan logat:** VoxCPM2 bukan model Indonesia asli. Ia sering membaca e pepet sebagai é ("halte" jadi
-  "haltE"), dan ejaan pengganti tidak bisa memperbaikinya ("haltə" malah jadi "halta"). Kalau logatnya terdengar
-  asing, pakai model yang dilatih bahasa Indonesia: `--model chatterbox --ref klip.wav` (suara kloning yang sama)
-  atau Google Chirp 3 HD (`voice_cloud.py`, suara Indonesia asli, tanpa kloning).
+- **E pepet:** VoxCPM2 kadang membaca e pepet sebagai é ("halte" jadi "haltE"), dan ejaan pengganti tidak bisa
+  memperbaikinya ("haltə" malah jadi "halta"). Secara keseluruhan VoxCPM2 tetap dinilai paling wajar oleh pendengar
+  asli, jadi tetap menjadi default. Untuk kata yang salah ucap, ubah kalimatnya ("tempat tunggu bus" untuk "halte").
+  Pembanding yang bisa dicoba: `--model chatterbox --ref klip.wav` (e pepet benar, suara kloning yang sama) atau
+  Google Chirp 3 HD (`voice_cloud.py`, suara Indonesia asli, tanpa kloning).
 
 ### Kloning suara dari klip
 

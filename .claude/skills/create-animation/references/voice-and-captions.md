@@ -117,9 +117,11 @@ make the final takes with the chosen voice.
     a front é, where the Indonesian-trained models gave a central ə: Chatterbox-ID 1443 and 1555, Qwen3-TTS-ID 1235).
     Respelling cannot force the schwa in VoxCPM2: "haltə" came out "halta" (F1 799, an /a/), "haltë" a stronger é
     (F2 2282), "halteu" "hal tew"; Chatterbox's tokenizer drops "ə" entirely. Whisper also heard VoxCPM2's "Sore" as
-    "sorry" and "Adel" as "adil": the accent is the model's. So for Bahasa Indonesia, when the person says the read
-    sounds foreign, switch to an Indonesian-trained voice: Chatterbox-ID (`--model chatterbox`, clones the same clip)
-    or Google Chirp 3 HD (`voice_cloud.py`, native voices, no cloning). Qwen3-TTS-ID
+    "sorry" and "Adel" as "adil": the accent is the model's. Still, on the same three-sentence paragraph the native
+    listener judged VoxCPM2 more natural overall than Chatterbox-ID, so VoxCPM2 stays the default for Indonesian.
+    For a word it says wrong that respelling cannot fix, reword the line around it ("tempat tunggu bus" for
+    "halte"); offer Chatterbox-ID (`--model chatterbox`, clones the same clip) or Google Chirp 3 HD
+    (`voice_cloud.py`, native voices, no cloning) only as alternatives to compare by ear. Qwen3-TTS-ID
     (`alkhrzmy/qwen3-tts-0.6b-indonesian`, one speaker, no cloning) also gave the schwa but dropped and garbled words
     in a three-sentence paragraph ("di halte dekat" heard "di hal terdekat", "kemeja" "kemenja"): not wired in.
     A lasting fix for VoxCPM2 is a LoRA fine-tune on 5-10 minutes of native Indonesian speech (the voxcpm repository
