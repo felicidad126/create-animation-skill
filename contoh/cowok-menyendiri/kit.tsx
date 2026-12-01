@@ -211,6 +211,14 @@ export const NeckHeadset: React.FC<{ p: Pose }> = ({ p }) => {
   );
 };
 
+/** Idle life for a held pose: a breath (the hips rise and fall), a slow head sway and a blink every 2.5-3.5 s. */
+export const live = (p: Pose, t: number, seed = 1): Pose => {
+  const per = 78 + ((seed * 17) % 31);
+  const ph = (((t + seed * 23) % per) + per) % per;
+  const blink = ph < 2 ? 1 : ph < 3 ? 0.5 : 0;
+  return { ...p, y: p.y + Math.sin(t / 19 + seed) * 2.2 * p.scale, headTilt: p.headTilt + Math.sin(t / 31 + seed * 2) * 1.6, blink: Math.max(p.blink, blink) };
+};
+
 /** A soft breathing value for idle holds (0..1). */
 export const breath = (t: number, period = 70) => 0.5 - 0.5 * Math.cos((t / period) * Math.PI * 2);
 
