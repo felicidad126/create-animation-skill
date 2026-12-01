@@ -10,5 +10,5 @@ export const freezeTime = defineEpisode('FreezeTime', {
   timeline: timeline as Timeline,
   shots: { S1, S2, S3, S4, S5, S6, S7, S8, S9 },
   format: '9x16',
-  captions: { words },
+  captions: { words, maxChars: 30 },
 });

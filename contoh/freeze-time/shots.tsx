@@ -256,13 +256,15 @@ export const S7: React.FC<ShotProps> = ({ t, len }) => {
 // S8 "Tapi... kenapa adikmu berkedip?": extreme close on the frozen sister. On "berkedip" she blinks, the colour floods
 // back into her alone, her eyes light cyan and slide toward him. Cut back to it at the end: she smiles.
 export const S8: React.FC<ShotProps> = ({ t, len }) => {
-  const BL = 38; // her blink (lands on "berkedip")
-  const awake = t >= 52;
+  const D = 13; // the narration's pause before "kenapa": every beat below shifts with it
+  const BL = 38 + D; // her blink (lands on "berkedip")
+  const W = 55 + D; // she wakes just after the word: colour, cyan eyes (the drone hit is cued here)
+  const awake = t >= W;
   const blink = t >= BL && t < BL + 4 ? 1 : 0;
-  const look = awake ? kf(t, [[52, -0.1], [62, -0.9]], easeOut) : -0.2;
-  const face = t > 74 ? 'smug' : 'neutral';
+  const look = awake ? kf(t, [[W, -0.1], [W + 10, -0.9]], easeOut) : -0.2;
+  const face = t > 74 + D ? 'smug' : 'neutral';
   const breath = awake ? Math.sin(t / 9) * 3 : 0;
-  const sis = { ...SIS_POSE, y: SIS_POSE.y + breath, look, blink: blink || (t > 90 && t < 93 ? 1 : 0), expr: face as any, headTilt: kf(t, [[52, -4], [66, -10]], easeOut) + (awake ? Math.sin(t / 14) * 2 : 0), glint: awake ? 1 : 0, glintColor: CYAN };
+  const sis = { ...SIS_POSE, y: SIS_POSE.y + breath, look, blink: blink || (t > 90 + D && t < 93 + D ? 1 : 0), expr: face as any, headTilt: kf(t, [[W, -4], [W + 14, -10]], easeOut) + (awake ? Math.sin(t / 14) * 2 : 0), glint: awake ? 1 : 0, glintColor: CYAN };
   return (
     <g transform={camT(1338, 640, kf(t, [[0, 4.6], [len, 5.1]]))}>
       <FreezeFilter id="fz8" />

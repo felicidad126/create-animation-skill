@@ -34,13 +34,9 @@
   }
  ],
  "gaps": {
-  "word": 0.12,
-  "comma": 0.2,
-  "sentence": 0.3,
-  "question": 0.45,
   "pairs": {
-   "milikmu|Tapi": 0.6,
-   "Tapi|kenapa": 0.45
+   "milikmu|Tapi": 0.75,
+   "Tapi|kenapa": 0.7
   }
  },
  "shots": [
@@ -143,12 +139,12 @@
   },
   {
    "shot": "S9",
-   "at": "+58"
+   "at": "+74"
   },
   {
    "shot": "S8",
    "at": "+40",
-   "from": 66
+   "from": 82
   }
  ],
  "fx": [
@@ -227,7 +223,7 @@
    [
     "S5+21",
     "catch",
-    0.45
+    0.18
    ],
    [
     "S5+32",
@@ -245,13 +241,13 @@
     0.4
    ],
    [
-    "S8+52",
+    "S8+68",
     "drone_hit",
     0.6,
     "onset"
    ],
    [
-    "S8+52",
+    "S8+68",
     "power_down",
     0.4,
     "onset"
@@ -270,5 +266,6 @@
    "music_lu": -11.0
   }
  },
- "end": "f:445"
+ "end": "f:448",
+ "pace": "story"
 }

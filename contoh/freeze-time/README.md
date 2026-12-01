@@ -1,8 +1,9 @@
 # Contoh: freeze-time ("Bagaimana kalau waktu beku 5 detik?")
 
-Sumber episode contoh 9:16 (14,8 detik) yang videonya bernama `beku-5-detik.mp4`. Dipulihkan dari transkrip sesi yang
-membuatnya; `words.json` dan `timeline.json` adalah timing suara draf lama (edge-tts) dan akan ditulis ulang begitu
-suara baru dibuat.
+Sumber episode contoh 9:16 (15 detik) yang videonya bernama `beku-5-detik.mp4`. Dipulihkan dari transkrip sesi yang
+membuatnya, lalu disesuaikan dengan narasi rekaman sendiri: pace `story`, urutan kedipan di S8 digeser 13 frame
+(konstanta `D` di `shots.tsx`) supaya jatuh tepat di kata "berkedip", dan subtitle `maxChars: 30`. `words.json` dan
+`timeline.json` adalah timing narasi itu; suara lain menulis ulang keduanya, dan `D` mungkin perlu disetel lagi.
 
 ## Memasang ke studio
 
