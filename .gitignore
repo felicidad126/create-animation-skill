@@ -1,0 +1,3 @@
+# local working copy of the studio (copied from the skill, with node_modules and renders)
+animation-studio/
+__pycache__/

@@ -56,13 +56,14 @@ def chunks(ws, max_chars):
 
     def flush():
         if cur:
-            text = ' '.join(w['w'] + re.sub(r"[^.,!?…:;'\"’)]", '', w.get('p', '')) for w in cur)
+            # a word ending in '-' is the first half of a reduplication ("laki-laki"): join it with the hyphen
+            text = ''.join(w['w'] + re.sub(r"[^.,!?…:;'\"’)]", '', w.get('p', '')) + ('-' if w.get('p', '').endswith('-') and i < len(cur) - 1 else (' ' if i < len(cur) - 1 else '')) for i, w in enumerate(cur))
             out.append((text, cur[0]['s'], cur[-1]['e']))
             cur.clear()
 
     for w in ws:
         n = sum(len(x['w']) + 1 for x in cur)
-        if cur and n + len(w['w']) > max_chars:
+        if cur and n + len(w['w']) > max_chars and not cur[-1].get('p', '').endswith('-'):
             flush()
         cur.append(w)
         p = w.get('p', '')

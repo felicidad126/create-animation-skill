@@ -1,0 +1,478 @@
+{
+ "id": "CowokMenyendiri",
+ "slug": "cowok-menyendiri",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Kenapa cowok kalau ada masalah malah menyendiri, dan di depan orang selalu kelihatan baik-baik saja?",
+ "title": [
+  "KENAPA COWOK",
+  "SUKA MENYENDIRI?"
+ ],
+ "script": [
+  {
+   "beat": "1 hook",
+   "text": "Sore itu, Raka yang paling keras ketawa. Padahal paginya, dia baru kena PHK."
+  },
+  {
+   "beat": "2 pertanyaan",
+   "text": "Kenapa cowok kalau ada masalah malah menyendiri, dan selalu kelihatan baik-baik saja?"
+  },
+  {
+   "beat": "3 mekanisme: sejak kecil",
+   "text": "Sejak kecil, anak laki-laki sering dengar: jangan cengeng. Riset pada dua puluh satu ribu anak: anak laki-laki memang lebih jarang menampakkan sedih. Bedanya tipis, tapi ada."
+  },
+  {
+   "beat": "4 mekanisme: dewasa",
+   "text": "Dewasa, pesannya jadi: selesaikan sendiri. Saat stres, perempuan lebih sering curhat. Laki-laki lebih jarang."
+  },
+  {
+   "beat": "5 mekanisme: fungsi menyendiri",
+   "text": "Menyendiri juga ada gunanya. Pengatur lalu lintas udara yang diberi ruang oleh pasangannya, menarik diri setelah hari kerja berat. Itu bisa membantu tubuh kembali tenang."
+  },
+  {
+   "beat": "6 twist",
+   "text": "Tapi hati-hati. Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah, mabuk, atau nekat. Kalau gejala itu ikut dihitung, depresi pria ternyata sama banyaknya dengan wanita."
+  },
+  {
+   "beat": "7 payoff",
+   "text": "Jadi kalau temanmu menghilang, jangan paksa dia cerita. Satu studi klasik: delapan puluh empat persen mahasiswa pria lebih suka beraktivitas bareng teman, daripada sekadar ngobrol. Ajak dia main. Kadang, ceritanya datang sendiri."
+  },
+  {
+   "beat": "8 pertanyaan ke penonton",
+   "text": "Kamu tipe yang menyendiri, atau yang langsung cerita?"
+  }
+ ],
+ "science": [
+  {
+   "claim": "'Riset pada dua puluh satu ribu anak: anak laki-laki memang lebih jarang menampakkan sedih dan cemas. Bedanya tipis, tapi ada.'",
+   "working": "Meta-analysis, 166 studies, 555 effect sizes, 21,709 participants aged 0-17 (rounded down to 'dua puluh satu ribu'). Abstract: 'Significant but very small gender differences were found overall, with girls showing more ... internalizing emotions (e.g., sadness, anxiety, sympathy; g = -.10) than boys'. Measured: observed facial, vocal and behavioural expression, not felt emotion; hence 'menampakkan'. 'very small' -> 'tipis'.",
+   "source": "Chaplin, T. M., & Aldao, A. (2013). Gender differences in emotion expression in children: A meta-analytic review. Psychological Bulletin, 139(4), 735-765. https://doi.org/10.1037/a0030737 (PubMed 23231534, PMC3597769), abstract fetched 2026-12-01"
+  },
+  {
+   "claim": "'Waktu stres, perempuan lebih sering mencari dukungan emosional. Laki-laki lebih jarang.'",
+   "working": "Abstract: 'Women were more likely than men to engage in most coping strategies. The strongest effects showed that women were more likely to use strategies that involved verbal expressions to others or the self - to seek emotional support, ruminate about problems, and use positive self-talk.'",
+   "source": "Tamres, L. K., Janicki, D., & Helgeson, V. S. (2002). Sex differences in coping behavior: A meta-analytic review and an examination of relative coping. Personality and Social Psychology Review, 6(1), 2-30. https://doi.org/10.1207/S15327957PSPR0601_1, abstract via Crossref fetched 2026-12-01"
+  },
+  {
+   "claim": "'Pada pengatur lalu lintas udara, habis hari kerja berat, kalau pasangannya memberi ruang, mereka menarik diri. Itu bisa membantu tubuh kembali tenang.'",
+   "working": "33 air traffic controllers (men) and 27 wives, 3 consecutive days. Abstract: 'On high spouse-support evenings, work overload was associated with increased social withdrawal and less expression of anger. Social withdrawal may help an aroused individual return to a baseline emotional and physiological state.' The condition (spouse support) is kept in the line; 'may help' -> 'bisa membantu' (the author's interpretation, not a measured outcome).",
+   "source": "Repetti, R. L. (1989). Effects of daily workload on subsequent behavior during marital interaction: The roles of social withdrawal and spouse support. Journal of Personality and Social Psychology, 57(4), 651-659. https://doi.org/10.1037/0022-3514.57.4.651 (PubMed 2795436), abstract fetched 2026-12-01"
+  },
+  {
+   "claim": "'Depresi pada cowok sering tidak kelihatan seperti sedih. Wujudnya bisa marah, mabuk, atau nekat. Kalau gejala seperti itu ikut dihitung, depresi pada pria ternyata sama banyaknya dengan wanita.'",
+   "working": "National Comorbidity Survey Replication (US; 3,310 women, 2,382 men). Abstract: 'Men reported higher rates of anger attacks/aggression, substance abuse, and risk taking compared with women ... Analyses using the scale that included alternative and traditional depression symptoms found that men and women met criteria for depression in equal proportions: 30.6% of men and 33.3% of women (P = .57).' marah = anger attacks/aggression, mabuk = substance abuse, nekat = risk taking. The storyboard draws one of three figures per side with a cloud, which matches 30.6% and 33.3% (both about one in three).",
+   "source": "Martin, L. A., Neighbors, H. W., & Griffith, D. M. (2013). The experience of symptoms of depression in men vs women: Analysis of the National Comorbidity Survey Replication. JAMA Psychiatry, 70(10), 1100-1106. https://doi.org/10.1001/jamapsychiatry.2013.1985 (PubMed 23986338), abstract fetched 2026-12-01"
+  },
+  {
+   "claim": "'Satu studi klasik: delapan puluh empat persen mahasiswa pria lebih memilih beraktivitas bareng teman, daripada sekadar ngobrol.'",
+   "working": "49 men and 49 women undergraduates (UCLA). p. 727: 'When given the choice between \"doing some activity\" or \"just talking\" with a same-sex friend, almost twice as many men (84%) as women (43%) preferred to do an activity.' Small, old, US student sample: said as 'satu studi klasik' and 'mahasiswa pria', not as all men.",
+   "source": "Caldwell, M. A., & Peplau, L. A. (1982). Sex differences in same-sex friendship. Sex Roles, 8(7), 721-732. https://doi.org/10.1007/BF00287568, full text https://peplau.psych.ucla.edu/wp-content/uploads/sites/141/2017/07/Caldwell-Peplau-82.pdf fetched 2026-12-01"
+  },
+  {
+   "claim": "Framing lines with no number: 'jangan cengeng' (boys' socialisation) and 'selesaikan sendiri' (the self-reliance norm).",
+   "working": "Not a measured result; cultural framing. Backed by: Addis & Mahalik (2003) on how the socialisation of masculinity shapes men's help seeking, and Wong et al. (2017), meta-analysis of 78 samples (19,453 participants): conformity to the self-reliance norm was 'unfavorably, robustly, and consistently related to mental health-related outcomes', and conformity to masculine norms was 'moderately and unfavorably related to psychological help seeking'.",
+   "source": "Addis, M. E., & Mahalik, J. R. (2003). Men, masculinity, and the contexts of help seeking. American Psychologist, 58(1), 5-14. https://doi.org/10.1037/0003-066X.58.1.5 ; Wong, Y. J., Ho, M.-H. R., Wang, S.-Y., & Miller, I. S. K. (2017). Meta-analyses of the relationship between conformity to masculine norms and mental health-related outcomes. Journal of Counseling Psychology, 64(1), 80-93. https://doi.org/10.1037/cou0000176"
+  },
+  {
+   "claim": "Invented story elements: Raka, his friends, the layoff, the rain cloud.",
+   "working": "Generated for the film; they state no number and no study used them.",
+   "source": "n/a"
+  }
+ ],
+ "pace": "story",
+ "gaps": {
+  "pairs": {}
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "set": "rooftop",
+   "key": 40,
+   "note": "sore di atap: tiga teman bercanda di pagar atap; Raka di tengah tertawa paling keras, badan mendongak"
+  },
+  {
+   "id": "S2",
+   "size": "medium close-up, low angle",
+   "set": "rooftop",
+   "key": 26,
+   "note": "Raka masih tertawa; dari balik tudung hoodienya, awan kelabu kecil mengintip keluar (token ditanam)"
+  },
+  {
+   "id": "S3",
+   "size": "insert",
+   "set": "rooftop",
+   "key": 20,
+   "note": "tangan Raka di saku hoodie menggenggam HP; layarnya menyala: 'Surat PHK'"
+  },
+  {
+   "id": "S4",
+   "size": "close-up",
+   "set": "rooftop",
+   "key": 40,
+   "note": "tawa Raka surut; awan kecil di atas kepalanya mulai gerimis; teman-teman masih tertawa, buram di belakang"
+  },
+  {
+   "id": "S5",
+   "size": "wide, high angle",
+   "set": "bedroom",
+   "key": 30,
+   "note": "malam, kamar gelap: Raka duduk sendirian di tepi kasur, awan menghujani dia pelan"
+  },
+  {
+   "id": "S6",
+   "size": "insert, top-down",
+   "set": "bedroom",
+   "key": 40,
+   "note": "HP di tangan Raka: chat Dimas 'Ka, aman?'; Raka membalas 'aman' dengan jempol"
+  },
+  {
+   "id": "S7",
+   "size": "wide, high angle",
+   "set": "stairwell",
+   "key": 30,
+   "note": "kilas balik: Raka kecil terduduk di anak tangga menangis, lutut lecet; ayah berdiri di atas, telunjuk terangkat"
+  },
+  {
+   "id": "S8",
+   "size": "close-up",
+   "set": "stairwell",
+   "key": 10,
+   "note": "Raka kecil menahan tangis, air mata di pipi; ia menjejalkan awan mungil ke saku hoodienya"
+  },
+  {
+   "id": "S9",
+   "size": "wide, from the back of the class",
+   "set": "classroom",
+   "key": 30,
+   "note": "kelas penuh anak dari belakang; Raka kecil di depan papan tulis"
+  },
+  {
+   "id": "S10",
+   "size": "medium close-up",
+   "set": "classroom",
+   "key": 36,
+   "note": "jawaban Raka kecil salah, sekelas tertawa; ia ikut nyengir, awan mungil disembunyikan di balik punggung"
+  },
+  {
+   "id": "S11",
+   "size": "schematic",
+   "set": "schematic",
+   "key": 40,
+   "note": "timbangan: anak perempuan dengan awan terlihat, anak laki-laki dengan awan tersimpan di saku; timbangan miring tipis"
+  },
+  {
+   "id": "S12",
+   "size": "medium",
+   "set": "study",
+   "key": 40,
+   "note": "malam di meja: Raka dewasa sendirian di depan laptop dan tumpukan lamaran kerja; awannya lebih besar"
+  },
+  {
+   "id": "S13",
+   "size": "medium",
+   "set": "kitchen",
+   "key": 40,
+   "note": "Nadia di dapur video call dengan temannya sambil bercerita; awan di atasnya mengecil"
+  },
+  {
+   "id": "S14",
+   "size": "insert, top-down",
+   "set": "study",
+   "key": 6,
+   "note": "HP Raka tertelungkup di meja, bergetar (Dimas menelepon); tangan Raka menjauh"
+  },
+  {
+   "id": "S15",
+   "size": "top-down",
+   "set": "bedroom",
+   "key": 40,
+   "note": "dari atas: Raka berbaring telentang di kasur menatap langit-langit; awan menggantung di atasnya"
+  },
+  {
+   "id": "S16",
+   "size": "schematic",
+   "set": "schematic",
+   "key": 40,
+   "note": "layar radar penuh pesawat: hari kerja yang berat bagi pengatur lalu lintas udara"
+  },
+  {
+   "id": "S17",
+   "size": "medium",
+   "set": "study",
+   "key": 30,
+   "note": "di rumah: sang pengatur lalu lintas udara duduk di kursi; pasangannya menaruh teh lalu pergi, memberi ruang"
+  },
+  {
+   "id": "S18",
+   "size": "wide",
+   "set": "study",
+   "key": 40,
+   "note": "ia sendirian di ruangan redup, mata terpejam; pintu tertutup dengan seberkas cahaya"
+  },
+  {
+   "id": "S19",
+   "size": "close-up",
+   "set": "bedroom",
+   "key": 32,
+   "note": "Raka di bantal memejamkan mata, napas pelan; hujan dari awannya menipis"
+  },
+  {
+   "id": "S20",
+   "size": "insert",
+   "set": "study",
+   "key": 15,
+   "note": "awan Raka menggelap jadi badai; kilat merah pertama"
+  },
+  {
+   "id": "S21",
+   "size": "medium, low angle",
+   "set": "study",
+   "key": 34,
+   "note": "badai di atas meja: Raka menggebrak meja, kertas beterbangan"
+  },
+  {
+   "id": "S22",
+   "size": "close-up",
+   "set": "study",
+   "key": 1,
+   "note": "wajah Raka marah, disinari merah kilat"
+  },
+  {
+   "id": "S23",
+   "size": "schematic, close",
+   "set": "schematic",
+   "key": 26,
+   "note": "piringan pria: awan merah (marah, mabuk, nekat) muncul di atas kepala"
+  },
+  {
+   "id": "S24",
+   "size": "schematic, wide",
+   "set": "schematic",
+   "key": 30,
+   "note": "timbangan yang sama kini seimbang: di tiap sisi satu dari tiga orang berawan"
+  },
+  {
+   "id": "S25",
+   "size": "medium",
+   "set": "stairwell",
+   "key": 20,
+   "note": "Dimas di depan pintu kamar Raka yang tertutup, menatap HP: pesannya tak dibalas"
+  },
+  {
+   "id": "S26",
+   "size": "insert",
+   "set": "stairwell",
+   "key": 12,
+   "note": "kepalan Dimas berhenti sejengkal dari pintu, tidak jadi mengetuk"
+  },
+  {
+   "id": "S27",
+   "size": "schematic",
+   "set": "schematic",
+   "key": 52,
+   "note": "25 mahasiswa: 21 berjalan ke sisi stik game, 4 ke sisi balon obrolan"
+  },
+  {
+   "id": "S28",
+   "size": "wide",
+   "set": "bedroom",
+   "key": 22,
+   "note": "Dimas masuk ke kamar sambil mengangkat dua stik game; Raka di kasur mendongak"
+  },
+  {
+   "id": "S29",
+   "size": "insert",
+   "set": "bedroom",
+   "key": 24,
+   "note": "tangan Raka menerima stik dari tangan Dimas"
+  },
+  {
+   "id": "S30",
+   "size": "two-shot, from the TV",
+   "set": "bedroom",
+   "key": 20,
+   "note": "dari balik TV: Raka dan Dimas duduk bersebelahan main game, wajah disinari layar biru"
+  },
+  {
+   "id": "S31",
+   "size": "close-up",
+   "set": "bedroom",
+   "key": 30,
+   "note": "Raka mulai bercerita sambil tetap menatap layar; awannya meneteskan sisa hujan dan mengecil; Dimas buram di belakang, punya awan kecil juga"
+  },
+  {
+   "id": "S32",
+   "size": "medium close-up",
+   "set": "bedroom",
+   "key": 44,
+   "note": "Raka menoleh ke kamera dengan senyum tipis; dua awan kecil melayang berdampingan"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "ketawa"
+  },
+  {
+   "shot": "S3",
+   "at": "dia"
+  },
+  {
+   "shot": "S4",
+   "at": "Kenapa"
+  },
+  {
+   "shot": "S5",
+   "at": "menyendiri"
+  },
+  {
+   "shot": "S6",
+   "at": "kelihatan"
+  },
+  {
+   "shot": "S7",
+   "at": "Sejak"
+  },
+  {
+   "shot": "S8",
+   "at": "jangan"
+  },
+  {
+   "shot": "S9",
+   "at": "Riset"
+  },
+  {
+   "shot": "S10",
+   "at": "anak#2"
+  },
+  {
+   "shot": "S11",
+   "at": "Bedanya"
+  },
+  {
+   "shot": "S12",
+   "at": "Dewasa"
+  },
+  {
+   "shot": "S13",
+   "at": "Saat"
+  },
+  {
+   "shot": "S14",
+   "at": "laki"
+  },
+  {
+   "shot": "S15",
+   "at": "Menyendiri"
+  },
+  {
+   "shot": "S16",
+   "at": "Pengatur"
+  },
+  {
+   "shot": "S17",
+   "at": "diberi"
+  },
+  {
+   "shot": "S18",
+   "at": "menarik"
+  },
+  {
+   "shot": "S19",
+   "at": "Itu"
+  },
+  {
+   "shot": "S20",
+   "at": "Tapi"
+  },
+  {
+   "shot": "S21",
+   "at": "Depresi"
+  },
+  {
+   "shot": "S22",
+   "at": "marah"
+  },
+  {
+   "shot": "S23",
+   "at": "Kalau"
+  },
+  {
+   "shot": "S24",
+   "at": "depresi"
+  },
+  {
+   "shot": "S25",
+   "at": "Jadi"
+  },
+  {
+   "shot": "S26",
+   "at": "jangan"
+  },
+  {
+   "shot": "S27",
+   "at": "Satu"
+  },
+  {
+   "shot": "S28",
+   "at": "lebih"
+  },
+  {
+   "shot": "S29",
+   "at": "daripada"
+  },
+  {
+   "shot": "S30",
+   "at": "Ajak"
+  },
+  {
+   "shot": "S31",
+   "at": "Kadang"
+  },
+  {
+   "shot": "S32",
+   "at": "Kamu"
+  }
+ ],
+ "fx": [],
+ "sound": {
+  "clips": {
+   "room_tone": {
+    "file": "library/sfx/room_tone-e711a45f.mp3"
+   },
+   "title_boom": {
+    "file": "library/sfx/title_boom-91f4f23e.mp3"
+   },
+   "music": {
+    "file": "library/sfx/music-4cdabe20.mp3"
+   }
+  },
+  "events": [
+   [
+    "f:0",
+    "room_tone",
+    0.12,
+    "onset",
+    "S3"
+   ],
+   [
+    "S3",
+    "title_boom",
+    0.6,
+    "peak"
+   ]
+  ],
+  "music": {
+   "clip": "music"
+  },
+  "levels": {
+   "sfx_lu": 1.5,
+   "music_lu": -9.5
+  }
+ }
+}

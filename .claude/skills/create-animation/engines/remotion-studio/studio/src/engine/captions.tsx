@@ -35,13 +35,22 @@ export const chunkWords = (words: Word[], maxChars: number): { text: string; s: 
   let cur: Word[] = [];
   const flush = () => {
     if (!cur.length) return;
-    const text = cur.map((w) => w.w + (w.p ?? '').replace(/[^.,!?…:;'"’)]/g, '')).join(' ');
+    // a word ending in '-' is the first half of a reduplication (Indonesian "laki-laki", "baik-baik"): keep the
+    // hyphen and no space, so the subtitle spells it as one word
+    const text = cur
+      .map((w, i) => {
+        const p = w.p ?? '';
+        const joined = /-$/.test(p) && i < cur.length - 1;
+        return w.w + p.replace(/[^.,!?…:;'"’)]/g, '') + (joined ? '-' : i < cur.length - 1 ? ' ' : '');
+      })
+      .join('');
     out.push({ text, s: cur[0].s, e: cur[cur.length - 1].e });
     cur = [];
   };
   for (const w of words) {
     const len = cur.reduce((n, x) => n + x.w.length + 1, 0);
-    if (cur.length && len + w.w.length > maxChars) flush();
+    const prevJoins = cur.length > 0 && /-$/.test(cur[cur.length - 1].p ?? '');
+    if (cur.length && len + w.w.length > maxChars && !prevJoins) flush();
     cur.push(w);
     const p = w.p ?? '';
     const lenNow = len + w.w.length;

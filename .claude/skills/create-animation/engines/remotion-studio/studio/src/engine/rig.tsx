@@ -51,7 +51,7 @@ export const LOOKS: Record<CastName, Look> = {
 // ---------- the hero ----------
 /** Mitten hands: open (a palm and a thumb) or pointing (a fist with the index finger out). */
 export type HandKind = 'open' | 'point';
-export type Expr = 'neutral' | 'happy' | 'smug' | 'shock' | 'worried' | 'oops' | 'cool' | 'dizzy' | 'tired';
+export type Expr = 'neutral' | 'happy' | 'smug' | 'shock' | 'worried' | 'oops' | 'cool' | 'dizzy' | 'tired' | 'sad' | 'angry' | 'smile';
 export type Limb = { a: number; b: number }; // a: upper segment angle, b: bend of the lower segment (degrees)
 export type Pose = {
   x: number;
@@ -226,7 +226,7 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
   const farSide = yaw > 0 ? -1 : 1; // facing screen-right hides the screen-left eye
   const eyeY = HEAD.y - 4;
   // heavy lids: half shut when smug or cool, more than half when tired (with dark rings under the eyes)
-  const lid = expr === 'smug' || expr === 'cool' ? 0.45 : expr === 'tired' ? 0.58 : 0;
+  const lid = expr === 'smug' || expr === 'cool' ? 0.45 : expr === 'tired' ? 0.58 : expr === 'angry' ? 0.3 : 0;
   const open = Math.max(0.08, 1 - Math.max(blink, lid));
   const eye = (cx: number) => {
     if (farHidden && Math.sign(cx) === farSide) return null;
@@ -248,7 +248,7 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
       <g>
         <ellipse cx={cx + ex} cy={eyeY + (lid ? 3 : 0)} rx={rx} ry={ry} fill={ink} />
         {big && open > 0.5 ? <circle cx={cx + ex + 3.5} cy={eyeY - 4} r={3.4} fill="#fff" /> : null}
-        {lid ? <path d={expr === 'tired' ? `M ${cx - 13} ${eyeY - 1} Q ${cx} ${eyeY - 5} ${cx + 13} ${eyeY - 1}` : `M ${cx - 12} ${eyeY - 4} L ${cx + 12} ${eyeY - 2}`} stroke={ink} strokeWidth={4} strokeLinecap="round" fill="none" /> : null}
+        {lid ? <path d={expr === 'tired' ? `M ${cx - 13} ${eyeY - 1} Q ${cx} ${eyeY - 5} ${cx + 13} ${eyeY - 1}` : expr === 'angry' ? `M ${cx - 12} ${eyeY - (cx < 0 ? 9 : 1)} L ${cx + 12} ${eyeY - (cx < 0 ? 1 : 9)}` : `M ${cx - 12} ${eyeY - 4} L ${cx + 12} ${eyeY - 2}`} stroke={ink} strokeWidth={4} strokeLinecap="round" fill="none" /> : null}
         {expr === 'tired' ? <path d={`M ${cx - 12} ${eyeY + 14} Q ${cx} ${eyeY + 21} ${cx + 12} ${eyeY + 14}`} stroke="#8C7AA6" strokeWidth={4.5} fill="none" strokeLinecap="round" opacity={0.85} /> : null}
       </g>
     );
@@ -263,6 +263,10 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
     cool: '',
     dizzy: '',
     tired: `M -33 ${eyeY - 17} Q -22 ${eyeY - 21} -11 ${eyeY - 19} M 11 ${eyeY - 19} Q 22 ${eyeY - 21} 33 ${eyeY - 17}`,
+    // sad: the inner ends lift (the brow carries it); angry: the inner ends drop hard toward the nose
+    sad: `M -34 ${eyeY - 16} Q -22 ${eyeY - 20} -12 ${eyeY - 30} M 12 ${eyeY - 30} Q 22 ${eyeY - 20} 34 ${eyeY - 16}`,
+    angry: `M -34 ${eyeY - 30} L -10 ${eyeY - 16} M 10 ${eyeY - 16} L 34 ${eyeY - 30}`,
+    smile: '',
   };
   const mY = HEAD.y + 28;
   const mouth: Record<Expr, React.ReactNode> = {
@@ -275,6 +279,9 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
     cool: <path d={`M -12 ${mY + 2} Q 4 ${mY + 8} 16 ${mY - 6}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
     dizzy: <path d={`M -14 ${mY + 4} Q -7 ${mY - 4} 0 ${mY + 4} Q 7 ${mY + 12} 14 ${mY + 4}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
     tired: <path d={`M -11 ${mY + 4} Q 0 ${mY} 11 ${mY + 4}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
+    sad: <path d={`M -14 ${mY + 8} Q 0 ${mY - 4} 14 ${mY + 8}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
+    smile: <path d={`M -14 ${mY} Q 0 ${mY + 12} 14 ${mY}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
+    angry: <g><path d={`M -17 ${mY + 8} Q 0 ${mY - 6} 17 ${mY + 8} Q 0 ${mY + 2} -17 ${mY + 8} Z`} fill={ink} stroke={ink} strokeWidth={4} strokeLinejoin="round" /></g>,
   };
   return (
     <g transform={`translate(${yaw * 30} 0) scale(${1 - 0.28 * ay} 1)`}>

@@ -65,7 +65,7 @@ for k, e in enumerate(ep['edit']):
         t0 = e.get('from', 0)
         t1 = t0 + (b - a)
     last_clock[e['shot']] = t1
-    line = ' '.join(w['w'] + w.get('p', '').strip() for w in words if a <= round(w['s'] * FPS) + LEAD < b)
+    line = ' '.join(w['w'] + w.get('p', '').strip() for w in words if a <= round(w['s'] * FPS) + LEAD < b).replace('- ', '-')
     seg = {'shot': e['shot'], 'a': a, 'b': b, 't0': t0, 't1': t1, 'line': line}
     if e.get('look'):
         seg['look'] = e['look']
