@@ -74,7 +74,7 @@
    "b": 491,
    "t0": 0,
    "t1": 50,
-   "line": "Riset pada dua puluh satu ribu anak:"
+   "line": "Riset pada 21.000 anak"
   },
   {
    "shot": "S10",
@@ -226,7 +226,7 @@
    "b": 1780,
    "t0": 0,
    "t1": 116,
-   "line": "Satu studi klasik: delapan puluh empat persen mahasiswa pria"
+   "line": "Satu studi klasik: 84% mahasiswa pria"
   },
   {
    "shot": "S29",
@@ -348,7 +348,7 @@
    "key": 30,
    "len": 50,
    "first": 441,
-   "line": "Riset pada dua puluh satu ribu anak:",
+   "line": "Riset pada 21.000 anak",
    "note": "kelas penuh anak dari belakang; Raka kecil di depan papan tulis"
   },
   {
@@ -385,7 +385,7 @@
    "len": 78,
    "first": 748,
    "line": "Saat stres, perempuan lebih sering curhat.",
-   "note": "Nadia di atap saat senja, cemas, video call dan bercerita ke temannya; awan di atasnya mengecil"
+   "note": "Nadia di atap saat senja, video call dengan temannya (wajah temannya terlihat di layar), bercerita; awan di atasnya berhenti hujan dan mengecil"
   },
   {
    "id": "S14",
@@ -453,7 +453,7 @@
   {
    "id": "S21",
    "size": "medium, low angle",
-   "key": 93,
+   "key": 97,
    "len": 133,
    "first": 1211,
    "line": "Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah,",
@@ -511,7 +511,7 @@
    "len": 51,
    "first": 1613,
    "line": "jangan paksa dia cerita.",
-   "note": "kepalan Dimas berhenti sejengkal dari pintu, tidak jadi mengetuk"
+   "note": "kepalan Dimas berhenti sejengkal dari pintu, lalu membuka dan turun: tidak jadi mengetuk"
   },
   {
    "id": "S28",
@@ -519,7 +519,7 @@
    "key": 100,
    "len": 116,
    "first": 1664,
-   "line": "Satu studi klasik: delapan puluh empat persen mahasiswa pria",
+   "line": "Satu studi klasik: 84% mahasiswa pria",
    "note": "25 mahasiswa: 21 berjalan ke sisi stik game, 4 ke sisi balon obrolan"
   },
   {
@@ -556,7 +556,7 @@
    "len": 71,
    "first": 1936,
    "line": "Kadang, ceritanya datang sendiri.",
-   "note": "dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; awan Raka meneteskan sisa hujan dan mengecil, Dimas ternyata punya awan kecil juga"
+   "note": "dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; hujan dari awan Raka berhenti dan awannya mengecil"
   },
   {
    "id": "S33",
@@ -565,13 +565,13 @@
    "len": 150,
    "first": 2007,
    "line": "Kamu tipe yang menyendiri, atau yang langsung cerita?",
-   "note": "close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya melayang naik dan memudar"
+   "note": "close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya yang kecil melayang naik dan memudar"
   }
  ],
  "fx": [],
  "audio": {
   "voiceVol": 0.8,
-  "sfxVol": 0.4247,
+  "sfxVol": 0.4198,
   "musicVol": 0.0586,
   "voice": "cowok-menyendiri/voice.wav",
   "sfx": "cowok-menyendiri/sfx.wav",

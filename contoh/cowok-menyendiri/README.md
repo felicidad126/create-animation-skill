@@ -41,7 +41,27 @@ node <engine>/scripts/stills.mjs cowok-menyendiri && python <engine>/scripts/boa
 ## Suara
 
 - **Narasi:** rekaman pengguna, ditaruh di `public/cowok-menyendiri/` lewat
-  `voice_local.py cowok-menyendiri --audio narasi.mp3 --lang id --model small`.
+  `voice_local.py cowok-menyendiri --audio narasi.mp3 --lang id --model small`. Sesudahnya, angka yang diucapkan
+  digabung jadi satu kata di `words.json` supaya subtitle menulis "21.000" dan "84%" dalam satu kartu:
+
+```bash
+python3 - <<'PY'
+import json
+q = 'src/episodes/cowok-menyendiri/words.json'
+w = json.load(open(q))
+def merge(seq, text):
+    for i in range(len(w) - len(seq) + 1):
+        if [x['w'].lower() for x in w[i:i + len(seq)]] == seq:
+            w[i:i + len(seq)] = [{'w': text, 's': w[i]['s'], 'e': w[i + len(seq) - 1]['e'], 'p': w[i + len(seq) - 1].get('p', '')}]
+            return
+merge(['dua', 'puluh', 'satu', 'ribu'], '21.000')
+merge(['delapan', 'puluh', 'empat', 'persen'], '84%')
+for i, x in enumerate(w):
+    if x['w'] == 'anak' and x.get('p') == ':' and w[i - 1]['w'] == '21.000':
+        x['p'] = ''
+json.dump(w, open(q, 'w'), indent=1, ensure_ascii=False)
+PY
+```
 - **Efek** dari `library/sfx/` (laugh, ding, pop, clink, drone_hit, crack, big_step, paper_land, fall_whoosh, sparkle,
   catch) plus beberapa yang disintesis dengan ffmpeg. `episode.json` → `sound.clips` menyebut nama filenya. Buat ulang
   dari folder studio:

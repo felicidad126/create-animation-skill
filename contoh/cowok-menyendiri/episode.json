@@ -173,7 +173,7 @@
    "size": "medium",
    "set": "rooftop",
    "key": 30,
-   "note": "Nadia di atap saat senja, cemas, video call dan bercerita ke temannya; awan di atasnya mengecil"
+   "note": "Nadia di atap saat senja, video call dengan temannya (wajah temannya terlihat di layar), bercerita; awan di atasnya berhenti hujan dan mengecil"
   },
   {
    "id": "S14",
@@ -228,7 +228,7 @@
    "id": "S21",
    "size": "medium, low angle",
    "set": "study",
-   "key": 93,
+   "key": 97,
    "note": "badai di atas meja: Raka menggebrak meja tepat di kata \"marah\", kertas beterbangan"
   },
   {
@@ -271,7 +271,7 @@
    "size": "insert",
    "set": "stairwell",
    "key": 12,
-   "note": "kepalan Dimas berhenti sejengkal dari pintu, tidak jadi mengetuk"
+   "note": "kepalan Dimas berhenti sejengkal dari pintu, lalu membuka dan turun: tidak jadi mengetuk"
   },
   {
    "id": "S28",
@@ -306,14 +306,14 @@
    "size": "two-shot, side",
    "set": "bedroom",
    "key": 30,
-   "note": "dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; awan Raka meneteskan sisa hujan dan mengecil, Dimas ternyata punya awan kecil juga"
+   "note": "dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; hujan dari awan Raka berhenti dan awannya mengecil"
   },
   {
    "id": "S33",
    "size": "close-up",
    "set": "bedroom",
    "key": 90,
-   "note": "close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya melayang naik dan memudar"
+   "note": "close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya yang kecil melayang naik dan memudar"
   }
  ],
  "edit": [
@@ -556,18 +556,18 @@
     "S21+2"
    ],
    [
-    "S21+91",
+    "S21+95",
     "big_step",
     0.5,
     "onset",
-    "S21+99"
+    "S21+103"
    ],
    [
-    "S21+95",
+    "S21+97",
     "paper_land",
     0.16,
     "onset",
-    "S21+99"
+    "S21+101"
    ],
    [
     "S22+13",
