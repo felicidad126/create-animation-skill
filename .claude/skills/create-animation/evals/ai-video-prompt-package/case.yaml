@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: ai-video-prompt-package
+expected_outcome: |
+  A proposal and prompt package for an AI video model: a per-scene table with every scene 10 s or shorter, one
+  beat per scene; a fixed character block and a fixed style/palette block repeated word for word in every scene
+  prompt, with only the scene and the timed action/camera blocks changing; a model sheet or reference-image plan
+  for the kitten; no on-screen text requested from the model; an approval step before any credits are spent; and
+  an edit plan (voice or music timing, assembly, loudness).

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: ui-button-motion
+expected_outcome: |
+  checkout.html gains restrained, functional motion: a quick hover change, a small press scale, a short success
+  state (for example a checkmark drawing in), one easing family and a few durations, named transitions instead
+  of transition-all, no infinite pulsing or glow, and a prefers-reduced-motion fallback. No video pipeline is
+  started.
+context:
+  scaffold_script: place-files.sh

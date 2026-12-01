@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Checkout</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f6f4;display:grid;place-items:center;height:100vh;margin:0}
+.card{background:#fff;padding:32px;border-radius:16px;width:360px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.total{font-size:28px;margin:8px 0 24px}
+#pay{width:100%;padding:14px 0;border:0;border-radius:10px;background:#1f5f4a;color:#fff;font-size:16px;cursor:pointer}
+#done{display:none;margin-top:16px;color:#1f5f4a}
+</style></head>
+<body><div class="card"><div>Total pembayaran</div><div class="total">Rp 248.500</div>
+<button id="pay">Bayar sekarang</button><div id="done">Pembayaran berhasil</div></div>
+<script>document.getElementById('pay').addEventListener('click',()=>{setTimeout(()=>{document.getElementById('done').style.display='block'},600)})</script>
+</body></html>

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: vertical-short-free-voice
+expected_outcome: |
+  A finished 1080x1920 MP4 of roughly 10-25 s, made with the bundled Remotion studio (or another engine the
+  skill routes to), with Indonesian plain subtitles, sound effects and a music bed, mastered near -14 LUFS, at
+  no paid credit. A storyboard contact sheet was rendered and looked at before the final video render. No fact
+  cards, floating labels or title cards; the idea is acted out.
