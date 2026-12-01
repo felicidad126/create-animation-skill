@@ -98,6 +98,20 @@ make the final takes with the chosen voice.
   its words 0.887, every word right; Chatterbox-ID from the separated clip 0.870, one syllable lost ("seseorang" read
   "seorang"); Chatterbox-ID from the clip with music 0.845, two words changed. Separate first, and prefer VoxCPM2 unless
   the person prefers Chatterbox's read by ear.
+- **Speed and pronunciation with these models.** Measured with the clone above (VoxCPM2, December 2026):
+  - *Speed*: `--speed` time-stretches the finished take with the pitch kept (`atempo`; 1.15 took 9.12 s to 7.91 s,
+    instantly, from the cached chunks), and `pace`/`gaps` cut the pauses. A style instruction in the text barely
+    works: "(speaking noticeably faster)" gave 3.18 words a second against 3.15 plain; "(speaking slowly and calmly)"
+    gave 2.69 with twice the pauses. With prompt continuation (`--ref-text`, or a sample picked with `--voice`) the
+    model **read the instruction aloud** ("And speaking noticeably faster, ..."). Keep instructions out of the text;
+    put pace words in a design description instead (`--voice "..., slow and calm"`).
+  - *Pronunciation*: none of the three models takes phonemes (the `voxcpm` package has no phoneme or pinyin input),
+    so a word said wrong is respelled for the voice only, with `"pronounce": {"Mug": "Mag", "AI": "e-ai"}` in
+    `episode.json`: whole words, case as written; the script, `words.json` and subtitles keep the real spelling.
+    Indonesian respellings for English words: "e-ai" (AI), "yutub", "aplod", "wiken", "pidio" only if the person
+    wants the colloquial sound. Whisper writes loanwords in their dictionary spelling whatever was said, so the
+    hear-back check cannot judge them: listen. A clone also copies the reference's register: from a casual
+    narration, "pakai" came out "pake".
 - **Video-model native audio.** Freeze one complete voice profile for the film (identity and age, accent, timbre,
   register, resonance, texture, delivery, pace, recording treatment) and repeat it verbatim in every clip's prompt;
   emotional change belongs to picture and music, not to the voice. For a finished film, record one external voice
@@ -136,6 +150,7 @@ make the final takes with the chosen voice.
 - **Numbers, money, symbols**: spell them as spoken in the voice text and keep the figures for the screen. Keep two
   fields per line, `text` (spoken) and `display` (shown); "24" on screen takes the frames of "twenty four".
 - **Names**: keep an alias list for the transcriber (a name it hears another way); install eSpeak NG for Kokoro.
+  For a voice that says a name or loanword wrong, respell it for the voice only (`"pronounce"` in `voice_hf.py`).
 - **Not spoken**: words in `[brackets]` or `(parentheses)` are direction, not speech; make sure the TTS step strips
   them, or the voice reads them aloud.
 - **One take or one per line.** One take of the whole script (the studio's `voice.py`) flows naturally but any word

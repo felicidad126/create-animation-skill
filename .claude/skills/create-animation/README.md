@@ -95,6 +95,22 @@ deskripsi, tulis dalam bahasa Inggris), `--ref suaraku.wav --ref-text "isi klip"
 Pengaturan bisa disimpan di `episode.json`:
 `"voice": {"provider": "hf", "model": "voxcpm2", "id": "pria-hangat", "seed": 7}`.
 
+### Kecepatan dan pelafalan
+
+- **Kecepatan:** `--speed 1.1` (lebih cepat) atau `--speed 0.9` (lebih lambat) meregangkan hasil akhir tanpa mengubah
+  nada suara. Prosesnya instan karena potongan suara diambil dari cache. Panjang jeda diatur dengan `"pace"` dan
+  `"gaps"` di `episode.json`. Jangan menulis instruksi seperti "(speaking faster)" di naskah: efeknya hampir tidak
+  ada, dan saat kloning dengan teks referensi instruksi itu malah ikut dibacakan.
+- **Pelafalan:** VoxCPM2 tidak menerima fonem, jadi kata yang salah ucap ditulis ulang khusus untuk suara.
+  Subtitle tetap memakai ejaan asli:
+
+  ```json
+  "pronounce": {"Mug": "Mag", "AI": "e-ai", "YouTube": "yutub", "upload": "aplod", "weekend": "wiken"}
+  ```
+
+  Kunci ditulis persis seperti di naskah (huruf besar-kecil berpengaruh). Whisper selalu menulis kata serapan dengan
+  ejaan kamus, jadi hasil pelafalannya harus dicek dengan telinga.
+
 ### Kloning suara dari klip
 
 Pakai hanya suara yang boleh Anda pakai: suara sendiri, atau suara orang yang sudah memberi izin.

@@ -32,6 +32,13 @@ Models (weights download from huggingface.co on first use into ~/.cache/huggingf
 Default: voxcpm2. episode.json "voice": {"provider": "hf", "model": "voxcpm2", "id": "pria-hangat", "seed": 7}
 (or "ref" + "ref_text" for a clone, "speed" for a faster or slower read) is used when no option overrides it.
 
+Pronunciation: none of these models takes phonemes, so a word said wrong is respelled for the voice only. episode.json
+"pronounce": {"Mug": "Mag", "AI": "e-ai", "YouTube": "yutub"} replaces whole words, as written in the script (case
+matters), in the text the model reads; the script, words.json and the subtitles keep the real spelling.
+Speed: --speed 1.1 time-stretches the finished take with the pitch kept (instant: the chunks stay cached); the pauses
+follow "pace" and "gaps" in episode.json. Do not put "(speaking faster)" in the text: VoxCPM2 barely sped up for it,
+and when it clones with the clip's words (--ref-text, or a sample picked with --voice) it read the words aloud.
+
 Long scripts are spoken in chunks of about 300 characters, every chunk cloned from the same voice (the sample picked,
 the clip given, or else the first chunk), so the voice holds across the film. Each chunk is cached by a hash of its
 text, the voice and the settings: re-running to retime is free and editing one line re-makes only its chunk.
@@ -390,7 +397,34 @@ if '--list' in args:
 beats = [b['text'].strip() for b in ep['script'] if b.get('text', '').strip()]
 if not beats:
     raise SystemExit('The script has no text.')
-text = ' '.join(beats)
+text = ' '.join(beats)  # as written: the hear-back check and the subtitles use this
+
+
+def respell(beats, lexicon):
+    """The text the model reads: each lexicon word (a whole word, case as written) swapped for its respelling."""
+    used = {}
+    out = []
+    for b in beats:
+        for k, v in lexicon.items():
+            b, n = re.subn(rf"(?<![\w'’]){re.escape(k)}(?![\w'’])", v, b)
+            used[k] = used.get(k, 0) + n
+        out.append(b)
+    said = [f'{k} -> {v} ({used[k]}x)' for k, v in lexicon.items() if used[k]]
+    if said:
+        say('pronounce: ' + ', '.join(said))
+    missing = [k for k in lexicon if not used[k]]
+    if missing:
+        say(f'  ! "pronounce" words not in the script (case matters): {", ".join(missing)}')
+    return out
+
+
+lexicon = ep.get('pronounce') or {}
+if lexicon:
+    beats = respell(beats, lexicon)
+for b in beats:
+    if b.startswith('(') or b.startswith('['):
+        say(f'  ! a line starts with brackets: "{b[:40]}". The model may read it aloud or take it as a voice instruction; '
+            'keep stage directions out of "text".')
 
 if '--samples' in args:
     if model_name != 'voxcpm2':
@@ -399,7 +433,7 @@ if '--samples' in args:
     samples_voxcpm2(beats)
     sys.exit(0)
 
-unspoken_digits(text)
+unspoken_digits(' '.join(beats))
 say(f'{len(text)} characters with {model_name} ({MODELS[model_name]["licence"]}), seed {seed}, speed {speed}')
 wav = pub_dir(slug) / 'voice_hf.wav'
 x, sr, label = {'voxcpm2': run_voxcpm2, 'chatterbox': run_chatterbox, 'mms': run_mms}[model_name](beats)
