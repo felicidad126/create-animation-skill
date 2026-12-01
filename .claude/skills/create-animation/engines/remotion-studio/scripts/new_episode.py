@@ -61,7 +61,8 @@ episode = {
         {'beat': '2 the turn', 'text': 'And this with the last one.'},
     ],
     'science': [{'claim': 'Any number said in the script', 'working': 'how it was worked out', 'source': 'a primary source URL'}],
-    'gaps': {'word': 0.12, 'comma': 0.2, 'sentence': 0.3, 'question': 0.45, 'pairs': {}},
+    'pace': 'genre' if lang == 'en' else 'story',
+    'gaps': {'pairs': {}},
     'shots': [
         {'id': 'S1', 'size': 'wide', 'set': 'study', 'key': 20, 'note': 'the hero in the room'},
         {'id': 'S2', 'size': 'medium, push in', 'set': 'study', 'key': 30, 'note': 'the idea lands on the face'},

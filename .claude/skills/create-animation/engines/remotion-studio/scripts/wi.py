@@ -208,12 +208,22 @@ def clip_path(name, prompt, secs):
 
 
 # ---------------------------------------------------------------- the voice's pauses
+# The longest pause kept after a word, by what ends it (seconds). "genre": the clipped What-If / Shorts pace.
+# "story": a calmer storytelling pace, better for narrated stories and for languages whose sentences run longer
+# (the default new_episode.py picks for anything but English). Override any value with "gaps" in episode.json.
+PACES = {
+    'genre': {'word': 0.12, 'comma': 0.2, 'sentence': 0.3, 'question': 0.45},
+    'story': {'word': 0.15, 'comma': 0.3, 'sentence': 0.55, 'question': 0.7},
+}
+
+
 def tighten_pauses(slug, ep, raw_audio, words):
     """Cut every pause longer than its limit down to the limit (from its middle, 4 ms fades at each join), write
     public/<slug>/voice.wav and src/episodes/<slug>/words.json, and return the shifted words. Shared by voice.py
     (ElevenLabs) and voice_local.py (your own recording or any TTS file).
-    episode.json "gaps" (seconds): {"word": 0.12, "comma": 0.2, "sentence": 0.3, "question": 0.45, "pairs": {"a|B": 0.6}}"""
-    G = {'word': 0.12, 'comma': 0.2, 'sentence': 0.3, 'question': 0.45, 'pairs': {}}
+    episode.json "pace": "genre" | "story" picks the limits (PACES); "gaps" overrides any of them:
+    {"word": 0.12, "comma": 0.2, "sentence": 0.3, "question": 0.45, "pairs": {"a|B": 0.6}}"""
+    G = dict(PACES.get(ep.get('pace', 'genre'), PACES['genre']), pairs={})
     G.update(ep.get('gaps', {}))
     x = decode(raw_audio)
     cuts = []

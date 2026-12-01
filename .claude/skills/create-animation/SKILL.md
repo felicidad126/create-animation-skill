@@ -103,7 +103,8 @@ studio folder. Then, per film `<slug>`:
    already renders. Pick the structure (`story-and-script.md`), write `script` and `science` in
    `src/episodes/<slug>/episode.json`, and read it aloud at pace (2.5-3 words a second). Show the script and carry on;
    wait only if the person asked to approve it.
-2. **Voice.** ElevenLabs: `voice.py <slug>`. Free: record or generate the narration anywhere, then
+2. **Voice.** ElevenLabs: `voice.py <slug>`. Google Chirp 3 HD (natural Indonesian, 1 M characters a month free):
+   `voice_cloud.py <slug>` (`--samples` first to pick a voice). Own recording or any file:
    `voice_local.py <slug> --audio narration.wav --lang id` (whisper times every word; text stays the script's). No
    voice yet: `voice_local.py <slug> --estimate`. Check the printed length and word times.
 3. **Shot list.** One shot per picture (about 9-14 for 20-30 s), varying size and angle every cut
@@ -137,7 +138,7 @@ In the person's language, give:
 | Path | What |
 |---|---|
 | `engines/remotion-studio/studio/` | the Remotion project to copy: engine (cast, sets, props, light, captions, formats), offline fonts, ~40 sound clips, two example episodes (`rewind`, `copy-paste`) |
-| `engines/remotion-studio/scripts/` | `new_episode.py`, `voice.py`, `voice_local.py`, `plan.py`, `stills.mjs`, `board.py`, `sfx.py`, `mixcheck.py`, `motiongrid.py`, `master.py`, helpers in `wi.py` |
+| `engines/remotion-studio/scripts/` | `new_episode.py`, `voice.py`, `voice_cloud.py`, `voice_local.py`, `plan.py`, `stills.mjs`, `board.py`, `sfx.py`, `mixcheck.py`, `motiongrid.py`, `master.py`, helpers in `wi.py` |
 | `scripts/` | engine-independent helpers, each tested: `motionscan.py` (dead air, frozen frames, one-frame pops in any video), `stemcheck.py` (where music or effects crowd the voice), `bgm.py` (a free seeded music bed that turns from minor to major), `capture_html.js` (an HTML page exposing `window.__renderAt(t)` to an MP4, frame-exact, with Playwright) |
 | `references/` | the craft and engine runbooks listed in section 1 |
 | `evals/` | three test cases (a free 9:16 short, a UI button, an AI-video prompt package) for `claude plugin eval` |

@@ -18,7 +18,8 @@ make the final takes with the chosen voice.
 | ElevenLabs API (`engines/remotion-studio/scripts/voice.py`) | paid credits; free plan is non-commercial and asks for credit | exact, per character, from the `with-timestamps` endpoint | default for the bundled studio; best expressive narration |
 | ElevenLabs connector (if attached) | same credits | none: transcribe the download | no API key in the environment |
 | Kokoro (local) | free; code and weights Apache-2.0, fine to ship | per token from the model | offline, zero cost, dialogue with one voice per character |
-| Other cloud TTS (OpenAI, Gemini) | paid per use; text goes to the provider | transcribe | the person already uses one |
+| Google Cloud TTS Chirp 3 HD (`engines/remotion-studio/scripts/voice_cloud.py`) | 1 M characters a month free, then paid; commercial use allowed; text goes to Google | transcribe (the script runs `voice_local.py`) | **the free, licence-clean synthetic voice for Bahasa Indonesia**; also ~30 other languages |
+| Other cloud TTS (OpenAI, Gemini, Azure) | paid per use or free quotas; text goes to the provider | transcribe | the person already uses one |
 | The person's own recording | theirs | transcribe | they want their voice; keep it untouched |
 | macOS `say` | free, personal non-commercial: **drafts only** | transcribe | timing a draft cut; re-voice before publishing |
 | Online read-aloud wrappers (e.g. `edge-tts`) | free to try, unofficial, terms unclear: **drafts only** | transcribe (`voice_local.py`) | a language Kokoro lacks, to time a draft cut |
@@ -53,7 +54,10 @@ make the final takes with the chosen voice.
   a phone recording in a quiet, soft-furnished room, 15-30 cm from the mouth, one take per beat or the whole script,
   then `voice_local.py <slug> --audio take.m4a --lang id` (whisper times every word; the words stay the script's).
   For a quick draft, any TTS whose output the person may use works the same way (export a file, run `voice_local.py`);
-  online read-aloud wrappers are fine for timing a draft but re-voice before publishing. Behind a TLS-inspecting proxy,
+  online read-aloud wrappers are fine for timing a draft but re-voice before publishing. The free synthetic route
+  with a clear licence is Google Cloud TTS Chirp 3 HD (`voice_cloud.py`: 1 M characters a month free, `--samples`
+  renders the first line in every `id-ID` voice so the person can choose). Open Indonesian models checked in 2026 are
+  non-commercial (Meta MMS-TTS-ind, F5-TTS Indonesian fine-tunes) or have unclear data licences (Piper `id_ID-news_tts`). Behind a TLS-inspecting proxy,
   such tools may need the proxy's CA bundle (`SSL_CERT_FILE`). Paid: ElevenLabs `eleven_multilingual_v2` speaks
   Indonesian.
 - **Video-model native audio.** Freeze one complete voice profile for the film (identity and age, accent, timbre,

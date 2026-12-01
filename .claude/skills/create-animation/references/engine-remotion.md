@@ -200,9 +200,15 @@ or at `maxChars`: 28 wide, 20 tall, about 2-4 words). Defaults put the line at 8
 |---|---|---|---|
 | ElevenLabs | `voice.py <slug>` | ~0.2 credits/char (a 356-char take cost 78) | character timestamps; cached by a hash of text + voice, so re-running to retune `gaps` is free; logs credits to `out/<slug>/costs.json` |
 | Own recording / any TTS file | `voice_local.py <slug> --audio narration.wav --lang id` | free | faster-whisper (with VAD) times each word; the script's text is matched to what was heard character by character (so "kopi" + "mu" still finds "kopimu"), word starts snap to where the sound actually begins, unheard words (a number heard as a digit) start where speech resumes after the pause; then the same pause tightening. `out/<slug>/heard.json` keeps what whisper heard, for the hear-it-back check |
+| Google Cloud TTS, Chirp 3 HD | `voice_cloud.py <slug> [--voice id-ID-Chirp3-HD-Charon] [--rate 1.0]`; `--list` / `--samples` to choose by ear | free up to 1 M characters a month (billing enabled), commercial use allowed | natural Indonesian (and ~30 other languages); key `GOOGLE_TTS_API_KEY` or a network secret (header `X-Goog-Api-Key`); cached by hash; then runs `voice_local.py` on the take automatically |
 | No voice yet | `voice_local.py <slug> --estimate [--wps 2.6]` | free | estimated word times so `plan.py` can cut on words; silent film or animatic |
 
-Both real-voice paths write `public/<slug>/voice.wav` (pauses cut to `gaps`), `src/episodes/<slug>/words.json`,
+**Pace.** `"pace": "genre"` keeps the clipped What-If / Shorts pauses (word 0.12, comma 0.2, sentence 0.3, question
+0.45 s); `"pace": "story"` keeps calmer ones (0.15, 0.3, 0.55, 0.7 s) for narrated stories. `new_episode.py` picks
+`story` for any language but English, because Indonesian sentences cut to the English genre pace sound rushed.
+`gaps` overrides single values or word pairs.
+
+The real-voice paths write `public/<slug>/voice.wav` (pauses cut to `gaps`), `src/episodes/<slug>/words.json`,
 `out/<slug>/words_raw.json`. Check the printed length (15-25 s for the What-If shape) and the match count (under 70 %
 means wrong file or language). Measured: whisper `base` on the bundled English rewind narration matched 52/53 words,
 0.085 s mean difference from ElevenLabs' own alignment; whisper `small` on an Indonesian TTS take matched 20/21 and put

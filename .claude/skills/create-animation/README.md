@@ -9,8 +9,9 @@ musik, dan pemeriksaan kualitas. Skill ini menggabungkan delapan skill referensi
 - **Engine siap pakai (bawaan):** studio Remotion + SVG untuk video explainer, cerita "Bagaimana kalau...?", video
   stickman, dan konten faceless. Format 16:9, 9:16 (Shorts/Reels/TikTok), 1:1, 4:5. Subtitle polos, font offline,
   pustaka ~40 efek suara, dua episode contoh.
-- **Suara:** ElevenLabs (berbayar, paling rapi) **atau gratis**: rekam sendiri atau pakai TTS apa pun, lalu
-  `voice_local.py` memberi timing tiap kata dengan whisper (bahasa Indonesia didukung).
+- **Suara:** Google Cloud TTS Chirp 3 HD (`voice_cloud.py`, suara Indonesia natural, gratis sampai 1 juta karakter per
+  bulan, boleh komersial), ElevenLabs (berbayar), atau rekam sendiri lalu `voice_local.py` memberi timing tiap kata
+  dengan whisper.
 - **Panduan engine lain** (diambil dari repo aslinya saat dibutuhkan): anidoodle (32 gaya gambar, loop, motion
   graphic 3D), Blender (karakter 3D kotak-kotak), model video AI (Veo, Kling, Runway, Sora) dengan karakter yang
   dikunci, dan cara meniru gerak animasi referensi frame demi frame.
@@ -58,6 +59,7 @@ Lalu Claude menulis naskah → suara → `plan.py` (daftar shot) → `stills.mjs
 |---|---|
 | Menggambar, animasi, render, efek suara dari pustaka | gratis (berjalan di komputer sendiri) |
 | Suara dari rekaman sendiri / TTS gratis + whisper | gratis |
+| Suara Google Chirp 3 HD | gratis sampai 1 juta karakter per bulan (billing project harus aktif), sesudahnya berbayar |
 | Suara ElevenLabs | sekitar 0,2 kredit per karakter (naskah 356 karakter ≈ 78 kredit) |
 | Model video AI | sesuai tarif penyedianya; skill mewajibkan storyboard disetujui dulu supaya kredit tidak terbuang |
 
