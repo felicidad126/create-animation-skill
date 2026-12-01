@@ -9,7 +9,10 @@ export const RAKA = LOOKS.pipHood; // the hero: dark hoodie, mustard drawstrings
 export const DIMAS = LOOKS.mo; // his friend: curls, olive jacket, headphones
 export const NADIA = LOOKS.mom; // their friend: a bob, a mauve top
 export const AYAH = LOOKS.suit; // Raka's father, in the flashback
-export const ATC = LOOKS.pip; // the air traffic controller in the study's scene (a stranger: mustard top)
+// the air traffic controller (a stranger): short hair, a blue-grey work polo; a headset round his neck is drawn in the shot
+export const ATC: Look = { skin: '#E9CDB0', skinShade: '#D2B494', hand: '#E9CDB0', jacket: '#4A6A8A', jacketShade: '#3A5470', accent: '#DCE4EC', limb: '#33303E', line: '#121019', shoe: '#2A2630', face: '#1D2033', hair: '#2A1C18', extra: 'crop' };
+// Raka as a primary-school boy, years ago: the red-and-white school uniform, short black hair
+export const KECIL: Look = { skin: '#F6EFE3', skinShade: '#E2D3BE', hand: '#F6EFE3', jacket: '#F2EFE8', jacketShade: '#D6D0C4', accent: '#B83A3A', limb: '#F6EFE3', line: '#1A1622', shoe: '#1A1622', face: '#1D2033', hair: '#1A1418', extra: 'uniform' };
 export const PARTNER: Look = { ...LOOKS.mom, jacket: '#4F6F7A', jacketShade: '#3F5A64', hair: '#2A1C18', accent: '#C9A86A' };
 
 /** A pose anchored at the hips. */
@@ -176,6 +179,34 @@ export const Arm: React.FC<{ x0: number; y0: number; x1: number; y1: number; w?:
       <path d={d} stroke={look.line} strokeWidth={w + 16} fill="none" strokeLinecap="round" />
       <path d={d} stroke={sleeve ?? look.jacket} strokeWidth={w} fill="none" strokeLinecap="round" />
       <Mitten x={x1} y={y1} rot={-ang} k={k} look={look} kind={kind} />
+    </g>
+  );
+};
+
+/** Years ago: a warm faded wash and a heavy vignette over the whole 9:16 frame (draw it after the shot's camera group). */
+export const Past: React.FC<{ id: string }> = ({ id }) => (
+  <g>
+    <defs>
+      <radialGradient id={`${id}vg`} cx="50%" cy="45%" r="62%">
+        <stop offset="55%" stopColor="#000" stopOpacity={0} />
+        <stop offset="100%" stopColor="#0A0604" stopOpacity={0.65} />
+      </radialGradient>
+    </defs>
+    <rect x={-600} y={-600} width={3120} height={2300} fill="#D9A066" opacity={0.16} style={{ mixBlendMode: 'overlay' }} />
+    <rect x={-600} y={-600} width={3120} height={2300} fill="#8A6A4A" opacity={0.14} style={{ mixBlendMode: 'color' }} />
+    <rect x={420} y={-420} width={1080} height={1920} fill={`url(#${id}vg)`} />
+  </g>
+);
+
+/** A headset resting round the neck of a pose (the air traffic controller's), scaled with it. */
+export const NeckHeadset: React.FC<{ p: Pose }> = ({ p }) => {
+  const s = p.scale;
+  const c = { x: p.x + p.yaw * 6 * s, y: p.y - 112 * s };
+  return (
+    <g stroke="#15131C" strokeWidth={7 * s} fill="none" strokeLinecap="round">
+      <path d={`M ${c.x - 40 * s} ${c.y - 6 * s} Q ${c.x} ${c.y + 30 * s} ${c.x + 40 * s} ${c.y - 6 * s}`} />
+      <rect x={c.x - 54 * s} y={c.y - 22 * s} width={20 * s} height={30 * s} rx={7 * s} fill="#2A2834" strokeWidth={3 * s} />
+      <rect x={c.x + 34 * s} y={c.y - 22 * s} width={20 * s} height={30 * s} rx={7 * s} fill="#2A2834" strokeWidth={3 * s} />
     </g>
   );
 };

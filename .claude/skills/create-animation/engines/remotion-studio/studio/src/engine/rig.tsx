@@ -29,7 +29,7 @@ export type Look = {
   shoe: string;
   face: string;
   hair: string;
-  extra?: 'hood' | 'curls' | 'bunches' | 'bob' | 'suit';
+  extra?: 'hood' | 'curls' | 'bunches' | 'bob' | 'suit' | 'crop' | 'uniform'; // crop: short hair; uniform: crop + a school shirt and red shorts
 };
 export type CastName = 'pip' | 'pipHood' | 'pipInk' | 'mo' | 'sis' | 'mom' | 'suit';
 export const LOOKS: Record<CastName, Look> = {
@@ -51,7 +51,7 @@ export const LOOKS: Record<CastName, Look> = {
 // ---------- the hero ----------
 /** Mitten hands: open (a palm and a thumb) or pointing (a fist with the index finger out). */
 export type HandKind = 'open' | 'point';
-export type Expr = 'neutral' | 'happy' | 'smug' | 'shock' | 'worried' | 'oops' | 'cool' | 'dizzy' | 'tired' | 'sad' | 'angry' | 'smile';
+export type Expr = 'neutral' | 'happy' | 'smug' | 'shock' | 'worried' | 'oops' | 'cool' | 'dizzy' | 'tired' | 'sad' | 'angry' | 'smile' | 'talk';
 export type Limb = { a: number; b: number }; // a: upper segment angle, b: bend of the lower segment (degrees)
 export type Pose = {
   x: number;
@@ -267,6 +267,7 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
     sad: `M -34 ${eyeY - 16} Q -22 ${eyeY - 20} -12 ${eyeY - 30} M 12 ${eyeY - 30} Q 22 ${eyeY - 20} 34 ${eyeY - 16}`,
     angry: `M -34 ${eyeY - 30} L -10 ${eyeY - 16} M 10 ${eyeY - 16} L 34 ${eyeY - 30}`,
     smile: '',
+    talk: '',
   };
   const mY = HEAD.y + 28;
   const mouth: Record<Expr, React.ReactNode> = {
@@ -281,6 +282,7 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
     tired: <path d={`M -11 ${mY + 4} Q 0 ${mY} 11 ${mY + 4}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
     sad: <path d={`M -14 ${mY + 8} Q 0 ${mY - 4} 14 ${mY + 8}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
     smile: <path d={`M -14 ${mY} Q 0 ${mY + 12} 14 ${mY}`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />,
+    talk: <ellipse cx={0} cy={mY + 4} rx={9} ry={7} fill={ink} />,
     angry: <g><path d={`M -17 ${mY + 8} Q 0 ${mY - 6} 17 ${mY + 8} Q 0 ${mY + 2} -17 ${mY + 8} Z`} fill={ink} stroke={ink} strokeWidth={4} strokeLinejoin="round" /></g>,
   };
   return (
@@ -375,7 +377,7 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
     <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt} 0 ${HEAD.y + 40})`}>
       <circle cx={HEAD.x} cy={HEAD.y} r={HEAD.r} fill={L.skin} stroke={L.line} strokeWidth={4} />
       <path d={`M ${HEAD.x + 14} ${HEAD.y + 58} A ${HEAD.r} ${HEAD.r} 0 0 0 ${HEAD.x + 60} ${HEAD.y + 14} A 70 70 0 0 1 ${HEAD.x + 14} ${HEAD.y + 58} Z`} fill={L.skinShade} />
-      {L.extra === 'bunches' || L.extra === 'bob' || L.extra === 'suit' ? null : (
+      {L.extra === 'bunches' || L.extra === 'bob' || L.extra === 'suit' || L.extra === 'crop' || L.extra === 'uniform' ? null : (
         <path transform={`translate(${-pose.yaw * 16} 0)`} d={`M -6 ${HEAD.y - 60} q 10 -26 30 -18 q -16 2 -14 16 q -8 -10 -16 2 Z`} fill={L.hair} />
       )}
       {L.extra === 'bunches' ? (
@@ -401,6 +403,10 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
           strokeLinejoin="round"
         />
       ) : null}
+      {L.extra === 'crop' || L.extra === 'uniform' ? (
+        // short cropped hair: a cap over the crown, a soft fringe line
+        <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -61 ${HEAD.y - 14} Q -66 ${HEAD.y - 72} 0 ${HEAD.y - 70} Q 66 ${HEAD.y - 72} 61 ${HEAD.y - 14} Q 50 ${HEAD.y - 40} 22 ${HEAD.y - 42} Q 0 ${HEAD.y - 36} -22 ${HEAD.y - 42} Q -50 ${HEAD.y - 40} -61 ${HEAD.y - 14} Z`} fill={L.hair} />
+      ) : null}
       {L.extra === 'suit' ? (
         // short combed-back hair with a hard side parting
         <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HEAD.y - 18} Q -64 ${HEAD.y - 70} 4 ${HEAD.y - 68} Q 64 ${HEAD.y - 64} 60 ${HEAD.y - 18} Q 52 ${HEAD.y - 44} 18 ${HEAD.y - 46} L 12 ${HEAD.y - 54} L 6 ${HEAD.y - 46} Q -44 ${HEAD.y - 46} -60 ${HEAD.y - 18} Z`} fill={L.hair} />
@@ -421,6 +427,21 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
         <g transform={`translate(0 ${LEG_LEN}) scale(${1 + 0.6 * pose.squash} ${1 - pose.squash}) translate(0 ${-LEG_LEN})`}>
           {/* the far side is drawn first, so a turned body overlaps itself the right way */}
           {pose.yaw < 0 ? <>{limb(j.legR, 12)}{shoe(j.legR)}{limb(j.legL, 12)}{shoe(j.legL)}</> : <>{limb(j.legL, 12)}{shoe(j.legL)}{limb(j.legR, 12)}{shoe(j.legR)}</>}
+          {L.extra === 'uniform' ? (
+            <g>
+              {[j.legL, j.legR].map((lg, k) => {
+                const mx = lg.root.x + (lg.mid.x - lg.root.x) * 0.55;
+                const my = lg.root.y + (lg.mid.y - lg.root.y) * 0.55;
+                return <path key={k} d={`M ${lg.root.x} ${lg.root.y} L ${mx} ${my}`} stroke={L.line} strokeWidth={34} strokeLinecap="round" fill="none" />;
+              })}
+              {[j.legL, j.legR].map((lg, k) => {
+                const mx = lg.root.x + (lg.mid.x - lg.root.x) * 0.55;
+                const my = lg.root.y + (lg.mid.y - lg.root.y) * 0.55;
+                return <path key={`i${k}`} d={`M ${lg.root.x} ${lg.root.y} L ${mx} ${my}`} stroke="#B83A3A" strokeWidth={27} strokeLinecap="round" fill="none" />;
+              })}
+              <path d="M -40 -6 L 40 -6 L 42 14 L -42 14 Z" fill="#B83A3A" stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
+            </g>
+          ) : null}
           {pose.yaw < 0 ? <>{limb(j.armR, 11)}{hand(j.armR, -1, pose.handR)}</> : <>{limb(j.armL, 11)}{hand(j.armL, 1, pose.handL)}</>}
           {torso}
           {pose.yaw < 0 ? <>{limb(j.armL, 11)}{hand(j.armL, 1, pose.handL)}</> : <>{limb(j.armR, 11)}{hand(j.armR, -1, pose.handR)}</>}

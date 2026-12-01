@@ -2,7 +2,7 @@
  "slug": "cowok-menyendiri",
  "title": "KENAPA COWOK SUKA MENYENDIRI?",
  "fps": 30,
- "total": 2532,
+ "total": 2545,
  "segments": [
   {
    "shot": "S1",
@@ -167,97 +167,105 @@
   {
    "shot": "S21",
    "a": 1468,
-   "b": 1604,
+   "b": 1621,
    "t0": 0,
-   "t1": 136,
-   "line": "Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan"
+   "t1": 153,
+   "line": "Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah,"
   },
   {
    "shot": "S22",
-   "a": 1604,
-   "b": 1670,
+   "a": 1621,
+   "b": 1649,
    "t0": 0,
-   "t1": 66,
-   "line": "marah, mabuk, atau nekat."
+   "t1": 28,
+   "line": "mabuk, atau"
   },
   {
    "shot": "S23",
-   "a": 1670,
-   "b": 1741,
+   "a": 1649,
+   "b": 1683,
    "t0": 0,
-   "t1": 71,
-   "line": "Kalau gejala itu ikut dihitung,"
+   "t1": 34,
+   "line": "ugal-ugalan."
   },
   {
    "shot": "S24",
-   "a": 1741,
-   "b": 1858,
+   "a": 1683,
+   "b": 1753,
    "t0": 0,
-   "t1": 117,
-   "line": "depresi pria ternyata sama banyaknya dengan wanita."
+   "t1": 70,
+   "line": "Kalau gejala itu ikut dihitung,"
   },
   {
    "shot": "S25",
-   "a": 1858,
-   "b": 1928,
+   "a": 1753,
+   "b": 1871,
+   "t0": 0,
+   "t1": 118,
+   "line": "depresi pria ternyata sama banyaknya dengan wanita."
+  },
+  {
+   "shot": "S26",
+   "a": 1871,
+   "b": 1941,
    "t0": 0,
    "t1": 70,
    "line": "Jadi kalau temanmu menghilang,"
   },
   {
-   "shot": "S26",
-   "a": 1928,
-   "b": 1987,
+   "shot": "S27",
+   "a": 1941,
+   "b": 2000,
    "t0": 0,
    "t1": 59,
    "line": "jangan paksa dia cerita."
   },
   {
-   "shot": "S27",
-   "a": 1987,
-   "b": 2123,
+   "shot": "S28",
+   "a": 2000,
+   "b": 2136,
    "t0": 0,
    "t1": 136,
    "line": "Satu studi klasik: delapan puluh empat persen mahasiswa pria"
   },
   {
-   "shot": "S28",
-   "a": 2123,
-   "b": 2208,
+   "shot": "S29",
+   "a": 2136,
+   "b": 2220,
    "t0": 0,
-   "t1": 85,
+   "t1": 84,
    "line": "lebih suka beraktivitas bareng teman,"
   },
   {
-   "shot": "S29",
-   "a": 2208,
-   "b": 2270,
+   "shot": "S30",
+   "a": 2220,
+   "b": 2283,
    "t0": 0,
-   "t1": 62,
+   "t1": 63,
    "line": "daripada sekadar ngobrol."
   },
   {
-   "shot": "S30",
-   "a": 2270,
-   "b": 2307,
+   "shot": "S31",
+   "a": 2283,
+   "b": 2319,
    "t0": 0,
-   "t1": 37,
+   "t1": 36,
    "line": "Ajak dia main."
   },
   {
-   "shot": "S31",
-   "a": 2307,
-   "b": 2389,
+   "shot": "S32",
+   "a": 2319,
+   "b": 2401,
    "t0": 0,
    "t1": 82,
    "line": "Kadang, ceritanya datang sendiri."
   },
   {
-   "shot": "S32",
-   "a": 2389,
-   "b": 2532,
+   "shot": "S33",
+   "a": 2401,
+   "b": 2545,
    "t0": 0,
-   "t1": 143,
+   "t1": 144,
    "line": "Kamu tipe yang menyendiri, atau yang langsung cerita?"
   }
  ],
@@ -323,16 +331,16 @@
    "len": 99,
    "first": 374,
    "line": "Sejak kecil, anak laki-laki sering dengar:",
-   "note": "kilas balik: Raka kecil terduduk di anak tangga menangis, lutut lecet; ayah berdiri di atas, telunjuk terangkat"
+   "note": "kilas balik (warna pudar): Raka kecil berseragam SD terduduk di anak tangga menangis; ayahnya di atas, telunjuk terangkat"
   },
   {
    "id": "S8",
-   "size": "close-up",
-   "key": 10,
+   "size": "close-up, child eye level",
+   "key": 4,
    "len": 40,
    "first": 473,
    "line": "jangan cengeng.",
-   "note": "Raka kecil menahan tangis, air mata di pipi; ia menjejalkan awan mungil ke saku hoodienya"
+   "note": "close-up setinggi mata anak: Raka kecil menahan tangis dan menggenggam awan mungil erat-erat, menyembunyikannya; kaki ayahnya di depan kamera"
   },
   {
    "id": "S9",
@@ -359,7 +367,7 @@
    "len": 61,
    "first": 718,
    "line": "Bedanya tipis, tapi ada.",
-   "note": "timbangan: anak perempuan dengan awan terlihat, anak laki-laki dengan awan tersimpan di saku; timbangan miring tipis"
+   "note": "timbangan: awan anak perempuan terlihat di atas kepalanya, awan anak laki-laki disimpan di dalam dada (garis putus-putus); timbangan miring tipis"
   },
   {
    "id": "S12",
@@ -373,11 +381,11 @@
   {
    "id": "S13",
    "size": "medium",
-   "key": 40,
+   "key": 30,
    "len": 101,
    "first": 886,
    "line": "Saat stres, perempuan lebih sering curhat.",
-   "note": "Nadia di dapur video call dengan temannya sambil bercerita; awan di atasnya mengecil"
+   "note": "Nadia di atap saat senja, cemas, video call dan bercerita ke temannya; awan di atasnya mengecil"
   },
   {
    "id": "S14",
@@ -395,7 +403,7 @@
    "len": 68,
    "first": 1043,
    "line": "Menyendiri juga ada gunanya.",
-   "note": "dari atas: Raka berbaring telentang di kasur menatap langit-langit; awan menggantung di atasnya"
+   "note": "dari atas: Raka berbaring di bawah selimut, tenang menatap langit-langit; hujan dari awannya pelan"
   },
   {
    "id": "S16",
@@ -409,20 +417,20 @@
   {
    "id": "S17",
    "size": "medium",
-   "key": 30,
+   "key": 24,
    "len": 69,
    "first": 1180,
    "line": "diberi ruang oleh pasangannya,",
-   "note": "di rumah: sang pengatur lalu lintas udara duduk di kursi; pasangannya menaruh teh lalu pergi, memberi ruang"
+   "note": "di rumah: pengatur lalu lintas udara (headset di leher) rebah di kursi; pasangannya menaruh teh lalu pergi, memberi ruang"
   },
   {
    "id": "S18",
-   "size": "wide",
-   "key": 40,
+   "size": "close-up",
+   "key": 30,
    "len": 89,
    "first": 1249,
    "line": "menarik diri setelah hari kerja berat.",
-   "note": "ia sendirian di ruangan redup, mata terpejam; pintu tertutup dengan seberkas cahaya"
+   "note": "close-up: sendirian, kepala bersandar, mata terpejam, napas pelan; teh mengepul"
   },
   {
    "id": "S19",
@@ -446,109 +454,118 @@
    "id": "S21",
    "size": "medium, low angle",
    "key": 34,
-   "len": 136,
+   "len": 153,
    "first": 1468,
-   "line": "Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan",
-   "note": "badai di atas meja: Raka menggebrak meja, kertas beterbangan"
+   "line": "Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah,",
+   "note": "badai di atas meja: Raka menggebrak meja tepat di kata \"marah\", kertas beterbangan"
   },
   {
    "id": "S22",
-   "size": "close-up",
-   "key": 1,
-   "len": 66,
-   "first": 1604,
-   "line": "marah, mabuk, atau nekat.",
-   "note": "wajah Raka marah, disinari merah kilat"
+   "size": "insert",
+   "key": 20,
+   "len": 28,
+   "first": 1621,
+   "line": "mabuk, atau",
+   "note": "\"mabuk\": botol terguling di meja di samping tangan Raka yang lemas; cahaya badai"
   },
   {
    "id": "S23",
-   "size": "schematic, close",
-   "key": 26,
-   "len": 71,
-   "first": 1670,
-   "line": "Kalau gejala itu ikut dihitung,",
-   "note": "piringan pria: awan merah (marah, mabuk, nekat) muncul di atas kepala"
+   "size": "insert",
+   "key": 14,
+   "len": 34,
+   "first": 1649,
+   "line": "ugal-ugalan.",
+   "note": "\"ugal-ugalan\": speedometer motor di malam hari, jarumnya masuk zona merah"
   },
   {
    "id": "S24",
+   "size": "schematic, close",
+   "key": 26,
+   "len": 70,
+   "first": 1683,
+   "line": "Kalau gejala itu ikut dihitung,",
+   "note": "piringan pria: awan merah (marah, mabuk, ugal-ugalan) muncul di atas kepala"
+  },
+  {
+   "id": "S25",
    "size": "schematic, wide",
    "key": 30,
-   "len": 117,
-   "first": 1741,
+   "len": 118,
+   "first": 1753,
    "line": "depresi pria ternyata sama banyaknya dengan wanita.",
    "note": "timbangan yang sama kini seimbang: di tiap sisi satu dari tiga orang berawan"
   },
   {
-   "id": "S25",
+   "id": "S26",
    "size": "medium",
    "key": 20,
    "len": 70,
-   "first": 1858,
+   "first": 1871,
    "line": "Jadi kalau temanmu menghilang,",
    "note": "Dimas di depan pintu kamar Raka yang tertutup, menatap HP: pesannya tak dibalas"
   },
   {
-   "id": "S26",
+   "id": "S27",
    "size": "insert",
    "key": 12,
    "len": 59,
-   "first": 1928,
+   "first": 1941,
    "line": "jangan paksa dia cerita.",
    "note": "kepalan Dimas berhenti sejengkal dari pintu, tidak jadi mengetuk"
   },
   {
-   "id": "S27",
+   "id": "S28",
    "size": "schematic",
    "key": 52,
    "len": 136,
-   "first": 1987,
+   "first": 2000,
    "line": "Satu studi klasik: delapan puluh empat persen mahasiswa pria",
    "note": "25 mahasiswa: 21 berjalan ke sisi stik game, 4 ke sisi balon obrolan"
   },
   {
-   "id": "S28",
+   "id": "S29",
    "size": "wide",
    "key": 22,
-   "len": 85,
-   "first": 2123,
+   "len": 84,
+   "first": 2136,
    "line": "lebih suka beraktivitas bareng teman,",
    "note": "Dimas masuk ke kamar sambil mengangkat dua stik game; Raka di kasur mendongak"
   },
   {
-   "id": "S29",
+   "id": "S30",
    "size": "insert",
    "key": 24,
-   "len": 62,
-   "first": 2208,
+   "len": 63,
+   "first": 2220,
    "line": "daripada sekadar ngobrol.",
    "note": "tangan Raka menerima stik dari tangan Dimas"
   },
   {
-   "id": "S30",
+   "id": "S31",
    "size": "two-shot, from the TV",
    "key": 20,
-   "len": 37,
-   "first": 2270,
+   "len": 36,
+   "first": 2283,
    "line": "Ajak dia main.",
    "note": "dari balik TV: Raka dan Dimas duduk bersebelahan main game, wajah disinari layar biru"
   },
   {
-   "id": "S31",
-   "size": "close-up",
+   "id": "S32",
+   "size": "two-shot, side",
    "key": 30,
    "len": 82,
-   "first": 2307,
+   "first": 2319,
    "line": "Kadang, ceritanya datang sendiri.",
-   "note": "Raka mulai bercerita sambil tetap menatap layar; awannya meneteskan sisa hujan dan mengecil; Dimas buram di belakang, punya awan kecil juga"
+   "note": "dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; awan Raka meneteskan sisa hujan dan mengecil, Dimas ternyata punya awan kecil juga"
   },
   {
-   "id": "S32",
-   "size": "medium close-up",
-   "key": 44,
-   "len": 143,
-   "first": 2389,
+   "id": "S33",
+   "size": "close-up",
+   "key": 40,
+   "len": 144,
+   "first": 2401,
    "line": "Kamu tipe yang menyendiri, atau yang langsung cerita?",
-   "note": "Raka menoleh ke kamera dengan senyum tipis; dua awan kecil melayang berdampingan"
+   "note": "close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya melayang naik dan memudar"
   }
  ],
  "fx": [],

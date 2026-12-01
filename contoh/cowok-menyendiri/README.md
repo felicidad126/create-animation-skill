@@ -1,20 +1,20 @@
 # Contoh: cowok-menyendiri ("Kenapa cowok suka menyendiri?")
 
-Episode 9:16 (sekitar 80 detik) tentang kenapa cowok yang punya masalah sering menyendiri dan tetap terlihat
+Episode 9:16 (sekitar 80 detik, 33 shot) tentang kenapa cowok yang punya masalah sering menyendiri dan tetap terlihat
 baik-baik saja di depan orang lain, dengan lima sumber ilmiah. Status: **storyboard dan naskah selesai, menunggu
 rekaman narasi**. Belum ada animasi gerak, efek suara, atau musik.
 
 | File | Isi |
 |---|---|
-| `NASKAH.md` | teks narasi siap rekam, tabel 32 shot, referensi ilmiah, usulan teks posting |
+| `NASKAH.md` | teks narasi siap rekam, tabel 33 shot, referensi ilmiah, usulan teks posting |
 | `storyboard.jpg` | satu still per shot di frame kuncinya |
 | `episode.json` | naskah, ledger fakta (`science`), daftar shot, potongan per kata |
-| `shots.tsx`, `kit.tsx` | 32 shot dan awan hujan (simbol yang berulang), dalam engine Remotion + SVG |
+| `shots.tsx`, `kit.tsx` | 33 shot dan awan hujan (simbol yang berulang), dalam engine Remotion + SVG |
 | `index.tsx` | `defineEpisode(...)` format 9x16 dengan subtitle |
 | `timeline.json`, `words.json` | timing **perkiraan** dari naskah (`voice_local.py --estimate`), diganti saat rekaman masuk |
 
-Episode ini memakai ekspresi `sad`, `angry`, dan `smile` yang ditambahkan ke `engine/rig.tsx` di skill ini, jadi
-salin studio dari versi skill yang sama.
+Episode ini memakai ekspresi `sad`, `angry`, `smile`, `talk` serta tampilan `crop` (rambut pendek) dan `uniform`
+(seragam SD) yang ditambahkan ke `engine/rig.tsx` di skill ini, jadi salin studio dari versi skill yang sama.
 
 ## Memasang ke studio
 

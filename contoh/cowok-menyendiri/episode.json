@@ -31,7 +31,7 @@
   },
   {
    "beat": "6 twist",
-   "text": "Tapi hati-hati. Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah, mabuk, atau nekat. Kalau gejala itu ikut dihitung, depresi pria ternyata sama banyaknya dengan wanita."
+   "text": "Tapi hati-hati. Depresi pada cowok bisa muncul bukan sebagai sedih, melainkan marah, mabuk, atau ugal-ugalan. Kalau gejala itu ikut dihitung, depresi pria ternyata sama banyaknya dengan wanita."
   },
   {
    "beat": "7 payoff",
@@ -59,8 +59,8 @@
    "source": "Repetti, R. L. (1989). Effects of daily workload on subsequent behavior during marital interaction: The roles of social withdrawal and spouse support. Journal of Personality and Social Psychology, 57(4), 651-659. https://doi.org/10.1037/0022-3514.57.4.651 (PubMed 2795436), abstract fetched 2026-12-01"
   },
   {
-   "claim": "'Depresi pada cowok sering tidak kelihatan seperti sedih. Wujudnya bisa marah, mabuk, atau nekat. Kalau gejala seperti itu ikut dihitung, depresi pada pria ternyata sama banyaknya dengan wanita.'",
-   "working": "National Comorbidity Survey Replication (US; 3,310 women, 2,382 men). Abstract: 'Men reported higher rates of anger attacks/aggression, substance abuse, and risk taking compared with women ... Analyses using the scale that included alternative and traditional depression symptoms found that men and women met criteria for depression in equal proportions: 30.6% of men and 33.3% of women (P = .57).' marah = anger attacks/aggression, mabuk = substance abuse, nekat = risk taking. The storyboard draws one of three figures per side with a cloud, which matches 30.6% and 33.3% (both about one in three).",
+   "claim": "'Depresi pada cowok sering tidak kelihatan seperti sedih. Wujudnya bisa marah, mabuk, atau ugal-ugalan. Kalau gejala seperti itu ikut dihitung, depresi pada pria ternyata sama banyaknya dengan wanita.'",
+   "working": "National Comorbidity Survey Replication (US; 3,310 women, 2,382 men). Abstract: 'Men reported higher rates of anger attacks/aggression, substance abuse, and risk taking compared with women ... Analyses using the scale that included alternative and traditional depression symptoms found that men and women met criteria for depression in equal proportions: 30.6% of men and 33.3% of women (P = .57).' marah = anger attacks/aggression, mabuk = substance abuse, ugal-ugalan = risk taking ('nekat' was dropped: in Indonesian news it often means self-harm). The storyboard draws one of three figures per side with a cloud, which matches 30.6% and 33.3% (both about one in three).",
    "source": "Martin, L. A., Neighbors, H. W., & Griffith, D. M. (2013). The experience of symptoms of depression in men vs women: Analysis of the National Comorbidity Survey Replication. JAMA Psychiatry, 70(10), 1100-1106. https://doi.org/10.1001/jamapsychiatry.2013.1985 (PubMed 23986338), abstract fetched 2026-12-01"
   },
   {
@@ -131,14 +131,14 @@
    "size": "wide, high angle",
    "set": "stairwell",
    "key": 30,
-   "note": "kilas balik: Raka kecil terduduk di anak tangga menangis, lutut lecet; ayah berdiri di atas, telunjuk terangkat"
+   "note": "kilas balik (warna pudar): Raka kecil berseragam SD terduduk di anak tangga menangis; ayahnya di atas, telunjuk terangkat"
   },
   {
    "id": "S8",
-   "size": "close-up",
+   "size": "close-up, child eye level",
    "set": "stairwell",
-   "key": 10,
-   "note": "Raka kecil menahan tangis, air mata di pipi; ia menjejalkan awan mungil ke saku hoodienya"
+   "key": 4,
+   "note": "close-up setinggi mata anak: Raka kecil menahan tangis dan menggenggam awan mungil erat-erat, menyembunyikannya; kaki ayahnya di depan kamera"
   },
   {
    "id": "S9",
@@ -159,7 +159,7 @@
    "size": "schematic",
    "set": "schematic",
    "key": 40,
-   "note": "timbangan: anak perempuan dengan awan terlihat, anak laki-laki dengan awan tersimpan di saku; timbangan miring tipis"
+   "note": "timbangan: awan anak perempuan terlihat di atas kepalanya, awan anak laki-laki disimpan di dalam dada (garis putus-putus); timbangan miring tipis"
   },
   {
    "id": "S12",
@@ -171,9 +171,9 @@
   {
    "id": "S13",
    "size": "medium",
-   "set": "kitchen",
-   "key": 40,
-   "note": "Nadia di dapur video call dengan temannya sambil bercerita; awan di atasnya mengecil"
+   "set": "rooftop",
+   "key": 30,
+   "note": "Nadia di atap saat senja, cemas, video call dan bercerita ke temannya; awan di atasnya mengecil"
   },
   {
    "id": "S14",
@@ -187,7 +187,7 @@
    "size": "top-down",
    "set": "bedroom",
    "key": 40,
-   "note": "dari atas: Raka berbaring telentang di kasur menatap langit-langit; awan menggantung di atasnya"
+   "note": "dari atas: Raka berbaring di bawah selimut, tenang menatap langit-langit; hujan dari awannya pelan"
   },
   {
    "id": "S16",
@@ -200,15 +200,15 @@
    "id": "S17",
    "size": "medium",
    "set": "study",
-   "key": 30,
-   "note": "di rumah: sang pengatur lalu lintas udara duduk di kursi; pasangannya menaruh teh lalu pergi, memberi ruang"
+   "key": 24,
+   "note": "di rumah: pengatur lalu lintas udara (headset di leher) rebah di kursi; pasangannya menaruh teh lalu pergi, memberi ruang"
   },
   {
    "id": "S18",
-   "size": "wide",
+   "size": "close-up",
    "set": "study",
-   "key": 40,
-   "note": "ia sendirian di ruangan redup, mata terpejam; pintu tertutup dengan seberkas cahaya"
+   "key": 30,
+   "note": "close-up: sendirian, kepala bersandar, mata terpejam, napas pelan; teh mengepul"
   },
   {
    "id": "S19",
@@ -229,84 +229,91 @@
    "size": "medium, low angle",
    "set": "study",
    "key": 34,
-   "note": "badai di atas meja: Raka menggebrak meja, kertas beterbangan"
+   "note": "badai di atas meja: Raka menggebrak meja tepat di kata \"marah\", kertas beterbangan"
   },
   {
    "id": "S22",
-   "size": "close-up",
+   "size": "insert",
    "set": "study",
-   "key": 1,
-   "note": "wajah Raka marah, disinari merah kilat"
+   "key": 20,
+   "note": "\"mabuk\": botol terguling di meja di samping tangan Raka yang lemas; cahaya badai"
   },
   {
    "id": "S23",
-   "size": "schematic, close",
-   "set": "schematic",
-   "key": 26,
-   "note": "piringan pria: awan merah (marah, mabuk, nekat) muncul di atas kepala"
+   "size": "insert",
+   "set": "jalan malam",
+   "key": 14,
+   "note": "\"ugal-ugalan\": speedometer motor di malam hari, jarumnya masuk zona merah"
   },
   {
    "id": "S24",
+   "size": "schematic, close",
+   "set": "schematic",
+   "key": 26,
+   "note": "piringan pria: awan merah (marah, mabuk, ugal-ugalan) muncul di atas kepala"
+  },
+  {
+   "id": "S25",
    "size": "schematic, wide",
    "set": "schematic",
    "key": 30,
    "note": "timbangan yang sama kini seimbang: di tiap sisi satu dari tiga orang berawan"
   },
   {
-   "id": "S25",
+   "id": "S26",
    "size": "medium",
    "set": "stairwell",
    "key": 20,
    "note": "Dimas di depan pintu kamar Raka yang tertutup, menatap HP: pesannya tak dibalas"
   },
   {
-   "id": "S26",
+   "id": "S27",
    "size": "insert",
    "set": "stairwell",
    "key": 12,
    "note": "kepalan Dimas berhenti sejengkal dari pintu, tidak jadi mengetuk"
   },
   {
-   "id": "S27",
+   "id": "S28",
    "size": "schematic",
    "set": "schematic",
    "key": 52,
    "note": "25 mahasiswa: 21 berjalan ke sisi stik game, 4 ke sisi balon obrolan"
   },
   {
-   "id": "S28",
+   "id": "S29",
    "size": "wide",
    "set": "bedroom",
    "key": 22,
    "note": "Dimas masuk ke kamar sambil mengangkat dua stik game; Raka di kasur mendongak"
   },
   {
-   "id": "S29",
+   "id": "S30",
    "size": "insert",
    "set": "bedroom",
    "key": 24,
    "note": "tangan Raka menerima stik dari tangan Dimas"
   },
   {
-   "id": "S30",
+   "id": "S31",
    "size": "two-shot, from the TV",
    "set": "bedroom",
    "key": 20,
    "note": "dari balik TV: Raka dan Dimas duduk bersebelahan main game, wajah disinari layar biru"
   },
   {
-   "id": "S31",
-   "size": "close-up",
+   "id": "S32",
+   "size": "two-shot, side",
    "set": "bedroom",
    "key": 30,
-   "note": "Raka mulai bercerita sambil tetap menatap layar; awannya meneteskan sisa hujan dan mengecil; Dimas buram di belakang, punya awan kecil juga"
+   "note": "dari samping, duduk di lantai bersandar ke kasur: Raka mulai bercerita sambil tetap main; Dimas mendengarkan; awan Raka meneteskan sisa hujan dan mengecil, Dimas ternyata punya awan kecil juga"
   },
   {
-   "id": "S32",
-   "size": "medium close-up",
+   "id": "S33",
+   "size": "close-up",
    "set": "bedroom",
-   "key": 44,
-   "note": "Raka menoleh ke kamera dengan senyum tipis; dua awan kecil melayang berdampingan"
+   "key": 40,
+   "note": "close-up: Raka menoleh ke kamera dengan senyum tipis; sisa awannya melayang naik dan memudar"
   }
  ],
  "edit": [
@@ -396,46 +403,50 @@
   },
   {
    "shot": "S22",
-   "at": "marah"
+   "at": "mabuk"
   },
   {
    "shot": "S23",
-   "at": "Kalau"
+   "at": "ugal"
   },
   {
    "shot": "S24",
-   "at": "depresi"
+   "at": "Kalau"
   },
   {
    "shot": "S25",
-   "at": "Jadi"
+   "at": "depresi"
   },
   {
    "shot": "S26",
-   "at": "jangan"
+   "at": "Jadi"
   },
   {
    "shot": "S27",
-   "at": "Satu"
+   "at": "jangan"
   },
   {
    "shot": "S28",
-   "at": "lebih"
+   "at": "Satu"
   },
   {
    "shot": "S29",
-   "at": "daripada"
+   "at": "lebih"
   },
   {
    "shot": "S30",
-   "at": "Ajak"
+   "at": "daripada"
   },
   {
    "shot": "S31",
-   "at": "Kadang"
+   "at": "Ajak"
   },
   {
    "shot": "S32",
+   "at": "Kadang"
+  },
+  {
+   "shot": "S33",
    "at": "Kamu"
   }
  ],

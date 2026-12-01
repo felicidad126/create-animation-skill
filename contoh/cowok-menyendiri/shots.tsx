@@ -1,11 +1,11 @@
 import React from 'react';
 import {
-  Hero, Pose, poseAt, faceAt, kf, clamp, easeOut, rnd, camT, LEG_LEN, HEAD, joints, toWorld, FONT,
+  Hero, Pose, poseAt, faceAt, walkPose, kf, clamp, easeOut, rnd, camT, LEG_LEN, HEAD, joints, toWorld, FONT,
   Rooftop, Bedroom, BEDROOM, bedTop, BedDuvet, LAMP, Stairwell, stepTop, Banister, Classroom, Kid, SchoolDesk, CLS,
   KidLook, Study, Desk, STUDY, Kitchen, KitchenIsland, KITCHEN, stand, Schematic, SCH, DrawOn, Tabletop, Glow, LightVeil, Foreground,
   PaperStack, Paper, Mug, LaptopBack, Phone, ShotProps,
 } from '../../engine';
-import { RAKA, DIMAS, NADIA, AYAH, ATC, PARTNER, at, standOn, headAt, headOf, Soft, Cloud, CloudOutline, Tears, Mitten, Arm, breath } from './kit';
+import { RAKA, DIMAS, NADIA, AYAH, ATC, KECIL, Past, NeckHeadset, PARTNER, at, standOn, headAt, headOf, Soft, Cloud, CloudOutline, Tears, Mitten, Arm, breath } from './kit';
 
 // "Kenapa cowok suka menyendiri?" 32 shots, 9:16. Every shot is a pure function of its own clock t. The world is
 // 1920 x 1080; at camera zoom z the tall window shows 1080/z x 1920/z world units. Keep faces and key action inside
@@ -191,8 +191,8 @@ export const S6: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S7: wide, high angle, the stairs, years ago: little Raka sits crying, his father above, finger raised ----------
-const KID = 0.6;
+// ---------- S7: wide, the stairs, years ago: little Raka in his school uniform sits crying on a step; his father above, finger raised ----------
+const KID = 0.62;
 export const S7: React.FC<ShotProps> = ({ t, len }) => {
   const kidX = 1250;
   const kid = at(kidX, stepTop(kidX) - 4, KID, { yaw: 0.75, facing: 1, tilt: 10, headTilt: 18, legL: { a: 86, b: -86 }, legR: { a: 80, b: -84 }, armL: { a: 40, b: -60 }, armR: { a: 44, b: -70 } });
@@ -202,50 +202,55 @@ export const S7: React.FC<ShotProps> = ({ t, len }) => {
     { f: 10, p: { armR: { a: 62, b: 96 }, handR: 'point' }, ease: easeOut },
   ]);
   return (
-    <g transform={camT(kf(t, [[0, 1110], [len, 1104]]), 640, kf(t, [[0, 2.05], [len, 2.12]]))}>
-      <Stairwell t={t + 300} id="sw7" />
-      <Hero look={AYAH} pose={{ ...dad, handR: t >= 10 ? 'point' : 'open', ...faceAt(t, [[0, 'neutral'], [10, 'angry']]) }} rimId="rimR" shadow={0.5} />
-      {/* the toy car he fell over, on the step below */}
-      <g transform={`translate(1400 ${stepTop(1400) - 18}) rotate(160)`}>
-        <rect x={-36} y={-16} width={72} height={26} rx={8} fill="#C94A4A" stroke="#1A1622" strokeWidth={4} />
-        <circle cx={-20} cy={12} r={9} fill="#1A1622" />
-        <circle cx={20} cy={12} r={9} fill="#1A1622" />
+    <g>
+      <g transform={camT(kf(t, [[0, 1180], [len, 1174]]), 640, kf(t, [[0, 2.05], [len, 2.12]]))}>
+        <Stairwell t={t + 300} id="sw7" />
+        <Hero look={AYAH} pose={{ ...dad, handR: t >= 10 ? 'point' : 'open', ...faceAt(t, [[0, 'neutral'], [10, 'angry']]) }} rimId="rimR" shadow={0.5} />
+        {/* the toy car he fell over, on the step below */}
+        <g transform={`translate(1390 ${stepTop(1390) - 18}) rotate(160)`}>
+          <rect x={-36} y={-16} width={72} height={26} rx={8} fill="#C94A4A" stroke="#1A1622" strokeWidth={4} />
+          <circle cx={-20} cy={12} r={9} fill="#1A1622" />
+          <circle cx={20} cy={12} r={9} fill="#1A1622" />
+        </g>
+        <Hero look={KECIL} pose={{ ...kid, ...faceAt(t, [[0, 'sad']]) }} rimId="rimR" shadow={0.4} />
+        <Tears p={kid} t={t} />
+        <Banister />
       </g>
-      <Hero look={RAKA} pose={{ ...kid, ...faceAt(t, [[0, 'sad']]) }} rimId="rimR" shadow={0.4} />
-      <Tears p={kid} t={t} />
-      <Banister />
+      <Past id="p7" />
     </g>
   );
 };
 
-// ---------- S8: close-up: holding back the tears, he stuffs a tiny cloud into his hoodie's pocket ----------
+// ---------- S8: close-up at a child's eye level: holding back the tears, he closes his fist round a tiny cloud; his father's legs fill the near left ----------
 export const S8: React.FC<ShotProps> = ({ t, len }) => {
   const sc = 2.2;
   const p = poseAt(t, [
-    { f: 0, p: { ...headAt(905, 330, sc), yaw: 0.2, headTilt: 8, look: -0.3, armR: { a: 30, b: -78 }, armL: { a: 12, b: -6 } } },
-    { f: 24, p: { headTilt: 2, armR: { a: 26, b: -84 } } },
+    { f: 0, p: { ...headAt(990, 330, sc), yaw: -0.2, headTilt: -6, look: -0.4, armL: { a: 22, b: -112 }, armR: { a: 12, b: -6 } } },
+    { f: 24, p: { headTilt: -2, armL: { a: 20, b: -116 } } },
   ]);
-  const push = 0.8 * easeOut(clamp(t / 40));
-  const pk = (x: number, y: number) => toWorld(p, { x, y });
-  const P0 = pk(-30, -46);
-  const P1 = pk(30, -46);
-  const P2 = pk(32, -8);
-  const P3 = pk(-32, -8);
-  const mouth = pk(0, -48);
-  const hand = toWorld(p, joints(p).armR.end);
+  const grip = easeOut(clamp((t - 4) / 12));
+  const arm = joints(p).armL;
+  const hand = toWorld(p, arm.end);
+  const handAng = (Math.atan2(arm.end.x - arm.mid.x, arm.end.y - arm.mid.y) * 180) / Math.PI;
   return (
-    <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.86]]))}>
-      <Soft k={1.8} ox={-1080} oy={-640} blur={10}>
-        <Stairwell t={t + 340} id="sw8" />
-        <Hero look={AYAH} pose={{ ...standOn(960, stepTop(960), 0.92), yaw: 0.55, look: 0.7, armR: { a: 62, b: 96 }, handR: 'point', expr: 'angry' }} rimId="rimR" shadow={0} />
-      </Soft>
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'sad']]) }} rimId="rimR" shadow={0} />
-      <Tears p={p} t={t} o={kf(t, [[0, 1], [len, 0.75]])} />
-      {/* the tiny cloud going into the kangaroo pocket: the pocket's front drawn over its lower half */}
-      <Cloud x={mouth.x + 4} y={mouth.y - 40 + 50 * push} s={0.55} t={t} seed={5} squash={0.3 * push} bob={0} />
-      <path d={`M ${P0.x} ${P0.y} Q ${mouth.x} ${mouth.y + 6} ${P1.x} ${P1.y} L ${P2.x} ${P2.y} L ${P3.x} ${P3.y} Z`} fill="#2B2839" stroke="#17151F" strokeWidth={3} strokeLinejoin="round" />
-      <path d={`M ${P0.x + 6} ${P0.y + 4} Q ${mouth.x} ${mouth.y + 10} ${P1.x - 6} ${P1.y + 4}`} stroke="#FFB46A" strokeWidth={3} fill="none" opacity={0.4} />
-      <Mitten x={hand.x} y={hand.y - 6} rot={200} k={sc} kind="open" />
+    <g>
+      <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.86]]))}>
+        <Soft k={1.8} ox={-1180} oy={-680} blur={10}>
+          <Stairwell t={t + 340} id="sw8" />
+        </Soft>
+        <Hero look={KECIL} pose={{ ...p, ...faceAt(t, [[0, 'sad']]) }} rimId="rimR" shadow={0} />
+        <Tears p={p} t={t} o={kf(t, [[0, 1], [len, 0.75]])} />
+        {/* the tiny cloud held against his chest; his hand (redrawn exactly over the rig's own) closes on it */}
+        <Cloud x={hand.x + 62 - 30 * grip} y={hand.y + 6} s={0.48 - 0.16 * grip} t={t} seed={5} squash={0.3 * grip} bob={0} />
+        <Mitten x={hand.x} y={hand.y} rot={-handAng} k={sc} look={KECIL} kind={grip > 0.6 ? 'fist' : 'open'} />
+        {/* his father's trouser legs, close and soft, on the left */}
+        <Foreground blur={10}>
+          <path d="M 520 -300 L 700 -300 L 690 1200 L 560 1200 Z" fill="#1C1E28" />
+          <path d="M 700 -300 L 800 -300 L 780 1200 L 690 1200 Z" fill="#14151C" />
+          <path d="M 690 -300 L 700 1200" stroke="#FFB46A" strokeWidth={6} opacity={0.25} />
+        </Foreground>
+      </g>
+      <Past id="p8" />
     </g>
   );
 };
@@ -262,19 +267,22 @@ const CLASS_KIDS: KidLook[] = [
 export const S9: React.FC<ShotProps> = ({ t, len }) => {
   const kid = standOn(1010, 720, 0.62, { yaw: -0.35, look: -0.5, armL: { a: 150, b: -14 }, armR: { a: 10, b: -8 } });
   return (
-    <g transform={camT(kf(t, [[0, 985], [len, 990]]), kf(t, [[0, 620], [len, 608]]), kf(t, [[0, 2.0], [len, 2.1]]))}>
-      <Classroom t={t + 200} solved={false} />
-      <Hero look={RAKA} pose={{ ...kid, ...faceAt(t, [[0, 'neutral']]) }} rimId="rimL" shadow={0.4} />
-      {[
-        [800, 880, 1.15, 0],
-        [1000, 885, 1.15, 1],
-        [1190, 880, 1.15, 2],
-        [740, 990, 1.55, 3],
-        [980, 1000, 1.55, 4],
-        [1230, 990, 1.55, 5],
-      ].map(([x, y, s, i]) => (
-        <Kid key={i} x={x} y={y} s={s} look={CLASS_KIDS[i]} t={t + i * 7} />
-      ))}
+    <g>
+      <g transform={camT(kf(t, [[0, 985], [len, 990]]), kf(t, [[0, 620], [len, 608]]), kf(t, [[0, 2.0], [len, 2.1]]))}>
+        <Classroom t={t + 200} solved={false} />
+        <Hero look={KECIL} pose={{ ...kid, ...faceAt(t, [[0, 'neutral']]) }} rimId="rimL" shadow={0.4} />
+        {[
+          [800, 880, 1.15, 0],
+          [1000, 885, 1.15, 1],
+          [1190, 880, 1.15, 2],
+          [740, 990, 1.55, 3],
+          [980, 1000, 1.55, 4],
+          [1230, 990, 1.55, 5],
+        ].map(([x, y, s, i]) => (
+          <Kid key={i} x={x} y={y} s={s} look={CLASS_KIDS[i]} t={t + i * 7} />
+        ))}
+      </g>
+      <Past id="p9" />
     </g>
   );
 };
@@ -288,22 +296,51 @@ export const S10: React.FC<ShotProps> = ({ t, len }) => {
   ]);
   const back = toWorld(p, { x: 70, y: -40 });
   return (
-    <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.9]]))}>
-      <Soft k={1.6} ox={-620} oy={-300} blur={6} dim={0.1}>
-        <Classroom t={t + 260} wrong laugh={1} id="cls10" />
-      </Soft>
-      {/* the cloud he hides behind his back pokes out on the right */}
-      <Cloud x={back.x + 80} y={back.y - 10} s={0.5} t={t} seed={6} squash={0.15} />
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'oops'], [16, 'happy']]) }} rimId="rimL" shadow={0} />
-      <Foreground blur={16}>
-        <Kid x={700} y={1180} s={3.2} look={{ hair: 'curly', hairC: '#120E18', top: '#1E1A28' }} laugh={1} t={t} />
-        <Kid x={1330} y={1160} s={2.6} look={{ hair: 'bun', hairC: '#140F1A', top: '#241C2A' }} laugh={1} t={t + 5} />
-      </Foreground>
+    <g>
+      <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.9]]))}>
+        <Soft k={1.6} ox={-620} oy={-300} blur={6} dim={0.1}>
+          <Classroom t={t + 260} wrong laugh={1} id="cls10" />
+        </Soft>
+        {/* the cloud he hides behind his back pokes out on the right */}
+        <Cloud x={back.x + 80} y={back.y - 10} s={0.5} t={t} seed={6} squash={0.15} />
+        <Hero look={KECIL} pose={{ ...p, ...faceAt(t, [[0, 'oops'], [16, 'happy']]) }} rimId="rimL" shadow={0} />
+        <Foreground blur={16}>
+          <Kid x={700} y={1180} s={3.2} look={{ hair: 'curly', hairC: '#120E18', top: '#1E1A28' }} laugh={1} t={t} />
+          <Kid x={1330} y={1160} s={2.6} look={{ hair: 'bun', hairC: '#140F1A', top: '#241C2A' }} laugh={1} t={t + 5} />
+        </Foreground>
+      </g>
+      <Past id="p10" />
     </g>
   );
 };
 
-// ---------- S11: schematic: a balance; girls' clouds out in the open, boys' clouds tucked into pockets; it tips, just ----------
+// ---------- S11: schematic: a balance; the girl's cloud is out in the open, the boy's is tucked into his pocket; it tips, just ----------
+export const S11: React.FC<ShotProps> = ({ t, len }) => {
+  const tilt = 4 * easeOut(clamp((t - 10) / 14));
+  return (
+    <g transform={camT(940, 600, kf(t, [[0, 2.0], [len, 2.06]]))}>
+      <Schematic t={t} id="sc11" />
+      <Balance
+        t={t}
+        tilt={tilt}
+        left={
+          <g>
+            <KidIcon x={0} y={-10} s={1.25} />
+            {/* the boy's cloud is kept inside: a dashed outline in his chest */}
+            <CloudOutline x={0} y={-40} s={0.15} color={SCH.live} dashed w={4} />
+          </g>
+        }
+        right={
+          <g>
+            <KidIcon x={0} y={-10} s={1.25} girl />
+            <CloudOutline x={0} y={-134} s={0.2} color={SCH.live} fill="#FF8A3D33" />
+          </g>
+        }
+      />
+    </g>
+  );
+};
+
 const KidIcon: React.FC<{ x: number; y: number; s?: number; girl?: boolean; color?: string }> = ({ x, y, s = 1, girl = false, color = SCH.line }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} stroke={color} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round">
     <circle cx={0} cy={-62} r={16} />
@@ -334,39 +371,6 @@ const Balance: React.FC<{ t: number; tilt: number; left: React.ReactNode; right:
     </g>
   );
 };
-export const S11: React.FC<ShotProps> = ({ t, len }) => {
-  const tilt = 4 * easeOut(clamp((t - 10) / 14));
-  return (
-    <g transform={camT(950, 590, kf(t, [[0, 1.85], [len, 1.92]]))}>
-      <Schematic t={t} id="sc11" />
-      <Balance
-        t={t}
-        tilt={tilt}
-        left={
-          <g>
-            {[-54, 0, 54].map((x, i) => (
-              <g key={i}>
-                <KidIcon x={x} y={-10} s={0.72} />
-                <CloudOutline x={x} y={-84} s={0.16} color={SCH.line} dashed />
-              </g>
-            ))}
-          </g>
-        }
-        right={
-          <g>
-            {[-54, 0, 54].map((x, i) => (
-              <g key={i}>
-                <KidIcon x={x} y={-10} s={0.72} girl />
-                <CloudOutline x={x} y={-94} s={0.18} color={SCH.live} fill="#FF8A3D33" />
-              </g>
-            ))}
-          </g>
-        }
-      />
-    </g>
-  );
-};
-
 // ---------- S12: medium, the study at night: grown-up Raka alone at the laptop, job applications piled up; the cloud is bigger ----------
 export const S12: React.FC<ShotProps> = ({ t, len }) => {
   const p = poseAt(t, [
@@ -387,28 +391,26 @@ export const S12: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S13: medium, the kitchen: Nadia on a video call, talking it out; her cloud is shrinking ----------
+// ---------- S13: medium, on the roof at dusk: Nadia on a video call, worried, talking it through; her cloud is shrinking ----------
 export const S13: React.FC<ShotProps> = ({ t, len }) => {
-  const st = stand(KITCHEN, 0.5, 0.4);
   const p = poseAt(t, [
-    { f: 0, p: { ...at(st.x, st.y, st.scale), yaw: -0.25, look: -0.6, armL: { a: 70, b: -60 }, armR: { a: 40, b: 70 }, headTilt: -4 } },
-    { f: 14, p: { armR: { a: 52, b: 86 } } },
-    { f: 28, p: { armR: { a: 40, b: 70 } } },
+    { f: 0, p: { ...standOn(930, ROOF, 1.0), yaw: -0.3, look: -0.7, armL: { a: 70, b: -62 }, armR: { a: 30, b: 60 }, headTilt: 6 } },
+    { f: 14, p: { armR: { a: 46, b: 80 } } },
+    { f: 28, p: { armR: { a: 30, b: 60 } } },
   ]);
   const h = headOf(p);
   const hand = toWorld(p, joints(p).armL.end);
-  const shrink = kf(t, [[0, 0.7], [len, 0.42]]);
+  const shrink = kf(t, [[0, 0.62], [len, 0.38]]);
   return (
-    <g transform={camT(st.x - 30, 540, kf(t, [[0, 2.2], [len, 2.3]]))}>
-      <Kitchen t={t + 40} id="k13" />
-      <Cloud x={h.x + 30} y={h.y - 120 - 30 * shrink} s={shrink} t={t} rain={0.2} seed={8} rainLen={80} />
-      <Hero look={NADIA} pose={{ ...p, ...faceAt(t, [[0, 'worried'], [26, 'happy']]) }} rimId="rimR" shadow={0} />
+    <g transform={camT(940, 610, kf(t, [[0, 2.2], [len, 2.3]]))}>
+      <Rooftop t={t + 120} sunX={1180} sunY={770} />
+      <Cloud x={h.x + 20} y={h.y - 150 - 20 * shrink} s={shrink} t={t} rain={kf(t, [[0, 0.5], [len, 0.15]])} seed={8} rainLen={80} />
+      <Hero look={NADIA} pose={{ ...p, ...faceAt(t, [[0, 'worried'], [22, 'talk'], [34, 'worried']]) }} rimId="rimR" shadow={0} />
       {/* the phone held up in front of her, its screen toward her: a friend's face glowing on it */}
       <g transform={`translate(${hand.x - 10} ${hand.y - 40})`}>
         <circle cx={10} cy={0} r={90} fill="url(#g3cool)" opacity={0.35} style={{ mixBlendMode: 'screen' }} />
         <rect x={-14} y={-46} width={30} height={64} rx={6} fill="#16151C" stroke="#3A3846" strokeWidth={3} />
       </g>
-      <KitchenIsland />
     </g>
   );
 };
@@ -456,7 +458,7 @@ export const S15: React.FC<ShotProps> = ({ t, len }) => {
       <rect x={620} y={-180} width={660} height={1460} rx={30} fill="#BFB8CC" />
       <rect x={700} y={110} width={500} height={240} rx={70} fill="#E4DDCC" stroke="#A8A094" strokeWidth={6} />
       <path d="M 740 150 Q 950 120 1160 150" stroke="#CFC6B6" strokeWidth={8} fill="none" />
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'tired']]) }} rimId="rimBlue" shadow={0} />
+      <Hero look={RAKA} pose={{ ...p, expr: 'neutral', blink: 0.45 }} rimId="rimBlue" shadow={0} />
       {/* the duvet pulled up to his chest, its folded edge lit by the window */}
       <path d={`M 610 ${chest + 6 * b} Q 950 ${chest - 30 + 6 * b} 1290 ${chest + 10} L 1290 1300 L 610 1300 Z`} fill="#4E5E92" stroke="#2A3352" strokeWidth={6} />
       <path d={`M 610 ${chest + 6 * b} Q 950 ${chest - 30 + 6 * b} 1290 ${chest + 10}`} stroke="#E4DDCC" strokeWidth={26} fill="none" />
@@ -467,7 +469,7 @@ export const S15: React.FC<ShotProps> = ({ t, len }) => {
       <Glow x={1320} y={260} r={520} kind="cool" o={0.28} />
       {/* seen from above, the cloud floats between us and him; its shadow on the sheet */}
       <ellipse cx={1090} cy={190} rx={120} ry={46} fill="#000" opacity={0.2} />
-      <Cloud x={1080} y={110} s={0.85} t={t} rain={0.2} seed={9} rainLen={70} />
+      <Cloud x={1080} y={110} s={0.8} t={t} rain={0.12} seed={9} rainLen={60} />
     </g>
   );
 };
@@ -541,41 +543,43 @@ const SideTable: React.FC<{ x: number; floor: number; s: number; t: number; stea
   </g>
 );
 
-// ---------- S17: medium: home after a heavy shift; his partner sets down a tea and goes, leaving him room ----------
+// ---------- S17: medium: home after a heavy shift, the controller drops into the armchair; his partner sets down a tea and goes, leaving him room ----------
 export const S17: React.FC<ShotProps> = ({ t, len }) => {
   const c = armchairAt();
-  const man = at(c.x, c.hipY, c.scale, { yaw: 0.85, facing: 1, tilt: -12, headTilt: -8, legL: { a: 84, b: -84 }, legR: { a: 78, b: -80 }, armL: { a: 30, b: -40 }, armR: { a: 24, b: -50 } });
-  const pst = stand(STUDY, 0.75, ARM_W - 0.04);
-  const leave = clamp(t / 40);
-  const partner = { ...at(pst.x + 70 + 40 * leave, pst.y, pst.scale), yaw: 0.45, facing: 1 as const, look: -1, headTilt: -8, legL: { a: 14, b: -10 }, legR: { a: -12, b: -4 }, armL: { a: 12, b: -10 }, armR: { a: -8, b: -6 } };
+  const man = at(c.x, c.hipY, c.scale, { yaw: 0.85, facing: 1, tilt: -12, headTilt: -8, legL: { a: 84, b: -84 }, legR: { a: 78, b: -80 }, armL: { a: 30, b: -40 }, armR: { a: 24, b: -50 }, blink: 0.5 });
+  const pst = stand(STUDY, 0.82, ARM_W - 0.06);
+  const walk = walkPose(pst.x - 40 + 2.2 * t, t * 0.55, pst.y + LEG_LEN * pst.scale, pst.scale, { look: -1, yaw: 0.55 }, 1);
   return (
-    <g transform={camT(kf(t, [[0, c.x + 150], [len, c.x + 140]]), 560, kf(t, [[0, 2.0], [len, 2.08]]))}>
+    <g transform={camT(kf(t, [[0, c.x + 130], [len, c.x + 122]]), 560, kf(t, [[0, 1.9], [len, 1.98]]))}>
       <Study t={t + 400} id="st17" night veil={0.46} />
       <ArmchairBack x={c.x} floor={c.floor} s={c.scale} />
-      <Hero look={ATC} pose={{ ...man, ...faceAt(t, [[0, 'tired']]) }} rimId="rimR" shadow={0} />
+      <Hero look={ATC} pose={{ ...man, expr: 'neutral' }} rimId="rimR" shadow={0} />
+      <NeckHeadset p={man} />
       <ArmchairFront x={c.x} floor={c.floor} s={c.scale} />
       <SideTable x={c.x + 175 * c.scale} floor={c.floor} s={c.scale} t={t} />
-      <Hero look={PARTNER} pose={{ ...partner, ...faceAt(t, [[0, 'smile']]) }} rimId="rimR" shadow={0.5} />
       <Glow x={c.x + 175 * c.scale} y={c.floor - 140 * c.scale} r={160} o={0.3} />
+      <Hero look={PARTNER} pose={{ ...walk, ...faceAt(t, [[0, 'smile']]) }} rimId="rimR" shadow={0.5} />
     </g>
   );
 };
 
-// ---------- S18: wide: alone in the dim room, eyes closed; the door shut with a line of light; the tea steams ----------
+// ---------- S18: close-up: alone now, his head back on the chair, eyes closed, breathing out; the tea steams ----------
 export const S18: React.FC<ShotProps> = ({ t, len }) => {
-  const c = armchairAt();
   const b = breath(t, 66);
-  const man = at(c.x, c.hipY + b * 1.5, c.scale, { yaw: 0.85, facing: 1, tilt: -16, headTilt: -12, legL: { a: 84, b: -84 }, legR: { a: 78, b: -80 }, armL: { a: 30, b: -40 }, armR: { a: 24, b: -50 }, blink: 1 });
-  const { P } = STUDY;
-  const crack = [P(1, 0.985, 0.13), P(1, 0.985, 0.37)];
+  const p = headAt(900, 430 + b * 4, 2.3, { yaw: 0.45, headTilt: -10, look: 0, armL: { a: 14, b: -6 }, armR: { a: 14, b: -6 }, blink: 1 });
   return (
-    <g transform={camT(kf(t, [[0, c.x + 120], [len, c.x + 112]]), 600, kf(t, [[0, 1.8], [len, 1.86]]))}>
-      <Study t={t + 460} id="st18" night veil={0.56} />
-      <path d={`M ${crack[0].x} ${crack[0].y} L ${crack[1].x} ${crack[1].y}`} stroke="#FFC98A" strokeWidth={5} opacity={0.9} />
-      <ArmchairBack x={c.x} floor={c.floor} s={c.scale} />
-      <Hero look={ATC} pose={{ ...man, expr: 'neutral' }} rimId="rimBlue" shadow={0} />
-      <ArmchairFront x={c.x} floor={c.floor} s={c.scale} />
-      <SideTable x={c.x + 175 * c.scale} floor={c.floor} s={c.scale} t={t} />
+    <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.88]]))}>
+      <Soft k={1.7} ox={-1500} oy={-560} blur={10} dim={0.3}>
+        <Study t={t + 460} id="st18" night veil={0.56} />
+      </Soft>
+      {/* the armchair's wing behind his head */}
+      <rect x={640} y={140} width={230} height={1200} rx={60} fill="#5A3A4A" stroke="#1A1218" strokeWidth={8} />
+      <rect x={656} y={160} width={40} height={1160} rx={20} fill="#7A5060" opacity={0.5} />
+      <Hero look={ATC} pose={{ ...p, expr: 'neutral' }} rimId="rimBlue" shadow={0} />
+      <NeckHeadset p={p} />
+      <Foreground blur={6}>
+        <Mug x={1200} y={1040} rot={0} steam={1} f={t} />
+      </Foreground>
     </g>
   );
 };
@@ -648,18 +652,53 @@ export const S21: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S22: close-up: his face, angry, lit red by the lightning ----------
-export const S22: React.FC<ShotProps> = ({ t, len }) => {
-  const p = headAt(920, 450, 2.7, { yaw: -0.15, look: 0.2, headTilt: 4, armL: { a: 14, b: -6 }, armR: { a: 14, b: -6 } });
-  const fl = t % 18 < 3 ? 1 : 0;
+// ---------- S22: insert: "mabuk": a bottle tipped over on the desk beside his slack hand; the storm's light on it ----------
+export const S22: React.FC<ShotProps> = ({ t, len }) => (
+  <g transform={`${camT(960, 540, kf(t, [[0, 1.8], [len, 1.9]]))} rotate(-4 960 540)`}>
+    <Tabletop edge={1400} />
+    <rect x={0} y={-400} width={1920} height={1900} fill="#2A1430" opacity={0.45} />
+    <Glow x={1000} y={300} r={520} kind="red" o={0.3} />
+    <PaperStack x={760} y={260} n={4} w={240} />
+    {/* the bottle on its side, a little spilt; the cap rolled away */}
+    <g transform="translate(980 600) rotate(-24)">
+      <ellipse cx={10} cy={40} rx={150} ry={26} fill="#000" opacity={0.35} />
+      <rect x={-130} y={-34} width={200} height={68} rx={22} fill="#3E6A4E" stroke="#121019" strokeWidth={5} />
+      <rect x={66} y={-18} width={70} height={36} rx={8} fill="#3E6A4E" stroke="#121019" strokeWidth={5} />
+      <rect x={-96} y={-26} width={110} height={52} rx={6} fill="#D9C8A8" opacity={0.85} />
+      <path d="M -120 -22 L 50 -22" stroke="#9FD0B0" strokeWidth={6} opacity={0.6} strokeLinecap="round" />
+    </g>
+    <ellipse cx={1150} cy={700} rx={120} ry={34} fill="#6A3E2A" opacity={0.5} />
+    <circle cx={1260} cy={830} r={16} fill="#2A2834" stroke="#121019" strokeWidth={4} />
+    <Arm x0={300} y0={1150} x1={760} y1={760} w={120} k={4.6} kind="open" bend={-0.06} />
+  </g>
+);
+
+// ---------- S23: insert: "ugal-ugalan": a motorbike's speedometer at night, the needle swinging into the red ----------
+export const S23: React.FC<ShotProps> = ({ t, len }) => {
+  const needle = -120 + 215 * easeOut(clamp(t / 14));
+  const cx = 960;
+  const cy = 540;
   return (
-    <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.9]]))}>
-      <Soft k={1.7} ox={-700} oy={-380} blur={10} dim={0.3}>
-        <Study t={t + 600} id="st22" night veil={0.5} />
-      </Soft>
-      <rect x={0} y={-400} width={1920} height={1900} fill="#FF2A3A" opacity={0.16 + 0.1 * fl} />
-      <Cloud x={1080} y={150} s={0.95} t={t} rain={0.5} storm={1} seed={13} rainLen={90} flash={fl} />
-      <Hero look={RAKA} pose={{ ...p, expr: 'angry' }} rimId="rimRed" shadow={0} />
+    <g transform={camT(960, 560, kf(t, [[0, 1.8], [len, 1.92]]))}>
+      <rect x={0} y={-400} width={1920} height={1900} fill="#0E0C16" />
+      {/* street lights streaking past behind the dash */}
+      <g filter="url(#blur10)">
+        {Array.from({ length: 7 }).map((_, i) => (
+          <path key={i} d={`M ${500 + i * 160} ${-200 + ((t * 30 + i * 140) % 700)} l -40 220`} stroke="#FFC27A" strokeWidth={16} opacity={0.5} strokeLinecap="round" />
+        ))}
+      </g>
+      <circle cx={cx} cy={cy} r={250} fill="#16141E" stroke="#2C2A36" strokeWidth={20} />
+      <path d={`M ${cx - 200} ${cy + 120} A 230 230 0 1 1 ${cx + 200} ${cy + 120}`} fill="none" stroke="#3A3846" strokeWidth={16} />
+      <path d={`M ${cx + 150} ${cy - 175} A 230 230 0 0 1 ${cx + 200} ${cy + 120}`} fill="none" stroke="#E4544A" strokeWidth={16} />
+      {Array.from({ length: 11 }).map((_, i) => {
+        const a = ((-120 + i * 24) * Math.PI) / 180;
+        return <path key={i} d={`M ${cx + Math.sin(a) * 196} ${cy - Math.cos(a) * 196} L ${cx + Math.sin(a) * 166} ${cy - Math.cos(a) * 166}`} stroke={i >= 9 ? '#E4544A' : '#CFC8D8'} strokeWidth={8} strokeLinecap="round" />;
+      })}
+      <g transform={`rotate(${needle} ${cx} ${cy})`}>
+        <path d={`M ${cx - 8} ${cy} L ${cx} ${cy - 190} L ${cx + 8} ${cy} Z`} fill="#FF7A4A" />
+      </g>
+      <circle cx={cx} cy={cy} r={26} fill="#2C2A36" stroke="#121019" strokeWidth={5} />
+      <Glow x={cx + 160} y={cy - 120} r={260} kind="red" o={0.3} />
     </g>
   );
 };
@@ -697,8 +736,8 @@ const PeoplePan: React.FC<{ woman?: boolean; cloudAt: number; counted: number; s
   </g>
 );
 
-// ---------- S23: schematic, close: the men's side; once the male-type symptoms count, a man's cloud shows ----------
-export const S23: React.FC<ShotProps> = ({ t, len }) => {
+// ---------- S24: schematic, close: the men's side; once the male-type symptoms count, a man's cloud shows ----------
+export const S24: React.FC<ShotProps> = ({ t, len }) => {
   const counted = clamp((t - 14) / 6);
   return (
     <g transform={camT(940, 520, kf(t, [[0, 3.2], [len, 3.35]]))}>
@@ -716,8 +755,8 @@ export const S23: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S24: schematic, wide: the same balance as S11, now with grown-ups: one in three on each side; level ----------
-export const S24: React.FC<ShotProps> = ({ t, len }) => {
+// ---------- S25: schematic, wide: the same balance as S11, now with grown-ups: one in three on each side; level ----------
+export const S25: React.FC<ShotProps> = ({ t, len }) => {
   const tilt = 5 * (1 - easeOut(clamp((t - 4) / 18)));
   return (
     <g transform={camT(950, 590, kf(t, [[0, 1.85], [len, 1.92]]))}>
@@ -727,7 +766,7 @@ export const S24: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S25: medium, the landing: Dimas outside Raka's shut door, reading his phone: no answer ----------
+// ---------- S26: medium, the landing: Dimas outside Raka's shut door, reading his phone: no answer ----------
 const ClosedDoor: React.FC = () => (
   <g>
     <rect x={40} y={130} width={220} height={292} fill="#4A3C48" />
@@ -739,7 +778,7 @@ const ClosedDoor: React.FC = () => (
     <polygon points="56,422 244,422 290,440 20,440" fill="#FFC98A" opacity={0.18} style={{ mixBlendMode: 'screen' }} />
   </g>
 );
-export const S25: React.FC<ShotProps> = ({ t, len }) => {
+export const S26: React.FC<ShotProps> = ({ t, len }) => {
   const p = poseAt(t, [{ f: 0, p: { ...standOn(330, 420, 0.95), yaw: -0.35, look: -0.4, headTilt: 10, armL: { a: 40, b: -80 }, armR: { a: 36, b: -84 } } }]);
   const hand = toWorld(p, joints(p).armL.end);
   return (
@@ -756,8 +795,8 @@ export const S25: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S26: insert: Dimas's knuckles stop a hand's breadth from the door ----------
-export const S26: React.FC<ShotProps> = ({ t, len }) => {
+// ---------- S27: insert: Dimas's knuckles stop a hand's breadth from the door ----------
+export const S27: React.FC<ShotProps> = ({ t, len }) => {
   const reach = kf(t, [[0, 0], [8, 1], [12, 0.92]], easeOut);
   return (
     <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.86]]))}>
@@ -773,8 +812,8 @@ export const S26: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S27: schematic: 25 students; 21 walk to the controller, 4 to the speech bubble ----------
-export const S27: React.FC<ShotProps> = ({ t, len }) => {
+// ---------- S28: schematic: 25 students; 21 walk to the controller, 4 to the speech bubble ----------
+export const S28: React.FC<ShotProps> = ({ t, len }) => {
   const go = easeOut(clamp((t - 10) / 30));
   const start = (i: number) => ({ x: 940 + ((i % 5) - 2) * 50, y: 560 + Math.floor(i / 5) * 80 });
   const end = (i: number) =>
@@ -803,7 +842,7 @@ export const S27: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S28: wide, his room: Dimas in the doorway holding up two controllers; Raka in bed looks up ----------
+// ---------- S29: wide, his room: Dimas in the doorway holding up two controllers; Raka in bed looks up ----------
 const Pad: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M -34 -10 Q -40 -22 -24 -22 L 24 -22 Q 40 -22 34 -10 L 40 12 Q 42 22 32 20 L 20 6 L -20 6 L -32 20 Q -42 22 -40 12 Z" fill="#23202C" stroke="#0E0C14" strokeWidth={3} />
@@ -812,7 +851,7 @@ const Pad: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, 
     <circle cx={28} cy={-3} r={3} fill="#4CC774" />
   </g>
 );
-export const S28: React.FC<ShotProps> = ({ t, len }) => {
+export const S29: React.FC<ShotProps> = ({ t, len }) => {
   const sit = (() => {
     const p = BEDROOM.P(0.2, 0.77, 0.085);
     return { x: p.x, y: p.y, scale: (0.62 * 422 * BEDROOM.s(0.085)) / 378 };
@@ -837,8 +876,8 @@ export const S28: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S29: insert: Raka's hand takes the controller from Dimas's ----------
-export const S29: React.FC<ShotProps> = ({ t, len }) => {
+// ---------- S30: insert: Raka's hand takes the controller from Dimas's ----------
+export const S30: React.FC<ShotProps> = ({ t, len }) => {
   const take = easeOut(clamp((t - 6) / 14));
   return (
     <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.86]]))}>
@@ -856,9 +895,9 @@ export const S29: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S30: two-shot from behind the TV: side by side on the floor, playing; their faces lit blue ----------
+// ---------- S31: two-shot from behind the TV: side by side on the floor, playing; their faces lit blue ----------
 const TV_LIGHT = (t: number) => 0.8 + 0.2 * Math.sin(t / 3.1) * Math.sin(t / 1.7);
-export const S30: React.FC<ShotProps> = ({ t, len }) => {
+export const S31: React.FC<ShotProps> = ({ t, len }) => {
   const lit = TV_LIGHT(t);
   const play = Math.sin(t / 2.4) * 3;
   const raka = at(868, 830, 1.45, { yaw: 0.05, look: 0.1, armL: { a: 38, b: -112 + play }, armR: { a: 38, b: -112 - play } });
@@ -890,46 +929,56 @@ export const S30: React.FC<ShotProps> = ({ t, len }) => {
   );
 };
 
-// ---------- S31: close-up: still looking at the screen, Raka starts to talk; his cloud lets go its last drops.
-// Dimas soft behind him, listening: he has a small cloud of his own ----------
-export const S31: React.FC<ShotProps> = ({ t, len }) => {
-  const p = headAt(880, 460, 2.5, { yaw: 0.2, look: 0.15, headTilt: 3, armL: { a: 14, b: -6 }, armR: { a: 14, b: -6 } });
-  const h = headOf(p);
-  const shrink = kf(t, [[0, 0.62], [len, 0.42]]);
+// ---------- S32: side two-shot on the floor against the bed: Raka talks, eyes still on the game; Dimas listens.
+// Raka's cloud drizzles and shrinks; Dimas has a small cloud of his own ----------
+export const S32: React.FC<ShotProps> = ({ t, len }) => {
+  const floor = 840;
+  const seat = (x: number, sc: number, extra: Partial<Pose>) =>
+    at(x, floor - 10 * sc, sc, { yaw: 0.7, facing: 1, legL: { a: 122, b: -150 }, legR: { a: 116, b: -146 }, armL: { a: 58, b: -46 }, armR: { a: 62, b: -40 }, ...extra });
+  const raka = seat(800, 1.15, { look: 0.8, headTilt: 4 });
+  const dimas = seat(1060, 1.15, { yaw: 0.35, look: -0.9, headTilt: -6 });
+  const rh = headOf(raka);
+  const dh = headOf(dimas);
+  const hr = toWorld(raka, joints(raka).armR.end);
+  const hd = toWorld(dimas, joints(dimas).armR.end);
+  const shrink = kf(t, [[0, 0.55], [len, 0.36]]);
   return (
-    <g transform={camT(960, 540, kf(t, [[0, 1.8], [len, 1.88]]))}>
-      <Soft k={1.6} ox={-640} oy={-450} blur={10} dim={0.3}>
-        <Bedroom t={t + 740} id="b31" lamp={0.2} clock="00:24" crossed={0} veil={0.5} />
-        <Hero look={DIMAS} pose={{ ...at(1170, 706, 1.1, { yaw: -0.4, look: -0.9, armL: { a: 24, b: -96 }, armR: { a: 24, b: -96 } }), expr: 'neutral' }} rimId="rimBlueL" shadow={0} />
-        <Cloud x={1180} y={420} s={0.34} t={t} seed={16} />
+    <g transform={camT(940, 620, kf(t, [[0, 2.0], [len, 2.06]]))}>
+      <Soft k={1.25} ox={-300} oy={-60} blur={6} dim={0.4}>
+        <Bedroom t={t + 740} id="b32" lamp={0.15} clock="00:24" crossed={0} veil={0.5} />
       </Soft>
-      <Cloud x={h.x - 40} y={h.y - 240} s={shrink} t={t} rain={kf(t, [[0, 0.3], [len, 0.1]])} seed={17} rainLen={70} />
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'sad'], [20, 'neutral']]) }} rimId="rimBlue" shadow={0} />
-      <ellipse cx={880} cy={520} rx={360} ry={420} fill="#7FB0FF" opacity={0.08} style={{ mixBlendMode: 'screen' }} />
+      {/* the side of the bed they lean on */}
+      <rect x={560} y={600} width={760} height={60} rx={14} fill="#4E5E92" />
+      <rect x={560} y={650} width={760} height={220} fill="#3E4C7A" />
+      <rect x={300} y={floor} width={1300} height={400} fill="#2A2232" />
+      <Cloud x={rh.x - 10} y={rh.y - 175} s={shrink} t={t} rain={kf(t, [[0, 0.5], [len, 0.15]])} seed={17} rainLen={70} />
+      <Cloud x={dh.x + 10} y={dh.y - 150} s={0.26} t={t} seed={16} />
+      <Hero look={RAKA} pose={{ ...raka, ...faceAt(t, [[0, 'sad'], [12, 'talk']]) }} rimId="rimBlue" shadow={0.4} />
+      <Hero look={DIMAS} pose={{ ...dimas, ...faceAt(t, [[0, 'neutral']]) }} rimId="rimBlue" shadow={0.4} />
+      <Pad x={hr.x + 10} y={hr.y - 4} s={1.3} rot={-10} />
+      <Pad x={hd.x + 10} y={hd.y - 4} s={1.3} rot={-10} />
+      {/* the TV's light from the right */}
+      <Glow x={1300} y={520} r={520} kind="cool" o={0.35} />
     </g>
   );
 };
 
-// ---------- S32: medium close-up: Raka turns to us with a small smile; the two small clouds drift side by side ----------
-export const S32: React.FC<ShotProps> = ({ t, len }) => {
+// ---------- S33: close-up: Raka turns to us with a small smile; what is left of his cloud drifts up and thins out ----------
+export const S33: React.FC<ShotProps> = ({ t, len }) => {
   const p = poseAt(t, [
-    { f: 0, p: { ...headAt(860, 440, 2.15), yaw: 0.35, look: 0.6, headTilt: 0, armL: { a: 24, b: -96 }, armR: { a: 24, b: -96 } } },
-    { f: 18, p: { yaw: 0.05, look: 0, headTilt: -3 } },
+    { f: 0, p: { ...headAt(910, 470, 2.75), yaw: 0.45, look: 0.7, headTilt: 2, armL: { a: 14, b: -6 }, armR: { a: 14, b: -6 } } },
+    { f: 16, p: { yaw: 0.06, look: 0, headTilt: -3 } },
   ]);
   const h = headOf(p);
   const drift = kf(t, [[0, 0], [len, 1]]);
   return (
-    <g transform={camT(kf(t, [[0, 960], [len, 950]]), 540, kf(t, [[0, 1.8], [len, 1.95]]))}>
+    <g transform={camT(kf(t, [[0, 960], [len, 952]]), 540, kf(t, [[0, 1.8], [len, 1.92]]))}>
       <Soft k={1.3} ox={-380} oy={-160} blur={10} dim={0.32}>
-        <Bedroom t={t + 780} id="b32" lamp={0.25} clock="00:31" crossed={0} veil={0.5} />
+        <Bedroom t={t + 780} id="b33" lamp={0.25} clock="00:31" crossed={0} veil={0.5} />
       </Soft>
-      {/* Dimas at the right edge, soft, still playing */}
-      <g filter="url(#blur6)">
-        <Hero look={DIMAS} pose={{ ...headAt(1255, 470, 2.15, { yaw: -0.3, look: -0.4, armL: { a: 24, b: -96 }, armR: { a: 24, b: -96 } }), expr: 'smile' }} rimId="rimBlueL" shadow={0} />
-      </g>
-      <Cloud x={h.x - 20 + 70 * drift} y={h.y - 215} s={0.36} t={t} seed={18} />
-      <Cloud x={1190 - 50 * drift} y={h.y - 225} s={0.3} t={t} seed={19} />
-      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'neutral'], [20, 'smile']]) }} rimId="rimBlue" shadow={0} />
+      <Cloud x={h.x - 40 - 60 * drift} y={h.y - 250 - 40 * drift} s={0.24} t={t} seed={18} o={1 - 0.6 * drift} />
+      <Hero look={RAKA} pose={{ ...p, ...faceAt(t, [[0, 'neutral'], [18, 'smile']]) }} rimId="rimBlue" shadow={0} />
+      <ellipse cx={1100} cy={520} rx={360} ry={420} fill="#7FB0FF" opacity={0.08} style={{ mixBlendMode: 'screen' }} />
     </g>
   );
 };
