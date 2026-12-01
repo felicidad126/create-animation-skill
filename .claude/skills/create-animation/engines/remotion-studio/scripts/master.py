@@ -79,7 +79,9 @@ def stamp(t):
 
 if words:
     tall = ep.get('format', '16x9') in ('9x16', '4x5')
-    cs = chunks(words, 20 if tall else 28)
+    # the same line length the film's captions use: an explicit maxChars in index.tsx, else the engine's default
+    m = re.search(r'maxChars:\s*(\d+)', (ep_dir(slug) / 'index.tsx').read_text(encoding='utf-8'))
+    cs = chunks(words, int(m.group(1)) if m else (20 if tall else 28))
     lead = 2 / tl['fps']
     rows, short = [], []
     for i, (text, a, b) in enumerate(cs):
