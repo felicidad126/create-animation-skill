@@ -106,7 +106,8 @@ studio folder. Then, per film `<slug>`:
 2. **Voice.** ElevenLabs: `voice.py <slug>`. Google Chirp 3 HD (natural Indonesian, 1 M characters a month free):
    `voice_cloud.py <slug>` (`--samples` first to pick a voice). Open Hugging Face model on the person's own machine (no
    key, no per-character cost, Indonesian): `voice_hf.py <slug> --samples`, then `--voice <name>` (VoxCPM2,
-   Apache-2.0; `--model mms` is a fast non-commercial draft voice). Own recording or any file:
+   Apache-2.0); clone a clip with `--ref clip.wav` (music stripped first), or `--model chatterbox --ref clip.wav`;
+   `--model mms` is a fast non-commercial draft voice. Own recording or any file:
    `voice_local.py <slug> --audio narration.wav --lang id` (whisper times every word; text stays the script's). No
    voice yet: `voice_local.py <slug> --estimate`. Check the printed length and word times.
 3. **Shot list.** One shot per picture (about 9-14 for 20-30 s), varying size and angle every cut

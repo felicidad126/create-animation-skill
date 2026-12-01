@@ -65,9 +65,10 @@ make the final takes with the chosen voice.
   | Model | Licence | Size, speed | Notes |
   |---|---|---|---|
   | `openbmb/VoxCPM2` (default) | Apache-2.0, commercial use allowed | 2B, 5 GB, 48 kHz; ~3.5x real time on a 4-core CPU, fast on a GPU | 30 languages incl. Indonesian and Malay; voice design from a description, cloning from a clip. Every word of a 572-character Indonesian script heard back by whisper `small` (one foreign word, "Java", heard only in isolation) |
+  | `grandhigh/Chatterbox-TTS-Indonesian` (`--model chatterbox`) | Apache-2.0 (base Chatterbox MIT; data MIT, CC BY 4.0, Apache-2.0), commercial use allowed | 5 GB, 24 kHz; ~3.7x real time on a 4-core CPU | clones a clip (`--ref`, or a VoxCPM2 sample via `--voice`); cannot design a voice. Pins torch 2.6, so it gets its own virtualenv (`pip install chatterbox-tts faster-whisper`). Output carries Resemble's inaudible Perth watermark |
   | `facebook/mms-tts-ind` (`--model mms`) | CC-BY-NC 4.0, non-commercial | 36M, 145 MB, 16 kHz; faster than real time on any CPU | one plain voice; ignores punctuation (the script speaks it clause by clause and restores the pauses); no digits 3, 7, 8, 9 or q, x; short words ("Beku!", "Kue") come out unclear. Drafts and timing only. Also `jav`, `sun`, `zlm`, `min`, `ban` |
   | `k2-fsa/OmniVoice` | weights CC-BY-NC (code Apache-2.0) | 0.6B base, 2.5 GB | 600+ languages; not wired in |
-  | Indonesian fine-tunes of Chatterbox, Qwen3-TTS, Piper | Apache-2.0 / MIT declared; training data mixed or undocumented | 15 MB-5 GB | not wired in; check the dataset card before commercial use |
+  | Indonesian fine-tunes of Qwen3-TTS, Piper | Apache-2.0 / MIT declared; training data undocumented | 15 MB-2.5 GB | not wired in; check the dataset card before commercial use |
 
   `voice_hf.py <slug> --samples` renders the first sentences in six preset voices (`pria-hangat`, `wanita-ceria`,
   `pria-misteri`, `wanita-lembut`, `pemuda-santai`, `kakek-bijak`); `--voice <name>` then clones the whole script from
@@ -79,6 +80,24 @@ make the final takes with the chosen voice.
   (on a CPU-only machine install torch from `https://download.pytorch.org/whl/cpu` first, or pip pulls the 3 GB CUDA
   build) or `pip install torch transformers` for MMS. Behind a TLS-inspecting proxy, downloads need the proxy's CA
   bundle (`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`); `HF_TOKEN` is optional (higher download limits).
+- **Cloning a voice from a clip.** Only a voice the person may use: their own, or one they have permission for; never
+  a real person's voice for content that could pass as them. The clip decides the clone, so prepare it:
+  1. **Strip the music.** A narration cut from a finished video has a bed under it, and a clone copies it. Check the
+     floor first: if the quietest 5% of 20 ms windows sit above about -35 dB, there is a bed. Separate the voice with
+     an ONNX MDX model (no pickle to trust): `pip install "audio-separator[cpu]"`, then
+     `audio-separator clip.mp3 --model_filename Kim_Vocal_2.onnx --output_format WAV` (51 s for a 63 s clip on a CPU;
+     it needs a `torchvision` built for the installed `torch`). Demucs' own weight host refused downloads in
+     December 2026, and its re-uploads on Hugging Face are pickles from strangers: avoid them.
+  2. **Cut 8-15 s of whole sentences**, one speaker, seeking before the input so fades land on the cut
+     (`ffmpeg -ss 39.2 -to 50.45 -i vocals.wav -ac 1 -ar 24000 -af "afade=t=in:d=0.02,afade=t=out:st=11.18:d=0.06" ref.wav`;
+     with `-ss` after `-i` the fade times count from the file's start and the cut comes out silent).
+  3. **Give its words** (`--ref-text`, from the transcript, corrected) for VoxCPM2's closest clone.
+
+  Measured on a 63 s Indonesian story narration with a music bed (speaker similarity from Chatterbox's voice encoder,
+  cosine; two parts of the original voice scored 0.939, other voices 0.59-0.72): VoxCPM2 from the separated clip with
+  its words 0.887, every word right; Chatterbox-ID from the separated clip 0.870, one syllable lost ("seseorang" read
+  "seorang"); Chatterbox-ID from the clip with music 0.845, two words changed. Separate first, and prefer VoxCPM2 unless
+  the person prefers Chatterbox's read by ear.
 - **Video-model native audio.** Freeze one complete voice profile for the film (identity and age, accent, timbre,
   register, resonance, texture, delivery, pace, recording treatment) and repeat it verbatim in every clip's prompt;
   emotional change belongs to picture and music, not to the voice. For a finished film, record one external voice

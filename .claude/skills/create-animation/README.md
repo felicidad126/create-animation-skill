@@ -63,6 +63,7 @@ dikirim ke mana pun.
 | Model | Lisensi | Kapan dipakai |
 |---|---|---|
 | `openbmb/VoxCPM2` (default) | Apache-2.0, **boleh komersial** | suara final yang natural; 6 suara preset, suara dari deskripsi, atau kloning suara dari klip. Unduhan 5 GB, butuh RAM ~8 GB; di CPU 4 core sekitar 3,5 detik kerja per 1 detik suara, di GPU jauh lebih cepat |
+| `grandhigh/Chatterbox-TTS-Indonesian` (`--model chatterbox`) | Apache-2.0, **boleh komersial** | kloning suara dari klip (`--ref`); tidak bisa membuat suara dari deskripsi. Unduhan 5 GB; pasang di virtualenv sendiri (`pip install chatterbox-tts faster-whisper`, karena mengunci torch 2.6). Hasilnya diberi watermark Perth yang tidak terdengar |
 | `facebook/mms-tts-ind` (`--model mms`) | CC-BY-NC 4.0, **tidak boleh komersial** | draf cepat untuk timing potongan gambar; 145 MB, jalan cepat di CPU apa pun; satu suara datar. Ada juga Jawa, Sunda, Melayu, Minang, Bali |
 
 Dari folder studio:
@@ -94,13 +95,50 @@ deskripsi, tulis dalam bahasa Inggris), `--ref suaraku.wav --ref-text "isi klip"
 Pengaturan bisa disimpan di `episode.json`:
 `"voice": {"provider": "hf", "model": "voxcpm2", "id": "pria-hangat", "seed": 7}`.
 
+### Kloning suara dari klip
+
+Pakai hanya suara yang boleh Anda pakai: suara sendiri, atau suara orang yang sudah memberi izin.
+
+1. **Buang musik latarnya dulu.** Klip dari video jadi biasanya ada musik di bawah suara, dan musik itu ikut
+   terkloning:
+
+   ```bash
+   pip install "audio-separator[cpu]"
+   ```
+
+   ```bash
+   audio-separator klip.mp3 --model_filename Kim_Vocal_2.onnx --output_format WAV
+   ```
+
+2. **Potong 8-15 detik kalimat utuh** dari file `(Vocals)`, satu pembicara (`-ss` ditaruh sebelum `-i`):
+
+   ```bash
+   ffmpeg -ss 39.2 -to 50.45 -i "klip_(Vocals)_Kim_Vocal_2.wav" -ac 1 -ar 24000 ref.wav
+   ```
+
+3. **Kloning** dengan VoxCPM2 (sertakan isi ucapan klip supaya paling mirip):
+
+   ```bash
+   python <skill>/engines/remotion-studio/scripts/voice_hf.py <slug> --ref ref.wav --ref-text "isi ucapan di klip"
+   ```
+
+   atau dengan Chatterbox Indonesia (di virtualenv-nya sendiri):
+
+   ```bash
+   python <skill>/engines/remotion-studio/scripts/voice_hf.py <slug> --model chatterbox --ref ref.wav
+   ```
+
+Hasil uji pada narasi cerita 63 detik bermusik (skor kemiripan suara 0-1; dua bagian berbeda dari suara asli = 0,939):
+VoxCPM2 0,887 dan semua kata benar; Chatterbox 0,870 dengan satu suku kata hilang; Chatterbox tanpa membuang musik
+0,845 dengan dua kata berubah.
+
 ## Biaya
 
 | Bagian | Biaya |
 |---|---|
 | Menggambar, animasi, render, efek suara dari pustaka | gratis (berjalan di komputer sendiri) |
 | Suara dari rekaman sendiri / TTS gratis + whisper | gratis |
-| Suara Hugging Face (`voice_hf.py`) | gratis, jalan di komputer sendiri (VoxCPM2 boleh komersial; MMS hanya non-komersial) |
+| Suara Hugging Face (`voice_hf.py`) | gratis, jalan di komputer sendiri (VoxCPM2 dan Chatterbox boleh komersial; MMS hanya non-komersial) |
 | Suara Google Chirp 3 HD | gratis sampai 1 juta karakter per bulan (billing project harus aktif), sesudahnya berbayar |
 | Suara ElevenLabs | sekitar 0,2 kredit per karakter (naskah 356 karakter ≈ 78 kredit) |
 | Model video AI | sesuai tarif penyedianya; skill mewajibkan storyboard disetujui dulu supaya kredit tidak terbuang |

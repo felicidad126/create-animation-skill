@@ -17,7 +17,10 @@ Text-to-speech models used by `engines/remotion-studio/scripts/voice_hf.py` are 
 Hugging Face on first use, under their own licences. [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)
 (OpenBMB): Apache-2.0, commercial use allowed, through the `voxcpm` package (Apache-2.0).
 [facebook/mms-tts-ind](https://huggingface.co/facebook/mms-tts-ind) and the other MMS-TTS voices (Meta): CC-BY-NC 4.0,
-non-commercial use only. The script prints the licence of the model it used and records it in `out/<slug>/costs.json`.
+non-commercial use only. [grandhigh/Chatterbox-TTS-Indonesian](https://huggingface.co/grandhigh/Chatterbox-TTS-Indonesian):
+Apache-2.0, fine-tuned from [ResembleAI/chatterbox](https://huggingface.co/ResembleAI/chatterbox) (MIT) on data under MIT,
+CC BY 4.0 (Google FLEURS) and Apache-2.0, through the `chatterbox-tts` package (MIT), whose output carries Resemble
+AI's inaudible Perth watermark. The script prints the licence of the model it used and records it in `out/<slug>/costs.json`.
 
 Fonts in `engines/remotion-studio/studio/public/fonts/`: Bricolage Grotesque, Fragment Mono and Kalam, each under the
 SIL Open Font License 1.1 (the `OFL-*.txt` files beside them).

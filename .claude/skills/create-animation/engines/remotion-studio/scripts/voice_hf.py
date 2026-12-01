@@ -6,9 +6,12 @@ python <skill>/scripts/voice_hf.py <slug> --samples                 # the first 
 python <skill>/scripts/voice_hf.py <slug> --voice pria-hangat       # the whole script in the voice picked
 python <skill>/scripts/voice_hf.py <slug> --voice "An old woman, slow, kind and raspy"     # describe a new voice
 python <skill>/scripts/voice_hf.py <slug> --ref suaraku.wav --ref-text "what the clip says" # clone a voice from a clip
+python <skill>/scripts/voice_hf.py <slug> --model chatterbox --ref suaraku.wav   # Chatterbox Indonesian, cloned
 python <skill>/scripts/voice_hf.py <slug> --model mms               # the small, fast, non-commercial draft voice
 Options: --seed 7 (another seed = another take), --speed 1.0, --device cpu|cuda|mps, --force (make it again),
---whisper small (the whisper model that times the words).
+--whisper small (the whisper model that times the words), --exaggeration 0.5 (chatterbox: more or less dramatic).
+A clip to clone should be clean speech, 8-15 s of whole sentences: no music under it (separate the voice first, see
+voice-and-captions.md), one speaker, and a voice the person has the right to use.
 
 Models (weights download from huggingface.co on first use into ~/.cache/huggingface; no account or key needed):
   voxcpm2  openbmb/VoxCPM2. Apache-2.0: commercial use allowed. Natural, expressive narration in 30 languages
@@ -16,6 +19,11 @@ Models (weights download from huggingface.co on first use into ~/.cache/huggingf
            clone of a clip. 2B parameters, a 5 GB download, about 8 GB of RAM. Fast on a GPU; on a 4-core CPU it took
            about 3.5 s per second of speech. Install: pip install voxcpm (on a CPU-only machine install the CPU build of
            torch first: pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu).
+  chatterbox  grandhigh/Chatterbox-TTS-Indonesian on Resemble AI's Chatterbox. Apache-2.0 (base MIT; training data
+           MIT, CC BY 4.0, Apache-2.0): commercial use allowed. Clones the voice of a clip (--ref, or a --voice whose
+           sample was rendered with --samples); without one it uses Chatterbox's built-in voice. 24 kHz, a 5 GB
+           download, about 3.7 s per second of speech on a 4-core CPU. Its output carries Resemble's inaudible Perth
+           watermark. Install in its own virtualenv (it pins torch 2.6): pip install chatterbox-tts faster-whisper
   mms      facebook/mms-tts-ind (Meta MMS). CC-BY-NC 4.0: NON-COMMERCIAL ONLY (drafts, timing a cut, personal films).
            One plain voice, 16 kHz, 145 MB, faster than real time on any CPU. Also Javanese (lang jv), Sundanese (su),
            Malay (ms), Minangkabau (min), Balinese (ban). It reads no punctuation and only some digits, so the script
@@ -51,6 +59,8 @@ def opt(name, default=None):
 MODELS = {
     'voxcpm2': {'repo': 'openbmb/VoxCPM2', 'licence': 'Apache-2.0, commercial use allowed', 'size': '5 GB',
                 'pip': 'voxcpm'},
+    'chatterbox': {'repo': 'grandhigh/Chatterbox-TTS-Indonesian', 'licence': 'Apache-2.0, commercial use allowed',
+                   'size': '5 GB', 'pip': 'chatterbox-tts (own virtualenv)'},
     'mms': {'repo': 'facebook/mms-tts-{iso}', 'licence': 'CC-BY-NC 4.0, NON-COMMERCIAL ONLY', 'size': '145 MB',
             'pip': 'torch transformers'},
 }
@@ -292,6 +302,52 @@ def samples_voxcpm2(beats):
         'very sample, so the film keeps the voice you heard. Another --seed gives other takes of the same voices.')
 
 
+# ---------------------------------------------------------------- chatterbox (grandhigh/Chatterbox-TTS-Indonesian)
+def run_chatterbox(beats):
+    need('chatterbox', MODELS['chatterbox']['pip'])
+    import torch
+    from chatterbox.tts import ChatterboxTTS
+    from huggingface_hub import hf_hub_download
+    from safetensors.torch import load_file
+    if lang != 'id':
+        say(f'  ! This Chatterbox checkpoint is fine-tuned for Indonesian; "{lang}" may come out with an accent.')
+    label, design, ref, _ = voice_choice()
+    if design is not None:
+        say('  ! Chatterbox cannot design a voice from words: it clones a clip. Give --ref <clip>, or render the '
+            'presets with --samples (VoxCPM2) and pick one with --voice. Using its built-in voice for now.')
+        label, ref = 'Chatterbox built-in voice', None
+    exag = float(opt('--exaggeration', V.get('exaggeration', 0.5)))
+    chunks = chunk_text(beats)
+    CACHE.mkdir(exist_ok=True)
+    ref_id = file_hash(ref) if ref else None
+    parts, made, t0, model, sr = [], 0, time.time(), None, 24000
+    for i, c in enumerate(chunks):
+        key = hashlib.sha1(json.dumps(['chatterbox', c, ref_id, seed, exag]).encode()).hexdigest()[:12]
+        p = CACHE / f'chunk-{key}.wav'
+        if p.exists() and '--force' not in args:
+            x, sr = read_wav(p)
+        else:
+            if model is None:
+                dev = device()
+                say(f'Loading Chatterbox + grandhigh/Chatterbox-TTS-Indonesian on {dev} (the first run downloads about 5 GB)...')
+                model = ChatterboxTTS.from_pretrained(device=dev)
+                t3 = load_file(hf_hub_download('grandhigh/Chatterbox-TTS-Indonesian', 't3_cfg.safetensors'), device='cpu')
+                model.t3.load_state_dict(t3)
+                if ref:
+                    model.prepare_conditionals(ref, exaggeration=exag)
+                sr = model.sr
+            say(f'  chunk {i + 1}/{len(chunks)} ({len(c)} characters): {c[:70]}{"..." if len(c) > 70 else ""}')
+            torch.manual_seed(seed)
+            x = model.generate(c, exaggeration=exag).squeeze(0).cpu().numpy().astype(np.float32)
+            x = trim(x, sr)
+            write_wav(p, x, sr)
+            made += 1
+        parts.append((x, pause_after(c)))
+    say(f'Made {made} of {len(chunks)} chunks in {time.time() - t0:.0f} s' if made else
+        'Voice unchanged since the last run: reusing it.')
+    return join(parts, sr), sr, label
+
+
 # ---------------------------------------------------------------- mms (facebook/mms-tts-<iso>)
 def run_mms(beats):
     need('transformers', MODELS['mms']['pip'])
@@ -326,7 +382,7 @@ def run_mms(beats):
 # ---------------------------------------------------------------- main
 if '--list' in args:
     for k, m in MODELS.items():
-        say(f'{k:8} {m["repo"]:22} {m["licence"]}; {m["size"]}; pip install {m["pip"]}')
+        say(f'{k:10} {m["repo"]:36} {m["licence"]}; {m["size"]}; pip install {m["pip"]}')
     say('\nPreset voices (voxcpm2): ' + ', '.join(PRESETS))
     say('MMS languages: ' + ', '.join(f'{k} ({v})' for k, v in MMS_ISO.items()))
     sys.exit(0)
@@ -337,16 +393,17 @@ if not beats:
 text = ' '.join(beats)
 
 if '--samples' in args:
-    if model_name == 'mms':
-        raise SystemExit('MMS has a single voice: run without --samples to hear it.')
+    if model_name != 'voxcpm2':
+        raise SystemExit('--samples renders the VoxCPM2 preset voices (run it without --model); Chatterbox can then '
+                         'clone the one picked with --model chatterbox --voice <name>. MMS has a single voice.')
     samples_voxcpm2(beats)
     sys.exit(0)
 
 unspoken_digits(text)
 say(f'{len(text)} characters with {model_name} ({MODELS[model_name]["licence"]}), seed {seed}, speed {speed}')
 wav = pub_dir(slug) / 'voice_hf.wav'
-x, sr, label = run_voxcpm2(beats) if model_name == 'voxcpm2' else run_mms(beats)
-if model_name == 'voxcpm2' and abs(speed - 1.0) > 1e-3:
+x, sr, label = {'voxcpm2': run_voxcpm2, 'chatterbox': run_chatterbox, 'mms': run_mms}[model_name](beats)
+if model_name != 'mms' and abs(speed - 1.0) > 1e-3:
     write_wav(wav, x, sr)
     tmp = wav.with_suffix('.tmp.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(wav), '-af', f'atempo={speed}', str(tmp)], check=True)
@@ -390,12 +447,17 @@ def bare(w):
 said = [bare(w) for w in re.findall(r"[\w'’]+", text)]
 heard = [bare(h['w']) for h in load_json(out_dir(slug) / 'heard.json', [])]
 timed = load_json(ep_dir(slug) / 'words.json', [])
-missing = []
+missing, differ = [], []
 for op, a0, a1, b0, b1 in difflib.SequenceMatcher(a=said, b=heard, autojunk=False).get_opcodes():
     if op == 'delete' or (op == 'replace' and difflib.SequenceMatcher(a=''.join(said[a0:a1]), b=''.join(heard[b0:b1])).ratio() < 0.5):
         missing += range(a0, a1)
+    elif op == 'replace':  # close: often whisper's spelling ("nggak" for "gak"), sometimes a syllable the voice lost
+        at = f' ({timed[a0]["s"]:.1f} s)' if a0 < len(timed) else ''
+        differ.append(f'{" ".join(said[a0:a1])} -> {" ".join(heard[b0:b1])}{at}')
 if missing:
     where = ', '.join(f'{timed[i]["w"]} ({timed[i]["s"]:.1f} s)' if i < len(timed) else said[i] for i in missing)
     say(f'  ! whisper did not hear: {where}. Listen there; if the voice dropped a word, run again with another --seed.')
 else:
     say('Every script word was heard back.')
+if differ:
+    say('  heard differently (check by ear; usually spelling): ' + ', '.join(differ[:12]) + (' ...' if len(differ) > 12 else ''))
