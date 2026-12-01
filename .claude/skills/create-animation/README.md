@@ -10,7 +10,8 @@ musik, dan pemeriksaan kualitas. Skill ini menggabungkan delapan skill referensi
   stickman, dan konten faceless. Format 16:9, 9:16 (Shorts/Reels/TikTok), 1:1, 4:5. Subtitle polos, font offline,
   pustaka ~40 efek suara, dua episode contoh.
 - **Suara:** Google Cloud TTS Chirp 3 HD (`voice_cloud.py`, suara Indonesia natural, gratis sampai 1 juta karakter per
-  bulan, boleh komersial), ElevenLabs (berbayar), atau rekam sendiri lalu `voice_local.py` memberi timing tiap kata
+  bulan, boleh komersial), model terbuka dari Hugging Face yang jalan di komputer sendiri (`voice_hf.py`, tanpa API key,
+  tanpa biaya per karakter), ElevenLabs (berbayar), atau rekam sendiri lalu `voice_local.py` memberi timing tiap kata
   dengan whisper.
 - **Panduan engine lain** (diambil dari repo aslinya saat dibutuhkan): anidoodle (32 gaya gambar, loop, motion
   graphic 3D), Blender (karakter 3D kotak-kotak), model video AI (Veo, Kling, Runway, Sora) dengan karakter yang
@@ -29,7 +30,8 @@ Atau taruh di `.claude/skills/create-animation/` di dalam repo proyek supaya sel
 Claude memakai skill ini otomatis setiap kali diminta membuat animasi.
 
 Kebutuhan untuk engine bawaan: Node 18+, ffmpeg, Python 3.9+ dengan `numpy` dan `Pillow`. Opsional:
-`ELEVENLABS_API_KEY` (di environment atau file `.env`), dan `pip install faster-whisper` untuk jalur suara gratis.
+`ELEVENLABS_API_KEY` (di environment atau file `.env`), `pip install faster-whisper` untuk jalur suara gratis, dan
+`pip install voxcpm` untuk TTS Hugging Face (lihat di bawah).
 
 ## Contoh perintah ke Claude
 
@@ -53,12 +55,52 @@ Lalu Claude menulis naskah → suara → `plan.py` (daftar shot) → `stills.mjs
 `sfx.py` (suara) → `master.py` (MP4 final -14 LUFS + laporan). Rincian lengkap ada di `SKILL.md` dan
 `references/engine-remotion.md`.
 
+## TTS Bahasa Indonesia dari Hugging Face (`voice_hf.py`)
+
+Model diunduh sekali dari huggingface.co lalu berjalan di komputer sendiri: tanpa akun, tanpa API key, naskah tidak
+dikirim ke mana pun.
+
+| Model | Lisensi | Kapan dipakai |
+|---|---|---|
+| `openbmb/VoxCPM2` (default) | Apache-2.0, **boleh komersial** | suara final yang natural; 6 suara preset, suara dari deskripsi, atau kloning suara dari klip. Unduhan 5 GB, butuh RAM ~8 GB; di CPU 4 core sekitar 3,5 detik kerja per 1 detik suara, di GPU jauh lebih cepat |
+| `facebook/mms-tts-ind` (`--model mms`) | CC-BY-NC 4.0, **tidak boleh komersial** | draf cepat untuk timing potongan gambar; 145 MB, jalan cepat di CPU apa pun; satu suara datar. Ada juga Jawa, Sunda, Melayu, Minang, Bali |
+
+Dari folder studio:
+
+```bash
+pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+```
+
+```bash
+pip install voxcpm faster-whisper
+```
+
+```bash
+python <skill>/engines/remotion-studio/scripts/voice_hf.py <slug> --samples
+```
+
+Dengarkan `out/<slug>/voice-samples/hf-*.wav` (pria-hangat, wanita-ceria, pria-misteri, wanita-lembut, pemuda-santai,
+kakek-bijak), lalu pilih satu:
+
+```bash
+python <skill>/engines/remotion-studio/scripts/voice_hf.py <slug> --voice pria-hangat
+```
+
+Seluruh naskah dikloning dari sampel yang dipilih, jadi suaranya sama persis dengan yang didengar. Hasilnya
+`public/<slug>/voice_hf.wav`, lalu skrip otomatis menjalankan `voice_local.py` (timing tiap kata) dan menyebut kata
+naskah yang tidak terdengar kembali. Opsi lain: `--voice "A calm old woman, slow and warm"` (suara baru dari
+deskripsi, tulis dalam bahasa Inggris), `--ref suaraku.wav --ref-text "isi klip"` (kloning suara sendiri), `--seed 8`
+(take lain), `--speed 1.1`, `--model mms` (draf cepat). Angka tulis sebagai kata ("lima detik", bukan "5 detik").
+Pengaturan bisa disimpan di `episode.json`:
+`"voice": {"provider": "hf", "model": "voxcpm2", "id": "pria-hangat", "seed": 7}`.
+
 ## Biaya
 
 | Bagian | Biaya |
 |---|---|
 | Menggambar, animasi, render, efek suara dari pustaka | gratis (berjalan di komputer sendiri) |
 | Suara dari rekaman sendiri / TTS gratis + whisper | gratis |
+| Suara Hugging Face (`voice_hf.py`) | gratis, jalan di komputer sendiri (VoxCPM2 boleh komersial; MMS hanya non-komersial) |
 | Suara Google Chirp 3 HD | gratis sampai 1 juta karakter per bulan (billing project harus aktif), sesudahnya berbayar |
 | Suara ElevenLabs | sekitar 0,2 kredit per karakter (naskah 356 karakter ≈ 78 kredit) |
 | Model video AI | sesuai tarif penyedianya; skill mewajibkan storyboard disetujui dulu supaya kredit tidak terbuang |

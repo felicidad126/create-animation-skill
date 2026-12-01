@@ -13,6 +13,12 @@
 | [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) by Alex Greenshpun | Apache-2.0 | Methods condensed (storytelling laws, craft bar, the 32-style catalogue, motion grammar, music-as-a-plan, fresh-critic review, working method) and a runbook for using its engine from upstream (`references/engine-canvas-anidoodle.md`). No anidoodle code is bundled. |
 | [BetaVersionHQ/beta-version-blox-studio](https://github.com/BetaVersionHQ/beta-version-blox-studio) (c) 2026 Beta Version | MIT (code only) | A runbook for its Blender pipeline, fetched from upstream (`references/engine-blender-blocky-3d.md`). The Beta Version name and marks are its owner's trademarks and are not covered by the MIT grant; "Roblox" is a trademark of Roblox Corporation, and neither project is affiliated with it. |
 
+Text-to-speech models used by `engines/remotion-studio/scripts/voice_hf.py` are not bundled: they download from
+Hugging Face on first use, under their own licences. [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)
+(OpenBMB): Apache-2.0, commercial use allowed, through the `voxcpm` package (Apache-2.0).
+[facebook/mms-tts-ind](https://huggingface.co/facebook/mms-tts-ind) and the other MMS-TTS voices (Meta): CC-BY-NC 4.0,
+non-commercial use only. The script prints the licence of the model it used and records it in `out/<slug>/costs.json`.
+
 Fonts in `engines/remotion-studio/studio/public/fonts/`: Bricolage Grotesque, Fragment Mono and Kalam, each under the
 SIL Open Font License 1.1 (the `OFL-*.txt` files beside them).
 

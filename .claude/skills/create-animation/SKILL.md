@@ -43,7 +43,7 @@ Craft references, for every film whatever the engine:
 | `references/visual-grammar.md` | formats and safe zones; characters and consistency; light; staging; acting ideas out; the text rule; shot sizes, angles, moves; pace; the storyboard checklist |
 | `references/styles-catalog.md` | picking or matching a style, and which engine renders it |
 | `references/motion-principles.md` | animating: timing, easing, springs, the 12 principles as keyframe recipes, choreography, camera, seams, loops, UI motion, TypeScript helpers |
-| `references/voice-and-captions.md` | narration (ElevenLabs, Kokoro, own recording), word timings, cue math, subtitles and `.srt` |
+| `references/voice-and-captions.md` | narration (ElevenLabs, Google Chirp, open Hugging Face models, Kokoro, own recording), word timings, cue math, subtitles and `.srt` |
 | `references/sound-and-music.md` | effects as events, ambience, music plans, levels, loudness, ffmpeg recipes |
 | `references/quality-gates.md` | every checkpoint, the approval budget, the fresh-critic loop, delivery checks, the anti-slop craft bar, honest reporting |
 
@@ -104,7 +104,9 @@ studio folder. Then, per film `<slug>`:
    `src/episodes/<slug>/episode.json`, and read it aloud at pace (2.5-3 words a second). Show the script and carry on;
    wait only if the person asked to approve it.
 2. **Voice.** ElevenLabs: `voice.py <slug>`. Google Chirp 3 HD (natural Indonesian, 1 M characters a month free):
-   `voice_cloud.py <slug>` (`--samples` first to pick a voice). Own recording or any file:
+   `voice_cloud.py <slug>` (`--samples` first to pick a voice). Open Hugging Face model on the person's own machine (no
+   key, no per-character cost, Indonesian): `voice_hf.py <slug> --samples`, then `--voice <name>` (VoxCPM2,
+   Apache-2.0; `--model mms` is a fast non-commercial draft voice). Own recording or any file:
    `voice_local.py <slug> --audio narration.wav --lang id` (whisper times every word; text stays the script's). No
    voice yet: `voice_local.py <slug> --estimate`. Check the printed length and word times.
 3. **Shot list.** One shot per picture (about 9-14 for 20-30 s), varying size and angle every cut
@@ -138,7 +140,7 @@ In the person's language, give:
 | Path | What |
 |---|---|
 | `engines/remotion-studio/studio/` | the Remotion project to copy: engine (cast, sets, props, light, captions, formats), offline fonts, ~40 sound clips, two example episodes (`rewind`, `copy-paste`) |
-| `engines/remotion-studio/scripts/` | `new_episode.py`, `voice.py`, `voice_cloud.py`, `voice_local.py`, `plan.py`, `stills.mjs`, `board.py`, `sfx.py`, `mixcheck.py`, `motiongrid.py`, `master.py`, helpers in `wi.py` |
+| `engines/remotion-studio/scripts/` | `new_episode.py`, `voice.py`, `voice_cloud.py`, `voice_hf.py`, `voice_local.py`, `plan.py`, `stills.mjs`, `board.py`, `sfx.py`, `mixcheck.py`, `motiongrid.py`, `master.py`, helpers in `wi.py` |
 | `scripts/` | engine-independent helpers, each tested: `motionscan.py` (dead air, frozen frames, one-frame pops in any video), `stemcheck.py` (where music or effects crowd the voice), `bgm.py` (a free seeded music bed that turns from minor to major), `capture_html.js` (an HTML page exposing `window.__renderAt(t)` to an MP4, frame-exact, with Playwright) |
 | `references/` | the craft and engine runbooks listed in section 1 |
 | `evals/` | three test cases (a free 9:16 short, a UI button, an AI-video prompt package) for `claude plugin eval` |

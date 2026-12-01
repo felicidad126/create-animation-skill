@@ -42,6 +42,16 @@ python <engine>/scripts/voice_cloud.py freeze-time --samples
 python <engine>/scripts/voice_cloud.py freeze-time --voice <nama suara>
 ```
 
+Atau tanpa Google, dengan model Hugging Face yang jalan di komputer sendiri (lihat README skill):
+
+```bash
+python <engine>/scripts/voice_hf.py freeze-time --samples
+```
+
+```bash
+python <engine>/scripts/voice_hf.py freeze-time --voice <nama suara>
+```
+
 ```bash
 python <engine>/scripts/plan.py freeze-time && python <engine>/scripts/sfx.py freeze-time && python <engine>/scripts/master.py freeze-time
 ```

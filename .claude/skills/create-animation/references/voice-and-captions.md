@@ -19,6 +19,7 @@ make the final takes with the chosen voice.
 | ElevenLabs connector (if attached) | same credits | none: transcribe the download | no API key in the environment |
 | Kokoro (local) | free; code and weights Apache-2.0, fine to ship | per token from the model | offline, zero cost, dialogue with one voice per character |
 | Google Cloud TTS Chirp 3 HD (`engines/remotion-studio/scripts/voice_cloud.py`) | 1 M characters a month free, then paid; commercial use allowed; text goes to Google | transcribe (the script runs `voice_local.py`) | **the free, licence-clean synthetic voice for Bahasa Indonesia**; also ~30 other languages |
+| Open Hugging Face model, run locally (`engines/remotion-studio/scripts/voice_hf.py`) | free, no key; `openbmb/VoxCPM2` Apache-2.0 (commercial use allowed); `facebook/mms-tts-ind` CC-BY-NC (drafts only); nothing leaves the computer | transcribe (the script runs `voice_local.py`) | Bahasa Indonesia with no account or quota, voice design or cloning; needs 8 GB of RAM and patience on a CPU |
 | Other cloud TTS (OpenAI, Gemini, Azure) | paid per use or free quotas; text goes to the provider | transcribe | the person already uses one |
 | The person's own recording | theirs | transcribe | they want their voice; keep it untouched |
 | macOS `say` | free, personal non-commercial: **drafts only** | transcribe | timing a draft cut; re-voice before publishing |
@@ -56,10 +57,28 @@ make the final takes with the chosen voice.
   For a quick draft, any TTS whose output the person may use works the same way (export a file, run `voice_local.py`);
   online read-aloud wrappers are fine for timing a draft but re-voice before publishing. The free synthetic route
   with a clear licence is Google Cloud TTS Chirp 3 HD (`voice_cloud.py`: 1 M characters a month free, `--samples`
-  renders the first line in every `id-ID` voice so the person can choose). Open Indonesian models checked in 2026 are
-  non-commercial (Meta MMS-TTS-ind, F5-TTS Indonesian fine-tunes) or have unclear data licences (Piper `id_ID-news_tts`). Behind a TLS-inspecting proxy,
-  such tools may need the proxy's CA bundle (`SSL_CERT_FILE`). Paid: ElevenLabs `eleven_multilingual_v2` speaks
-  Indonesian.
+  renders the first line in every `id-ID` voice so the person can choose). The free route with no key and no cloud is
+  an open model from Hugging Face run on the person's computer (`voice_hf.py`, below). Paid: ElevenLabs
+  `eleven_multilingual_v2` speaks Indonesian.
+- **Open models from Hugging Face (`voice_hf.py`).** Checked December 2026 for Indonesian:
+
+  | Model | Licence | Size, speed | Notes |
+  |---|---|---|---|
+  | `openbmb/VoxCPM2` (default) | Apache-2.0, commercial use allowed | 2B, 5 GB, 48 kHz; ~3.5x real time on a 4-core CPU, fast on a GPU | 30 languages incl. Indonesian and Malay; voice design from a description, cloning from a clip. Every word of a 572-character Indonesian script heard back by whisper `small` (one foreign word, "Java", heard only in isolation) |
+  | `facebook/mms-tts-ind` (`--model mms`) | CC-BY-NC 4.0, non-commercial | 36M, 145 MB, 16 kHz; faster than real time on any CPU | one plain voice; ignores punctuation (the script speaks it clause by clause and restores the pauses); no digits 3, 7, 8, 9 or q, x; short words ("Beku!", "Kue") come out unclear. Drafts and timing only. Also `jav`, `sun`, `zlm`, `min`, `ban` |
+  | `k2-fsa/OmniVoice` | weights CC-BY-NC (code Apache-2.0) | 0.6B base, 2.5 GB | 600+ languages; not wired in |
+  | Indonesian fine-tunes of Chatterbox, Qwen3-TTS, Piper | Apache-2.0 / MIT declared; training data mixed or undocumented | 15 MB-5 GB | not wired in; check the dataset card before commercial use |
+
+  `voice_hf.py <slug> --samples` renders the first sentences in six preset voices (`pria-hangat`, `wanita-ceria`,
+  `pria-misteri`, `wanita-lembut`, `pemuda-santai`, `kakek-bijak`); `--voice <name>` then clones the whole script from
+  that exact sample, so the film keeps the voice the person heard. A voice design alone changes from line to line, so
+  never design each chunk separately. `--voice "A calm old woman, slow and warm"` designs a new one (describe it in
+  English); `--ref clip.wav --ref-text "its words"` clones a clip (the person's own voice, with their consent). The
+  sample's pitch is a quick check of what a description produced (median F0 under ~180 Hz reads male); one preset
+  phrased "a young man ... playful voice" came out at 224-269 Hz and was rephrased. Install `pip install voxcpm`
+  (on a CPU-only machine install torch from `https://download.pytorch.org/whl/cpu` first, or pip pulls the 3 GB CUDA
+  build) or `pip install torch transformers` for MMS. Behind a TLS-inspecting proxy, downloads need the proxy's CA
+  bundle (`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`); `HF_TOKEN` is optional (higher download limits).
 - **Video-model native audio.** Freeze one complete voice profile for the film (identity and age, accent, timbre,
   register, resonance, texture, delivery, pace, recording treatment) and repeat it verbatim in every clip's prompt;
   emotional change belongs to picture and music, not to the voice. For a finished film, record one external voice
