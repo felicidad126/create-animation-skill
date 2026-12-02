@@ -387,17 +387,18 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
   const [G0, G1] = S7_GROW;
   // on "sebesar komodo" the cicak grows (a touch past full size, then settles) and its hide turns a komodo's
   const g = t < G0 ? 0 : t < G1 ? easeInOut((t - G0) / (G1 - G0)) : 1;
-  const k = lerp(SMALL, 1, g) * (1 + (t >= G1 ? settle(t - G1, 0.025, 1.6, 4) : 0));
+  const k = lerp(SMALL, 1, g) * (1 + (t >= G1 ? settle(t - G1, 0.02, 0.5, 6) : 0));
   const kom = clamp((t - G0 - 4) / (G1 - G0 - 2));
   // the camera starts close on the little cicak by the bulb and pulls back with the growth, to Pip below it
-  const z = kf(t, [[0, 3.2], [G0, 3.35], [G1 + 2, 1.66], [len, 1.74]], easeInOut);
+  const z = kf(t, [[0, 3.0], [G0, 3.5], [G1 + 2, 1.66], [len, 1.74]], easeInOut);
   const cx = kf(t, [[0, 900], [G0, 900], [G1 + 2, 1040]], easeInOut);
   const cy = kf(t, [[0, 70], [G0, 70], [G1 + 2, 352]], easeInOut);
   // small, it scurries and stops; grown, it turns its head to look at us, and back to the bulb
-  const sw = t < G0 ? Math.sin(t / 1.7) * (t < 24 ? 1 : 0.1) : 0;
+  const burst = (t > 2 && t < 14) || (t > 22 && t < 36);
+  const sw = t < G0 ? Math.sin(t / 1.5) * (burst ? 1 : 0.12) : 0;
   const head = t < G0 ? 0 : kf(t, [[G1, -6], [G1 + 8, 26], [len, 26]], easeInOut);
   const gp = ceilPose(f, { head, tailLen: 0.06, bend: lerp(sw * 8, 4, g), fl: { a: lerp(-18 + 20 * sw, -18, g), b: 66 }, fr: { a: lerp(-18 - 20 * sw, -6, g), b: 58 }, hl: { a: lerp(20 - 20 * sw, 22, g), b: -74 }, hr: { a: lerp(20 + 20 * sw, 12, g), b: -66 } });
-  const run = t < G0 ? kf(t, [[0, 0], [24, 1]], easeInOut) : 1;
+  const run = t < G0 ? kf(t, [[2, 0], [14, 0.5], [22, 0.5], [36, 1]], easeInOut) : 1;
   const pp = pipFridgePose(R, f);
   return (
     <g transform={camT(cx, cy, z)}>
@@ -406,7 +407,7 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
         t={t + 600}
         id="k7"
         swing={swingAt(f)}
-        ceiling={<GeckoPlan pose={gp} proj={ceilGecko(R, k, lerp(10 - run * 10, 0, g), 0)} id="g7" pupil={0.3} kom={kom} shadow={{ dx: 0, dy: lerp(3, 14, g), o: 0.4 }} />}
+        ceiling={<GeckoPlan pose={gp} proj={ceilGecko(R, k, lerp(16 - run * 16, 0, g), lerp(4 - run * 4, 0, g))} id="g7" pupil={0.3} kom={kom} shadow={{ dx: 0, dy: lerp(3, 14, g), o: 0.4 }} />}
         mid={<PipWithCookie pose={{ ...pp, blink: life(t, 9).blink }} bite={kf(t, [[0, 0.35], [70, 0.35], [76, 0.6]])} />}
       />
     </g>
@@ -447,9 +448,9 @@ const crackD = 'M 960 372 L 1000 338 L 1030 346 L 1072 300 L 1110 308 L 1160 256
 export const S9: React.FC<ShotProps> = ({ t, f }) => {
   const swing = swingAt(f);
   const light = { x: 760 + Math.sin((swing * Math.PI) / 180) * 1000, y: 380 };
-  const crack = clamp((t - 12) / 34);
+  const crack = clamp((t - 5) / 40);
   // the weight: the pads press a little flatter, the palm shifts as the body sways
-  const sway = Math.sin(t / 9) * 4;
+  const sway = Math.sin(t / 7) * 9;
   return (
     <g transform={camT(960, 520, kf(t, [[0, 1.0], [48, 1.1]], easeInOut))}>
       <Plaster id="p9" light={light} />
@@ -609,7 +610,7 @@ export const S11: React.FC<ShotProps> = ({ t, len }) => {
         <clipPath id="sc11sil">
           <path d={silD} />
         </clipPath>
-        <pattern id="sc11lam" width={24} height={18} patternUnits="userSpaceOnUse">
+        <pattern id="sc11lam" width={24} height={18} patternUnits="userSpaceOnUse" patternTransform={`translate(0 ${-t * 0.6})`}>
           <path d="M 1 15 Q 12 3 23 15" stroke={SCH.live} strokeWidth={3} fill="none" />
         </pattern>
       </defs>
