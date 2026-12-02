@@ -1,0 +1,400 @@
+{
+ "slug": "akhirnya-dia-cerita",
+ "title": "AKHIRNYA DIA CERITA",
+ "fps": 30,
+ "total": 1800,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 60,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S2",
+   "a": 60,
+   "b": 105,
+   "t0": 0,
+   "t1": 45,
+   "line": ""
+  },
+  {
+   "shot": "S3",
+   "a": 105,
+   "b": 180,
+   "t0": 0,
+   "t1": 75,
+   "line": ""
+  },
+  {
+   "shot": "S4",
+   "a": 180,
+   "b": 294,
+   "t0": 0,
+   "t1": 114,
+   "line": ""
+  },
+  {
+   "shot": "S5",
+   "a": 294,
+   "b": 360,
+   "t0": 0,
+   "t1": 66,
+   "line": ""
+  },
+  {
+   "shot": "S6",
+   "a": 360,
+   "b": 435,
+   "t0": 0,
+   "t1": 75,
+   "line": ""
+  },
+  {
+   "shot": "S7",
+   "a": 435,
+   "b": 495,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S8",
+   "a": 495,
+   "b": 555,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S9",
+   "a": 555,
+   "b": 615,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S10",
+   "a": 615,
+   "b": 675,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S11",
+   "a": 675,
+   "b": 735,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S12",
+   "a": 735,
+   "b": 810,
+   "t0": 0,
+   "t1": 75,
+   "line": ""
+  },
+  {
+   "shot": "S13",
+   "a": 810,
+   "b": 915,
+   "t0": 0,
+   "t1": 105,
+   "line": ""
+  },
+  {
+   "shot": "S14",
+   "a": 915,
+   "b": 990,
+   "t0": 0,
+   "t1": 75,
+   "line": ""
+  },
+  {
+   "shot": "S15",
+   "a": 990,
+   "b": 1080,
+   "t0": 0,
+   "t1": 90,
+   "line": ""
+  },
+  {
+   "shot": "S16",
+   "a": 1080,
+   "b": 1170,
+   "t0": 0,
+   "t1": 90,
+   "line": ""
+  },
+  {
+   "shot": "S17",
+   "a": 1170,
+   "b": 1230,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S18",
+   "a": 1230,
+   "b": 1335,
+   "t0": 0,
+   "t1": 105,
+   "line": "Halo? Kamu di mana? Kamu baik-baik aja?"
+  },
+  {
+   "shot": "S19",
+   "a": 1335,
+   "b": 1410,
+   "t0": 0,
+   "t1": 75,
+   "line": "Aku nggak baik."
+  },
+  {
+   "shot": "S20",
+   "a": 1410,
+   "b": 1470,
+   "t0": 0,
+   "t1": 60,
+   "line": ""
+  },
+  {
+   "shot": "S21",
+   "a": 1470,
+   "b": 1587,
+   "t0": 0,
+   "t1": 117,
+   "line": "Nggak apa-apa. Cerita aja, aku dengerin. Ayah..."
+  },
+  {
+   "shot": "S22",
+   "a": 1587,
+   "b": 1800,
+   "t0": 0,
+   "t1": 213,
+   "line": "masuk rumah sakit lagi."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "ms, ots ke cermin",
+   "key": 40,
+   "len": 60,
+   "first": 0,
+   "line": "",
+   "note": "Teks pembuka di dinding gelap; pantulan Arga merapikan kerah; bahunya buram di depan"
+  },
+  {
+   "id": "S2",
+   "size": "cu pantulan",
+   "key": 36,
+   "len": 45,
+   "first": 60,
+   "line": "",
+   "note": "senyum dipasang seperti menekan tombol; baterai 100% menyala"
+  },
+  {
+   "id": "S3",
+   "size": "ws koridor RS",
+   "key": 50,
+   "len": 75,
+   "first": 105,
+   "line": "",
+   "note": "lewat kaca pintu: Ayah, infus, Ibu; perawat menyerahkan kuitansi; Arga melipat dan mengantongi"
+  },
+  {
+   "id": "S4",
+   "size": "ins HP, POV",
+   "key": 50,
+   "len": 114,
+   "first": 180,
+   "line": "",
+   "note": "ketik 'Ayah masuk RS lagi...', tahan hapus, lalu 'aku baik', kirim"
+  },
+  {
+   "id": "S5",
+   "size": "cu sudut rendah",
+   "key": 40,
+   "len": 66,
+   "first": 294,
+   "line": "",
+   "note": "senyum kecil ke Ibu di balik kaca; baterai surut 100->70"
+  },
+  {
+   "id": "S6",
+   "size": "top meja kantor",
+   "key": 50,
+   "len": 75,
+   "first": 360,
+   "line": "",
+   "note": "HP tertelungkup di atas kuitansi bergetar, dibalik: tagihan jatuh tempo"
+  },
+  {
+   "id": "S7",
+   "size": "ins HP miring",
+   "key": 34,
+   "len": 60,
+   "first": 435,
+   "line": "",
+   "note": "'Kok sekarang jarang bales?' -> langsung 'aku baik'"
+  },
+  {
+   "id": "S8",
+   "size": "mcu samping",
+   "key": 52,
+   "len": 60,
+   "first": 495,
+   "line": "",
+   "note": "telapak di mata; rekan lewat; tegak, mengangguk; baterai 70->40 kuning"
+  },
+  {
+   "id": "S9",
+   "size": "ots dari belakang bos, rendah",
+   "key": 22,
+   "len": 60,
+   "first": 555,
+   "line": "",
+   "note": "bos (siluet) membanting laporan; rekan memalingkan muka"
+  },
+  {
+   "id": "S10",
+   "size": "ins HP di pangkuan, atas",
+   "key": 22,
+   "len": 60,
+   "first": 615,
+   "line": "",
+   "note": "'Kamu beneran nggak apa-apa?' -> saran 'aku baik' diketuk sekali"
+  },
+  {
+   "id": "S11",
+   "size": "cu sudut tinggi",
+   "key": 40,
+   "len": 60,
+   "first": 675,
+   "line": "",
+   "note": "wajah datar; baterai 40->10 merah, berkedip"
+  },
+  {
+   "id": "S12",
+   "size": "ews sudut tinggi",
+   "key": 34,
+   "len": 75,
+   "first": 735,
+   "line": "",
+   "note": "gerimis, satu lampu jalan; Arga berjalan ke mobil; kedipan merah; masuk mobil"
+  },
+  {
+   "id": "S13",
+   "size": "ins HP dalam mobil",
+   "key": 80,
+   "len": 105,
+   "first": 810,
+   "line": "",
+   "note": "'Udah di mana? Makan malam udah siap' -> 'aku b'; jempol melayang di atas saran"
+  },
+  {
+   "id": "S14",
+   "size": "mcu profil dari kursi penumpang",
+   "key": 50,
+   "len": 75,
+   "first": 915,
+   "line": "",
+   "note": "baterai berkedip dua kali lalu padam 0%; dahi ke setir"
+  },
+  {
+   "id": "S15",
+   "size": "ews sudut tinggi (= S12)",
+   "key": 60,
+   "len": 90,
+   "first": 990,
+   "line": "",
+   "note": "time-lapse: mobil lain pergi; mobil Arga diam; HP menyala di dalam"
+  },
+  {
+   "id": "S16",
+   "size": "top HP di kursi",
+   "key": 30,
+   "len": 90,
+   "first": 1080,
+   "line": "",
+   "note": "21.47 - 9 pesan dari Laras -> panggilan masuk LARAS"
+  },
+  {
+   "id": "S17",
+   "size": "cu, cahaya layar dari bawah",
+   "key": 30,
+   "len": 60,
+   "first": 1170,
+   "line": "",
+   "note": "kepala terangkat; dering ketiga: diangkat"
+  },
+  {
+   "id": "S18",
+   "size": "ms profil, HP di telinga",
+   "key": 60,
+   "len": 105,
+   "first": 1230,
+   "line": "Halo? Kamu di mana? Kamu baik-baik aja?",
+   "note": "mendengarkan; mata menutup sebentar"
+  },
+  {
+   "id": "S19",
+   "size": "ecu mata dan mulut",
+   "key": 40,
+   "len": 75,
+   "first": 1335,
+   "line": "Aku nggak baik.",
+   "note": "mulut terbuka tanpa suara, napas gemetar; 'Aku nggak baik.'"
+  },
+  {
+   "id": "S20",
+   "size": "mcu sudut rendah, baterai",
+   "key": 40,
+   "len": 60,
+   "first": 1410,
+   "line": "",
+   "note": "garis abu-abu terisi segaris hijau dengan petir: 1%"
+  },
+  {
+   "id": "S21",
+   "size": "ms dari kursi belakang",
+   "key": 70,
+   "len": 117,
+   "first": 1470,
+   "line": "Nggak apa-apa. Cerita aja, aku dengerin. Ayah...",
+   "note": "bahu turun; tawa kecil di sela tangis; mulai bercerita"
+  },
+  {
+   "id": "S22",
+   "size": "ews sudut tinggi, mundur",
+   "key": 130,
+   "len": 213,
+   "first": 1587,
+   "line": "masuk rumah sakit lagi.",
+   "note": "mobil sendirian, kabin hangat; titik hijau 1%; teks penutup"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "shake",
+   "len": 9,
+   "amp": 10,
+   "f": 573
+  }
+ ],
+ "audio": {
+  "voice": "akhirnya-dia-cerita/voice.wav",
+  "sfx": "akhirnya-dia-cerita/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.177,
+  "music": "akhirnya-dia-cerita/music.wav",
+  "musicVol": 0.173
+ }
+}

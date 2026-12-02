@@ -1,0 +1,748 @@
+{
+ "id": "AkhirnyaDiaCerita",
+ "slug": "akhirnya-dia-cerita",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Akhirnya Dia Cerita",
+ "title": [
+  "AKHIRNYA",
+  "DIA CERITA"
+ ],
+ "script": [
+  {
+   "beat": "pembuka",
+   "text": "TEKS: Laki-laki tidak bercerita. Senyum latihan di cermin; baterai 100%."
+  },
+  {
+   "beat": "babak 1 ronde 1",
+   "text": "RS: kuitansi dilipat. Chat Laras 'Udah makan belum?' -> ketik 'Ayah masuk RS lagi...', hapus, 'aku baik'. 100->70."
+  },
+  {
+   "beat": "babak 1 ronde 2",
+   "text": "Kantor: tagihan jatuh tempo; 'Kok sekarang jarang bales?' -> 'aku baik'. 70->40."
+  },
+  {
+   "beat": "babak 1 ronde 3",
+   "text": "Rapat: bos membanting laporan; 'Kamu beneran nggak apa-apa?' -> saran 'aku baik' diketuk. 40->10."
+  },
+  {
+   "beat": "babak 2",
+   "text": "Parkiran malam, gerimis. 'Udah di mana? Makan malam udah siap' -> 'aku b'... tidak sanggup. 0%. Waktu berlalu."
+  },
+  {
+   "beat": "babak 3",
+   "text": "Laras menelepon. LARAS: Halo? Kamu di mana? Kamu baik-baik aja? ARGA: Aku nggak baik. (1%) LARAS: Nggak apa-apa. Cerita aja, aku dengerin. ARGA: Ayah... masuk rumah sakit lagi."
+  },
+  {
+   "beat": "penutup",
+   "text": "TEKS: Menyendiri itu boleh. Menghilang yang bikin sakit."
+  }
+ ],
+ "science": [
+  {
+   "claim": "Film tidak memuat angka atau klaim ilmiah di layar.",
+   "working": "Riset pendukung (Gross & John 2003, Kumar & Epley 2021, Lieberman dkk. 2007, WHO & IASP 2023, dst.) ada di naskah-storyboard.md §10 dan §13; dipakai untuk pilihan cerita dan caption.",
+   "source": "proyek/akhirnya-dia-cerita/naskah-storyboard.md"
+  }
+ ],
+ "pace": "story",
+ "gaps": {
+  "pairs": {}
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "ms, ots ke cermin",
+   "set": "kamar pagi",
+   "key": 40,
+   "note": "Teks pembuka di dinding gelap; pantulan Arga merapikan kerah; bahunya buram di depan"
+  },
+  {
+   "id": "S2",
+   "size": "cu pantulan",
+   "set": "kamar pagi",
+   "key": 36,
+   "note": "senyum dipasang seperti menekan tombol; baterai 100% menyala"
+  },
+  {
+   "id": "S3",
+   "size": "ws koridor RS",
+   "set": "koridor",
+   "key": 50,
+   "note": "lewat kaca pintu: Ayah, infus, Ibu; perawat menyerahkan kuitansi; Arga melipat dan mengantongi"
+  },
+  {
+   "id": "S4",
+   "size": "ins HP, POV",
+   "set": "chat",
+   "key": 50,
+   "note": "ketik 'Ayah masuk RS lagi...', tahan hapus, lalu 'aku baik', kirim"
+  },
+  {
+   "id": "S5",
+   "size": "cu sudut rendah",
+   "set": "koridor",
+   "key": 40,
+   "note": "senyum kecil ke Ibu di balik kaca; baterai surut 100->70"
+  },
+  {
+   "id": "S6",
+   "size": "top meja kantor",
+   "set": "kantor",
+   "key": 50,
+   "note": "HP tertelungkup di atas kuitansi bergetar, dibalik: tagihan jatuh tempo"
+  },
+  {
+   "id": "S7",
+   "size": "ins HP miring",
+   "set": "chat",
+   "key": 34,
+   "note": "'Kok sekarang jarang bales?' -> langsung 'aku baik'"
+  },
+  {
+   "id": "S8",
+   "size": "mcu samping",
+   "set": "kantor",
+   "key": 52,
+   "note": "telapak di mata; rekan lewat; tegak, mengangguk; baterai 70->40 kuning"
+  },
+  {
+   "id": "S9",
+   "size": "ots dari belakang bos, rendah",
+   "set": "ruang rapat",
+   "key": 22,
+   "note": "bos (siluet) membanting laporan; rekan memalingkan muka"
+  },
+  {
+   "id": "S10",
+   "size": "ins HP di pangkuan, atas",
+   "set": "chat",
+   "key": 22,
+   "note": "'Kamu beneran nggak apa-apa?' -> saran 'aku baik' diketuk sekali"
+  },
+  {
+   "id": "S11",
+   "size": "cu sudut tinggi",
+   "set": "ruang rapat",
+   "key": 40,
+   "note": "wajah datar; baterai 40->10 merah, berkedip"
+  },
+  {
+   "id": "S12",
+   "size": "ews sudut tinggi",
+   "set": "parkiran malam",
+   "key": 34,
+   "note": "gerimis, satu lampu jalan; Arga berjalan ke mobil; kedipan merah; masuk mobil"
+  },
+  {
+   "id": "S13",
+   "size": "ins HP dalam mobil",
+   "set": "chat",
+   "key": 80,
+   "note": "'Udah di mana? Makan malam udah siap' -> 'aku b'; jempol melayang di atas saran"
+  },
+  {
+   "id": "S14",
+   "size": "mcu profil dari kursi penumpang",
+   "set": "mobil",
+   "key": 50,
+   "note": "baterai berkedip dua kali lalu padam 0%; dahi ke setir"
+  },
+  {
+   "id": "S15",
+   "size": "ews sudut tinggi (= S12)",
+   "set": "parkiran malam",
+   "key": 60,
+   "note": "time-lapse: mobil lain pergi; mobil Arga diam; HP menyala di dalam"
+  },
+  {
+   "id": "S16",
+   "size": "top HP di kursi",
+   "set": "mobil",
+   "key": 30,
+   "note": "21.47 - 9 pesan dari Laras -> panggilan masuk LARAS"
+  },
+  {
+   "id": "S17",
+   "size": "cu, cahaya layar dari bawah",
+   "set": "mobil",
+   "key": 30,
+   "note": "kepala terangkat; dering ketiga: diangkat"
+  },
+  {
+   "id": "S18",
+   "size": "ms profil, HP di telinga",
+   "set": "mobil",
+   "key": 60,
+   "note": "mendengarkan; mata menutup sebentar"
+  },
+  {
+   "id": "S19",
+   "size": "ecu mata dan mulut",
+   "set": "mobil",
+   "key": 40,
+   "note": "mulut terbuka tanpa suara, napas gemetar; 'Aku nggak baik.'"
+  },
+  {
+   "id": "S20",
+   "size": "mcu sudut rendah, baterai",
+   "set": "mobil",
+   "key": 40,
+   "note": "garis abu-abu terisi segaris hijau dengan petir: 1%"
+  },
+  {
+   "id": "S21",
+   "size": "ms dari kursi belakang",
+   "set": "mobil",
+   "key": 70,
+   "note": "bahu turun; tawa kecil di sela tangis; mulai bercerita"
+  },
+  {
+   "id": "S22",
+   "size": "ews sudut tinggi, mundur",
+   "set": "parkiran malam",
+   "key": 130,
+   "note": "mobil sendirian, kabin hangat; titik hijau 1%; teks penutup"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "s:2.0"
+  },
+  {
+   "shot": "S3",
+   "at": "s:3.5"
+  },
+  {
+   "shot": "S4",
+   "at": "s:6.0"
+  },
+  {
+   "shot": "S5",
+   "at": "s:9.8"
+  },
+  {
+   "shot": "S6",
+   "at": "s:12.0"
+  },
+  {
+   "shot": "S7",
+   "at": "s:14.5"
+  },
+  {
+   "shot": "S8",
+   "at": "s:16.5"
+  },
+  {
+   "shot": "S9",
+   "at": "s:18.5"
+  },
+  {
+   "shot": "S10",
+   "at": "s:20.5"
+  },
+  {
+   "shot": "S11",
+   "at": "s:22.5"
+  },
+  {
+   "shot": "S12",
+   "at": "s:24.5"
+  },
+  {
+   "shot": "S13",
+   "at": "s:27.0"
+  },
+  {
+   "shot": "S14",
+   "at": "s:30.5"
+  },
+  {
+   "shot": "S15",
+   "at": "s:33.0"
+  },
+  {
+   "shot": "S16",
+   "at": "s:36.0"
+  },
+  {
+   "shot": "S17",
+   "at": "s:39.0"
+  },
+  {
+   "shot": "S18",
+   "at": "s:41.0"
+  },
+  {
+   "shot": "S19",
+   "at": "s:44.5"
+  },
+  {
+   "shot": "S20",
+   "at": "s:47.0"
+  },
+  {
+   "shot": "S21",
+   "at": "s:49.0"
+  },
+  {
+   "shot": "S22",
+   "at": "s:52.9"
+  }
+ ],
+ "fx": [
+  {
+   "at": "S9+18",
+   "kind": "shake",
+   "len": 9,
+   "amp": 10
+  }
+ ],
+ "voice_note": "Dialog rekaman tim (Dialog_lengkap_Akhirnya_Dia_Cerita.mp3), ditempatkan per baris oleh build_voice.py.",
+ "end": "f:1800",
+ "sound": {
+  "clips": {
+   "notif": {
+    "file": "library/sfx/notif.wav"
+   },
+   "notif_muffled": {
+    "file": "library/sfx/notif_muffled.wav"
+   },
+   "tap": {
+    "file": "library/sfx/tap.wav"
+   },
+   "tap2": {
+    "file": "library/sfx/tap2.wav"
+   },
+   "del": {
+    "file": "library/sfx/del.wav"
+   },
+   "swush": {
+    "file": "library/sfx/swush.wav"
+   },
+   "ting": {
+    "file": "library/sfx/ting.wav"
+   },
+   "pdown1": {
+    "file": "library/sfx/pdown1.wav"
+   },
+   "pdown2": {
+    "file": "library/sfx/pdown2.wav"
+   },
+   "pdown3": {
+    "file": "library/sfx/pdown3.wav"
+   },
+   "pdown4": {
+    "file": "library/sfx/pdown4.wav"
+   },
+   "titit": {
+    "file": "library/sfx/titit.wav"
+   },
+   "vibrate": {
+    "file": "library/sfx/vibrate.wav"
+   },
+   "vibrate_soft": {
+    "file": "library/sfx/vibrate_soft.wav"
+   },
+   "monitor": {
+    "file": "library/sfx/monitor.wav"
+   },
+   "paper": {
+    "file": "library/sfx/paper.wav"
+   },
+   "slam": {
+    "file": "library/sfx/slam.wav"
+   },
+   "boss_mumble": {
+    "file": "library/sfx/boss_mumble.wav"
+   },
+   "wet_step": {
+    "file": "library/sfx/wet_step.wav"
+   },
+   "car_door": {
+    "file": "library/sfx/car_door.wav"
+   },
+   "car_pass": {
+    "file": "library/sfx/car_pass.wav"
+   },
+   "ring": {
+    "file": "library/sfx/ring.wav"
+   },
+   "rain_lot": {
+    "file": "library/sfx/rain_lot.wav"
+   },
+   "rain_lot_fade": {
+    "file": "library/sfx/rain_lot_fade.wav"
+   },
+   "rain_roof": {
+    "file": "library/sfx/rain_roof.wav"
+   },
+   "room_morning": {
+    "file": "library/sfx/room_morning.wav"
+   },
+   "corridor": {
+    "file": "library/sfx/corridor.wav"
+   },
+   "office": {
+    "file": "library/sfx/office.wav"
+   },
+   "score": {
+    "file": "library/sfx/score.wav"
+   },
+   "step": {
+    "file": "library/sfx/step-60144e17.mp3"
+   }
+  },
+  "events": [
+   [
+    "S2+19",
+    "ting",
+    0.55
+   ],
+   [
+    "S3+44",
+    "paper",
+    0.45
+   ],
+   [
+    "S4+3",
+    "notif",
+    0.6
+   ],
+   [
+    "S4+102",
+    "swush",
+    0.5
+   ],
+   [
+    "S5+9",
+    "pdown1",
+    0.5
+   ],
+   [
+    "S6+0",
+    "vibrate",
+    0.55,
+    "onset",
+    "S6+13"
+   ],
+   [
+    "S6+16",
+    "tap2",
+    0.35
+   ],
+   [
+    "S7+3",
+    "notif",
+    0.6
+   ],
+   [
+    "S7+25",
+    "swush",
+    0.5
+   ],
+   [
+    "S8+14",
+    "step",
+    0.12
+   ],
+   [
+    "S8+30",
+    "step",
+    0.12
+   ],
+   [
+    "S8+41",
+    "pdown2",
+    0.5
+   ],
+   [
+    "S9+0",
+    "boss_mumble",
+    0.45,
+    "onset",
+    "S10"
+   ],
+   [
+    "S9+18",
+    "slam",
+    0.85
+   ],
+   [
+    "S10+3",
+    "notif_muffled",
+    0.6
+   ],
+   [
+    "S10+19",
+    "tap",
+    0.4
+   ],
+   [
+    "S10+21",
+    "swush",
+    0.35
+   ],
+   [
+    "S11+7",
+    "pdown3",
+    0.5
+   ],
+   [
+    "S11+27",
+    "titit",
+    0.4
+   ],
+   [
+    "S12+64",
+    "car_door",
+    0.7
+   ],
+   [
+    "S13+3",
+    "notif",
+    0.55
+   ],
+   [
+    "S14+20",
+    "pdown4",
+    0.6
+   ],
+   [
+    "S15+8",
+    "car_pass",
+    0.22
+   ],
+   [
+    "S15+28",
+    "car_pass",
+    0.22
+   ],
+   [
+    "S15+46",
+    "car_pass",
+    0.22
+   ],
+   [
+    "S15+64",
+    "car_pass",
+    0.22
+   ],
+   [
+    "S15+18",
+    "vibrate_soft",
+    0.3
+   ],
+   [
+    "S15+48",
+    "vibrate_soft",
+    0.3
+   ],
+   [
+    "S15+76",
+    "vibrate_soft",
+    0.3
+   ],
+   [
+    "f:1126",
+    "ring",
+    0.42,
+    "onset",
+    "f:1171"
+   ],
+   [
+    "f:1171",
+    "ring",
+    0.42,
+    "onset",
+    "f:1216"
+   ],
+   [
+    "f:1216",
+    "ring",
+    0.42,
+    "onset",
+    "f:1222"
+   ],
+   [
+    "f:1126",
+    "vibrate_soft",
+    0.3
+   ],
+   [
+    "f:1171",
+    "vibrate_soft",
+    0.3
+   ],
+   [
+    "f:1216",
+    "vibrate_soft",
+    0.25,
+    "onset",
+    "f:1222"
+   ],
+   [
+    "f:1222",
+    "tap2",
+    0.3
+   ]
+  ],
+  "repeats": [
+   {
+    "at": "S3+0",
+    "clip": "monitor",
+    "n": 9,
+    "every": 24,
+    "gain": [
+     0.1,
+     0.12
+    ]
+   },
+   {
+    "at": "S4+27",
+    "clip": "tap",
+    "n": 21,
+    "every": 1.5,
+    "gain": [
+     0.22,
+     0.34
+    ],
+    "pitch": [
+     0.92,
+     1.12
+    ]
+   },
+   {
+    "at": "S4+69",
+    "clip": "del",
+    "n": 14,
+    "every": 1.2,
+    "gain": [
+     0.2,
+     0.3
+    ],
+    "pitch": [
+     0.95,
+     1.08
+    ]
+   },
+   {
+    "at": "S4+89",
+    "clip": "tap",
+    "n": 8,
+    "every": 1.6,
+    "gain": [
+     0.22,
+     0.34
+    ],
+    "pitch": [
+     0.92,
+     1.12
+    ]
+   },
+   {
+    "at": "S7+11",
+    "clip": "tap2",
+    "n": 8,
+    "every": 1.6,
+    "gain": [
+     0.24,
+     0.34
+    ],
+    "pitch": [
+     0.92,
+     1.12
+    ]
+   },
+   {
+    "at": "S12+3",
+    "clip": "wet_step",
+    "n": 5,
+    "every": 7.5,
+    "gain": [
+     0.16,
+     0.22
+    ],
+    "pitch": [
+     0.9,
+     1.1
+    ]
+   },
+   {
+    "at": "S13+35",
+    "clip": "tap",
+    "n": 5,
+    "every": 1.7,
+    "gain": [
+     0.2,
+     0.28
+    ],
+    "pitch": [
+     0.92,
+     1.08
+    ]
+   }
+  ],
+  "beds": [
+   [
+    "f:0",
+    "room_morning",
+    0.5,
+    "S3"
+   ],
+   [
+    "S3",
+    "corridor",
+    0.45,
+    "S6"
+   ],
+   [
+    "S6",
+    "office",
+    0.4,
+    "S9"
+   ],
+   [
+    "S12",
+    "rain_lot",
+    0.55,
+    "S13"
+   ],
+   [
+    "S13",
+    "rain_roof",
+    0.6,
+    "S15"
+   ],
+   [
+    "S15",
+    "rain_lot",
+    0.55,
+    "S16"
+   ],
+   [
+    "S16",
+    "rain_roof",
+    0.6,
+    "S22"
+   ],
+   [
+    "S22",
+    "rain_lot_fade",
+    0.5
+   ]
+  ],
+  "music": {
+   "clip": "score"
+  },
+  "levels": {
+   "sfx_lu": -3.0,
+   "music_lu": -5.0
+  }
+ }
+}
