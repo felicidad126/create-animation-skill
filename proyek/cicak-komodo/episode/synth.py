@@ -1,4 +1,5 @@
-"""Free, seeded sound for "Cicak sebesar komodo": a nature-documentary score that stops dead, the gecko's call,
+"""Free, seeded sound for "Cicak sebesar komodo": a nature-documentary score (grand, then a hush under the science,
+a swell into the crash), the gecko's call,
 crickets, the dropped tail's wet slaps. numpy only; filtering and reverb by FFT. Same command, same files."""
 import sys, wave
 import numpy as np
@@ -48,79 +49,137 @@ def reverb(y, secs=1.6, mix=0.3, seed=3):
     return (1 - mix) * y + mix * wet
 
 
-# ---------------------------------------------------------------- the score: grand, too serious, stops dead
-L = 13.6  # held past the turn; sfx.py cuts it dead on "Tapi"
+# ---------------------------------------------------------------- the score
+# Times in seconds on the team's narration (words.json): the grand part peaks just before "Tetap di plafon", dips on "Tapi"
+# into a quiet, curious science bed under the explanation, swells as it falls and is cut on the impact by sfx.py
+# ("until": the crash), so the music dies with the light. Override with: synth.py <out> turn nyata jadi hit
+TURN, NYATA, JADI, HIT = (float(v) for v in (sys.argv[2:6] if len(sys.argv) >= 6 else (13.12, 20.08, 21.16, 22.33)))
+PEAK = 11.45  # the peak lands in the pause between "komodo?" and "Tetap"
+L = HIT + 0.5
 n = int(L * SR)
 t = np.arange(n) / SR
 pad = np.zeros(n)
 
 
-def strings(m, a, b, amp):
-    """A held string chord note: three detuned saws with a slow swell and release."""
-    i0, i1 = int(a * SR), min(n, int((b + 0.6) * SR))
-    s = np.arange(i1 - i0) / SR
-    env = np.minimum(1, s / 0.9) * np.clip((b + 0.6 - a - s) / 0.6, 0, 1)
-    v = np.zeros_like(s)
+def strings(m, a, b, amp, att=0.9, rel=0.6):
+    """A held string note: three detuned saws with a swell and a release."""
+    i0, i1 = int(a * SR), min(n, int((b + rel) * SR))
+    if i1 <= i0:
+        return
+    s_ = np.arange(i1 - i0) / SR
+    env = np.minimum(1, s_ / att) * np.clip((b + rel - a - s_) / rel, 0, 1)
+    v = np.zeros_like(s_)
     for d in (-0.07, 0, 0.06):
         f = hz(m + d)
-        v += 2 * ((s * f + rng.random()) % 1) - 1
-    vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * s)
-    pad[i0:i1] += amp * env * v * vib
+        v += 2 * ((s_ * f + rng.random()) % 1) - 1
+    pad[i0:i1] += amp * env * v * (1 + 0.004 * np.sin(2 * np.pi * 5.2 * s_))
 
 
-chords = [  # (start, end, midi notes): D, G/D, Bm, G, A, then D in full for the peak
+# A: the grand documentary bed, D major, building to the peak on "Tetap di plafon"
+grand = [
     (0.0, 3.0, [38, 50, 57, 62, 66]),
     (3.0, 6.0, [38, 50, 55, 62, 67]),
     (6.0, 8.9, [35, 47, 54, 59, 62]),
     (8.9, 10.4, [31, 43, 55, 59, 62]),
-    (10.4, 11.8, [33, 45, 57, 61, 64]),
-    (11.8, 13.6, [38, 50, 57, 62, 66, 69, 74]),
+    (10.4, PEAK, [33, 45, 57, 61, 64]),
+    (PEAK, TURN, [38, 50, 57, 62, 66, 69, 74]),
 ]
-for a, b, ms in chords:
+for a_, b_, ms in grand:
     for m in ms:
-        strings(m, a, b, 0.055 if m > 45 else 0.035)
+        strings(m, a_, b_, 0.055 if m > 45 else 0.035, rel=0.6 if b_ < TURN else 0.25)
+swell = 0.45 + 0.55 * np.clip((t - 1.0) / (PEAK - 1.0), 0, 1) ** 1.6
+swell = np.where(t < TURN, swell, 1.0)
+# B: "Tapi…": the same strings drop to a hush in D minor, low and close, under the explanation
+science = [
+    (TURN + 0.15, NYATA, [38, 45, 53, 57], 0.03),
+    (NYATA - 0.1, JADI, [38, 45, 53, 56, 62], 0.034),
+]
+for a_, b_, ms, amp in science:
+    for m in ms:
+        strings(m, a_, b_, amp, att=0.6, rel=0.3)
+# C: "Jadi ia jatuh": everything swells, rising, until the crash cuts it
+for m, amp in [(38, 0.03), (50, 0.04), (56, 0.04), (62, 0.045), (63, 0.03), (68, 0.035)]:
+    strings(m, JADI - 0.05, L, amp, att=1.0, rel=0.05)
 pad = lowpass(pad, 2600)
 pad = pad - lowpass(pad, 55)  # keep the rumble out: phones can't play it and it muddies the voice
-# crescendo toward the peak on "Tetap di plafon"
-swell = 0.45 + 0.55 * np.clip((t - 1.0) / 10.8, 0, 1) ** 1.6
-pad *= swell
+riser = np.where(t < JADI, 1.0, 1.0 + 1.4 * np.clip((t - JADI) / (HIT - JADI), 0, 1) ** 2)
+pad *= swell * riser
 
-# a horn line: noble, a little self-important
+# a horn line, noble and a little self-important, over the grand part only
 horn = np.zeros(n)
-for m, a, d in [(57, 0.8, 1.6), (62, 2.4, 0.8), (64, 3.2, 1.2), (66, 4.4, 1.4), (64, 6.1, 0.9), (62, 7.0, 1.7), (59, 8.9, 0.7), (62, 9.6, 0.8), (64, 10.4, 1.3), (69, 11.8, 1.2)]:
-    i0 = int(a * SR); k = min(n - i0, int((d + 0.4) * SR))
-    s = np.arange(k) / SR
-    env = np.minimum(1, s / 0.12) * np.clip((d + 0.4 - s) / 0.4, 0, 1)
-    f = hz(m - 12) * (1 + 0.003 * np.sin(2 * np.pi * 5 * s))
+for m, a_, d in [(57, 0.8, 1.6), (62, 2.4, 0.8), (64, 3.2, 1.2), (66, 4.4, 1.4), (64, 6.1, 0.9), (62, 7.0, 1.7), (59, 8.9, 0.7), (62, 9.6, 0.8), (64, 10.4, 1.0), (69, PEAK, TURN - PEAK - 0.2)]:
+    i0 = int(a_ * SR); k = min(n - i0, int((d + 0.4) * SR))
+    s_ = np.arange(k) / SR
+    env = np.minimum(1, s_ / 0.12) * np.clip((d + 0.4 - s_) / 0.4, 0, 1)
+    f = hz(m - 12) * (1 + 0.003 * np.sin(2 * np.pi * 5 * s_))
     ph = 2 * np.pi * np.cumsum(f) / SR
     horn[i0:i0 + k] += env * (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph) + 0.12 * np.sin(4 * ph))
 horn = lowpass(horn, 1800) * 0.07 * swell
 
-# timpani: a soft roll under A, one hit on the peak
+# plucks: a soft, curious pizzicato pulse under the science (and quicker as it falls)
+pluck = np.zeros(n)
+def pizz(m, at, amp):
+    i0 = int(at * SR); k = min(n - i0, int(0.5 * SR))
+    if k <= 0:
+        return
+    s_ = np.arange(k) / SR
+    f = hz(m)
+    pluck[i0:i0 + k] += amp * np.exp(-s_ * 9) * np.minimum(1, s_ / 0.003) * (np.sin(2 * np.pi * f * s_) + 0.4 * np.sin(4 * np.pi * f * s_) + 0.15 * np.sin(6 * np.pi * f * s_))
+beat = 60 / 96
+line = [50, 53, 57, 53, 50, 52, 53, 57]
+at, k = TURN + 0.55, 0
+while at < JADI:
+    pizz(line[k % len(line)], at, 0.05 + 0.02 * ((k % 4) == 0))
+    at += beat; k += 1
+at = JADI
+while at < HIT:
+    pizz([50, 53, 56, 59][k % 4], at, 0.06)
+    at += beat / 2; k += 1
+pluck = lowpass(pluck, 2200)
+
+# a high tremolo on "Ini nyata"
+trem = np.zeros(n)
+i0, i1 = int(NYATA * SR), int(JADI * SR)
+s_ = np.arange(i1 - i0) / SR
+trem[i0:i1] = 0.02 * np.sin(2 * np.pi * hz(81) * s_) * (0.6 + 0.4 * np.sin(2 * np.pi * 13 * s_)) * np.minimum(1, s_ / 0.3) * np.clip((JADI - NYATA - s_) / 0.2, 0, 1)
+
+# timpani: a hit on frame 0 and on the peak, a roll as it falls
 timp = np.zeros(n)
 def thump(at, m, amp, dec=4.0):
     i0 = int(at * SR); k = min(n - i0, int(1.6 * SR))
-    s = np.arange(k) / SR
-    f = hz(m) * (1 + 0.08 * np.exp(-s * 30))
+    if k <= 0:
+        return
+    s_ = np.arange(k) / SR
+    f = hz(m) * (1 + 0.08 * np.exp(-s_ * 30))
     ph = 2 * np.pi * np.cumsum(f) / SR
-    timp[i0:i0 + k] += amp * np.exp(-s * dec) * (np.sin(ph) + 0.3 * np.sin(1.5 * ph)) + amp * 0.3 * rng.standard_normal(k) * np.exp(-s * 40)
+    timp[i0:i0 + k] += amp * np.exp(-s_ * dec) * (np.sin(ph) + 0.3 * np.sin(1.5 * ph)) + amp * 0.3 * rng.standard_normal(k) * np.exp(-s_ * 40)
 at = 10.4
-while at < 11.75:
-    thump(at, 33, 0.05 + 0.12 * (at - 10.4) / 1.35, 9)
+while at < PEAK - 0.05:
+    thump(at, 33, 0.05 + 0.12 * (at - 10.4) / (PEAK - 10.45), 9)
     at += 0.07
-thump(11.8, 38, 0.3, 3)
+thump(PEAK, 38, 0.3, 3)
 thump(0.0, 38, 0.25, 3)
+at = JADI
+while at < HIT:
+    thump(at, 33, 0.04 + 0.16 * (at - JADI) / (HIT - JADI), 9)
+    at += 0.06
 timp = lowpass(timp, 900)
 
-# a celesta glint: four notes as the gecko's head appears and at the premise
+# a celesta glint as the cicak first appears, and as it starts to grow
 cel = np.zeros(n)
-for m, a in [(81, 2.75), (86, 3.1), (85, 9.13), (88, 9.6)]:
-    i0 = int(a * SR); k = min(n - i0, int(2.0 * SR))
-    s = np.arange(k) / SR
-    cel[i0:i0 + k] += 0.04 * np.exp(-s * 2.2) * np.minimum(1, s / 0.004) * (np.sin(2 * np.pi * hz(m) * s) + 0.3 * np.sin(4 * np.pi * hz(m) * s))
+for m, a_ in [(81, 2.75), (86, 3.1), (85, 10.45), (88, 10.8)]:
+    i0 = int(a_ * SR); k = min(n - i0, int(2.0 * SR))
+    s_ = np.arange(k) / SR
+    cel[i0:i0 + k] += 0.04 * np.exp(-s_ * 2.2) * np.minimum(1, s_ / 0.004) * (np.sin(2 * np.pi * hz(m) * s_) + 0.3 * np.sin(4 * np.pi * hz(m) * s_))
 
-mix = pad + horn + timp + cel
+mix = pad + horn + timp + cel + pluck + trem
 mix = reverb(mix, 2.2, 0.35, 5)
+# the dip on "Tapi": the grand part's tail is pulled down fast so the hush reads as a change, not a cut
+dip = np.ones(n)
+j0, j1, j2 = int((TURN - 0.05) * SR), int((TURN + 0.25) * SR), int((TURN + 0.9) * SR)
+dip[j0:j1] = np.linspace(1, 0.25, j1 - j0)
+dip[j1:j2] = np.linspace(0.25, 1, j2 - j1)
+mix *= dip
 end = int((L - 0.012) * SR)
 mix[end:] *= np.linspace(1, 0, n - end)
 left = mix + 0.15 * np.roll(pad, 240)

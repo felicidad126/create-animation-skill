@@ -24,6 +24,30 @@ export const G = {
   stump: '#B48A80',
 };
 
+const hexRgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mixHex = (a: string, b: string, t: number) => {
+  const A = hexRgb(a);
+  const B = hexRgb(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(t))).toString(16).padStart(2, '0')).join('');
+};
+/** Skin colours: `kom` 0 is the pale house gecko (cicak), 1 the komodo-sized one, grey-brown and mottled like a
+ *  komodo dragon's hide. The eye keeps its mustard iris either way (the gecko is still a gecko). */
+export const pal = (kom = 0) => ({
+  body: mixHex(G.body, '#877D68', kom),
+  shade: mixHex(G.shade, '#5C5546', kom),
+  light: mixHex(G.light, '#A69B85', kom),
+  spot: mixHex(G.spot, '#443D31', kom),
+  stump: mixHex(G.stump, '#6E4E46', kom),
+  lamella: mixHex(G.lamella, '#4E4738', kom),
+  fleck: '#C2AF86',
+  skinA: mixHex('#C6B9A2', '#857B66', kom),
+  skinB: mixHex('#BDAF98', '#766C58', kom),
+  skinC: mixHex('#A39680', '#514A3C', kom),
+  skinLine: mixHex('#A89B85', '#4A4336', kom),
+  skinGround: mixHex('#BFB29B', '#6E6656', kom),
+});
+export type Pal = ReturnType<typeof pal>;
+
 export type V = { x: number; y: number };
 export type Proj = (p: V) => V;
 const add = (a: V, b: V, k = 1): V => ({ x: a.x + b.x * k, y: a.y + b.y * k });
@@ -162,7 +186,9 @@ type Prim =
 
 /** The plan geometry, in plan cm, before projection. `view`: 'top' (back up: we look down on it, or up at it on a
  *  ceiling: both see the back), 'outline' (lines only, for the schematic). */
-const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: number }) => {
+const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: number; kom?: number }) => {
+  const kom = opt.kom ?? 0;
+  const C = pal(kom);
   const pts = spine(P);
   const tailEnd = VENT + (1 - VENT) * clamp(P.tailLen, 0.02, 1);
   const iEnd = Math.round(tailEnd * N);
@@ -218,8 +244,8 @@ const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: num
     const n2 = nrmOf(knee, foot);
     const nk = { x: (n1.x + n2.x) / 2, y: (n1.y + n2.y) / 2 };
     const limbPoly = [add(root, n1, wR), add(knee, nk, wK), add(foot, n2, wF), add(foot, n2, -wF), add(knee, nk, -wK), add(root, n1, -wR)];
-    prims.push({ k: 'poly', p: limbPoly, fill: G.body, stroke: G.ink, sw: 1.3, smooth: false });
-    prims.push({ k: 'line', p: [add(root, n1, -wR * 0.45), add(knee, nk, -wK * 0.45), add(foot, n2, -wF * 0.4)], w: wK * 0.8, color: G.shade, cap: true, o: 0.7 });
+    prims.push({ k: 'poly', p: limbPoly, fill: C.body, stroke: G.ink, sw: 1.3, smooth: false });
+    prims.push({ k: 'line', p: [add(root, n1, -wR * 0.45), add(knee, nk, -wK * 0.45), add(foot, n2, -wF * 0.4)], w: wK * 0.8, color: C.shade, cap: true, o: 0.7 });
     // five toes fanned wide round the foot, each a thin digit ending in a broad flat pad (and a fine claw)
     const toes = [-1, -0.5, 0, 0.5, 1];
     const lens = [8, 10.5, 11.5, 10.5, 8.5];
@@ -229,18 +255,18 @@ const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: num
       const padC = add(foot, dirT, L2 * 0.72);
       const tip = add(foot, dirT, L2);
       prims.push({ k: 'line', p: [foot, padC], w: 2.9, color: G.ink, cap: true });
-      prims.push({ k: 'line', p: [foot, padC], w: 1.5, color: G.body, cap: true });
-      prims.push({ k: 'ell', c: padC, dir: dirT, r1: 3.6 * (1 - 0.2 * lift), r2: 2.5 * (1 - 0.25 * lift), fill: G.light, stroke: G.ink, sw: 0.9 });
+      prims.push({ k: 'line', p: [foot, padC], w: 1.5, color: C.body, cap: true });
+      prims.push({ k: 'ell', c: padC, dir: dirT, r1: 3.6 * (1 - 0.2 * lift), r2: 2.5 * (1 - 0.25 * lift), fill: C.light, stroke: G.ink, sw: 0.9 });
       prims.push({ k: 'line', p: [add(padC, dirT, 2.6), tip], w: 0.7, color: G.ink, cap: true });
     });
-    prims.push({ k: 'dot', c: foot, r: 3.6, fill: G.body, stroke: G.ink, sw: 0.9 });
+    prims.push({ k: 'dot', c: foot, r: 3.6, fill: C.body, stroke: G.ink, sw: 0.9 });
   };
   leg(FRONT, -1, P.fl, false);
   leg(FRONT, 1, P.fr, false);
   leg(HIND, -1, P.hl, true);
   leg(HIND, 1, P.hr, true);
 
-  prims.push({ k: 'poly', p: outline, fill: G.body, stroke: G.ink, sw: 1.6, smooth: true });
+  prims.push({ k: 'poly', p: outline, fill: C.body, stroke: G.ink, sw: 1.6, smooth: true });
   // the back catches the lamp along its ridge; the flanks fall away darker
   const ridge: V[] = [];
   const ridgeR: V[] = [];
@@ -250,7 +276,7 @@ const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: num
     ridge.push(add(pts[i], n, wAt(i) * 0.42));
     ridgeR.push(add(pts[i], n, -wAt(i) * 0.42));
   }
-  prims.push({ k: 'poly', p: [...ridge, ...ridgeR.reverse()], fill: G.light, o: 0.55, smooth: true });
+  prims.push({ k: 'poly', p: [...ridge, ...ridgeR.reverse()], fill: C.light, o: 0.55, smooth: true });
   // flank shade: a band along each edge
   for (const side of [1, -1]) {
     const a: V[] = [];
@@ -261,7 +287,7 @@ const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: num
       a.push(add(pts[i], n, wAt(i) * 0.98));
       b.push(add(pts[i], n, wAt(i) * 0.72));
     }
-    prims.push({ k: 'poly', p: [...a, ...b.reverse()], fill: G.shade, o: 0.5, smooth: true });
+    prims.push({ k: 'poly', p: [...a, ...b.reverse()], fill: C.shade, o: 0.5, smooth: true });
   }
   if (opt.spots !== false) {
     // faint spots in rows along the back, and soft bands round the tail
@@ -270,19 +296,31 @@ const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: num
       const n = { x: -t.y, y: t.x };
       for (const k of [-0.55, -0.15, 0.3, 0.62]) {
         if (rnd(i, k * 10) > 0.55) continue;
-        prims.push({ k: 'dot', c: add(pts[i], n, wAt(i) * k + (rnd(i + 3, k) - 0.5) * 2), r: 0.9 + rnd(i, k + 4) * 1.1, ry: 0.7 + rnd(i, k + 5) * 0.8, fill: G.spot, o: 0.45 });
+        prims.push({ k: 'dot', c: add(pts[i], n, wAt(i) * k + (rnd(i + 3, k) - 0.5) * 2), r: 0.9 + rnd(i, k + 4) * 1.1, ry: 0.7 + rnd(i, k + 5) * 0.8, fill: C.spot, o: 0.45 });
       }
     }
     for (let i = 50; i < iEnd - 1; i += 4) {
       const t = tangentAt(pts, i);
       const n = { x: -t.y, y: t.x };
-      prims.push({ k: 'line', p: [add(pts[i], n, wAt(i) * 0.9), add(pts[i + 1], n, 0), add(pts[i], n, -wAt(i) * 0.9)], w: 1.6, color: G.spot, o: 0.45 });
+      prims.push({ k: 'line', p: [add(pts[i], n, wAt(i) * 0.9), add(pts[i + 1], n, 0), add(pts[i], n, -wAt(i) * 0.9)], w: 1.6, color: C.spot, o: 0.45 });
+    }
+  }
+  if (kom > 0.02 && opt.spots !== false) {
+    // the komodo's hide: dark mottling and a pebbling of small pale and dark scales over the back
+    for (let i = 3; i < iEnd - 1; i++) {
+      const t = tangentAt(pts, i);
+      const n = { x: -t.y, y: t.x };
+      for (let j = 0; j < 7; j++) {
+        const u = (rnd(i + 200, j) - 0.5) * 1.7;
+        const big = rnd(i + 300, j) > 0.86;
+        prims.push({ k: 'dot', c: add(add(pts[i], n, wAt(i) * u), t, (rnd(i + 400, j) - 0.5) * 2.4), r: big ? 2.2 + rnd(i, j) * 1.6 : 0.55 + rnd(i + 500, j) * 0.6, fill: big ? C.spot : rnd(i + 600, j) > 0.5 ? C.fleck : C.spot, o: kom * (big ? 0.4 : 0.5) });
+      }
     }
   }
   if (stump) {
     // the break: a blunt, slightly darker, pinker end
     const i = iEnd - 1;
-    prims.push({ k: 'dot', c: pts[i], r: wAt(i - 2) * 0.5, ry: wAt(i - 2) * 0.3, fill: G.stump, o: 0.45 });
+    prims.push({ k: 'dot', c: pts[i], r: wAt(i - 2) * 0.5, ry: wAt(i - 2) * 0.3, fill: C.stump, o: 0.45 });
   }
   if (opt.eyes !== false) {
     // eyes bulge at the sides of the wide head; nostrils at the snout
@@ -291,7 +329,7 @@ const planPrims = (P: GPose, opt: { spots?: boolean; eyes?: boolean; pupil?: num
       const t = tangentAt(pts, i);
       const n = { x: -t.y * side, y: t.x * side };
       const c = add(pts[i], n, halfW(0.058) * 0.86);
-      prims.push({ k: 'dot', c, r: 5.0, fill: G.body, stroke: G.ink, sw: 1.2 });
+      prims.push({ k: 'dot', c, r: 5.0, fill: C.body, stroke: G.ink, sw: 1.2 });
       prims.push({ k: 'dot', c: add(c, n, 0.6), r: 3.7, fill: G.iris, stroke: G.irisDark, sw: 0.6 });
       const ang = (Math.atan2(t.y, t.x) * 180) / Math.PI;
       prims.push({ k: 'dot', c: add(c, n, 0.6), r: 0.6 + 1.4 * (opt.pupil ?? 0.4), ry: 3.5, rot: ang, fill: G.pupil });
@@ -358,8 +396,8 @@ export const placed = (x: number, y: number, rot: number, to: Proj): Proj => (p)
 /** A flat projection: plan cm to world at k world units per cm, squashed vertically by `sq` (a ceiling seen at an angle). */
 export const flat = (ox: number, oy: number, k: number, sq = 1): Proj => (p) => ({ x: ox + p.x * k, y: oy + p.y * k * sq });
 
-export const GeckoPlan: React.FC<{ pose: GPose; proj: Proj; id: string; dark?: number; pupil?: number; shadow?: { dx: number; dy: number; o: number } }> = ({ pose, proj, id, dark = 0, pupil, shadow }) => {
-  const { prims, outline } = planPrims(pose, { pupil });
+export const GeckoPlan: React.FC<{ pose: GPose; proj: Proj; id: string; dark?: number; pupil?: number; kom?: number; shadow?: { dx: number; dy: number; o: number } }> = ({ pose, proj, id, dark = 0, pupil, kom = 0, shadow }) => {
+  const { prims, outline } = planPrims(pose, { pupil, kom });
   const sil = outline.map(proj);
   return (
     <g>
@@ -454,9 +492,10 @@ export const sideTongueTip = (P: GSide, x: number, y: number, k: number, flip: 1
  * trunk's middle, world), `k` (world units per cm), `flip` (-1: upside down on a ceiling, belly and feet up),
  * `face` (-1 head to screen left), `rot` (degrees). `only`: 'head' draws the head and neck alone (the close-ups).
  */
-export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number; flip?: 1 | -1; face?: 1 | -1; rot?: number; only?: 'head'; dark?: number; rim?: string; id: string }> = ({
-  pose: P, x, y, k, flip = 1, face = 1, rot = 0, only, dark = 0, rim, id,
+export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number; flip?: 1 | -1; face?: 1 | -1; rot?: number; only?: 'head'; dark?: number; rim?: string; id: string; kom?: number }> = ({
+  pose: P, x, y, k, flip = 1, face = 1, rot = 0, only, dark = 0, rim, id, kom = 0,
 }) => {
+  const C = pal(kom);
   const { S, iEnd } = sideSpine(P);
   const nrm = (i: number) => {
     const t = tangentAt(S, i);
@@ -489,7 +528,7 @@ export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number;
     const knee = add(root, u1, hind ? 21 : 19);
     const u2 = rotV(down, -(g.a + g.b));
     const foot = add(knee, u2, hind ? 19 : 17);
-    const col = far ? G.shade : G.body;
+    const col = far ? C.shade : C.body;
     const nrmOf = (a: V, b: V) => {
       const d = sub(b, a);
       const l = len(d) || 1;
@@ -513,7 +552,7 @@ export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number;
             <g key={j}>
               <path d={polyD([foot, pc], false)} stroke={ink} strokeWidth={2.9} strokeLinecap="round" />
               <path d={polyD([foot, pc], false)} stroke={col} strokeWidth={1.5} strokeLinecap="round" />
-              <ellipse cx={pc.x} cy={pc.y} rx={3.6} ry={2.2} transform={`rotate(${ang} ${pc.x} ${pc.y})`} fill={G.light} stroke={ink} strokeWidth={0.9} />
+              <ellipse cx={pc.x} cy={pc.y} rx={3.6} ry={2.2} transform={`rotate(${ang} ${pc.x} ${pc.y})`} fill={C.light} stroke={ink} strokeWidth={0.9} />
             </g>
           );
         })}
@@ -548,7 +587,7 @@ export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number;
             {limb(HIND, P.legs[3], true, true)}
           </>
         )}
-        {P.jaw > 0.02 ? <path d={smoothD(jawPts)} fill={G.shade} stroke={ink} strokeWidth={LW} /> : null}
+        {P.jaw > 0.02 ? <path d={smoothD(jawPts)} fill={C.shade} stroke={ink} strokeWidth={LW} /> : null}
         {P.jaw > 0.02 ? <path d={polyD([S[1], ...mouthPts.map(lowerJaw).slice(1)], false)} stroke="#7A3A42" strokeWidth={3} fill="none" /> : null}
         {tongueLen > 0.5 ? (
           <g>
@@ -556,16 +595,16 @@ export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number;
             <ellipse cx={tip.x + 1.5} cy={tip.y} rx={4.2} ry={3.4} fill={G.tongue} stroke={ink} strokeWidth={0.8} />
           </g>
         ) : null}
-        <path d={smoothD(bodyPts)} fill={darkFill(G.body)} stroke={ink} strokeWidth={LW} strokeLinejoin="round" />
+        <path d={smoothD(bodyPts)} fill={darkFill(C.body)} stroke={ink} strokeWidth={LW} strokeLinejoin="round" />
         {/* the back lit, the belly side in shade */}
-        <path d={smoothD([...top.slice(2, only === 'head' ? headEnd : iEnd - 2), ...top.slice(2, only === 'head' ? headEnd : iEnd - 2).reverse().map((p, j, arr) => { const i = arr.length - 1 - j + 2; return add(p, nrm(i), -height(i / N) * 0.35); })])} fill={G.light} opacity={0.5} />
-        <path d={smoothD([...bot.slice(2, only === 'head' ? headEnd : iEnd - 2), ...bot.slice(2, only === 'head' ? headEnd : iEnd - 2).reverse().map((p, j, arr) => { const i = arr.length - 1 - j + 2; return add(p, nrm(i), height(i / N) * 0.3); })])} fill={G.shade} opacity={0.55} />
+        <path d={smoothD([...top.slice(2, only === 'head' ? headEnd : iEnd - 2), ...top.slice(2, only === 'head' ? headEnd : iEnd - 2).reverse().map((p, j, arr) => { const i = arr.length - 1 - j + 2; return add(p, nrm(i), -height(i / N) * 0.35); })])} fill={C.light} opacity={0.5} />
+        <path d={smoothD([...bot.slice(2, only === 'head' ? headEnd : iEnd - 2), ...bot.slice(2, only === 'head' ? headEnd : iEnd - 2).reverse().map((p, j, arr) => { const i = arr.length - 1 - j + 2; return add(p, nrm(i), height(i / N) * 0.3); })])} fill={C.shade} opacity={0.55} />
         {only === 'head'
           ? null
           : Array.from({ length: 9 }).map((_, j) => {
               const i = 20 + j * 3;
               if (i > iEnd - 2) return null;
-              return <ellipse key={`sp${j}`} cx={S[i].x + (rnd(j, 2) - 0.5) * 3} cy={S[i].y - height(i / N) * (0.2 + rnd(j, 3) * 0.2)} rx={1.8} ry={1.4} fill={G.spot} opacity={0.5} />;
+              return <ellipse key={`sp${j}`} cx={S[i].x + (rnd(j, 2) - 0.5) * 3} cy={S[i].y - height(i / N) * (0.2 + rnd(j, 3) * 0.2)} rx={1.8} ry={1.4} fill={C.spot} opacity={0.5} />;
             })}
         {only === 'head'
           ? null
@@ -573,13 +612,23 @@ export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number;
               const i = 50 + j * 4;
               if (i > iEnd - 2) return null;
               const n = nrm(i);
-              return <path key={`tb${j}`} d={polyD([add(S[i], n, height(i / N) * 0.5), add(S[i], n, -height(i / N) * 0.4)], false)} stroke={G.spot} strokeWidth={1.4} opacity={0.4} />;
+              return <path key={`tb${j}`} d={polyD([add(S[i], n, height(i / N) * 0.5), add(S[i], n, -height(i / N) * 0.4)], false)} stroke={C.spot} strokeWidth={1.4} opacity={0.4} />;
             })}
-        {P.tailLen < 0.98 && only !== 'head' ? <ellipse cx={S[iEnd - 1].x} cy={S[iEnd - 1].y} rx={2.4} ry={height((iEnd - 3) / N) * 0.4} fill={G.stump} opacity={0.85} /> : null}
+        {P.tailLen < 0.98 && only !== 'head' ? <ellipse cx={S[iEnd - 1].x} cy={S[iEnd - 1].y} rx={2.4} ry={height((iEnd - 3) / N) * 0.4} fill={C.stump} opacity={0.85} /> : null}
+        {kom > 0.02
+          ? Array.from({ length: only === 'head' ? 60 : 220 }).map((_, j) => {
+              const i = 2 + Math.floor(rnd(j, 701) * ((only === 'head' ? headEnd : iEnd) - 3));
+              const h = height(i / N);
+              const n = nrm(i);
+              const big = rnd(j, 702) > 0.86;
+              const c = add(S[i], n, (rnd(j, 703) - 0.45) * h * 0.9);
+              return <circle key={`kh${j}`} cx={c.x} cy={c.y} r={big ? 1.8 + rnd(j, 704) : 0.5 + rnd(j, 705) * 0.5} fill={big ? C.spot : rnd(j, 706) > 0.5 ? C.fleck : C.spot} opacity={kom * (big ? 0.4 : 0.5)} />;
+            })
+          : null}
         {/* mouth line, nostril, eye */}
         <path d={polyD(mouthPts, false)} stroke={ink} strokeWidth={1.3} fill="none" strokeLinecap="round" />
         <circle cx={S[1].x - 0.5} cy={S[1].y - height(0.011) * 0.2 - 1.2} r={0.8} fill={ink} />
-        <circle cx={eye.x} cy={eye.y} r={5.6} fill={G.body} stroke={ink} strokeWidth={1.3} />
+        <circle cx={eye.x} cy={eye.y} r={5.6} fill={C.body} stroke={ink} strokeWidth={1.3} />
         {eyeBall}
         {only === 'head' ? null : (
           <>
@@ -602,7 +651,8 @@ export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number;
 // ---------------------------------------------------------------- the eye in close-up
 /** The eye filling a close-up: granular skin, a scaly lid ring, a mustard iris with fine veins, a vertical slit
  *  pupil with scalloped edges. `pupil` 0 (a thread) .. 1 (wide). `look` slides the iris a little. */
-export const GeckoEye: React.FC<{ x: number; y: number; r: number; pupil: number; look?: number; id: string; light?: number; catchX?: number }> = ({ x, y, r, pupil, look = 0, id, light = 1, catchX = -0.35 }) => {
+export const GeckoEye: React.FC<{ x: number; y: number; r: number; pupil: number; look?: number; id: string; light?: number; catchX?: number; kom?: number }> = ({ x, y, r, pupil, look = 0, id, light = 1, catchX = -0.35, kom = 0 }) => {
+  const C = pal(kom);
   const scales: React.ReactNode[] = [];
   // granular skin: small round scales in rings round the eye, a little bigger further out
   for (let ring = 0; ring < 22; ring++) {
@@ -615,13 +665,13 @@ export const GeckoEye: React.FC<{ x: number; y: number; r: number; pupil: number
       const sx = x + Math.cos(a) * dj * 1.18;
       const sy = y + Math.sin(a) * dj * 0.98;
       const tone = rnd(ring, i);
-      scales.push(<circle key={`${ring}-${i}`} cx={sx} cy={sy} r={sr * (0.85 + rnd(ring + 40, i) * 0.3)} fill={tone > 0.88 ? '#A39680' : tone > 0.45 ? '#C6B9A2' : '#BDAF98'} stroke="#A89B85" strokeWidth={sr * 0.12} opacity={0.85} />);
+      scales.push(<circle key={`${ring}-${i}`} cx={sx} cy={sy} r={sr * (0.85 + rnd(ring + 40, i) * 0.3)} fill={tone > 0.88 - 0.12 * kom ? C.skinC : tone > 0.45 ? C.skinA : C.skinB} stroke={C.skinLine} strokeWidth={sr * 0.12} opacity={0.85} />);
     }
   }
   const lid: React.ReactNode[] = [];
   for (let i = 0; i < 46; i++) {
     const a = (i / 46) * Math.PI * 2;
-    lid.push(<circle key={i} cx={x + Math.cos(a) * r * 1.08} cy={y + Math.sin(a) * r * 1.02} r={r * 0.085} fill={G.light} stroke={G.ink} strokeWidth={r * 0.012} />);
+    lid.push(<circle key={i} cx={x + Math.cos(a) * r * 1.08} cy={y + Math.sin(a) * r * 1.02} r={r * 0.085} fill={C.light} stroke={G.ink} strokeWidth={r * 0.012} />);
   }
   const veins: React.ReactNode[] = [];
   for (let i = 0; i < 70; i++) {
@@ -651,9 +701,9 @@ export const GeckoEye: React.FC<{ x: number; y: number; r: number; pupil: number
           <ellipse cx={x} cy={y} rx={r} ry={r * 0.94} />
         </clipPath>
       </defs>
-      <ellipse cx={x} cy={y} rx={r * 4.2} ry={r * 3.6} fill="#BFB29B" />
+      <ellipse cx={x} cy={y} rx={r * 4.2} ry={r * 3.6} fill={C.skinGround} />
       {scales}
-      <ellipse cx={x} cy={y} rx={r * 1.2} ry={r * 1.14} fill={G.shade} />
+      <ellipse cx={x} cy={y} rx={r * 1.2} ry={r * 1.14} fill={C.shade} />
       {lid}
       <g clipPath={`url(#${id}clip)`}>
         <ellipse cx={x} cy={y} rx={r} ry={r * 0.94} fill={`url(#${id}ir)`} />
@@ -793,7 +843,8 @@ const TOES = [
 ];
 /** A front foot pressed to the plaster, seen from below: palm, five spread toes, broad pads with their lamellae.
  *  x, y = the palm; s = world units per cm; `peel` lifts the middle toe's pad off from the tip (0..1). */
-export const FootMacro: React.FC<{ x: number; y: number; s: number; rot?: number; peel?: number; id: string; shadow?: V }> = ({ x, y, s, rot = 0, peel = 0, shadow = { x: 6, y: 10 } }) => {
+export const FootMacro: React.FC<{ x: number; y: number; s: number; rot?: number; peel?: number; id: string; shadow?: V; kom?: number }> = ({ x, y, s, rot = 0, peel = 0, shadow = { x: 6, y: 10 }, kom = 0 }) => {
+  const C = pal(kom);
   const toe = (t: (typeof TOES)[number], j: number, sh: boolean) => {
     const pl = j === 2 ? peel : 0;
     return (
@@ -803,10 +854,15 @@ export const FootMacro: React.FC<{ x: number; y: number; s: number; rot?: number
             <path d={toePadPath(t.L, t.W)} fill="#000" />
           ) : (
             <g>
-              <path d={toePadPath(t.L, t.W)} fill={G.body} stroke={G.ink} strokeWidth={0.32} strokeLinejoin="round" />
-              <path d={`M ${-t.W * 0.12} ${-t.L * 0.05} L ${-t.W * 0.1} ${-t.L * 0.4}`} stroke={G.shade} strokeWidth={t.W * 0.18} strokeLinecap="round" opacity={0.6} />
+              <path d={toePadPath(t.L, t.W)} fill={C.body} stroke={G.ink} strokeWidth={0.32} strokeLinejoin="round" />
+              <path d={`M ${-t.W * 0.12} ${-t.L * 0.05} L ${-t.W * 0.1} ${-t.L * 0.4}`} stroke={C.shade} strokeWidth={t.W * 0.18} strokeLinecap="round" opacity={0.6} />
+              {kom > 0.02
+                ? Array.from({ length: 12 }).map((_, k) => (
+                    <circle key={`kt${k}`} cx={(rnd(j * 13 + 150, k) - 0.5) * t.W * 0.4} cy={-t.L * (0.04 + rnd(j * 13 + 151, k) * 0.34)} r={0.18 + rnd(j * 13 + 152, k) * 0.18} fill={rnd(j * 13 + 153, k) > 0.5 ? C.fleck : C.spot} opacity={kom * 0.6} />
+                  ))
+                : null}
               {lamellaePaths(t.L, t.W).map((d, k) => (
-                <path key={k} d={d} stroke={G.lamella} strokeWidth={0.28} fill="none" strokeLinecap="round" />
+                <path key={k} d={d} stroke={C.lamella} strokeWidth={0.28} fill="none" strokeLinecap="round" />
               ))}
               <path d={`M 0 ${-t.L * 1.0} l 0 ${-t.L * 0.09}`} stroke={G.ink} strokeWidth={0.25} strokeLinecap="round" />
             </g>
@@ -823,13 +879,23 @@ export const FootMacro: React.FC<{ x: number; y: number; s: number; rot?: number
         <path d="M -5.2 2 C -6 9 -8.5 15 -10 24 L 10 24 C 8.5 15 6 9 5.2 2 Z" fill="#000" />
       </g>
       {/* the wrist coming in from below */}
-      <path d="M -5.2 2 C -6 9 -8.5 15 -10 24 L 10 24 C 8.5 15 6 9 5.2 2 Z" fill={G.body} stroke={G.ink} strokeWidth={0.32} />
-      <path d="M -4.5 7 C -6 13 -7 18 -8 24" stroke={G.shade} strokeWidth={2.6} opacity={0.55} fill="none" />
+      <path d="M -5.2 2 C -6 9 -8.5 15 -10 24 L 10 24 C 8.5 15 6 9 5.2 2 Z" fill={C.body} stroke={G.ink} strokeWidth={0.32} />
+      <path d="M -4.5 7 C -6 13 -7 18 -8 24" stroke={C.shade} strokeWidth={2.6} opacity={0.55} fill="none" />
       {TOES.map((t, j) => toe(t, j, false))}
-      <ellipse cx={0} cy={0.5} rx={6.4} ry={5.2} fill={G.body} />
+      <ellipse cx={0} cy={0.5} rx={6.4} ry={5.2} fill={C.body} />
       {Array.from({ length: 16 }).map((_, i) => (
-        <circle key={i} cx={(rnd(131, i) - 0.5) * 10} cy={(rnd(132, i) - 0.5) * 8 + 1} r={0.35 + rnd(133, i) * 0.35} fill={G.spot} opacity={0.45} />
+        <circle key={i} cx={(rnd(131, i) - 0.5) * 10} cy={(rnd(132, i) - 0.5) * 8 + 1} r={0.35 + rnd(133, i) * 0.35} fill={C.spot} opacity={0.45} />
       ))}
+      {kom > 0.02
+        ? Array.from({ length: 150 }).map((_, i) => {
+            // pebbles over the palm and the wrist (inside their outline), a few dark blotches among them
+            const yy = -4 + rnd(141, i) * 28;
+            const half = yy < 2 ? 6 : 5.2 + ((yy - 2) / 22) * 4.6;
+            const xx = (rnd(142, i) - 0.5) * 2 * half * 0.92;
+            const big = rnd(143, i) > 0.9;
+            return <circle key={`kp${i}`} cx={xx} cy={yy} r={big ? 0.9 + rnd(144, i) * 0.7 : 0.22 + rnd(145, i) * 0.22} fill={big ? C.spot : rnd(146, i) > 0.5 ? C.fleck : C.spot} opacity={kom * (big ? 0.45 : 0.6)} />;
+          })
+        : null}
     </g>
   );
 };

@@ -125,16 +125,16 @@
    "len": 80,
    "first": 0,
    "line": "Bekasi, pukul sepuluh malam.",
-   "note": "night kitchen from a ceiling corner; a long dark shape across the ceiling between the pendants; Pip small at the open fridge; the shape moves one foot"
+   "note": "the kitchen at night, a straight documentary; an ordinary cicak scurries on the ceiling by the bulb; Pip at the open fridge; the camera drifts toward the bulb"
   },
   {
    "id": "S2",
-   "size": "mls, looking up, through the doorway",
+   "size": "mls macro, looking up, through the doorway",
    "key": 40,
    "len": 54,
    "first": 80,
    "line": "Seekor cicak berburu.",
-   "note": "tilt up from the bulb to the head on the ceiling, seen from below through the dark doorway; it fixes on something small"
+   "note": "the ordinary cicak on the plaster beside the bulb, which is as big as it is; it fixes on something; tenses after \"berburu\""
   },
   {
    "id": "S3",
@@ -143,25 +143,25 @@
    "len": 31,
    "first": 134,
    "line": "Mangsanya:",
-   "note": "the bulb, one moth circling; a huge blurred gecko eye behind it; the pupil narrows"
+   "note": "the bulb huge, a laron circling it; the cicak's head out of focus on the ceiling behind"
   },
   {
    "id": "S4",
-   "size": "ms profile",
+   "size": "ms macro profile",
    "key": 24,
    "len": 32,
    "first": 165,
    "line": "satu laron.",
-   "note": "profile, upside down: anticipation, the tongue strikes the laron at the bulb and pulls it in; the bulb starts to swing"
+   "note": "upside down on the ceiling by the giant glowing bulb: the tongue strikes the laron and pulls it in"
   },
   {
    "id": "S5",
    "size": "ws worm (floor camera)",
-   "key": 12,
+   "key": 20,
    "len": 42,
    "first": 197,
    "line": "Terancam, ia melepas",
-   "note": "the cat in the doorway, fur up, looking up; the gecko pressed flat to the ceiling; swinging lamp shadow"
+   "note": "the cat stops and looks up at the little cicak on the ceiling; fur up"
   },
   {
    "id": "S6",
@@ -170,16 +170,16 @@
    "len": 33,
    "first": 239,
    "line": "ekornya.",
-   "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
+   "note": "a cicak's 6 cm tail lands on one tile beside the cat's huge paws and wriggles; the paws jump back"
   },
   {
    "id": "S7",
-   "size": "ws eye level, tele",
-   "key": 44,
+   "size": "cu → ws pull-back",
+   "key": 66,
    "len": 81,
    "first": 272,
    "line": "Bagaimana kalau cicak— sebesar komodo?",
-   "note": "the giant gecko lying right over Pip at the fridge; an ordinary 12 cm cicak scurries by its snout in the bulb light, for scale"
+   "note": "the What-If: close on the little cicak by the bulb; on \"sebesar komodo\" it grows over the ceiling and its hide turns a komodo's grey-brown; the camera pulls back to Pip below; it knocks the bulb"
   },
   {
    "id": "S8",
@@ -188,7 +188,7 @@
    "len": 39,
    "first": 353,
    "line": "Tetap di plafon.",
-   "note": "its back seen from straight below (the side that faces the floor), four splayed feet stuck to the plaster; one graceful step"
+   "note": "the komodo-sized cicak from straight below: grey-brown mottled hide, four splayed feet stuck to the plaster; one graceful step"
   },
   {
    "id": "S9",
@@ -248,8 +248,8 @@
  "fx": [],
  "audio": {
   "voiceVol": 0.8,
-  "sfxVol": 0.5863,
-  "musicVol": 0.0828,
+  "sfxVol": 0.593,
+  "musicVol": 0.0877,
   "voice": "cicak-komodo/voice.wav",
   "sfx": "cicak-komodo/sfx.wav",
   "music": "cicak-komodo/music.wav"

@@ -105,56 +105,56 @@
    "size": "ews, low wide",
    "set": "kitchen night",
    "key": 50,
-   "note": "night kitchen from a ceiling corner; a long dark shape across the ceiling between the pendants; Pip small at the open fridge; the shape moves one foot"
+   "note": "the kitchen at night, a straight documentary; an ordinary cicak scurries on the ceiling by the bulb; Pip at the open fridge; the camera drifts toward the bulb"
   },
   {
    "id": "S2",
-   "size": "mls, looking up, through the doorway",
+   "size": "mls macro, looking up, through the doorway",
    "set": "kitchen night",
    "key": 40,
-   "note": "tilt up from the bulb to the head on the ceiling, seen from below through the dark doorway; it fixes on something small"
+   "note": "the ordinary cicak on the plaster beside the bulb, which is as big as it is; it fixes on something; tenses after \"berburu\""
   },
   {
    "id": "S3",
    "size": "ins macro",
    "set": "kitchen night",
    "key": 16,
-   "note": "the bulb, one moth circling; a huge blurred gecko eye behind it; the pupil narrows"
+   "note": "the bulb huge, a laron circling it; the cicak's head out of focus on the ceiling behind"
   },
   {
    "id": "S4",
-   "size": "ms profile",
+   "size": "ms macro profile",
    "set": "kitchen night",
    "key": 24,
-   "note": "profile, upside down: anticipation, the tongue strikes the laron at the bulb and pulls it in; the bulb starts to swing"
+   "note": "upside down on the ceiling by the giant glowing bulb: the tongue strikes the laron and pulls it in"
   },
   {
    "id": "S5",
    "size": "ws worm (floor camera)",
    "set": "kitchen night",
-   "key": 12,
-   "note": "the cat in the doorway, fur up, looking up; the gecko pressed flat to the ceiling; swinging lamp shadow"
+   "key": 20,
+   "note": "the cat stops and looks up at the little cicak on the ceiling; fur up"
   },
   {
    "id": "S6",
    "size": "ins top-down, late camera",
    "set": "kitchen floor",
    "key": 26,
-   "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
+   "note": "a cicak's 6 cm tail lands on one tile beside the cat's huge paws and wriggles; the paws jump back"
   },
   {
    "id": "S7",
-   "size": "ws eye level, tele",
+   "size": "cu → ws pull-back",
    "set": "kitchen night",
-   "key": 44,
-   "note": "the giant gecko lying right over Pip at the fridge; an ordinary 12 cm cicak scurries by its snout in the bulb light, for scale"
+   "key": 66,
+   "note": "the What-If: close on the little cicak by the bulb; on \"sebesar komodo\" it grows over the ceiling and its hide turns a komodo's grey-brown; the camera pulls back to Pip below; it knocks the bulb"
   },
   {
    "id": "S8",
    "size": "mcu, straight up from below",
    "set": "ceiling",
    "key": 16,
-   "note": "its back seen from straight below (the side that faces the floor), four splayed feet stuck to the plaster; one graceful step"
+   "note": "the komodo-sized cicak from straight below: grey-brown mottled hide, four splayed feet stuck to the plaster; one graceful step"
   },
   {
    "id": "S9",
@@ -295,6 +295,9 @@
    },
    "big_step": {
     "file": "library/sfx/big_step-3a4b1795.mp3"
+   },
+   "clink": {
+    "file": "library/sfx/clink-169430e3.mp3"
    }
   },
   "events": [
@@ -353,6 +356,11 @@
     "S14+25",
     "gecko_call",
     0.85
+   ],
+   [
+    "S7+66",
+    "clink",
+    0.25
    ]
   ],
   "beds": [
@@ -371,7 +379,7 @@
   ],
   "music": {
    "clip": "doc_score",
-   "until": "Tapi"
+   "until": "S13+37"
   },
   "levels": {
    "sfx_lu": -2.0,
