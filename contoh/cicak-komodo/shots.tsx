@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Hero, LOOKS, poseAt, faceAt, kf, easeOut, easeIn, easeInOut, backOut, camT, ShotProps, clamp, lerp, rnd, settle,
-  Schematic, SCH, DrawOn, Foreground, WallTexture, FONT, Pose,
+  Schematic, SCH, DrawOn, Foreground, WallTexture, FONT, Pose, joints, toWorld, shake,
 } from '../../engine';
 import { Cicak, CicakPose, CICAK_PER_STICK, footAt, bodyAt, Tail, flatProj, PAL } from './cicak';
 import { Dapur, ROOM, HERO_AT, ABOVE, ceilProj, p3, BACK, DEPTH, FRIDGE, fridgeGlow, EYE } from './dapur';
@@ -42,7 +42,7 @@ const CEIL_POSE: CicakPose = { x: ABOVE.X + 40, y: ABOVE.Z + 150, rot: 172, scal
 /** The stick figure at the fridge, reaching in (the hook's pose; the loop returns to it). */
 const AT_FRIDGE: Partial<Pose> = { ...HERO_AT, yaw: 0.62, look: 0.7, headTilt: 4, armR: { a: 64, b: -14 }, armL: { a: 14, b: -8 } };
 /** Where the cicak lands on the floor: behind him (he faces the fridge, screen-right), head toward his back. */
-const FLOOR_POSE: CicakPose = { x: ABOVE.X - 150, y: ABOVE.Z + 150, rot: -32, scale: BIG, side: 'back', bend: -12, tailBend: 56, spread: 0.9 };
+const FLOOR_POSE: CicakPose = { x: ABOVE.X - 215, y: ABOVE.Z - 10, rot: -6, scale: BIG, side: 'back', bend: -12, tailBend: 64, spread: 0.9 };
 /** The same stance seen from standing eye level (the shots with action on the floor). */
 const AT_FRIDGE_EYE: Partial<Pose> = { ...AT_FRIDGE, ...EYE.HERO_AT };
 
@@ -119,24 +119,29 @@ const ShotWrap: React.FC<{ f: number; children: React.ReactNode }> = ({ f, child
 // ---------------------------------------------------------------- S1: the hook
 const s1Pose = (t: number, len: number): CicakPose => ({
   ...CEIL_POSE,
-  headTurn: kf(t, [[0, -8], [14, -62], [19, -54], [len, -58]], easeOut) + Math.sin(t / 7) * 3,
-  pupil: kf(t, [[10, 0.1], [22, 0.6]]),
+  headTurn: kf(t, [[0, -14], [12, -64], [17, -54], [len, -58]], easeOut) + Math.sin(t / 6) * 3,
+  pupil: kf(t, [[8, 0.1], [20, 0.7]]),
   blink: t >= 27 && t < 30 ? 1 : 0,
-  bend: 16 + Math.sin(t / 11) * 4,
-  tailBend: kf(t, [[0, -62], [len, -48]]),
-  tailWave: 12,
-  tailPhase: t / 26,
-  walk: 0.03 * Math.sin(t / 8),
-  stride: 10,
+  bend: 16 + Math.sin(t / 7) * 8,
+  tailBend: kf(t, [[0, -70], [len, -44]]),
+  tailWave: 24,
+  tailPhase: t / 12,
+  walk: kf(t, [[0, 0], [16, 0.25]], easeOut), // a quarter step: the legs shift their grip on the plaster
+  stride: 22,
+  peel: [0, kf(t, [[0, 0.7], [7, 1], [13, 0]], easeInOut), 0, 0],
 });
 export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
   const p = s1Pose(t, len);
   const feet = [0, 1, 2, 3].map((i) => footAt(p, i as 0 | 1 | 2 | 3, ceilProj));
-  const pose = poseAt(t, [{ f: 0, p: AT_FRIDGE }, { f: 20, p: { armR: { a: 58, b: -20 }, headTilt: 6 } }]);
+  const pose = poseAt(t, [
+    { f: 0, p: AT_FRIDGE },
+    { f: 10, p: { armR: { a: 74, b: -6 }, headTilt: 7 } },
+    { f: 26, p: { armR: { a: 56, b: -24 }, headTilt: 4 } },
+  ]);
   const l = life(t, 3);
   return (
     <ShotWrap f={f}>
-      <g transform={camT(960, 540, kf(t, [[0, 1.0], [len, 1.035]]))}>
+      <g transform={camT(960 + Math.sin(t / 20) * 6, 540, kf(t, [[0, 1.0], [len, 1.07]]))}>
         <Dapur t={t + 60} id="d1" />
         <g filter="url(#ckShadow)" opacity={0.85}>
           <Cicak id="c1s" p={{ ...p, x: p.x - 90, y: p.y + 40, scale: p.scale * 1.3 }} proj={ceilProj} />
@@ -144,7 +149,7 @@ export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
         <g style={{ filter: 'brightness(0.82) saturate(0.9)' }}>
           <Cicak id="c1" p={p} proj={ceilProj} light={0.6} />
         </g>
-        <PlasterDust t={t + 7} from={feet} seed={3} n={12} />
+        <PlasterDust t={t + 7} from={feet} seed={3} n={22} size={1.5} />
         <Hero look={HERO} pose={{ ...pose, y: pose.y + l.y, expr: 'neutral', blink: l.blink }} shadow={0} rimId="rimBlue" />
       </g>
     </ShotWrap>
@@ -179,25 +184,25 @@ export const S2: React.FC<ShotProps> = ({ t, len, f }) => {
 
 // ---------------------------------------------------------------- S3: the crack under a toe
 const s3Pose = (t: number): CicakPose => {
-  const base: CicakPose = { x: 0, y: 0, rot: 200, scale: 5.2, side: 'belly', spread: 1, headTurn: 0, walk: 0.02 * Math.sin(t / 6) };
+  const base: CicakPose = { x: 0, y: 0, rot: 200, scale: 5.2, side: 'belly', spread: 0.95 + Math.sin(t / 5) * 0.08, headTurn: 0, walk: 0.05 * Math.sin(t / 4) };
   const ft = footAt(base, 0);
   return { ...base, x: 900 - ft.x, y: 700 - ft.y };
 };
 export const S3: React.FC<ShotProps> = ({ t, len, f }) => {
   const j = cueEndIn('S3', 'jatuh') + 1;
-  const crack = kf(t, [[0, 0.12], [j - 8, 0.22], [j, 0.95], [j + 6, 1]], easeOut);
+  const crack = kf(t, [[0, 0.1], [j - 8, 0.32], [j, 0.95], [j + 6, 1]], easeOut);
   const p = s3Pose(t);
   const ft = footAt(p, 0);
   const sh = t >= j && t < j + 8 ? { x: Math.sin(t * 2.9) * 8 * (1 - (t - j) / 8), y: Math.cos(t * 3.7) * 6 * (1 - (t - j) / 8) } : { x: 0, y: 0 };
   return (
     <ShotWrap f={f}>
-      <g transform={`translate(${sh.x} ${sh.y}) ${camT(940, 640, kf(t, [[0, 1.0], [len, 1.1]]))}`}>
+      <g transform={`translate(${sh.x} ${sh.y}) ${camT(940, 640, kf(t, [[0, 1.0], [len, 1.15]]))}`}>
         <CeilingFlat id="cf3" />
         <Cracks x={ft.x} y={ft.y} p={crack} len={760} seed={11} n={8} w={7} />
         <g style={{ filter: 'brightness(0.92)' }}>
           <Cicak id="c3" p={p} light={1} />
         </g>
-        <PlasterDust t={t} from={[{ x: ft.x - 200, y: ft.y + 80 }, { x: ft.x + 160, y: ft.y + 120 }, { x: ft.x, y: ft.y + 220 }]} seed={13} n={t > j ? 30 : 10} size={2.2} />
+        <PlasterDust t={t} from={[{ x: ft.x - 200, y: ft.y + 80 }, { x: ft.x + 160, y: ft.y + 120 }, { x: ft.x, y: ft.y + 220 }]} seed={13} n={t > j ? 30 : 16} size={2.2} />
       </g>
     </ShotWrap>
   );
@@ -366,7 +371,7 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
   const ang = t < 6 ? 0 : kf(t, [[6, 0], [10, -14], [man - 2, -6], [man + 4, 0]], easeOut) + settle(t - man - 4, 2.5, 1.2, 6);
   const cx = 960;
   const cy = 420;
-  const arm = 310;
+  const arm = 280;
   const ra = (ang * Math.PI) / 180;
   const L = { x: cx - Math.cos(ra) * arm, y: cy - Math.sin(ra) * arm };
   const R = { x: cx + Math.cos(ra) * arm, y: cy + Math.sin(ra) * arm };
@@ -516,6 +521,7 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
   });
   return (
     <ShotWrap f={f}>
+      <g transform={`translate(${shake(t, land, 12, 22).x} ${shake(t, land, 12, 22).y})`}>
       <g transform={camT(880, kf(t, [[0, 560], [go - 2, 580], [land, 860], [len, 880]], easeInOut), kf(t, [[0, 1.15], [len, 1.2]]))}>
         <EYE.Dapur t={t + 300} id="d10" hole={{ X: ceil.x - 40, Z: ceil.y, amt: kf(t, [[go - 2, 0], [go + 3, 1]], easeOut) }} />
         {body}
@@ -531,6 +537,7 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
         ) : null}
         <Hero look={HERO} pose={{ ...pose, ...faceAt(t, [[0, 'neutral'], [land + 1, 'shock']]) }} shadow={0} rimId="rimBlue" />
       </g>
+      </g>
     </ShotWrap>
   );
 };
@@ -539,7 +546,14 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
 export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
   const bel = cueIn('S11', 'belakangmu');
   const open = kf(t, [[bel - 4, 1], [bel + 3, 0]], easeOut);
-  const pose = poseAt(t, [{ f: 0, p: { ...AT_FRIDGE, yaw: 0.45, look: -0.2, armR: { a: 46, b: -30 }, armL: { a: 22, b: -30 }, headTilt: -2 } }, { f: bel + 2, p: { look: -0.85 } }]);
+  const gasp = cueEndIn('S11', 'belakangmu') + 2;
+  const pose = poseAt(t, [
+    { f: 0, p: { ...AT_FRIDGE, yaw: 0.45, look: -0.2, armR: { a: 46, b: -30 }, armL: { a: 22, b: -30 }, headTilt: -2 } },
+    { f: bel + 2, p: { look: -0.85 } },
+    { f: gasp, p: { squash: 0 } },
+    { f: gasp + 2, p: { squash: -0.05, headTilt: -6, armR: { a: 56, b: -40 }, armL: { a: 30, b: -40 } }, ease: easeOut },
+    { f: gasp + 6, p: { squash: 0, headTilt: -4 } },
+  ]);
   const head = { x: pose.x, y: pose.y - 176 * pose.scale };
   const eyeC = { x: head.x - 118, y: head.y - 26 };
   const shiver = Math.sin(t * 0.8) * 0.6;
@@ -574,7 +588,7 @@ export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
             </radialGradient>
           </defs>
         </g>
-        <Hero look={HERO} pose={{ ...pose, x: pose.x + shiver, ...faceAt(t, [[0, 'worried']]), blink: 0 }} shadow={0} rimId="rimBlue" />
+        <Hero look={HERO} pose={{ ...pose, x: pose.x + shiver, ...faceAt(t, [[0, 'worried'], [gasp, 'shock']]) }} shadow={0} rimId="rimBlue" />
         {/* a bead of sweat */}
         <path d={`M ${head.x + 56} ${head.y - 40 + kf(t, [[6, 0], [len, 40]])} q -8 14 0 20 q 8 -6 0 -20`} fill="#CFE9FF" opacity={0.9} />
       </g>
@@ -583,37 +597,62 @@ export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
 };
 
 // ---------------------------------------------------------------- S12: he screams; it startles
+/** A wide-open screaming mouth over the rig's face (the rig's shock mouth is a small "o"). */
+const Scream: React.FC<{ pose: Pose; open: number }> = ({ pose, open }) => {
+  const j = joints(pose);
+  const m = toWorld(pose, { x: j.head.x + pose.yaw * 30 * (1 - 0.28 * Math.abs(pose.yaw)), y: j.head.y + 36 });
+  const k = pose.scale;
+  return (
+    <g>
+      <ellipse cx={m.x} cy={m.y} rx={15 * k} ry={(14 + 12 * open) * k} fill="#1D2033" />
+      <ellipse cx={m.x} cy={m.y + (8 + 7 * open) * k} rx={8 * k} ry={5 * k} fill="#C8505A" />
+    </g>
+  );
+};
 export const S12: React.FC<ShotProps> = ({ t, len, f }) => {
-  const kg = cueEndIn('S12', 'kaget') + 2;
-  const pose = poseAt(t, [
+  const kg = cueIn('S12', 'kaget') + 1; // the startle lands on the word
+  const base = poseAt(t, [
     { f: 0, p: { ...AT_FRIDGE_EYE, yaw: 0.45, armR: { a: 46, b: -30 }, armL: { a: 22, b: -30 } } },
     { f: 3, p: { yaw: 0.5, squash: 0.06 } },
     { f: 8, p: { x: EYE.HERO_AT.x + 34, yaw: -0.42, tilt: 12, squash: -0.06, armR: { a: 158, b: 24 }, armL: { a: 156, b: 18 }, headTilt: 8 }, ease: easeOut },
     { f: 12, p: { x: EYE.HERO_AT.x + 28, yaw: -0.4, tilt: 9, armR: { a: 146, b: 34 }, armL: { a: 150, b: 26 }, squash: 0 } },
-    { f: len, p: { x: EYE.HERO_AT.x + 30, tilt: 11, armR: { a: 152, b: 30 }, armL: { a: 142, b: 22 } } },
   ]);
-  const jump = Math.max(0, Math.sin(clamp((t - kg + 1) / 11) * Math.PI));
-  const recoil = kf(t, [[kg - 2, 0], [kg + 4, 1]], backOut);
+  // he keeps screaming: arms flail, the body shakes
+  const fl = clamp((t - 10) / 4);
+  const pose: Pose = {
+    ...base,
+    x: base.x + fl * Math.sin(t * 1.3) * 3,
+    armR: { a: base.armR.a + fl * Math.sin(t / 2.2) * 16, b: base.armR.b + fl * Math.sin(t / 1.8) * 14 },
+    armL: { a: base.armL.a + fl * Math.sin(t / 2.4 + 1) * 16, b: base.armL.b + fl * Math.sin(t / 2 + 2) * 12 },
+  };
+  const jump = Math.max(0, Math.sin(clamp((t - kg) / 12) * Math.PI));
+  const recoil = kf(t, [[kg - 1, 0], [kg + 5, 1]], backOut);
+  // the cicak: first its head comes up toward the noise, then on "kaget" it jumps back, mouth open
   const p: CicakPose = {
     ...FLOOR_POSE,
-    x: FLOOR_POSE.x - recoil * 40,
-    headTurn: kf(t, [[0, -6], [kg - 2, -4], [kg + 3, 26]], easeOut),
-    mouth: kf(t, [[kg - 2, 0], [kg + 2, 1], [len, 0.8]]),
-    pupil: kf(t, [[kg - 2, 0.4], [kg + 2, 1]]),
+    x: FLOOR_POSE.x - recoil * 50,
+    headTurn: kf(t, [[0, -4], [12, 12], [kg - 1, 16], [kg + 4, 38]], easeOut),
+    mouth: kf(t, [[kg - 1, 0], [kg + 3, 1], [len, 0.7]]),
+    pupil: kf(t, [[0, 0.3], [kg - 1, 0.5], [kg + 2, 1]]),
+    blink: t >= 16 && t < 19 ? 1 : 0,
     spread: 1,
-    tailWave: 10 + recoil * 20,
+    tailWave: 10 + recoil * 24,
     tailPhase: t / 8,
+    walk: kf(t, [[kg, 0], [len, 0.5]]),
+    stride: recoil * 24,
   };
   const lift = jump * 110;
+  const sp = EYE.floorProj(p.x, p.y);
   return (
     <ShotWrap f={f}>
       <g transform={camT(860, 1000, kf(t, [[0, 1.56], [len, 1.64]]))}>
         <EYE.Dapur t={t + 470} id="d12" hole={{ X: CEIL_POSE.x - 40, Z: CEIL_POSE.y, amt: 1 }} />
-        <ellipse cx={EYE.floorProj(p.x, p.y).x} cy={EYE.floorProj(p.x, p.y).y + 10} rx={260} ry={40} fill="#000" opacity={0.3 * (1 - jump * 0.5)} />
+        <ellipse cx={sp.x} cy={sp.y + 10} rx={260} ry={40} fill="#000" opacity={0.3 * (1 - jump * 0.5)} />
         <g transform={`translate(0 ${-lift})`}>
           <Cicak id="c12" p={p} proj={EYE.floorProj} />
         </g>
-        <Hero look={HERO} pose={{ ...pose, ...faceAt(t, [[0, 'worried'], [4, 'shock']]), blink: 0 }} shadow={0} rimId="rimBlue" />
+        <Hero look={HERO} pose={{ ...pose, ...faceAt(t, [[0, 'worried'], [4, 'shock']]) }} shadow={0} rimId="rimBlue" />
+        {t >= 4 ? <Scream pose={pose} open={0.6 + 0.4 * Math.abs(Math.sin(t / 3))} /> : null}
       </g>
     </ShotWrap>
   );
@@ -624,19 +663,23 @@ export const S13: React.FC<ShotProps> = ({ t, len, f }) => {
   const lp = cueIn('S13', 'lepas') + 4;
   const off = t >= lp;
   const run = clamp((t - lp) / 14);
-  const base: CicakPose = { x: 0, y: 0, rot: -78, scale: 1.9, side: 'back', bend: -6, spread: 0.9 };
+  const ROT = -50;
+  const base: CicakPose = { x: 0, y: 0, rot: ROT, scale: 1.25, side: 'back', bend: -6, spread: 0.9 };
   const st = bodyAt(base, 0.5);
-  const anchor = { x: 960, y: 820 };
+  const anchor = { x: 820, y: 920 };
+  const dir = { x: Math.cos((ROT * Math.PI) / 180), y: Math.sin((ROT * Math.PI) / 180) };
+  const go = off ? easeIn(run) * 1300 : 0;
   const p: CicakPose = {
     ...base,
-    x: anchor.x - st.x + (off ? easeIn(run) * 160 : 0),
-    y: anchor.y - st.y - (off ? easeIn(run) * 1200 : 0),
+    x: anchor.x - st.x + dir.x * go,
+    y: anchor.y - st.y + dir.y * go,
     tailOff: off,
-    walk: off ? t / 6 : 0,
-    stride: off ? 30 : 0,
-    tailWave: off ? 0 : 8,
+    walk: off ? t / 6 : 0.04 * Math.sin(t / 4),
+    stride: off ? 30 : 10,
+    tailWave: off ? 0 : 10,
     tailPhase: t / 10,
-    bend: off ? Math.sin(t / 3.5) * 12 : -6,
+    bend: off ? Math.sin(t / 3.5) * 12 : -6 + Math.sin(t / 6) * 4,
+    pupil: 1,
   };
   const twitch = off ? Math.sin((t - lp) * 1.3) * 34 * Math.exp(-(t - lp) / 30) + 12 : 8;
   return (
@@ -651,7 +694,7 @@ export const S13: React.FC<ShotProps> = ({ t, len, f }) => {
         ))}
         <circle cx={1500} cy={300} r={1100} fill="url(#coldPool)" opacity={0.55} />
         <circle cx={960} cy={600} r={1250} fill="url(#darkPool)" opacity={0.5} />
-        {off ? <Tail x={anchor.x} y={anchor.y} rot={-78 + 180 + 180} scale={1.9} wave={twitch} phase={t / 6} bend={4} /> : null}
+        {off ? <Tail x={anchor.x} y={anchor.y} rot={ROT} scale={1.25} wave={twitch} phase={t / 6} bend={4} /> : null}
         <Cicak id="c13" p={p} />
       </g>
     </ShotWrap>
@@ -780,12 +823,16 @@ export const S16: React.FC<ShotProps> = ({ t, len, f }) => {
     tailPhase: t / 9,
   };
   const sp = ceilProj(small.x, small.y);
-  // tilt up from him to the ceiling, then push in on the little one
-  const tilt = kf(t, [[4, 0], [28, 1]], easeInOut);
-  const push = kf(t, [[26, 0], [Math.max(34, kan - 4), 1]], easeInOut);
-  const cx = lerp(lerp(HERO_AT.x + 30, sp.x, tilt), sp.x, push);
-  const cy = lerp(lerp(700, sp.y + 60, tilt), sp.y + 20, push);
-  const z = Math.exp(lerp(Math.log(2.0), Math.log(5.6), push)) * kf(t, [[kan, 1], [len, 1.05]]);
+  // one eased tilt and one eased push that overlap, so the move never stalls; the last frame puts the little
+  // cicak where the giant one sits in frame 0 (screen ~520, 640, just under the headline), so the loop cut is a match on position
+  // the tilt goes first, with him held on the right third, so his face drops out of frame clear of the subtitle;
+  // only then does the camera slide across to the little one
+  const Z1 = 7.4;
+  const z = Math.exp(lerp(Math.log(2.0), Math.log(Z1), kf(t, [[12, 0], [Math.max(36, kan - 2), 1]], easeInOut)));
+  const endX = sp.x + 20 / z;
+  const endY = sp.y + 320 / z;
+  const cy = lerp(700, endY, kf(t, [[2, 0], [28, 1]], easeInOut));
+  const cx = lerp(HERO_AT.x - 190, endX, kf(t, [[22, 0], [Math.max(40, kecil), 1]], easeInOut));
   const pose = poseAt(t, [{ f: 0, p: { ...AT_FRIDGE, armR: { a: 58, b: -20 } } }, { f: 30, p: AT_FRIDGE }]);
   const l = life(t, 9);
   return (

@@ -279,24 +279,11 @@
    "note": "a normal kitchen ceiling: a small ordinary cicak, still; on \"kan?\" its head turns to us (cut to frame 0)"
   }
  ],
- "fx": [
-  {
-   "kind": "shake",
-   "len": 12,
-   "amp": 24,
-   "f": 428
-  },
-  {
-   "kind": "shake",
-   "len": 6,
-   "amp": 8,
-   "f": 125
-  }
- ],
+ "fx": [],
  "audio": {
-  "voiceVol": 0.4103,
+  "voiceVol": 0.482,
   "sfxVol": 0.8,
-  "musicVol": 0.0782,
+  "musicVol": 0.0908,
   "voice": "cicak-komodo/voice.wav",
   "sfx": "cicak-komodo/sfx.wav",
   "music": "cicak-komodo/music.wav"

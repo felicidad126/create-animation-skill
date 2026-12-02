@@ -276,10 +276,10 @@ export const Cicak: React.FC<{ p: CicakPose; id: string; proj?: Proj; rim?: stri
           ? (() => {
               // the lid: the part of the eye above a line that sweeps down, so it stays round
               const RR = R + 6 * k;
-              if (bl >= 0.98) return <circle r={RR} fill={pal.shade} stroke={pal.line} strokeWidth={4 * k} />;
+              if (bl >= 0.98) return <g><circle r={RR} fill={pal.base} stroke={pal.line} strokeWidth={4 * k} /><path d={`M ${-RR * 0.8} 0 Q 0 ${RR * 0.35} ${RR * 0.8} 0`} stroke={pal.line} strokeWidth={4 * k} fill="none" /></g>;
               const h = -RR + 2 * RR * bl;
               const x = Math.sqrt(Math.max(0, RR * RR - h * h));
-              return <path d={`M ${-x} ${h} A ${RR} ${RR} 0 ${h > 0 ? 1 : 0} 1 ${x} ${h} Z`} fill={pal.shade} stroke={pal.line} strokeWidth={4 * k} />;
+              return <path d={`M ${-x} ${h} A ${RR} ${RR} 0 ${h > 0 ? 1 : 0} 1 ${x} ${h} Z`} fill={pal.base} stroke={pal.line} strokeWidth={4 * k} />;
             })()
           : null}
       </g>

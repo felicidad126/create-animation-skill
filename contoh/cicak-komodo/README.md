@@ -60,4 +60,6 @@ Hasilnya `out/cicak-komodo/cicak-komodo-final.mp4` (-14 LUFS) dan `cicak-komodo.
 - Ekor digambar ±1,4 m (setengah dari cicak ±2,8–3 m), sedikit lebih pendek dari stickman (±1,7 m), supaya angka
   "semeter lebih" tetap jujur. Skrip menulis "lebih panjang dari si stickman", dan itu tidak cocok dengan 1 meter lebih.
 - Klip efek suara semuanya dari `library/sfx` (gratis). `sound.py` menulis `cicak_score.wav`, `fridge_hum.wav`,
-  `creak.wav` dan `slap.wav` ke `library/sfx/`, jadi jalankan dulu sebelum `sfx.py`.
+  `creak.wav`, `slap.wav` dan `buk.wav` ke `library/sfx/`, jadi jalankan dulu sebelum `sfx.py`.
+- BUK sengaja dibuat sebagai momen paling keras. Selain bass, ada harmonik 150–700 Hz supaya tetap terdengar keras di
+  speaker HP.

@@ -253,20 +253,7 @@
    "at": "Untung"
   }
  ],
- "fx": [
-  {
-   "at": "jatuh#2+14",
-   "kind": "shake",
-   "len": 12,
-   "amp": 24
-  },
-  {
-   "at": "jatuh+12",
-   "kind": "shake",
-   "len": 6,
-   "amp": 8
-  }
- ],
+ "fx": [],
  "sound": {
   "clips": {
    "creak": {
@@ -325,136 +312,122 @@
    },
    "score": {
     "file": "library/sfx/cicak_score.wav"
+   },
+   "buk": {
+    "file": "library/sfx/buk.wav"
    }
   },
   "events": [
    [
     "f:0",
     "creak",
-    0.55
+    0.44
    ],
    [
     "S3+2",
     "creak",
-    0.3
+    0.24
    ],
    [
     "jatuh+11",
     "crack",
-    0.85
+    0.68
    ],
    [
     "S4+14",
     "click",
-    0.25
+    0.2
    ],
    [
     "bulu+0",
     "sparkle",
-    0.3,
+    0.24,
     "onset"
    ],
    [
     "gram+0",
     "click",
-    0.3
+    0.24
    ],
    [
     "manusia+12",
     "clink",
-    0.45
+    0.36
    ],
    [
     "persen+7",
     "ding",
-    0.38,
+    0.304,
     "onset",
     "lengket"
    ],
    [
     "S9+1",
     "crack",
-    0.35
+    0.28
    ],
    [
     "dia#2+0",
     "crack",
-    0.55
+    0.44
    ],
    [
     "dia#2+2",
     "shatter",
-    0.35
+    0.28
    ],
    [
-    "jatuh#2+14",
+    "jatuh#2+13",
     "whoosh",
-    0.45,
+    0.224,
     "peak"
    ],
    [
-    "jatuh#2+14",
-    "big_step",
-    1.0
-   ],
-   [
-    "jatuh#2+14",
+    "jatuh#2+13",
     "boom",
-    0.5,
+    0.24,
     "onset",
     "Tepat"
    ],
    [
-    "jatuh#2+14",
-    "land",
-    0.7
-   ],
-   [
     "belakangmu+16",
     "gasp",
-    0.5,
+    0.28,
     "onset",
     "Kabar#3"
    ],
    [
-    "S12+4",
-    "swish",
-    0.45
-   ],
-   [
-    "kaget+15",
+    "kaget+2",
     "pop",
-    0.5,
-    "onset",
-    "Ekornya"
-   ],
-   [
-    "kaget+15",
-    "swish",
-    0.22,
+    0.32,
     "onset",
     "Ekornya"
    ],
    [
     "lepas+4",
     "pop",
-    0.5,
+    0.32,
     "onset",
     "Panjangnya"
    ],
    [
     "lepas+8",
     "tumble",
-    0.35,
+    0.28,
     "onset",
     "Panjangnya"
    ],
    [
     "S14+3",
     "tick",
-    0.22,
+    0.176,
     "onset",
     "S15"
+   ],
+   [
+    "jatuh#2+13",
+    "buk",
+    1.0
    ]
   ],
   "repeats": [
@@ -464,8 +437,8 @@
     "n": 4,
     "every": 8,
     "gain": [
-     0.3,
-     0.45
+     0.24,
+     0.36
     ],
     "pitch": [
      0.8,
@@ -477,14 +450,14 @@
    [
     "f:0",
     "hum",
-    0.5
+    0.35
    ]
   ],
   "music": {
    "clip": "score"
   },
   "levels": {
-   "sfx_lu": -2.0,
+   "sfx_lu": -0.5,
    "music_lu": -11.0
   }
  },

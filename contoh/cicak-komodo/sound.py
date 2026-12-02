@@ -11,6 +11,7 @@ Writes into library/sfx/:
   fridge_hum.wav    the fridge's hum, looped from power_hum, low-passed (the only sound in the silence)
   creak.wav         the ceiling creak at frame 0: the crack clip slowed and low-passed
   slap.wav          a wet slap for the tail hitting the tiles: a filtered noise burst on a low thump
+  buk.wav           the BUK: a driven low thump (its harmonics carry it on a phone speaker) and a plaster crunch
 """
 import json, pathlib, subprocess, wave
 
@@ -92,7 +93,7 @@ khi = env(T_HI, T_LAND, fade_in=1.0)
 gl = np.clip((t - T_HI) / max(1e-6, T_LAND - T_HI), 0, 1)
 f_hi = hz(74) * 2 ** (2 * gl / 12)
 ph = 2 * np.pi * np.cumsum(f_hi) / SR
-y += khi * 0.025 * (np.sin(ph + 0.004 * np.sin(2 * np.pi * 5.5 * t) * 200) + 0.4 * np.sin(2 * ph * 1.003))
+y += khi * 0.017 * (np.sin(ph + 0.004 * np.sin(2 * np.pi * 5.5 * t) * 200) + 0.4 * np.sin(2 * ph * 1.003))
 # hard stop at the landing
 stop = int(T_LAND * SR)
 y[stop - int(0.004 * SR):stop] *= np.linspace(1, 0, int(0.004 * SR))
@@ -116,13 +117,13 @@ at = T_LOOP + 0.05
 i = 0
 while at < T_END:
     g = np.clip((at - T_LOOP) / (T_END - T_LOOP), 0, 1)
-    tone(notes[i % len(notes)] + 12 * (i // len(notes)), at, 0.05 + 0.05 * g, 3.5)
+    tone(notes[i % len(notes)] + 12 * (i // len(notes)), at, 0.05 + 0.035 * g, 3.5)
     if i % 4 == 0:
         tone(53 + (5 if (i // 4) % 2 else 0), at, 0.04 + 0.04 * g, 1.5)
     i += 1
     at += 0.2 - 0.07 * g
 cut = int(T_END * SR)
-y[cut - int(0.004 * SR):cut] *= np.linspace(1, 0, int(0.004 * SR))
+y[cut - int(0.012 * SR):cut] *= np.linspace(1, 0, int(0.012 * SR))
 y[cut:] = 0
 write('cicak_score.wav', y)
 
@@ -132,7 +133,7 @@ def ff(*a):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 
 
-ff('-stream_loop', '9', '-i', str(LIB / 'power_hum-ae629acb.mp3'), '-t', f'{L:.2f}', '-af', 'lowpass=f=900,highpass=f=60,afade=t=in:d=0.05', '-ar', str(SR), '-ac', '2', str(LIB / 'fridge_hum.wav'))
+ff('-stream_loop', '9', '-i', str(LIB / 'power_hum-ae629acb.mp3'), '-t', f'{L:.2f}', '-af', 'lowpass=f=900,highpass=f=60', '-ar', str(SR), '-ac', '2', str(LIB / 'fridge_hum.wav'))
 ff('-i', str(LIB / 'crack-3cbd3c57.mp3'), '-af', 'asetrate=44100*0.62,aresample=48000,lowpass=f=1600,aecho=0.6:0.4:40:0.25', '-ac', '2', str(LIB / 'creak.wav'))
 s = np.arange(int(0.22 * SR)) / SR
 burst = np.random.default_rng(5).standard_normal(len(s))
@@ -140,3 +141,15 @@ burst = np.convolve(burst, np.array([1, -0.6]), mode='same')  # brighten
 slap = burst * np.exp(-s * 38) * 0.6 + np.sin(2 * np.pi * (110 - 60 * s) * s) * np.exp(-s * 25)
 slap *= np.minimum(1, s / 0.001)
 write('slap.wav', slap)
+
+# the BUK: a falling sine driven through tanh (odd harmonics 150-700 Hz, so a phone speaker plays it loud), a short
+# body knock, and a crunch of plaster (band-passed noise), all at once
+s = np.arange(int(0.9 * SR)) / SR
+ph = 2 * np.pi * np.cumsum(115 * np.exp(-s * 4) + 45) / SR
+thump = np.tanh(3.5 * np.sin(ph)) * np.exp(-s * 6)
+knock = np.sin(2 * np.pi * 210 * s) * np.exp(-s * 30)
+crunch = np.random.default_rng(9).standard_normal(len(s))
+crunch = np.convolve(crunch, np.hanning(9) / 4.5, mode='same') - np.convolve(crunch, np.hanning(60) / 30, mode='same')
+buk = thump * 0.9 + knock * 0.5 + crunch * np.exp(-s * 16) * 0.55
+buk *= np.minimum(1, s / 0.002)
+write('buk.wav', buk)

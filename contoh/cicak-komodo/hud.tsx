@@ -68,7 +68,7 @@ export const TOTAL = TL.total;
 // below the top 14 % (269 px), clear of the right 14 % (x > 929), above the subtitle line.
 const SX = (x: number) => 420 + x;
 const SY = (y: number) => -420 + y;
-const CX = 500; // centre of the text column (70..930)
+const CX = 492; // centre of the text column (70..915)
 
 type Run = { text: string; accent?: boolean };
 type Line = Run[];
@@ -76,7 +76,7 @@ type Head = { from: number; lines: Line[]; size: number; corner?: string; stagge
 
 const k = (w: string, n = 1) => wf(w, n) - 2;
 export const HEADS = (): Head[] => [
-  { from: 0, size: 84, corner: 'Bekasi, 22.00', lines: [[{ text: 'CICAK DI RUMAHMU' }], [{ text: 'SEBESAR ' }, { text: 'KOMODO?', accent: true }, { text: ' 🦎' }]] },
+  { from: 0, size: 80, corner: 'Bekasi, 22.00', lines: [[{ text: 'CICAK DI RUMAHMU' }], [{ text: 'SEBESAR ' }, { text: 'KOMODO?', accent: true }, { text: ' 🦎' }]] },
   { from: k('Kabar', 1), size: 66, lines: [[{ text: 'Kabar baiknya:' }], [{ text: 'dia bakal ' }, { text: 'jatuh.', accent: true }]] },
   { from: k('Cicak', 2), size: 66, lines: [[{ text: 'Telapak cicak =' }], [{ text: 'bulu super halus', accent: true }]] },
   { from: k('Tapi', 1), size: 66, lines: [[{ text: 'Seberat manusia?' }], [{ text: '40%', accent: true }, { text: ' kulitnya' }], [{ text: 'harus lengket' }]], stagger: [0, wfe('persen') - k('Tapi'), wfe('persen') - k('Tapi')] },
@@ -120,8 +120,8 @@ export const Headline: React.FC<{ f: number }> = ({ f }) => {
         const a = age - start;
         if (a < 0) return null;
         // frame 0 of the film shows the hook fully: no entrance on the very first headline
-        const pop = i === 0 ? 1 : clamp(a / 5);
-        const sc = i === 0 ? 1 : 0.86 + 0.14 * backOut(pop);
+        const pop = i === 0 ? 1 : clamp(a / 2);
+        const sc = i === 0 ? 1 : 0.86 + 0.14 * backOut(clamp(a / 5));
         const y = SY(top + li * lh + h.size * 0.8);
         return (
           <g key={li} transform={`translate(${SX(CX)} ${y}) scale(${sc}) translate(${-SX(CX)} ${-y})`} opacity={pop}>
