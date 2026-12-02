@@ -25,11 +25,11 @@ export const K = {
   topEdge: '#6E675C',
   fridge: '#7C8286',
   fridgeSide: '#5C6266',
-  inside: '#DCEAFF',
+  inside: '#B4C6E2',
   cold: '#9FC0FF',
 };
 export const BULB = { u: 0.33, w: 0.5, v: 0.2 }; // the bulb hangs here (the cord from the ceiling at v 0)
-export const SHADE = { u: 0.62, w: 0.5, v: 0.22 }; // the second pendant, off
+export const SHADE = { u: 0.56, w: 0.8, v: 0.16 }; // the second pendant, off, near the camera (clear of the gecko)
 export const FRIDGE = { u: [0.83, 1] as [number, number], w: [0.15, 0.32] as [number, number], v: 0.2 };
 export const PIP_AT = { u: 0.73, w: 0.27 };
 export const ISLAND = { u: [0.26, 0.6] as [number, number], w: [0.5, 0.63] as [number, number], v: 0.7 };
@@ -217,6 +217,26 @@ export const CeilingPool: React.FC<{ R: Room; id: string; on: number; swing: num
   );
 };
 
+/** Rim lights for the night kitchen: a thin edge from the side the light is on, a faint spill on that side only
+ *  (no halo all round). rimFridge: the fridge on the right; rimBulbL: the bulb on the left; rimFridgeK: the same as
+ *  rimFridge for drawings scaled about 5x (the gecko's head in close-up), with a wide region so nothing clips. */
+export const NightDefs: React.FC = () => (
+  <defs>
+    <filter id="rimFridge" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx={4} dy={-1} stdDeviation={1.6} floodColor="#A9C6FF" floodOpacity={0.95} />
+      <feDropShadow dx={9} dy={0} stdDeviation={6} floodColor="#6A8CFF" floodOpacity={0.16} />
+    </filter>
+    <filter id="rimBulbL" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx={-4} dy={1} stdDeviation={1.6} floodColor="#FFB15A" floodOpacity={0.95} />
+      <feDropShadow dx={-9} dy={0} stdDeviation={6} floodColor="#FF9A4A" floodOpacity={0.16} />
+    </filter>
+    <filter id="rimFridgeK" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx={0.75} dy={-0.2} stdDeviation={0.3} floodColor="#A9C6FF" floodOpacity={0.95} />
+      <feDropShadow dx={1.6} dy={0} stdDeviation={1.1} floodColor="#6A8CFF" floodOpacity={0.18} />
+    </filter>
+  </defs>
+);
+
 /**
  * The kitchen. Draw order is depth, so a shot puts its own things (the gecko on the ceiling, Pip, the island) in the
  * gaps: `ceiling` children are drawn on the ceiling (before the lamps), `mid` children after the back counter and
@@ -224,8 +244,8 @@ export const CeilingPool: React.FC<{ R: Room; id: string; on: number; swing: num
  */
 export const NightKitchen: React.FC<{
   R?: Room; t: number; id: string; swing?: number; bulbOn?: number; burst?: number; fridgeOn?: number; veil?: number;
-  ceiling?: React.ReactNode; mid?: React.ReactNode; front?: React.ReactNode; island?: boolean; dust?: boolean;
-}> = ({ R = NK, t, id, swing = 0, bulbOn = 1, burst = 0, fridgeOn = 1, veil = 0.55, ceiling, mid, front, island = true, dust = true }) => {
+  ceiling?: React.ReactNode; wall?: React.ReactNode; mid?: React.ReactNode; front?: React.ReactNode; island?: boolean; dust?: boolean;
+}> = ({ R = NK, t, id, swing = 0, bulbOn = 1, burst = 0, fridgeOn = 1, veil = 0.55, ceiling, wall, mid, front, island = true, dust = true }) => {
   const { P, Q } = R;
   const B = R.back;
   const T = 0.72;
@@ -247,6 +267,7 @@ export const NightKitchen: React.FC<{
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity={0} />
         </linearGradient>
       </defs>
+      <NightDefs />
       <RoomShell r={R} id={id} floor="tiles" wall={K.wall} side={K.side} floorC={K.floor} ceiling={K.ceiling} lines="#17151B" />
       {/* the floor carries on past the near plane in tall frames */}
       <rect x={-1500} y={P(0, 1, 1).y - 2} width={5000} height={2000} fill={K.floor} />
@@ -257,7 +278,9 @@ export const NightKitchen: React.FC<{
       {/* the back wall: splashback, the night window over the sink, the clock */}
       <rect x={B.x0} y={wy(0.56)} width={(B.x1 - B.x0) * 0.62} height={wy(T) - wy(0.56)} fill="#3E464A" opacity={0.6} />
       <BackWindow r={R} id={`${id}w`} t={t} x0={wx(0.1)} x1={wx(0.42)} y0={wy(0.2)} y1={wy(0.52)} sun={{ x: wx(0.34), y: wy(0.3) }} cols={2} curtains={false} night />
+      <rect x={wx(0.1)} y={wy(0.2)} width={wx(0.42) - wx(0.1)} height={wy(0.52) - wy(0.2)} fill="#05060F" opacity={0.5} />
       <Clock10 x={wx(0.58)} y={wy(0.2)} r={26} lit={bulbOn} />
+      {wall}
       {/* the back counter with the sink under the window */}
       <Box r={R} u={[0, 0.62]} v={[T, 1]} w={[0, 0.13]} front={K.cab} side={K.cabDark} />
       {Array.from({ length: 5 }).map((_, i) => {
@@ -304,7 +327,7 @@ export const NightKitchen: React.FC<{
       <Bulb R={R} swing={swing} on={bulbOn} burst={burst} t={t} />
       <LightVeil id={`${id}veil`} lights={lights} o={veil} />
       {bulbOn > 0.5 ? <Glow x={bp.x} y={bp.y} r={120 * bp.k} o={0.7} /> : null}
-      {fridgeOn > 0.5 ? <Glow x={fl.x} y={fl.y} r={220 * R.s(0.25)} kind="cool" o={0.35} /> : null}
+      {fridgeOn > 0.5 ? <Glow x={fl.x} y={fl.y} r={220 * R.s(0.25)} kind="cool" o={0.22} /> : null}
       {dust && bulbOn > 0.5 ? <Dust t={t} seed={17} x0={bp.x - 220 * bp.k} y0={bp.y - 120 * bp.k} w={440 * bp.k} h={420 * bp.k} n={26} o={0.45} /> : null}
       {front}
     </g>
@@ -365,7 +388,7 @@ export const SideKitchen: React.FC<{ t: number; id: string; swing: number; bulbO
     <g>
       <defs>
         <linearGradient id={`${id}spill`} x1="1" y1="0" x2="0" y2="0">
-          <stop offset="0%" stopColor="#CFE0FF" stopOpacity={0.4} />
+          <stop offset="0%" stopColor="#CFE0FF" stopOpacity={0.28} />
           <stop offset="100%" stopColor="#CFE0FF" stopOpacity={0} />
         </linearGradient>
         <radialGradient id={`${id}pool`}>
@@ -374,6 +397,7 @@ export const SideKitchen: React.FC<{ t: number; id: string; swing: number; bulbO
           <stop offset="100%" stopColor="#FFB45E" stopOpacity={0} />
         </radialGradient>
       </defs>
+      <NightDefs />
       {/* back wall, ceiling, floor */}
       <rect x={-1500} y={-1500} width={5000} height={5000} fill={K.wall} />
       <rect x={-1500} y={-1500} width={5000} height={1500 + C} fill={K.ceiling} />
@@ -391,7 +415,7 @@ export const SideKitchen: React.FC<{ t: number; id: string; swing: number; bulbO
       {Array.from({ length: 30 }).map((_, i) => (
         <circle key={i} cx={700 + rnd(141, i) * 260} cy={140 + rnd(142, i) * 150} r={1 + rnd(143, i) * 1.6} fill="#EAF0FF" opacity={0.7} />
       ))}
-      <circle cx={900} cy={190} r={22} fill="#F1F3FF" />
+      <circle cx={900} cy={190} r={15} fill="#AEB6D6" opacity={0.75} />
       <rect x={680} y={120} width={300} height={14} fill="#17131C" />
       <rect x={680} y={376} width={300} height={14} fill="#17131C" />
       <rect x={680} y={120} width={14} height={270} fill="#17131C" />
@@ -414,7 +438,7 @@ export const SideKitchen: React.FC<{ t: number; id: string; swing: number; bulbO
       <polygon points={`${fx},${fTop + 40} ${fx - 620},${fTop - 60} ${fx - 760},${F + 120} ${fx},${F}`} fill={`url(#${id}spill)`} style={{ mixBlendMode: 'screen' }} />
       <rect x={fx} y={fTop} width={260} height={F - fTop} fill={K.fridge} />
       <rect x={fx} y={fTop} width={260} height={F - fTop} fill="#000" opacity={0.35} />
-      <rect x={fx - 8} y={fTop + 10} width={14} height={F - fTop - 20} fill="#E8F0FF" />
+      <rect x={fx - 8} y={fTop + 10} width={14} height={F - fTop - 20} fill="#C9D8F2" />
       {bulbOn > 0.5 ? <ellipse cx={SIDE.bulbX} cy={C + 30} rx={620} ry={150} fill={`url(#${id}pool)`} style={{ mixBlendMode: 'screen' }} /> : null}
       {children}
       {/* the bulb on its cord */}
@@ -426,7 +450,7 @@ export const SideKitchen: React.FC<{ t: number; id: string; swing: number; bulbO
       <LightVeil id={`${id}veil`} lights={[...(bulbOn > 0.5 ? ([[bx, by + 60, 640]] as [number, number, number][]) : []), [fx - 120, F - 300, 520]]} o={bulbOn > 0.5 ? 0.5 : 0.72} />
       {bulbOn > 0.5 ? <Glow x={bx} y={by} r={140} o={0.9} /> : null}
       {bulbOn > 0.5 ? <Glow x={bx} y={by} r={500} o={0.4} /> : null}
-      <Glow x={fx} y={F - 340} r={360} kind="cool" o={0.5} />
+      <Glow x={fx} y={F - 340} r={360} kind="cool" o={0.38} />
       {front}
     </g>
   );

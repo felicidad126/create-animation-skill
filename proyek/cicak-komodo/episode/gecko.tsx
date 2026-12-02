@@ -419,15 +419,8 @@ export const GSIDE: GSide = {
 };
 export const gside = (p: Partial<GSide>): GSide => ({ ...GSIDE, ...p });
 
-/**
- * The gecko in profile, head toward +x (screen right) in local cm, belly toward +y. Place it with `x, y` (the
- * trunk's middle, world), `k` (world units per cm), `flip` (-1: upside down on a ceiling, belly and feet up),
- * `face` (-1 head to screen left), `rot` (degrees). `only`: 'head' draws the head and neck alone (the close-ups).
- */
-export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number; flip?: 1 | -1; face?: 1 | -1; rot?: number; only?: 'head'; dark?: number; rim?: string; id: string }> = ({
-  pose: P, x, y, k, flip = 1, face = 1, rot = 0, only, dark = 0, rim, id,
-}) => {
-  // spine from snout (s=0, at +x) back to the tail tip; the trunk's middle at 0,0
+/** The side view's spine in local cm: snout (s = 0) at +x, the trunk's middle at 0,0. */
+const sideSpine = (P: GSide) => {
   const tailEnd = VENT + (1 - VENT) * clamp(P.tailLen, 0.02, 1);
   const iEnd = Math.round(tailEnd * N);
   const th: number[] = [];
@@ -446,7 +439,25 @@ export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number;
   const iF = Math.round(FRONT * N);
   const iH = Math.round(HIND * N);
   const mid = { x: (pts[iF].x + pts[iH].x) / 2, y: (pts[iF].y + pts[iH].y) / 2 };
-  const S = pts.map((p) => sub(p, mid));
+  return { S: pts.map((p) => sub(p, mid)), iEnd };
+};
+/** Where the tongue's tip is in the world for a GeckoSide placed at (x, y, k, flip, face, rot): attach the prey there. */
+export const sideTongueTip = (P: GSide, x: number, y: number, k: number, flip: 1 | -1 = 1, face: 1 | -1 = 1, rot = 0): V => {
+  const { S } = sideSpine(P);
+  const local = add(S[0], { x: 1, y: 0.04 }, P.tongue * 42);
+  const p = rotV({ x: local.x * k * face, y: local.y * k * flip }, rot);
+  return { x: x + p.x, y: y + p.y };
+};
+
+/**
+ * The gecko in profile, head toward +x (screen right) in local cm, belly toward +y. Place it with `x, y` (the
+ * trunk's middle, world), `k` (world units per cm), `flip` (-1: upside down on a ceiling, belly and feet up),
+ * `face` (-1 head to screen left), `rot` (degrees). `only`: 'head' draws the head and neck alone (the close-ups).
+ */
+export const GeckoSide: React.FC<{ pose: GSide; x: number; y: number; k: number; flip?: 1 | -1; face?: 1 | -1; rot?: number; only?: 'head'; dark?: number; rim?: string; id: string }> = ({
+  pose: P, x, y, k, flip = 1, face = 1, rot = 0, only, dark = 0, rim, id,
+}) => {
+  const { S, iEnd } = sideSpine(P);
   const nrm = (i: number) => {
     const t = tangentAt(S, i);
     return { x: -t.y, y: t.x }; // the tangent points toward the tail (-x), so this normal points up (-y)
@@ -709,7 +720,7 @@ export const DroppedTail: React.FC<{ x: number; y: number; k: number; rot?: numb
     const r = (a * Math.PI) / 180;
     pts.push(add(pts[i - 1], { x: Math.cos(r), y: Math.sin(r) }, lenT / n));
   }
-  const wid = (u: number) => lerp(9.5, 0.9, Math.pow(u, 0.85));
+  const wid = (u: number) => lerp(13, 1.1, Math.pow(u, 0.8));
   const left: V[] = [];
   const right: V[] = [];
   for (let i = 0; i <= n; i++) {
@@ -730,7 +741,7 @@ export const DroppedTail: React.FC<{ x: number; y: number; k: number; rot?: numb
         const nn = { x: -t.y, y: t.x };
         return <path key={j} d={polyD([add(pts[i], nn, wid(i / n) * 0.9), add(pts[i], nn, -wid(i / n) * 0.9)], false)} stroke={G.spot} strokeWidth={1.5} opacity={0.5} />;
       })}
-      <ellipse cx={0.6} cy={0} rx={2.2} ry={8.2} fill={G.stump} stroke={G.ink} strokeWidth={1.2} />
+      <ellipse cx={0.6} cy={0} rx={2.8} ry={11.4} fill={G.stump} stroke={G.ink} strokeWidth={1.2} />
     </g>
   );
 };

@@ -125,8 +125,8 @@
    "id": "S4",
    "size": "ms profile",
    "set": "kitchen night",
-   "key": 23,
-   "note": "head and shoulders in profile on the ceiling; anticipation, the tongue snaps, the moth is gone, the pendant starts to swing"
+   "key": 24,
+   "note": "profile, upside down: anticipation, the tongue strikes the laron at the bulb and pulls it in; the bulb starts to swing"
   },
   {
    "id": "S5",
@@ -139,7 +139,7 @@
    "id": "S6",
    "size": "ins top-down, late camera",
    "set": "kitchen floor",
-   "key": 46,
+   "key": 40,
    "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
   },
   {
@@ -147,7 +147,7 @@
    "size": "ws eye level, tele",
    "set": "kitchen night",
    "key": 44,
-   "note": "the whole gecko across the ceiling, stump tail; Pip small at the fridge below, unaware; tail wriggles on the floor"
+   "note": "the whole gecko on the ceiling, lying right over Pip at the fridge; an ordinary cicak on the wall by his head for scale"
   },
   {
    "id": "S8",
@@ -188,15 +188,15 @@
    "id": "S13",
    "size": "ws side",
    "set": "kitchen night",
-   "key": 26,
-   "note": "slow-motion fall belly-up, legs splayed, plaster falling; knocks the bulb; impact, the bulb bursts, dark; the cat bolts"
+   "key": 40,
+   "note": "from the side: slow-motion fall belly-up behind Pip; knocks the bulb; impact, the bulb bursts, dark; Pip flinches and freezes; the cat bolts"
   },
   {
    "id": "S14",
    "size": "cu at fridge height",
    "set": "kitchen dark",
-   "key": 42,
-   "note": "Pip frozen mid-bite in the fridge light; the gecko head rises slowly out of the dark behind him; tongue flick"
+   "key": 22,
+   "note": "Pip frozen mid-bite in the fridge light; the head rises out of the dark behind him; his eyes slide left on the first \"ck\"; hard cut to black"
   }
  ],
  "edit": [
@@ -222,7 +222,7 @@
   },
   {
    "shot": "S6",
-   "at": "ia"
+   "at": "melepas"
   },
   {
    "shot": "S7",
@@ -254,7 +254,7 @@
   },
   {
    "shot": "S14",
-   "at": "Tepat"
+   "at": "di"
   }
  ],
  "fx": [],
@@ -311,12 +311,12 @@
     "S5"
    ],
    [
-    "S6+38",
+    "S6+34",
     "land",
     0.6
    ],
    [
-    "S6+40",
+    "S6+36",
     "tail_slap",
     0.45,
     "onset",
@@ -336,21 +336,21 @@
     "peak"
    ],
    [
-    "S13+36",
+    "S13+37",
     "big_step",
     1.0,
     "onset",
     "S14+2"
    ],
    [
-    "S13+37",
+    "S13+38",
     "bulb_pop",
     0.7,
     "onset",
     "S14+2"
    ],
    [
-    "S14+37",
+    "S14+25",
     "gecko_call",
     0.85
    ]
@@ -359,12 +359,14 @@
    [
     "f:0",
     "fridge_room",
-    0.55
+    0.55,
+    "S14+40"
    ],
    [
     "f:0",
     "crickets",
-    0.09
+    0.09,
+    "S14+40"
    ]
   ],
   "music": {
@@ -380,5 +382,6 @@
   "provider": "own recording",
   "file": "Narasi_Cicak_Sebesar_Komodo_-_Persistent_Pencil.mp3",
   "note": "narration supplied by the user; timed with faster-whisper small"
- }
+ },
+ "end": "s:25.0"
 }

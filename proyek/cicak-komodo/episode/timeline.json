@@ -2,7 +2,7 @@
  "slug": "cicak-komodo",
  "title": "CICAK SEBESAR KOMODO",
  "fps": 30,
- "total": 736,
+ "total": 750,
  "segments": [
   {
    "shot": "S1",
@@ -39,17 +39,17 @@
   {
    "shot": "S5",
    "a": 197,
-   "b": 221,
+   "b": 225,
    "t0": 0,
-   "t1": 24,
+   "t1": 28,
    "line": "Terancam,"
   },
   {
    "shot": "S6",
-   "a": 221,
+   "a": 225,
    "b": 272,
    "t0": 0,
-   "t1": 51,
+   "t1": 47,
    "line": "ia melepas ekornya."
   },
   {
@@ -103,18 +103,18 @@
   {
    "shot": "S13",
    "a": 633,
-   "b": 676,
+   "b": 686,
    "t0": 0,
-   "t1": 43,
-   "line": "Jadi ia jatuh."
+   "t1": 53,
+   "line": "Jadi ia jatuh. Tepat"
   },
   {
    "shot": "S14",
-   "a": 676,
-   "b": 736,
+   "a": 686,
+   "b": 750,
    "t0": 0,
-   "t1": 60,
-   "line": "Tepat di belakangmu."
+   "t1": 64,
+   "line": "di belakangmu."
   }
  ],
  "shots": [
@@ -148,17 +148,17 @@
   {
    "id": "S4",
    "size": "ms profile",
-   "key": 23,
+   "key": 24,
    "len": 32,
    "first": 165,
    "line": "satu laron.",
-   "note": "head and shoulders in profile on the ceiling; anticipation, the tongue snaps, the moth is gone, the pendant starts to swing"
+   "note": "profile, upside down: anticipation, the tongue strikes the laron at the bulb and pulls it in; the bulb starts to swing"
   },
   {
    "id": "S5",
    "size": "ws worm (floor camera)",
    "key": 12,
-   "len": 24,
+   "len": 28,
    "first": 197,
    "line": "Terancam,",
    "note": "the cat in the doorway, fur up, looking up; the gecko pressed flat to the ceiling; swinging lamp shadow"
@@ -166,9 +166,9 @@
   {
    "id": "S6",
    "size": "ins top-down, late camera",
-   "key": 46,
-   "len": 51,
-   "first": 221,
+   "key": 40,
+   "len": 47,
+   "first": 225,
    "line": "ia melepas ekornya.",
    "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
   },
@@ -179,7 +179,7 @@
    "len": 81,
    "first": 272,
    "line": "Bagaimana kalau cicak— sebesar komodo?",
-   "note": "the whole gecko across the ceiling, stump tail; Pip small at the fridge below, unaware; tail wriggles on the floor"
+   "note": "the whole gecko on the ceiling, lying right over Pip at the fridge; an ordinary cicak on the wall by his head for scale"
   },
   {
    "id": "S8",
@@ -229,20 +229,20 @@
   {
    "id": "S13",
    "size": "ws side",
-   "key": 26,
-   "len": 43,
+   "key": 40,
+   "len": 53,
    "first": 633,
-   "line": "Jadi ia jatuh.",
-   "note": "slow-motion fall belly-up, legs splayed, plaster falling; knocks the bulb; impact, the bulb bursts, dark; the cat bolts"
+   "line": "Jadi ia jatuh. Tepat",
+   "note": "from the side: slow-motion fall belly-up behind Pip; knocks the bulb; impact, the bulb bursts, dark; Pip flinches and freezes; the cat bolts"
   },
   {
    "id": "S14",
    "size": "cu at fridge height",
-   "key": 42,
-   "len": 60,
-   "first": 676,
-   "line": "Tepat di belakangmu.",
-   "note": "Pip frozen mid-bite in the fridge light; the gecko head rises slowly out of the dark behind him; tongue flick"
+   "key": 22,
+   "len": 64,
+   "first": 686,
+   "line": "di belakangmu.",
+   "note": "Pip frozen mid-bite in the fridge light; the head rises out of the dark behind him; his eyes slide left on the first \"ck\"; hard cut to black"
   }
  ],
  "fx": [],

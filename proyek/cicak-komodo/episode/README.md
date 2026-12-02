@@ -77,3 +77,10 @@ tetap jatuh di jeda setelah katanya.
   S11. "Tapi…" tampil sendiri selama jedanya.
 - **Musik dibuat dengan kode** (`synth.py`): bed gesek dan horn yang terlalu megah, naik ke puncak di "Tetap di
   plafon", mati di "Tapi". Gratis, tanpa lisensi pihak lain.
+- **Cut S6 pindah ke "melepas"** (bukan "ia"), supaya kucing yang mendongak tampil ±1 detik; **cut S14 pindah ke "di"**,
+  supaya cicak yang mendarat di belakang Pip tertahan lebih lama dalam satu frame dengan Pip (pembanding ukuran).
+- **S7 jadi two-shot rendah**: cicak raksasa tepat di atas kepala Pip, dan seekor cicak biasa (±12 cm) di dinding dekat
+  jam sebagai pembanding "sebesar komodo".
+- **Akhir**: Pip membeku sejak benturan di S13 (tersentak, lalu diam), matanya saja yang melirik ke kiri pada "ck"
+  pertama; potong keras ke hitam tepat setelah "ck" terakhir, lalu ±0,8 detik hitam (gema ketukan terakhir habis di
+  dalam hitam).
