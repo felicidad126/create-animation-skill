@@ -38,7 +38,7 @@ const Defs: React.FC = () => (
 // ---------------------------------------------------------------- shared staging
 const STICK_BACK = HERO_AT.scale / ROOM.s(0.3); // the stick figure's scale at the back wall
 const BIG = CICAK_PER_STICK * STICK_BACK * 1.06; // ~3 m snout to tail, in back-wall units
-const CEIL_POSE: CicakPose = { x: ABOVE.X + 40, y: ABOVE.Z + 150, rot: 172, scale: BIG, side: 'belly', bend: 16, tailBend: -62, spread: 0.95 };
+const CEIL_POSE: CicakPose = { x: ABOVE.X + 40, y: ABOVE.Z + 118, rot: 172, scale: BIG, side: 'belly', bend: 16, tailBend: -62, spread: 0.95 };
 /** The stick figure at the fridge, reaching in (the hook's pose; the loop returns to it). */
 const AT_FRIDGE: Partial<Pose> = { ...HERO_AT, yaw: 0.62, look: 0.7, headTilt: 4, armR: { a: 64, b: -14 }, armL: { a: 14, b: -8 } };
 /** Where the cicak lands on the floor: behind him (he faces the fridge, screen-right), head toward his back. */
@@ -761,16 +761,16 @@ export const S15: React.FC<ShotProps> = ({ t, len, f }) => {
   const slap = Math.sin(t / 2.6);
   return (
     <ShotWrap f={f}>
-      <g transform={camT(890, 900, kf(t, [[0, 1.0], [len, 1.04]]))}>
+      <g transform={camT(890, 850, kf(t, [[0, 0.95], [len, 0.99]]))}>
         <EYE.Dapur t={t + 520} id="d15" hole={{ X: CEIL_POSE.x - 40, Z: CEIL_POSE.y, amt: 1 }} />
         <Stool X={STOOL.X} Z={STOOL.Z} h={STOOL.h} />
         <Hero look={HERO} pose={{ ...pose, ...faceAt(t, [[0, 'shock']]), blink: 0 }} shadow={0} rimId="rimBlue" />
-        <Tail x={ABOVE.X - 70} y={ABOVE.Z + 240} rot={175 + slap * 16} scale={BIG} wave={36 + slap * 14} phase={t / 5.5} bend={slap * 30} proj={EYE.floorProj} />
+        <Tail x={ABOVE.X - 90} y={ABOVE.Z + 185} rot={175 + slap * 16} scale={BIG} wave={36 + slap * 14} phase={t / 5.5} bend={slap * 30} proj={EYE.floorProj} />
         {/* slap marks: little dust puffs where the tail tip hits */}
         {Math.abs(slap) > 0.92 ? (
           <g opacity={0.6}>
             {(() => {
-              const q = EYE.floorProj(ABOVE.X - 70 - 300 * (slap > 0 ? 0.6 : 1), ABOVE.Z + 240 + (slap > 0 ? 140 : -50));
+              const q = EYE.floorProj(ABOVE.X - 90 - 300 * (slap > 0 ? 0.6 : 1), ABOVE.Z + 185 + (slap > 0 ? 140 : -50));
               return [0, 1, 2].map((i) => <ellipse key={i} cx={q.x + (i - 1) * 40} cy={q.y} rx={34} ry={12} fill="#9A98A0" opacity={0.6} />);
             })()}
           </g>
@@ -808,11 +808,12 @@ export const S16: React.FC<ShotProps> = ({ t, len, f }) => {
   // the tilt goes first, with him held on the right third, so his face drops out of frame clear of the subtitle;
   // only then does the camera slide across to the little one
   const Z1 = 9.5;
-  const z = Math.exp(lerp(Math.log(2.0), Math.log(Z1), kf(t, [[12, 0], [Math.max(36, kan - 2), 1]], easeInOut)));
+  const Z0 = 1.4;
+  const z = Math.exp(lerp(Math.log(Z0), Math.log(Z1), kf(t, [[12, 0], [Math.max(36, kan - 2), 1]], easeInOut)));
   const endX = sp.x + 20 / z;
   const endY = sp.y + 320 / z;
   const cy = lerp(700, endY, kf(t, [[2, 0], [34, 1]], easeInOut));
-  const cx = lerp(HERO_AT.x - 190, endX, kf(t, [[16, 0], [Math.max(42, kecil), 1]], easeInOut));
+  const cx = lerp(HERO_AT.x + 320 / Z0, endX, kf(t, [[20, 0], [Math.max(42, kecil), 1]], easeInOut));
   const pose = poseAt(t, [{ f: 0, p: { ...AT_FRIDGE, armR: { a: 58, b: -20 } } }, { f: 30, p: AT_FRIDGE }]);
   const l = life(t, 9);
   return (

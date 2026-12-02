@@ -84,7 +84,7 @@ export const HEADS = (): Head[] => [
   { from: k('Tepat', 1), size: 72, lines: [[{ text: 'Tepat di ' }, { text: 'belakangmu.', accent: true }]] },
   {
     from: k('Kabar', 3),
-    size: 56,
+    size: 60,
     lines: [[{ text: 'Kabar buruknya:' }], [{ text: 'ekornya lepas.' }], [{ text: '1 meter lebih.', accent: true }], [{ text: 'Masih gerak.', accent: true }]],
     stagger: [0, k('Ekornya') - k('Kabar', 3), k('Panjangnya') - k('Kabar', 3), k('Dan') - k('Kabar', 3)],
   },
@@ -102,7 +102,7 @@ export const Headline: React.FC<{ f: number }> = ({ f }) => {
   if (i < 0) return null;
   const h = heads[i];
   const age = f - h.from;
-  const top = h.lines.length > 3 ? 336 : 360;
+  const top = h.lines.length > 3 ? 352 : 360;
   const lh = h.size * 1.12;
   return (
     <g style={{ pointerEvents: 'none' }}>
