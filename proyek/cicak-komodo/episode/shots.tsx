@@ -254,7 +254,7 @@ const CeilingBand: React.FC<{ y: number; id: string; light?: V }> = ({ y, id, li
 /** The house cat side-on; `face` 1 looks screen right; `up` tilts the head up toward the ceiling; `run` scrambles. */
 const CatUp: React.FC<{ x: number; y: number; s: number; f: number; up: number; run?: number; face?: 1 | -1 }> = ({ x, y, s, f, up, run = 0, face = -1 }) => {
   const body = '#2E3248';
-  const fl = Math.sin(f / 4) * 10;
+  const fl = Math.sin(f / 3.2) * 18;
   return (
     <g transform={`translate(${x} ${y}) scale(${s * -face} ${s})`}>
       <ellipse cx={0} cy={6} rx={78} ry={11} fill="#000" opacity={0.35} />
@@ -297,7 +297,7 @@ export const S5: React.FC<ShotProps> = ({ t, f }) => {
   const dx = Math.sin(t / 13) * 4;
   const gp = ceilPose(f, { bend: 1, head: -2, breath: 0, fl: { a: -30, b: 70 }, fr: { a: -16, b: 62 }, hl: { a: 30, b: -80 }, hr: { a: 20, b: -72 } });
   return (
-    <g transform={camT(900 + dx, 470, kf(t, [[0, 1.0], [30, 1.04]]))}>
+    <g transform={camT(900 + dx, 470, kf(t, [[0, 1.0], [42, 1.09]], easeOut))}>
       <NightKitchen
         R={R}
         t={t + 400}
@@ -411,10 +411,10 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
               const ph = t / 2.2;
               const sw = Math.sin(ph);
               const small = gpose({ bend: sw * 10, tail: sw * 18, fl: { a: -18 + 22 * sw, b: 62 }, fr: { a: -18 - 22 * sw, b: 62 }, hl: { a: 20 - 22 * sw, b: -70 }, hr: { a: 20 + 22 * sw, b: -70 } });
-              const X = lerp(98, 76, clamp(t / 81));
-              const Y = lerp(160, 150, clamp(t / 81));
+              const X = lerp(126, 88, clamp(t / 81));
+              const Y = lerp(162, 150, clamp(t / 81));
               const to = ceilProj(R);
-              return <GeckoPlan pose={small} proj={placed(0, 0, 10, (q) => to({ x: X + q.x * 0.06, y: Y + q.y * 0.06 }))} id="small7" />;
+              return <GeckoPlan pose={small} proj={placed(0, 0, 10, (q) => to({ x: X + q.x * 0.068, y: Y + q.y * 0.068 }))} id="small7" shadow={{ dx: 0, dy: 4, o: 0.6 }} />;
             })()}
           </g>
         }
@@ -628,22 +628,22 @@ export const S11: React.FC<ShotProps> = ({ t, len }) => {
       </defs>
       <g clipPath="url(#sc11sil)">
         <g clipPath="url(#sc11fill)">
-          <rect x={0} y={-400} width={1920} height={2000} fill={SCH.live} opacity={0.25} />
+          <rect x={0} y={-400} width={1920} height={2000} fill={SCH.live} opacity={0.25 + (fillP >= 1 ? 0.12 * (0.5 + 0.5 * Math.sin(t / 3)) : 0)} />
           <rect x={0} y={-400} width={1920} height={2000} fill="url(#sc11lam)" />
         </g>
       </g>
       <g opacity={drawT}>
         <GeckoLines pose={DIAG} proj={proj} id="gl11" color={SCH.line} width={2} />
       </g>
-      {fillP > 0 && fillP < 1 ? <path d={`M ${990 - 380} ${level} L ${990 + 380} ${level}`} stroke={SCH.glow} strokeWidth={3} strokeDasharray="10 8" /> : null}
+      {fillP > 0 ? <path d={`M ${960 - 380} ${level} L ${960 + 380} ${level}`} stroke={SCH.glow} strokeWidth={3} strokeDasharray="10 8" strokeDashoffset={-t * 1.5} opacity={fillP < 1 ? 1 : 0.5 + 0.5 * Math.sin(t / 3)} /> : null}
       {write > 0 ? (
         <g>
           <defs>
             <clipPath id="sc11w">
-              <rect x={rightAt + 30} y={finalLevel - 110} width={250 * write} height={200} />
+              <rect x={rightAt + 30} y={finalLevel - 160} width={250 * write} height={200} />
             </clipPath>
           </defs>
-          <text x={rightAt + 40} y={finalLevel + 30} fontFamily={FONT.hand} fontWeight={700} fontSize={112} fill={SCH.live} clipPath="url(#sc11w)" style={{ filter: `drop-shadow(0 0 14px ${SCH.glow}66)` }}>
+          <text x={rightAt + 40} y={finalLevel - 18} fontFamily={FONT.hand} fontWeight={700} fontSize={112} fill={SCH.live} clipPath="url(#sc11w)" style={{ filter: `drop-shadow(0 0 14px ${SCH.glow}66)` }}>
             40%
           </text>
         </g>
@@ -712,7 +712,7 @@ export const S13: React.FC<ShotProps> = ({ t, len, f }) => {
   const pipFace = hit ? { expr: 'shock' as const, blink: 0 } : { blink: life(t, 4).blink };
   const r = (swing * Math.PI) / 180;
   return (
-    <g transform={camT(960 + sh.x, 470 + sh.y, kf(t, [[0, 0.98], [len, 1.02]]))}>
+    <g transform={camT(960 + sh.x, 560 + sh.y, kf(t, [[0, 0.98], [len, 1.02]]))}>
       <SideKitchen t={t} id="sk13" swing={swing} bulbOn={hit ? 0 : 1} burst={hit ? 1 : 0}
         front={<CatUp x={catX} y={SIDE.floor} s={1.05} f={t * 2} up={hit ? 0.2 : 0.6} run={hit ? Math.sin(t) : 0} />}>
         {/* plaster and dust drifting down with it */}
@@ -762,8 +762,8 @@ export const S14: React.FC<ShotProps> = ({ t, len }) => {
   const x = 920;
   const y = 650;
   // frozen mid-bite since the crash: not a muscle, except the eyes, which slide left on the first "ck"
-  const look = kf(t, [[S14_CK, 0.45], [S14_CK + 4, -1]], easeOut);
-  const yaw = kf(t, [[S14_CK + 1, 0.45], [S14_CK + 6, 0.18]], easeOut);
+  const look = kf(t, [[S14_CK, 0.45], [S14_CK + 4, -1.8]], easeOut);
+  const yaw = kf(t, [[S14_CK + 1, 0.45], [S14_CK + 6, 0.12]], easeOut);
   const pose = poseAt(0, [{ f: 0, p: { x, y, scale: 1, yaw, look, headTilt: -5, armR: { a: 62, b: 100 }, armL: { a: 14, b: -10 } } }]);
   // behind him, the head rises out of the dark and stops at his shoulder, its snout hidden behind his hood
   const rise = kf(t, [[0, 0], [20, 1]], easeInOut);
