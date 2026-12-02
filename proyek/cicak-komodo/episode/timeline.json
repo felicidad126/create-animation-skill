@@ -1,0 +1,257 @@
+{
+ "slug": "cicak-komodo",
+ "title": "CICAK SEBESAR KOMODO",
+ "fps": 30,
+ "total": 736,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 80,
+   "t0": 0,
+   "t1": 80,
+   "line": "Bekasi, pukul sepuluh malam."
+  },
+  {
+   "shot": "S2",
+   "a": 80,
+   "b": 134,
+   "t0": 0,
+   "t1": 54,
+   "line": "Seekor cicak berburu."
+  },
+  {
+   "shot": "S3",
+   "a": 134,
+   "b": 165,
+   "t0": 0,
+   "t1": 31,
+   "line": "Mangsanya:"
+  },
+  {
+   "shot": "S4",
+   "a": 165,
+   "b": 197,
+   "t0": 0,
+   "t1": 32,
+   "line": "satu laron."
+  },
+  {
+   "shot": "S5",
+   "a": 197,
+   "b": 221,
+   "t0": 0,
+   "t1": 24,
+   "line": "Terancam,"
+  },
+  {
+   "shot": "S6",
+   "a": 221,
+   "b": 272,
+   "t0": 0,
+   "t1": 51,
+   "line": "ia melepas ekornya."
+  },
+  {
+   "shot": "S7",
+   "a": 272,
+   "b": 353,
+   "t0": 0,
+   "t1": 81,
+   "line": "Bagaimana kalau cicak— sebesar komodo?"
+  },
+  {
+   "shot": "S8",
+   "a": 353,
+   "b": 392,
+   "t0": 0,
+   "t1": 39,
+   "line": "Tetap di plafon."
+  },
+  {
+   "shot": "S9",
+   "a": 392,
+   "b": 441,
+   "t0": 0,
+   "t1": 49,
+   "line": "Tapi… kakinya menempel—"
+  },
+  {
+   "shot": "S10",
+   "a": 441,
+   "b": 484,
+   "t0": 0,
+   "t1": 43,
+   "line": "dengan bulu halus."
+  },
+  {
+   "shot": "S11",
+   "a": 484,
+   "b": 600,
+   "t0": 0,
+   "t1": 116,
+   "line": "Seberat manusia, empat puluh persen kulitnya— harus lengket."
+  },
+  {
+   "shot": "S12",
+   "a": 600,
+   "b": 633,
+   "t0": 0,
+   "t1": 33,
+   "line": "Ini nyata."
+  },
+  {
+   "shot": "S13",
+   "a": 633,
+   "b": 676,
+   "t0": 0,
+   "t1": 43,
+   "line": "Jadi ia jatuh."
+  },
+  {
+   "shot": "S14",
+   "a": 676,
+   "b": 736,
+   "t0": 0,
+   "t1": 60,
+   "line": "Tepat di belakangmu."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "ews, low wide",
+   "key": 50,
+   "len": 80,
+   "first": 0,
+   "line": "Bekasi, pukul sepuluh malam.",
+   "note": "night kitchen from a ceiling corner; a long dark shape across the ceiling between the pendants; Pip small at the open fridge; the shape moves one foot"
+  },
+  {
+   "id": "S2",
+   "size": "mls, looking up, through the doorway",
+   "key": 40,
+   "len": 54,
+   "first": 80,
+   "line": "Seekor cicak berburu.",
+   "note": "tilt up from the bulb to the head on the ceiling, seen from below through the dark doorway; it fixes on something small"
+  },
+  {
+   "id": "S3",
+   "size": "ins macro",
+   "key": 16,
+   "len": 31,
+   "first": 134,
+   "line": "Mangsanya:",
+   "note": "the bulb, one moth circling; a huge blurred gecko eye behind it; the pupil narrows"
+  },
+  {
+   "id": "S4",
+   "size": "ms profile",
+   "key": 23,
+   "len": 32,
+   "first": 165,
+   "line": "satu laron.",
+   "note": "head and shoulders in profile on the ceiling; anticipation, the tongue snaps, the moth is gone, the pendant starts to swing"
+  },
+  {
+   "id": "S5",
+   "size": "ws worm (floor camera)",
+   "key": 12,
+   "len": 24,
+   "first": 197,
+   "line": "Terancam,",
+   "note": "the cat in the doorway, fur up, looking up; the gecko pressed flat to the ceiling; swinging lamp shadow"
+  },
+  {
+   "id": "S6",
+   "size": "ins top-down, late camera",
+   "key": 46,
+   "len": 51,
+   "first": 221,
+   "line": "ia melepas ekornya.",
+   "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
+  },
+  {
+   "id": "S7",
+   "size": "ws eye level, tele",
+   "key": 44,
+   "len": 81,
+   "first": 272,
+   "line": "Bagaimana kalau cicak— sebesar komodo?",
+   "note": "the whole gecko across the ceiling, stump tail; Pip small at the fridge below, unaware; tail wriggles on the floor"
+  },
+  {
+   "id": "S8",
+   "size": "mcu, straight up from below",
+   "key": 16,
+   "len": 39,
+   "first": 353,
+   "line": "Tetap di plafon.",
+   "note": "its back seen from straight below (the side that faces the floor), four splayed feet stuck to the plaster; one graceful step"
+  },
+  {
+   "id": "S9",
+   "size": "ins macro foot",
+   "key": 44,
+   "len": 49,
+   "first": 392,
+   "line": "Tapi… kakinya menempel—",
+   "note": "one front foot from below: five broad toe pads with their lamellae on the plaster; a hairline crack spreads"
+  },
+  {
+   "id": "S10",
+   "size": "schematic close",
+   "key": 34,
+   "len": 43,
+   "first": 441,
+   "line": "dengan bulu halus.",
+   "note": "match cut: the middle toe becomes a line drawing; push in; fine hairs draw on, lamella by lamella"
+  },
+  {
+   "id": "S11",
+   "size": "schematic wide",
+   "key": 100,
+   "len": 116,
+   "first": 484,
+   "line": "Seberat manusia, empat puluh persen kulitnya— harus lengket.",
+   "note": "balance: human vs gecko, level; then the gecko silhouette fills with pad pattern to two fifths; 40% written"
+  },
+  {
+   "id": "S12",
+   "size": "ecu eye",
+   "key": 26,
+   "len": 33,
+   "first": 600,
+   "line": "Ini nyata.",
+   "note": "mustard eye in the swinging light; the pupil narrows; after \"nyata\" the grip slips: a jolt, plaster rains past"
+  },
+  {
+   "id": "S13",
+   "size": "ws side",
+   "key": 26,
+   "len": 43,
+   "first": 633,
+   "line": "Jadi ia jatuh.",
+   "note": "slow-motion fall belly-up, legs splayed, plaster falling; knocks the bulb; impact, the bulb bursts, dark; the cat bolts"
+  },
+  {
+   "id": "S14",
+   "size": "cu at fridge height",
+   "key": 42,
+   "len": 60,
+   "first": 676,
+   "line": "Tepat di belakangmu.",
+   "note": "Pip frozen mid-bite in the fridge light; the gecko head rises slowly out of the dark behind him; tongue flick"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voiceVol": 0.8,
+  "sfxVol": 0.5863,
+  "musicVol": 0.0828,
+  "voice": "cicak-komodo/voice.wav",
+  "sfx": "cicak-komodo/sfx.wav",
+  "music": "cicak-komodo/music.wav"
+ }
+}

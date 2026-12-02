@@ -1,0 +1,384 @@
+{
+ "id": "CicakKomodo",
+ "slug": "cicak-komodo",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Bagaimana kalau cicak sebesar komodo?",
+ "title": [
+  "CICAK",
+  "SEBESAR KOMODO"
+ ],
+ "script": [
+  {
+   "beat": "1 cold open",
+   "text": "Bekasi, pukul sepuluh malam."
+  },
+  {
+   "beat": "1",
+   "text": "Seekor cicak berburu."
+  },
+  {
+   "beat": "1 demo 1 (berlebihan)",
+   "text": "Mangsanya: satu laron."
+  },
+  {
+   "beat": "1 demo 2 (ganjil)",
+   "text": "Terancam, ia melepas ekornya."
+  },
+  {
+   "beat": "2 premis",
+   "text": "Bagaimana kalau cicak sebesar komodo?"
+  },
+  {
+   "beat": "3 aturan + puncak",
+   "text": "Tetap di plafon."
+  },
+  {
+   "beat": "4 belokan",
+   "text": "Tapi… kakinya menempel dengan bulu halus."
+  },
+  {
+   "beat": "4 fakta",
+   "text": "Seberat manusia, empat puluh persen kulitnya harus lengket."
+  },
+  {
+   "beat": "4",
+   "text": "Ini nyata."
+  },
+  {
+   "beat": "5-7 dilipat",
+   "text": "Jadi ia jatuh."
+  },
+  {
+   "beat": "5-7",
+   "text": "Tepat di belakangmu."
+  }
+ ],
+ "science": [
+  {
+   "claim": "Cicak berburu di dekat lampu",
+   "working": "ADW: \"thrives in human populated areas where flat walls and ceilings allow for easy hunting near the artificial lighting that attracts insects\"",
+   "source": "https://animaldiversity.org/accounts/Hemidactylus_frenatus/"
+  },
+  {
+   "claim": "Mangsanya laron",
+   "working": "ADW: \"will eat almost any insect or spider it can catch and swallow\"; laron (rayap bersayap) tertarik ke lampu. Nyamuk sengaja tidak dipakai.",
+   "source": "https://animaldiversity.org/accounts/Hemidactylus_frenatus/"
+  },
+  {
+   "claim": "Terancam, ia melepas ekornya (ekor menggeliat)",
+   "working": "ADW: geckos \"can detach their tails if they are grabbed or distressed (tail autotomy)... The detached tail will wriggle and often distract the predator\"",
+   "source": "https://animaldiversity.org/accounts/Hemidactylus_frenatus/"
+  },
+  {
+   "claim": "Bunyi ck-ck-ck (desain suara, 3-5 ketukan)",
+   "working": "ADW: \"a distinctive three to five note call... chuck, chuck, chuck\"",
+   "source": "https://animaldiversity.org/accounts/Hemidactylus_frenatus/"
+  },
+  {
+   "claim": "Sebesar komodo = ±2,6 m, ±80 kg (asumsi premis)",
+   "working": "Guinness: komodo jantan rata-rata 2,59 m dan 79-91 kg; Smithsonian: komodo liar biasanya ±70 kg. Cicak asli 75-150 mm (ADW).",
+   "source": "https://www.guinnessworldrecords.com/world-records/70287-largest-lizard"
+  },
+  {
+   "claim": "Seberat manusia, 40% kulitnya harus lengket",
+   "working": "Labonte dkk. 2016 PNAS (225 spesies): \"to support a human's body weight, an unrealistic 40% of the body surface would have to be covered with adhesive pads\" (manusia 80 kg). Ekstrapolasi dari pola skala, bukan pengukuran langsung; jangan diperkuat.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4747726"
+  },
+  {
+   "claim": "Kakinya menempel dengan bulu halus",
+   "working": "Autumn dkk. 2000 Nature 405: hampir 500.000 setae per kaki tokek, tiap seta 1/10 diameter rambut manusia, bekerja dengan gaya van der Waals. Angka untuk Gekko gecko, jadi naskah tidak menyebut jumlah.",
+   "source": "https://people.eecs.berkeley.edu/~ronf/PAPERS/00-AutumnNature.pdf"
+  }
+ ],
+ "pace": "story",
+ "gaps": {
+  "word": 0.3,
+  "comma": 0.5,
+  "sentence": 0.8,
+  "question": 0.9,
+  "pairs": {}
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "ews, low wide",
+   "set": "kitchen night",
+   "key": 50,
+   "note": "night kitchen from a ceiling corner; a long dark shape across the ceiling between the pendants; Pip small at the open fridge; the shape moves one foot"
+  },
+  {
+   "id": "S2",
+   "size": "mls, looking up, through the doorway",
+   "set": "kitchen night",
+   "key": 40,
+   "note": "tilt up from the bulb to the head on the ceiling, seen from below through the dark doorway; it fixes on something small"
+  },
+  {
+   "id": "S3",
+   "size": "ins macro",
+   "set": "kitchen night",
+   "key": 16,
+   "note": "the bulb, one moth circling; a huge blurred gecko eye behind it; the pupil narrows"
+  },
+  {
+   "id": "S4",
+   "size": "ms profile",
+   "set": "kitchen night",
+   "key": 23,
+   "note": "head and shoulders in profile on the ceiling; anticipation, the tongue snaps, the moth is gone, the pendant starts to swing"
+  },
+  {
+   "id": "S5",
+   "size": "ws worm (floor camera)",
+   "set": "kitchen night",
+   "key": 12,
+   "note": "the cat in the doorway, fur up, looking up; the gecko pressed flat to the ceiling; swinging lamp shadow"
+  },
+  {
+   "id": "S6",
+   "size": "ins top-down, late camera",
+   "set": "kitchen floor",
+   "key": 46,
+   "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
+  },
+  {
+   "id": "S7",
+   "size": "ws eye level, tele",
+   "set": "kitchen night",
+   "key": 44,
+   "note": "the whole gecko across the ceiling, stump tail; Pip small at the fridge below, unaware; tail wriggles on the floor"
+  },
+  {
+   "id": "S8",
+   "size": "mcu, straight up from below",
+   "set": "ceiling",
+   "key": 16,
+   "note": "its back seen from straight below (the side that faces the floor), four splayed feet stuck to the plaster; one graceful step"
+  },
+  {
+   "id": "S9",
+   "size": "ins macro foot",
+   "set": "ceiling",
+   "key": 44,
+   "note": "one front foot from below: five broad toe pads with their lamellae on the plaster; a hairline crack spreads"
+  },
+  {
+   "id": "S10",
+   "size": "schematic close",
+   "set": "schematic",
+   "key": 34,
+   "note": "match cut: the middle toe becomes a line drawing; push in; fine hairs draw on, lamella by lamella"
+  },
+  {
+   "id": "S11",
+   "size": "schematic wide",
+   "set": "schematic",
+   "key": 100,
+   "note": "balance: human vs gecko, level; then the gecko silhouette fills with pad pattern to two fifths; 40% written"
+  },
+  {
+   "id": "S12",
+   "size": "ecu eye",
+   "set": "ceiling",
+   "key": 26,
+   "note": "mustard eye in the swinging light; the pupil narrows; after \"nyata\" the grip slips: a jolt, plaster rains past"
+  },
+  {
+   "id": "S13",
+   "size": "ws side",
+   "set": "kitchen night",
+   "key": 26,
+   "note": "slow-motion fall belly-up, legs splayed, plaster falling; knocks the bulb; impact, the bulb bursts, dark; the cat bolts"
+  },
+  {
+   "id": "S14",
+   "size": "cu at fridge height",
+   "set": "kitchen dark",
+   "key": 42,
+   "note": "Pip frozen mid-bite in the fridge light; the gecko head rises slowly out of the dark behind him; tongue flick"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "Seekor"
+  },
+  {
+   "shot": "S3",
+   "at": "Mangsanya"
+  },
+  {
+   "shot": "S4",
+   "at": "satu"
+  },
+  {
+   "shot": "S5",
+   "at": "Terancam"
+  },
+  {
+   "shot": "S6",
+   "at": "ia"
+  },
+  {
+   "shot": "S7",
+   "at": "Bagaimana"
+  },
+  {
+   "shot": "S8",
+   "at": "Tetap"
+  },
+  {
+   "shot": "S9",
+   "at": "Tapi"
+  },
+  {
+   "shot": "S10",
+   "at": "dengan"
+  },
+  {
+   "shot": "S11",
+   "at": "Seberat"
+  },
+  {
+   "shot": "S12",
+   "at": "Ini"
+  },
+  {
+   "shot": "S13",
+   "at": "Jadi"
+  },
+  {
+   "shot": "S14",
+   "at": "Tepat"
+  }
+ ],
+ "fx": [],
+ "sound": {
+  "clips": {
+   "doc_score": {
+    "file": "library/sfx/doc_score.wav"
+   },
+   "gecko_ck": {
+    "file": "library/sfx/gecko_ck.wav"
+   },
+   "gecko_call": {
+    "file": "library/sfx/gecko_call.wav"
+   },
+   "crickets": {
+    "file": "library/sfx/crickets.wav"
+   },
+   "tail_slap": {
+    "file": "library/sfx/tail_slap.wav"
+   },
+   "fridge_room": {
+    "file": "library/sfx/fridge_room.wav"
+   },
+   "catch": {
+    "file": "library/sfx/catch-ffb439cd.mp3"
+   },
+   "land": {
+    "file": "library/sfx/land-c5089052.mp3"
+   },
+   "crack": {
+    "file": "library/sfx/crack-3cbd3c57.mp3"
+   },
+   "fall_whoosh": {
+    "file": "library/sfx/fall_whoosh-07978690.mp3"
+   },
+   "bulb_pop": {
+    "file": "library/sfx/bulb_pop-2ea0e2d7.mp3"
+   },
+   "big_step": {
+    "file": "library/sfx/big_step-3a4b1795.mp3"
+   }
+  },
+  "events": [
+   [
+    "S2+42",
+    "gecko_ck",
+    0.55
+   ],
+   [
+    "S4+23",
+    "catch",
+    0.38,
+    "onset",
+    "S5"
+   ],
+   [
+    "S6+38",
+    "land",
+    0.6
+   ],
+   [
+    "S6+40",
+    "tail_slap",
+    0.45,
+    "onset",
+    "S7+12"
+   ],
+   [
+    "S12+22",
+    "crack",
+    0.5,
+    "onset",
+    "S13"
+   ],
+   [
+    "S13+8",
+    "fall_whoosh",
+    0.15,
+    "peak"
+   ],
+   [
+    "S13+36",
+    "big_step",
+    1.0,
+    "onset",
+    "S14+2"
+   ],
+   [
+    "S13+37",
+    "bulb_pop",
+    0.7,
+    "onset",
+    "S14+2"
+   ],
+   [
+    "S14+37",
+    "gecko_call",
+    0.85
+   ]
+  ],
+  "beds": [
+   [
+    "f:0",
+    "fridge_room",
+    0.55
+   ],
+   [
+    "f:0",
+    "crickets",
+    0.09
+   ]
+  ],
+  "music": {
+   "clip": "doc_score",
+   "until": "Tapi"
+  },
+  "levels": {
+   "sfx_lu": -2.0,
+   "music_lu": -12.0
+  }
+ },
+ "voice": {
+  "provider": "own recording",
+  "file": "Narasi_Cicak_Sebesar_Komodo_-_Persistent_Pencil.mp3",
+  "note": "narration supplied by the user; timed with faster-whisper small"
+ }
+}
