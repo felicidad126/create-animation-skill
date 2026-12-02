@@ -1,0 +1,304 @@
+{
+ "slug": "cicak-komodo",
+ "title": "CICAK DI RUMAHMU SEBESAR KOMODO?",
+ "fps": 30,
+ "total": 708,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 39,
+   "t0": 0,
+   "t1": 39,
+   "line": "Bagaimana kalau cicak di rumahmu"
+  },
+  {
+   "shot": "S2",
+   "a": 39,
+   "b": 71,
+   "t0": 0,
+   "t1": 32,
+   "line": "sebesar komodo?"
+  },
+  {
+   "shot": "S3",
+   "a": 71,
+   "b": 129,
+   "t0": 0,
+   "t1": 58,
+   "line": "Kabar baiknya: dia bakal jatuh."
+  },
+  {
+   "shot": "S4",
+   "a": 129,
+   "b": 157,
+   "t0": 0,
+   "t1": 28,
+   "line": "Kabar buruknya…"
+  },
+  {
+   "shot": "S5",
+   "a": 157,
+   "b": 235,
+   "t0": 0,
+   "t1": 78,
+   "line": "Cicak nempel pakai bulu super halus di telapak kakinya."
+  },
+  {
+   "shot": "S6",
+   "a": 235,
+   "b": 281,
+   "t0": 0,
+   "t1": 46,
+   "line": "Cukup buat badan beberapa gram."
+  },
+  {
+   "shot": "S7",
+   "a": 281,
+   "b": 316,
+   "t0": 0,
+   "t1": 35,
+   "line": "Tapi seberat manusia?"
+  },
+  {
+   "shot": "S8",
+   "a": 316,
+   "b": 377,
+   "t0": 0,
+   "t1": 61,
+   "line": "Empat puluh persen kulitnya harus lengket."
+  },
+  {
+   "shot": "S9",
+   "a": 377,
+   "b": 398,
+   "t0": 0,
+   "t1": 21,
+   "line": "Mustahil."
+  },
+  {
+   "shot": "S10",
+   "a": 398,
+   "b": 445,
+   "t0": 0,
+   "t1": 47,
+   "line": "Jadi dia jatuh."
+  },
+  {
+   "shot": "S11",
+   "a": 445,
+   "b": 483,
+   "t0": 0,
+   "t1": 38,
+   "line": "Tepat di belakangmu."
+  },
+  {
+   "shot": "S12",
+   "a": 483,
+   "b": 537,
+   "t0": 0,
+   "t1": 54,
+   "line": "Kabar buruknya? Dia kaget."
+  },
+  {
+   "shot": "S13",
+   "a": 537,
+   "b": 569,
+   "t0": 0,
+   "t1": 32,
+   "line": "Ekornya lepas."
+  },
+  {
+   "shot": "S14",
+   "a": 569,
+   "b": 607,
+   "t0": 0,
+   "t1": 38,
+   "line": "Panjangnya semeter lebih."
+  },
+  {
+   "shot": "S15",
+   "a": 607,
+   "b": 635,
+   "t0": 0,
+   "t1": 28,
+   "line": "Dan masih gerak."
+  },
+  {
+   "shot": "S16",
+   "a": 635,
+   "b": 708,
+   "t0": 0,
+   "t1": 73,
+   "line": "Untung cicak di rumahmu kecil… kan?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide, low angle (ceiling + fridge)",
+   "key": 10,
+   "len": 39,
+   "first": 0,
+   "line": "Bagaimana kalau cicak di rumahmu",
+   "note": "hook: the giant cicak already spread on the ceiling right above the stick figure at the open fridge; its head swings toward camera, plaster dust falls"
+  },
+  {
+   "id": "S2",
+   "size": "close-up, low angle up at the ceiling",
+   "key": 22,
+   "len": 32,
+   "first": 39,
+   "line": "sebesar komodo?",
+   "note": "its head and eye: the head finishes turning to us, pupil widens, toes shift on the plaster"
+  },
+  {
+   "id": "S3",
+   "size": "insert, straight up at the ceiling",
+   "key": 50,
+   "len": 58,
+   "first": 71,
+   "line": "Kabar baiknya: dia bakal jatuh.",
+   "note": "a toe pad on the plaster; cracks race out from under it on \"jatuh\""
+  },
+  {
+   "id": "S4",
+   "size": "medium, eye level",
+   "key": 15,
+   "len": 28,
+   "first": 129,
+   "line": "Kabar buruknya…",
+   "note": "the stick figure at the fridge, oblivious; a flake of plaster drops past his head on \"buruknya\""
+  },
+  {
+   "id": "S5",
+   "size": "macro insert of the toe pad",
+   "key": 62,
+   "len": 78,
+   "first": 157,
+   "line": "Cicak nempel pakai bulu super halus di telapak kakinya.",
+   "note": "the lamellae, then a magnifier circle opens on them: rows of tiny hairs (setae) gripping"
+  },
+  {
+   "id": "S6",
+   "size": "medium insert, counter top",
+   "key": 40,
+   "len": 46,
+   "first": 235,
+   "line": "Cukup buat badan beberapa gram.",
+   "note": "a normal small cicak steps onto a kitchen scale: the display reads 3 g"
+  },
+  {
+   "id": "S7",
+   "size": "schematic, wide",
+   "key": 30,
+   "len": 35,
+   "first": 281,
+   "line": "Tapi seberat manusia?",
+   "note": "balance: the stick figure on one pan, the giant cicak on the other, level (same weight)"
+  },
+  {
+   "id": "S8",
+   "size": "schematic, top-down silhouette",
+   "key": 56,
+   "len": 61,
+   "first": 316,
+   "line": "Empat puluh persen kulitnya harus lengket.",
+   "note": "the cicak silhouette fills with sticky pads from the feet up until 40% of its skin is covered"
+  },
+  {
+   "id": "S9",
+   "size": "extreme close-up, low angle",
+   "key": 14,
+   "len": 21,
+   "first": 377,
+   "line": "Mustahil.",
+   "note": "\"Mustahil\": the giant toes peel off the ceiling one by one"
+  },
+  {
+   "id": "S10",
+   "size": "wide, side-on low",
+   "key": 30,
+   "len": 47,
+   "first": 398,
+   "line": "Jadi dia jatuh.",
+   "note": "the ceiling gives way, the cicak drops, lands behind him: BUK"
+  },
+  {
+   "id": "S11",
+   "size": "close-up on his face",
+   "key": 32,
+   "len": 38,
+   "first": 445,
+   "line": "Tepat di belakangmu.",
+   "note": "silence; frozen, fridge light on his face; behind him in the dark two big eyes open"
+  },
+  {
+   "id": "S12",
+   "size": "two-shot, medium wide",
+   "key": 40,
+   "len": 54,
+   "first": 483,
+   "line": "Kabar buruknya? Dia kaget.",
+   "note": "he screams and spins; the cicak jumps back, mouth open"
+  },
+  {
+   "id": "S13",
+   "size": "insert, top-down floor",
+   "key": 22,
+   "len": 32,
+   "first": 537,
+   "line": "Ekornya lepas.",
+   "note": "the tail snaps off at the base; the cicak scrambles out of frame"
+  },
+  {
+   "id": "S14",
+   "size": "high angle, top-down floor",
+   "key": 34,
+   "len": 38,
+   "first": 569,
+   "line": "Panjangnya semeter lebih.",
+   "note": "the tail on the tiles beside a tape measure: past the 100 cm mark"
+  },
+  {
+   "id": "S15",
+   "size": "medium, low",
+   "key": 14,
+   "len": 28,
+   "first": 607,
+   "line": "Dan masih gerak.",
+   "note": "the tail slaps and wriggles; he is up on a chair hugging the fridge door"
+  },
+  {
+   "id": "S16",
+   "size": "tilt up to the wide (ends on S1 framing)",
+   "key": 70,
+   "len": 73,
+   "first": 635,
+   "line": "Untung cicak di rumahmu kecil… kan?",
+   "note": "a normal kitchen ceiling: a small ordinary cicak, still; on \"kan?\" its head turns to us (cut to frame 0)"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "shake",
+   "len": 12,
+   "amp": 24,
+   "f": 428
+  },
+  {
+   "kind": "shake",
+   "len": 6,
+   "amp": 8,
+   "f": 125
+  }
+ ],
+ "audio": {
+  "voiceVol": 0.4103,
+  "sfxVol": 0.8,
+  "musicVol": 0.0782,
+  "voice": "cicak-komodo/voice.wav",
+  "sfx": "cicak-komodo/sfx.wav",
+  "music": "cicak-komodo/music.wav"
+ }
+}

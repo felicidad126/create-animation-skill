@@ -1,0 +1,492 @@
+{
+ "id": "CicakKomodo",
+ "slug": "cicak-komodo",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Bagaimana kalau cicak di rumahmu sebesar komodo?",
+ "title": [
+  "CICAK DI RUMAHMU",
+  "SEBESAR KOMODO?"
+ ],
+ "script": [
+  {
+   "beat": "1 hook 0.0-2.3",
+   "text": "Bagaimana kalau cicak di rumahmu sebesar komodo?"
+  },
+  {
+   "beat": "2 open loop 2.3-4.6",
+   "text": "Kabar baiknya: dia bakal jatuh. Kabar buruknya…"
+  },
+  {
+   "beat": "3 sains 1 4.6-8.6",
+   "text": "Cicak nempel pakai bulu super halus di telapak kakinya. Cukup buat badan beberapa gram."
+  },
+  {
+   "beat": "4 sains 2 8.6-12.0",
+   "text": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket. Mustahil."
+  },
+  {
+   "beat": "5 jatuh 12.0-13.5",
+   "text": "Jadi dia jatuh."
+  },
+  {
+   "beat": "6 twist 13.5-15.0",
+   "text": "Tepat di belakangmu."
+  },
+  {
+   "beat": "7 payoff 15.0-19.0",
+   "text": "Kabar buruknya? Dia kaget. Ekornya lepas. Panjangnya semeter lebih. Dan masih gerak."
+  },
+  {
+   "beat": "8 loop 19.0-21.0",
+   "text": "Untung cicak di rumahmu kecil… kan?"
+  }
+ ],
+ "science": [
+  {
+   "claim": "\"Empat puluh persen kulitnya harus lengket\" (hewan seberat manusia) — narasi detik 8.6-12 dan teks layar \"40%\"",
+   "working": "Labonte dkk. mengekstrapolasi skala luas telapak lengket vs berat dari 225 spesies pemanjat; untuk hewan 80 kg (luas permukaan total ~2 m2) hasilnya ~2/5 luas permukaan tubuh. Dibulatkan ke 40% seperti di paper. Ini ekstrapolasi, bukan pengukuran pada manusia.",
+   "source": "Labonte D. dkk. (2016) Extreme positive allometry of animal adhesive pads and the size limits of adhesion-based climbing. PNAS 113(5):1297-1302. doi:10.1073/pnas.1519459113. Kalimat Significance: \"an unrealistic 40% of the body surface would have to be covered with adhesive pads\"; teks: \"approximately two-fifths of the total available body surface area\". https://pmc.ncbi.nlm.nih.gov/articles/PMC4747726 (diakses 2026-12-02)"
+  },
+  {
+   "claim": "\"Cicak nempel pakai bulu super halus di telapak kakinya\" (setae)",
+   "working": "Telapak tokek/cicak berupa lamela berisi rambut mikroskopis (setae); dibahas sebagai mekanisme adhesi di paper yang sama.",
+   "source": "Labonte dkk. 2016 (sama seperti di atas)"
+  },
+  {
+   "claim": "\"Cukup buat badan beberapa gram\"; layar timbangan menunjukkan 3 g",
+   "working": "Hemidactylus frenatus (cicak rumah) dewasa: panjang moncong-kloaka 22-48 mm, massa 0,1-3,6 g (21 individu, Pulau Cocos, Kosta Rika). 3 g ada di dalam rentang.",
+   "source": "Cuadernos de Investigación UNED (Jun 2016), studi H. frenatus di Isla del Coco, via https://doaj.org/article/8225549bb21c4e9dbcbee79ce6cbbea9 (diakses 2026-12-02)"
+  },
+  {
+   "claim": "\"Ekornya ... panjangnya semeter lebih\" untuk cicak seukuran komodo",
+   "working": "Ekor cicak rumah kira-kira sepanjang badannya (spesimen: moncong-kloaka 42 mm, ekor 44 mm), jadi ~50% panjang total. Komodo dewasa panjang total ~2,5-3 m; 50% = 1,25-1,5 m: \"semeter lebih\". Di layar ekor digambar ~1,4 m, sedikit lebih pendek dari stickman (~1,7 m), bukan lebih panjang, supaya gambarnya tetap jujur.",
+   "source": "Ukuran spesimen H. frenatus: biostor 239709 https://archive.org/download/biostor-239709/biostor-239709.pdf ; panjang komodo: Smithsonian National Zoo, https://nationalzoo.si.edu/animals/komodo-dragon"
+  }
+ ],
+ "pace": "genre",
+ "gaps": {
+  "pairs": {
+   "jatuh|Tepat": 0.7,
+   "belakangmu|Kabar": 0.45,
+   "kecil|kan": 0.35,
+   "buruknya|Cicak": 0.35
+  }
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide, low angle (ceiling + fridge)",
+   "set": "dapur",
+   "key": 10,
+   "note": "hook: the giant cicak already spread on the ceiling right above the stick figure at the open fridge; its head swings toward camera, plaster dust falls"
+  },
+  {
+   "id": "S2",
+   "size": "close-up, low angle up at the ceiling",
+   "set": "dapur",
+   "key": 22,
+   "note": "its head and eye: the head finishes turning to us, pupil widens, toes shift on the plaster"
+  },
+  {
+   "id": "S3",
+   "size": "insert, straight up at the ceiling",
+   "set": "dapur",
+   "key": 50,
+   "note": "a toe pad on the plaster; cracks race out from under it on \"jatuh\""
+  },
+  {
+   "id": "S4",
+   "size": "medium, eye level",
+   "set": "dapur",
+   "key": 15,
+   "note": "the stick figure at the fridge, oblivious; a flake of plaster drops past his head on \"buruknya\""
+  },
+  {
+   "id": "S5",
+   "size": "macro insert of the toe pad",
+   "set": "dapur",
+   "key": 62,
+   "note": "the lamellae, then a magnifier circle opens on them: rows of tiny hairs (setae) gripping"
+  },
+  {
+   "id": "S6",
+   "size": "medium insert, counter top",
+   "set": "dapur",
+   "key": 40,
+   "note": "a normal small cicak steps onto a kitchen scale: the display reads 3 g"
+  },
+  {
+   "id": "S7",
+   "size": "schematic, wide",
+   "set": "dapur",
+   "key": 30,
+   "note": "balance: the stick figure on one pan, the giant cicak on the other, level (same weight)"
+  },
+  {
+   "id": "S8",
+   "size": "schematic, top-down silhouette",
+   "set": "dapur",
+   "key": 56,
+   "note": "the cicak silhouette fills with sticky pads from the feet up until 40% of its skin is covered"
+  },
+  {
+   "id": "S9",
+   "size": "extreme close-up, low angle",
+   "set": "dapur",
+   "key": 14,
+   "note": "\"Mustahil\": the giant toes peel off the ceiling one by one"
+  },
+  {
+   "id": "S10",
+   "size": "wide, side-on low",
+   "set": "dapur",
+   "key": 30,
+   "note": "the ceiling gives way, the cicak drops, lands behind him: BUK"
+  },
+  {
+   "id": "S11",
+   "size": "close-up on his face",
+   "set": "dapur",
+   "key": 32,
+   "note": "silence; frozen, fridge light on his face; behind him in the dark two big eyes open"
+  },
+  {
+   "id": "S12",
+   "size": "two-shot, medium wide",
+   "set": "dapur",
+   "key": 40,
+   "note": "he screams and spins; the cicak jumps back, mouth open"
+  },
+  {
+   "id": "S13",
+   "size": "insert, top-down floor",
+   "set": "dapur",
+   "key": 22,
+   "note": "the tail snaps off at the base; the cicak scrambles out of frame"
+  },
+  {
+   "id": "S14",
+   "size": "high angle, top-down floor",
+   "set": "dapur",
+   "key": 34,
+   "note": "the tail on the tiles beside a tape measure: past the 100 cm mark"
+  },
+  {
+   "id": "S15",
+   "size": "medium, low",
+   "set": "dapur",
+   "key": 14,
+   "note": "the tail slaps and wriggles; he is up on a chair hugging the fridge door"
+  },
+  {
+   "id": "S16",
+   "size": "tilt up to the wide (ends on S1 framing)",
+   "set": "dapur",
+   "key": 70,
+   "note": "a normal kitchen ceiling: a small ordinary cicak, still; on \"kan?\" its head turns to us (cut to frame 0)"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "sebesar"
+  },
+  {
+   "shot": "S3",
+   "at": "Kabar"
+  },
+  {
+   "shot": "S4",
+   "at": "Kabar"
+  },
+  {
+   "shot": "S5",
+   "at": "Cicak"
+  },
+  {
+   "shot": "S6",
+   "at": "Cukup"
+  },
+  {
+   "shot": "S7",
+   "at": "Tapi"
+  },
+  {
+   "shot": "S8",
+   "at": "Empat"
+  },
+  {
+   "shot": "S9",
+   "at": "Mustahil"
+  },
+  {
+   "shot": "S10",
+   "at": "Jadi"
+  },
+  {
+   "shot": "S11",
+   "at": "Tepat"
+  },
+  {
+   "shot": "S12",
+   "at": "Kabar"
+  },
+  {
+   "shot": "S13",
+   "at": "Ekornya"
+  },
+  {
+   "shot": "S14",
+   "at": "Panjangnya"
+  },
+  {
+   "shot": "S15",
+   "at": "Dan"
+  },
+  {
+   "shot": "S16",
+   "at": "Untung"
+  }
+ ],
+ "fx": [
+  {
+   "at": "jatuh#2+14",
+   "kind": "shake",
+   "len": 12,
+   "amp": 24
+  },
+  {
+   "at": "jatuh+12",
+   "kind": "shake",
+   "len": 6,
+   "amp": 8
+  }
+ ],
+ "sound": {
+  "clips": {
+   "creak": {
+    "file": "library/sfx/creak.wav"
+   },
+   "crack": {
+    "file": "library/sfx/crack-3cbd3c57.mp3"
+   },
+   "shatter": {
+    "file": "library/sfx/shatter-cde6184c.mp3"
+   },
+   "pop": {
+    "file": "library/sfx/pop-99ba70e6.mp3"
+   },
+   "sparkle": {
+    "file": "library/sfx/sparkle-595dbfb7.mp3"
+   },
+   "click": {
+    "file": "library/sfx/copy_click-6f20900a.mp3"
+   },
+   "clink": {
+    "file": "library/sfx/clink-169430e3.mp3"
+   },
+   "ding": {
+    "file": "library/sfx/ding-a322cf81.mp3"
+   },
+   "whoosh": {
+    "file": "library/sfx/fall_whoosh-07978690.mp3"
+   },
+   "land": {
+    "file": "library/sfx/land-c5089052.mp3"
+   },
+   "big_step": {
+    "file": "library/sfx/big_step-3a4b1795.mp3"
+   },
+   "boom": {
+    "file": "library/sfx/title_boom-91f4f23e.mp3"
+   },
+   "gasp": {
+    "file": "library/sfx/gasp-372b408b.mp3"
+   },
+   "swish": {
+    "file": "library/sfx/shades-cdedb72d.mp3"
+   },
+   "tumble": {
+    "file": "library/sfx/tumble-d03ef997.mp3"
+   },
+   "tick": {
+    "file": "library/sfx/counter_tick-37ca9370.mp3"
+   },
+   "slap": {
+    "file": "library/sfx/slap.wav"
+   },
+   "hum": {
+    "file": "library/sfx/fridge_hum.wav"
+   },
+   "score": {
+    "file": "library/sfx/cicak_score.wav"
+   }
+  },
+  "events": [
+   [
+    "f:0",
+    "creak",
+    0.55
+   ],
+   [
+    "S3+2",
+    "creak",
+    0.3
+   ],
+   [
+    "jatuh+11",
+    "crack",
+    0.85
+   ],
+   [
+    "S4+14",
+    "click",
+    0.25
+   ],
+   [
+    "bulu+0",
+    "sparkle",
+    0.3,
+    "onset"
+   ],
+   [
+    "gram+0",
+    "click",
+    0.3
+   ],
+   [
+    "manusia+12",
+    "clink",
+    0.45
+   ],
+   [
+    "persen+7",
+    "ding",
+    0.38,
+    "onset",
+    "lengket"
+   ],
+   [
+    "S9+1",
+    "crack",
+    0.35
+   ],
+   [
+    "dia#2+0",
+    "crack",
+    0.55
+   ],
+   [
+    "dia#2+2",
+    "shatter",
+    0.35
+   ],
+   [
+    "jatuh#2+14",
+    "whoosh",
+    0.45,
+    "peak"
+   ],
+   [
+    "jatuh#2+14",
+    "big_step",
+    1.0
+   ],
+   [
+    "jatuh#2+14",
+    "boom",
+    0.5,
+    "onset",
+    "Tepat"
+   ],
+   [
+    "jatuh#2+14",
+    "land",
+    0.7
+   ],
+   [
+    "belakangmu+16",
+    "gasp",
+    0.5,
+    "onset",
+    "Kabar#3"
+   ],
+   [
+    "S12+4",
+    "swish",
+    0.45
+   ],
+   [
+    "kaget+15",
+    "pop",
+    0.5,
+    "onset",
+    "Ekornya"
+   ],
+   [
+    "kaget+15",
+    "swish",
+    0.22,
+    "onset",
+    "Ekornya"
+   ],
+   [
+    "lepas+4",
+    "pop",
+    0.5,
+    "onset",
+    "Panjangnya"
+   ],
+   [
+    "lepas+8",
+    "tumble",
+    0.35,
+    "onset",
+    "Panjangnya"
+   ],
+   [
+    "S14+3",
+    "tick",
+    0.22,
+    "onset",
+    "S15"
+   ]
+  ],
+  "repeats": [
+   {
+    "at": "S15+2",
+    "clip": "slap",
+    "n": 4,
+    "every": 8,
+    "gain": [
+     0.3,
+     0.45
+    ],
+    "pitch": [
+     0.8,
+     1.2
+    ]
+   }
+  ],
+  "beds": [
+   [
+    "f:0",
+    "hum",
+    0.5
+   ]
+  ],
+  "music": {
+   "clip": "score"
+  },
+  "levels": {
+   "sfx_lu": -2.0,
+   "music_lu": -11.0
+  }
+ },
+ "end": "kan+20"
+}
