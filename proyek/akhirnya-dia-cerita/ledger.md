@@ -54,3 +54,37 @@ Style 3, Motion 3, Seams 3, Pacing 4, Sound 4 (measured), Finish 4.
 | (own) | On the ECU the heavy upper lids read as stern brows (found by the builder on a 2x crop) | sad faces get lids that droop toward the outside; brows a little closer to the eyes | stern read | sad read | fixed, f1380 looked at |
 
 Rounds used: 2 of 3.
+
+## Round 3 · critic 3 · file 8e38ae981af9 (sha256 prefix) · verdict: one more pass (last round)
+
+Earlier items as critic 3 found them on this file: fixed R1-1/2-2 (scan flags explained by camera creep and acting),
+2-3, 2-4, 2-6 (in S4), 2-7, 2-8, 2-9, 2-10, R1-11, R1-15, R1-16, R1-5, and the sad-lid fix; partly 2-1, R1-6/2-5,
+R1-9, R1-13; R1-17 and R1-18 confirmed open. Scores: Point 5, First second 4, Drawing 3, Style 3, Motion 4, Seams 4,
+Pacing 4, Sound 4 (measured), Finish 3. Average 3.8.
+
+| # | Problem (time) | Fix | Before | After | Status |
+|---|---|---|---|---|---|
+| 3-1 | The closing fade never finishes; text still 25 % at the last frame (P1, 59.53–60.0 s) | fade 59.33–59.87 s, black to the end | last frame mean luma 16 | black | builder check on the final file |
+| 3-2 | The .srt sidecar did not match the burned-in subtitles (P2) | re-mastering had overwritten it; `subs.py` runs after the last master | gapless, orphan cues | matches the screen | builder check |
+| 3-3 | Wedding ring on both hands (P2, 51.0 s) | ring only on his left hand (the one that holds the phone) | two rings | one | not re-reviewed |
+| 3-5 | The 3/4 ear reads as a smudge on his cheek (P2) | ear drawn only near profile, at full strength | | | not re-reviewed |
+| 3-6 | S15 cars drive up over the building (P2) | they turn out of their bays and leave along the lane | | | not re-reviewed |
+| 3-7 | Chat header enters the top zone at the end of S10 and S13 (P2) | pushes centred on the messages | avatar top 234–245 px | | not re-reviewed |
+| R1-13 | Call button 39–59 px inside the bottom zone (P2) | buttons and phone raised | | | not re-reviewed |
+| R1-9 | Cold halo on the cold close-ups (P2) | cold glow 0.1 → 0.04 | | | not re-reviewed |
+| 3-8 | Audio 60.1 s against 60.0 s video (P2) | final file cut to 60.0 s | 3 frames over | | builder check |
+
+Rounds used: 3 of 3. No fourth critic round (gate e).
+
+**Left open** (for the person):
+- **P2 · the loudest moment is Laras's "Kamu di mana?"**, not Arga's line (measured). Arga's "Aku nggak baik" is kept
+  quiet and broken, as the script asks ("pelan, pecah"); the warm chord at 47.3 s is the second loudest moment. Worth
+  one listen.
+- **P2 · in S21 the phone reads as at the other ear**: the camera is behind him on the other side; the phone is drawn
+  over the back of his head.
+- **P2 · his hair model looks different from the left and the right profile.**
+- **P2 · the music bed thins out during the walk to the car (24.5–31 s)**: the score's last chords falling apart before
+  the silence; it may read as a gap.
+- **P2 · mono mix**: the studio mixes in mono; the rain has no stereo width.
+- **Taste · the round-head studio style** caps Drawing and Style at about 3: mitten hands, circle-plus-cap profiles.
+- **Not verified by anyone: the mix has not been listened to.** All sound checks are measurements.

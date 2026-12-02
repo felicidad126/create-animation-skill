@@ -24,11 +24,11 @@ export const EpDefs: React.FC = () => (
     {/* cold LED street light and fluorescent tubes: a white-blue rim */}
     <filter id="rimCold" x="-40%" y="-40%" width="180%" height="180%">
       <feDropShadow dx={-3} dy={-2} stdDeviation={1.6} floodColor="#DCEBFF" floodOpacity={0.9} />
-      <feDropShadow dx={0} dy={0} stdDeviation={10} floodColor="#9EC0FF" floodOpacity={0.1} />
+      <feDropShadow dx={0} dy={0} stdDeviation={8} floodColor="#9EC0FF" floodOpacity={0.04} />
     </filter>
     <filter id="rimColdR" x="-40%" y="-40%" width="180%" height="180%">
       <feDropShadow dx={3} dy={-2} stdDeviation={1.6} floodColor="#DCEBFF" floodOpacity={0.9} />
-      <feDropShadow dx={0} dy={0} stdDeviation={10} floodColor="#9EC0FF" floodOpacity={0.1} />
+      <feDropShadow dx={0} dy={0} stdDeviation={8} floodColor="#9EC0FF" floodOpacity={0.04} />
     </filter>
     {/* the phone's warm light once Laras calls */}
     <filter id="rimWarm" x="-40%" y="-40%" width="180%" height="180%">
@@ -387,7 +387,16 @@ export const ParkingLot: React.FC<{ t: number; flicker?: number; cars?: { x: num
           })}
         </g>
       ))}
-      {cars.map((c, i) => (c.gone < 1 ? <g key={i} transform={`translate(0 ${-c.gone * 1100})`}><CarTop x={c.x} y={c.y} body={c.body} trail={c.gone > 0 ? 1 : 0} /></g> : null))}
+      {cars.map((c, i) => {
+        if (c.gone >= 1) return null;
+        const dir = c.x < 540 ? -1 : 1;
+        const g = c.gone;
+        return (
+          <g key={i} transform={`translate(${c.x + dir * g * 1000} ${c.y + 60 * Math.sin(g * Math.PI)}) rotate(${dir * Math.min(1, g * 2.5) * 80}) translate(${-c.x} ${-c.y})`}>
+            <CarTop x={c.x} y={c.y} body={c.body} />
+          </g>
+        );
+      })}
     </g>
   );
 };

@@ -187,8 +187,8 @@ export const ArgaHair: React.FC<{ yaw: number }> = ({ yaw }) => {
 };
 
 const Ear: React.FC<{ yaw: number }> = ({ yaw }) =>
-  Math.abs(yaw) > 0.3 ? (
-    <g opacity={clamp((Math.abs(yaw) - 0.3) / 0.3)} transform={`translate(${-yaw * 16} 0)`}>
+  Math.abs(yaw) > 0.7 ? (
+    <g transform={`translate(${-yaw * 16} 0)`}>
       <ellipse cx={0} cy={HEAD.y + 6} rx={9} ry={14} fill={C.skinShade} />
       <path d={`M ${-Math.sign(yaw) * 4} ${HEAD.y - 3} q ${Math.sign(yaw) * 7} 8 0 17`} stroke="#C4AE90" strokeWidth={3} fill="none" strokeLinecap="round" />
     </g>

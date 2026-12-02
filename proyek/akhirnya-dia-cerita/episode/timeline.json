@@ -391,8 +391,8 @@
  ],
  "audio": {
   "voiceVol": 0.8,
-  "sfxVol": 0.2361,
-  "musicVol": 0.1791,
+  "sfxVol": 0.2229,
+  "musicVol": 0.201,
   "voice": "akhirnya-dia-cerita/voice.wav",
   "sfx": "akhirnya-dia-cerita/sfx.wav",
   "music": "akhirnya-dia-cerita/music.wav"

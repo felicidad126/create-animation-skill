@@ -360,7 +360,7 @@ export const S6: React.FC<ShotProps> = ({ t, len }) => {
           </Phone>
         </g>
         {!back ? <Light x={cx} y={cy} rx={700} g="gScreen" o={0.18} /> : null}
-        <Arm pts={[{ x: hand.x + 400, y: hand.y + 600 }, { x: hand.x + 160, y: hand.y + 220 }, { x: hand.x, y: hand.y }]} w={52} hand={{ ang: 140, s: 4.4, side: 1, ring: true }} />
+        <Arm pts={[{ x: hand.x + 400, y: hand.y + 600 }, { x: hand.x + 160, y: hand.y + 220 }, { x: hand.x, y: hand.y }]} w={52} hand={{ ang: 140, s: 4.4, side: 1 }} />
       </Scr>
     </g>
   );
@@ -442,7 +442,7 @@ export const S8: React.FC<ShotProps> = ({ t, len }) => {
         <Arga pose={{ ...pose, y: pose.y + breath(t, 3), armL: { a: 30, b: 60 }, armR: { a: 30, b: 60 } }} fp={fp} blink={palms > 0.5 ? 1 : blinkAt(t, 0.4)} rimId="rimColdR" />
         {palms > 0.01 ? (
           <g opacity={palms}>
-            <Arm pts={[{ x: pose.x + 40, y: pose.y - 250 }, { x: pose.x + 150, y: pose.y - 40 }, { x: eye.x + 10, y: eye.y + 44 }]} w={30} hand={{ ang: 200, s: 2.9, side: 1, ring: true }} />
+            <Arm pts={[{ x: pose.x + 40, y: pose.y - 250 }, { x: pose.x + 150, y: pose.y - 40 }, { x: eye.x + 10, y: eye.y + 44 }]} w={30} hand={{ ang: 200, s: 2.9, side: 1 }} />
           </g>
         ) : null}
         {/* the desk edge and the lamp's glow */}
@@ -526,7 +526,7 @@ export const S10: React.FC<ShotProps> = ({ t, len }) => {
   return (
     <g>
       <EpDefs />
-      <Scr z={kf(t, [[0, 1], [len, 1.1]], (u) => u)} fy={1100}>
+      <Scr z={kf(t, [[0, 1], [len, 1.1]], (u) => u)} fy={640}>
         <rect x={-300} y={-300} width={W + 600} height={H + 600} fill="#161A24" />
         {/* his thighs and the table's edge above */}
         <path d="M -300 2200 L -200 120 Q 60 40 300 140 L 520 2200 Z" fill="#3C4A66" stroke={INK} strokeWidth={6} />
@@ -646,7 +646,7 @@ export const S13: React.FC<ShotProps> = ({ t, len }) => {
   return (
     <g>
       <EpDefs />
-      <Scr z={kf(t, [[0, 1], [len, 1.05]])} fx={540} fy={1200} rot={2}>
+      <Scr z={kf(t, [[0, 1], [len, 1.05]])} fx={540} fy={700} rot={2}>
         <rect x={-400} y={-400} width={W + 800} height={H + 800} fill="#0C0F18" />
         <g filter="url(#blur24)">
           <circle cx={200} cy={180} r={60} fill="#E8F0FF" opacity={0.6} />
@@ -768,7 +768,7 @@ export const S16: React.FC<ShotProps> = ({ t, len }) => {
         {Array.from({ length: 14 }).map((_, i) => (
           <ellipse key={i} cx={rnd(41, i) * 1080} cy={((rnd(42, i) * 1920 + t * (3 + 3 * rnd(43, i))) % 2100) - 100} rx={30 + 40 * rnd(44, i)} ry={50 + 60 * rnd(45, i)} fill="#B8CCEA" opacity={0.06} />
         ))}
-        <g transform={`translate(${540 + jit} 930) rotate(7) scale(${s}) translate(${-PW / 2} ${-PH / 2})`}>
+        <g transform={`translate(${540 + jit} 880) rotate(7) scale(${s}) translate(${-PW / 2} ${-PH / 2})`}>
           <Phone id="s16ph">
             {ringing ? (
               <CallScreen t={t - callAt} Photo={Photo} />
@@ -959,7 +959,7 @@ export const S21: React.FC<ShotProps> = ({ t, len }) => {
         <Arga pose={pose} fp={fp} blink={blinkAt(t, 0.4, 70)} rimId="rimWarm" />
         <PhoneAtEar pose={pose} ex={-20} ang={-16} side={1} />
         <Light x={1000} y={860} rx={420} g="gWarm" o={0.4} />
-        {wipe > 0.01 ? <Arm pts={[sh, { x: lerp(sh.x + 40, eye.x - 60, wipe), y: lerp(sh.y + 200, eye.y + 120, wipe) }, { x: lerp(sh.x + 80, eye.x + 6, wipe), y: lerp(sh.y + 260, eye.y + 30, wipe) }]} w={25} hand={{ ang: lerp(170, 200, wipe), s: 2.4, side: 1, ring: true }} /> : null}
+        {wipe > 0.01 ? <Arm pts={[sh, { x: lerp(sh.x + 40, eye.x - 60, wipe), y: lerp(sh.y + 200, eye.y + 120, wipe) }, { x: lerp(sh.x + 80, eye.x + 6, wipe), y: lerp(sh.y + 260, eye.y + 30, wipe) }]} w={25} hand={{ ang: lerp(170, 200, wipe), s: 2.4, side: 1 }} /> : null}
         <path d={`M 300 2200 L 330 1240 Q 360 1150 520 1140 L 980 1130 Q 1080 1140 1090 1240 L 1120 2200 Z`} fill="#141926" stroke="#2A3145" strokeWidth={6} />
         {[0, 1, 2, 3].map((i) => (
           <path key={i} d={`M ${350 + i * 4} ${1330 + i * 150} Q 710 ${1300 + i * 150} ${1080 - i * 4} ${1330 + i * 150}`} stroke="#0C0F17" strokeWidth={10} fill="none" />
@@ -997,7 +997,7 @@ export const S22: React.FC<ShotProps> = ({ t, len }) => {
       <Flat>
         <Rain t={t + 900} n={Math.round(lerp(110, 50, clamp(t / 150)))} o={lerp(0.3, 0.17, clamp(t / 150))} cone={[LAMP.pool.x, 640, 520]} />
         <BigLine lines={['Menyendiri itu boleh.', 'Menghilang', 'yang bikin sakit.']} o={[clamp((t - 63) / 10), clamp((t - 108) / 10), clamp((t - 108) / 10)]} y={600} size={74} />
-        <rect x={0} y={0} width={W} height={H} fill="#000" opacity={clamp((t - 195) / 18)} />
+        <rect x={0} y={0} width={W} height={H} fill="#000" opacity={clamp((t - 190) / 16)} />
       </Flat>
     </g>
   );
