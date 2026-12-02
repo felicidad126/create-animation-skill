@@ -1,5 +1,5 @@
 import { Composition, Folder } from "remotion";
-import { LirikSlowDancing } from "./lirik/LirikSlowDancing";
+import { DURASI_LIRIK, LirikSlowDancing } from "./lirik/LirikSlowDancing";
 import { MotionDemo } from "./MotionDemo";
 import { BandingEasing } from "./scenes/BandingEasing";
 import { Pembuka } from "./scenes/Pembuka";
@@ -20,7 +20,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="LirikSlowDancing"
         component={LirikSlowDancing}
-        durationInFrames={864}
+        durationInFrames={DURASI_LIRIK}
         fps={30}
         width={1080}
         height={1920}

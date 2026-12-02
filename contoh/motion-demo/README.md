@@ -16,8 +16,9 @@ total durasinya 90 + 120 + 120 + 90 − 20 − 20 − 15 = 365 frame. Font: Plus
 
 ## Video lirik: `LirikSlowDancing`
 
-Komposisi kedua di proyek ini: video lirik 9:16 (864 frame, 28,8 detik) untuk reff "SLOW DANCING IN THE DARK" (Joji)
-bergaya terminal PowerShell. Setiap baris lirik diketik sebagai keluaran sebuah perintah yang jadi metaforanya:
+Komposisi kedua di proyek ini: video lirik 9:16 (1215 frame, 40,5 detik) untuk reff pertama "SLOW DANCING IN THE DARK"
+(Joji) bergaya terminal PowerShell. Setiap baris lirik diketik sebagai keluaran sebuah perintah yang jadi metaforanya,
+dan tiap kata diketik tepat saat dinyanyikan:
 
 | Lirik | Perintah | Jawaban terminal |
 | --- | --- | --- |
@@ -29,19 +30,34 @@ bergaya terminal PowerShell. Setiap baris lirik diketik sebagai keluaran sebuah 
 | in the dark | `$Host.UI.RawUI.BackgroundColor = 'Black'` | latar terminal benar-benar menjadi hitam |
 | dark | | kata redup dan kursor berkedip, lalu layar padam |
 
-Lagunya tidak disertakan. Tambahkan audio di aplikasi tempat video diunggah (misalnya dari pustaka musik TikTok, Reels
-atau CapCut), lalu cocokkan waktunya di `src/lirik/LirikSlowDancing.tsx`:
+### Audio
 
-- `durationInFrames` tiap `TransitionSeries.Sequence` = lama satu layar (30 frame = 1 detik). Kalau diubah, samakan
-  total `durationInFrames` komposisi `LirikSlowDancing` di `Root.tsx` (jumlah layar dikurangi panjang transisi).
-- `mulaiLirik` dan `lamaLirik` di tiap `<Baris>` = kapan lirik mulai diketik dan berapa frame lamanya, dihitung dari
-  awal layar itu.
+Video ini memutar `public/slow-dancing-reff.mp3`, yaitu potongan lagu dari detik 65,0 sampai 105,5. Lagunya berhak cipta,
+jadi file ini tidak di-commit (`public/*.mp3` ada di `.gitignore`). Buat sendiri dari salinan lagu milik Anda:
 
-Render:
+```bash
+ffmpeg -ss 65.0 -t 40.5 -i "Joji - SLOW DANCING IN THE DARK.mp3" -af "afade=t=in:d=0.15,afade=t=out:st=39.3:d=1.2" -b:a 256k public/slow-dancing-reff.mp3
+```
+
+Render dengan lagu:
 
 ```bash
 npx remotion render LirikSlowDancing out/lirik-slow-dancing.mp4
 ```
+
+Untuk TikTok atau Reels, lebih aman mengunggah video tanpa suara lalu memilih lagunya dari pustaka musik aplikasi.
+Potongan lagunya harus mulai di 1:05 supaya liriknya pas:
+
+```bash
+npx remotion render LirikSlowDancing out/lirik-slow-dancing-tanpa-suara.mp4 --muted
+```
+
+### Menggeser waktu lirik
+
+Semua waktu ada di bagian atas `src/lirik/LirikSlowDancing.tsx`, ditulis dalam detik di lagu asli (hasil deteksi vokal):
+`LAYAR` untuk kapan tiap layar masuk, dan `KATA` untuk kapan tiap kata mulai dinyanyikan, plus kapan barisnya selesai.
+Ubah angkanya saja; durasi tiap layar dan total video ikut dihitung ulang. Kalau potongan lagu dimulai dari detik lain,
+ubah `MULAI_KLIP` dan `AKHIR_KLIP`.
 
 ## Menjalankan
 

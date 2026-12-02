@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolateColors, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, interpolateColors, useCurrentFrame } from "remotion";
 import "../fonts";
 
 // Warna skema "Campbell Powershell" dan pewarnaan sintaks PSReadLine.
@@ -79,15 +79,26 @@ type BarisProps = {
   perintah?: Potongan[];
   // Keluaran yang langsung muncul setelah perintah selesai.
   keluaran?: Potongan[];
-  // Lirik besar, diketik dari frame `mulaiLirik` selama `lamaLirik` frame.
+  // Lirik besar. `kata` = frame (dihitung dari awal layar ini) saat tiap kata mulai dinyanyikan, ditambah satu
+  // frame terakhir saat barisnya selesai, jadi panjangnya jumlah kata + 1. Tiap kata diketik selama dinyanyikan.
   lirik: Potongan[];
-  mulaiLirik: number;
-  lamaLirik: number;
+  kata: number[];
   // Satu baris kecil setelah lirik (pesan galat atau komentar), muncul di `mulaiSusulan`.
   susulan?: Potongan[];
   mulaiSusulan?: number;
   // Latar terminal memudar ke hitam setelah perintah selesai.
   gelap?: boolean;
+  // Kecepatan mengetik perintah, dalam karakter per frame.
+  kecepatan?: number;
+};
+
+// Indeks karakter tempat tiap kata dimulai, plus panjang total di ujung.
+const awalKata = (teks: string) => {
+  const awal: number[] = [];
+  for (let i = 0; i < teks.length; i++) {
+    if (teks[i] !== " " && (i === 0 || teks[i - 1] === " ")) awal.push(i);
+  }
+  return [...awal, teks.length];
 };
 
 // Satu "layar" terminal: prompt + perintah, keluaran, lirik besar, susulan, lalu prompt baru yang menunggu.
@@ -95,23 +106,31 @@ export const Baris: React.FC<BarisProps> = ({
   perintah = [],
   keluaran,
   lirik,
-  mulaiLirik,
-  lamaLirik,
+  kata,
   susulan,
   mulaiSusulan = 0,
   gelap = false,
+  kecepatan = 1.5,
 }) => {
   const frame = useCurrentFrame();
 
   const mulaiPerintah = 4;
-  const selesaiPerintah = mulaiPerintah + Math.ceil(panjang(perintah) / 1.5);
-  const nPerintah = Math.floor((frame - mulaiPerintah) * 1.5);
+  const selesaiPerintah = mulaiPerintah + Math.ceil(panjang(perintah) / kecepatan);
+  const nPerintah = Math.floor((frame - mulaiPerintah) * kecepatan);
   const mengetikPerintah = frame < selesaiPerintah;
 
-  const nLirik = Math.floor(
-    ((frame - mulaiLirik) / Math.max(1, lamaLirik)) * panjang(lirik),
-  );
-  const selesaiLirik = mulaiLirik + lamaLirik;
+  const teksLirik = lirik.map((p) => p.teks).join("");
+  const target = awalKata(teksLirik);
+  if (teksLirik && target.length !== kata.length) {
+    throw new Error(`"${teksLirik}" punya ${target.length - 1} kata, tapi kata[] berisi ${kata.length} angka`);
+  }
+  // interpolate() butuh frame yang naik terus.
+  const waktu = kata.map((f, i) => Math.max(f, (kata[0] ?? 0) + i));
+  const mulaiLirik = teksLirik ? waktu[0] : selesaiPerintah + 3;
+  const selesaiLirik = teksLirik ? waktu[waktu.length - 1] : selesaiPerintah + 3;
+  const nLirik = teksLirik
+    ? Math.floor(interpolate(frame, waktu, target, { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))
+    : 0;
   const mengetikLirik = frame >= mulaiLirik && frame < selesaiLirik;
 
   const adaSusulan = susulan && frame >= mulaiSusulan;

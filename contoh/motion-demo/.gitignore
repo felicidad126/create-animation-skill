@@ -5,3 +5,6 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Lagu berhak cipta: simpan potongan audionya sendiri di public/, jangan di-commit.
+public/*.mp3

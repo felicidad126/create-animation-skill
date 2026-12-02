@@ -3,10 +3,13 @@ import { Ketik } from "./Baris";
 import "../fonts";
 
 // Layar terakhir: terminal sudah hitam, kata "dark" diketik pelan dan redup, kursor berkedip sendirian.
-export const Gelap: React.FC = () => {
+// `mulai` dan `selesai` = frame (dari awal layar ini) saat "dark" mulai dan selesai diketik.
+export const Gelap: React.FC<{ mulai: number; selesai: number }> = ({ mulai, selesai }) => {
   const frame = useCurrentFrame();
-  const n = Math.floor(interpolate(frame, [14, 44], [0, 4], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
-  const kursor = frame < 44 || Math.floor(frame / 15) % 2 === 0;
+  const n = Math.floor(
+    interpolate(frame, [mulai, selesai], [0, 4], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+  );
+  const kursor = frame < selesai || Math.floor(frame / 15) % 2 === 0;
 
   return (
     <AbsoluteFill

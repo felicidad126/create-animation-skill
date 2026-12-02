@@ -6,19 +6,51 @@ import {
   Easing,
   Interactive,
   interpolate,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { Audio } from "@remotion/media";
 import { Baris, W } from "./Baris";
 import { Gelap } from "./Gelap";
 import "../fonts";
 
-// Video lirik bergaya terminal PowerShell untuk reff "SLOW DANCING IN THE DARK" (Joji).
-// Lagunya tidak disertakan: tambahkan audio di aplikasi tempat video diunggah, lalu geser durasi tiap layar
-// (angka durationInFrames di bawah) supaya lirik jatuh tepat di vokalnya.
+// Video lirik bergaya terminal PowerShell untuk reff pertama "SLOW DANCING IN THE DARK" (Joji), disinkronkan ke
+// public/slow-dancing-reff.mp3: potongan lagu dari detik 65,0 sampai 105,5 (file tidak di-commit, lihat README).
 //
-// Durasi layar: 60 + 162 + 162 + 162 + 81 + 96 + 96 + 120 = 939 frame, dikurangi 6 transisi slide x 10 frame dan
-// 1 fade x 15 frame = 864 frame (28,8 detik). Kalau angka di sini diubah, samakan durationInFrames di Root.tsx.
+// Semua waktu di bawah ditulis dalam DETIK DI LAGU ASLI, hasil deteksi vokal. Mengubah satu angka cukup untuk
+// menggeser lirik; durasi tiap layar dan total video dihitung ulang otomatis.
+const MULAI_KLIP = 65.0;
+const AKHIR_KLIP = 105.5;
+const FPS = 30;
+const f = (detikLagu: number) => Math.round((detikLagu - MULAI_KLIP) * FPS);
+
+// Saat tiap layar mulai masuk. Sisakan waktu untuk mengetik perintah sebelum vokal baris itu dimulai.
+const LAYAR = [MULAI_KLIP, 66.6, 72.1, 77.9, 84.8, 87.7, 93.2, 99.0];
+// Panjang transisi sebelum layar ke-i (slide 10 frame, fade 15 frame ke layar terakhir).
+const TRANSISI = [0, 10, 10, 10, 10, 10, 10, 15];
+
+// Saat tiap kata mulai dinyanyikan, plus saat barisnya selesai.
+const KATA = {
+  complete: [67.5, 68.26, 68.64, 69.26, 69.64, 69.96, 70.38, 71.28],
+  compete: [72.8, 73.64, 73.98, 74.38, 74.7, 75.26, 75.36, 76.2, 77.0],
+  someone: [78.5, 78.66, 79.24, 79.5, 79.78, 80.2, 80.48, 80.78, 81.46, 82.8],
+  see: [85.44, 86.22, 86.6, 87.54],
+  slowDance: [88.25, 88.6, 89.0, 89.5, 90.0, 90.75],
+  inTheDark: [95.2, 96.2, 97.4, 99.0],
+};
+
+// Durasi layar ke-i = jarak ke layar berikutnya + transisi yang tumpang-tindih dengannya.
+const durasi = (i: number) =>
+  i < LAYAR.length - 1
+    ? f(LAYAR[i + 1]) - f(LAYAR[i]) + TRANSISI[i + 1]
+    : f(AKHIR_KLIP) - f(LAYAR[i]);
+// Frame relatif terhadap awal layar ke-i.
+const lokal = (i: number, detikLagu: number) => f(detikLagu) - f(LAYAR[i]);
+const kataDi = (i: number, waktu: number[]) => waktu.map((t) => lokal(i, t));
+
+export const DURASI_LIRIK = f(AKHIR_KLIP);
+
 export const LirikSlowDancing: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -39,6 +71,7 @@ export const LirikSlowDancing: React.FC = () => {
         fontFamily: "JetBrains Mono",
       }}
     >
+      <Audio name="Lagu" src={staticFile("slow-dancing-reff.mp3")} />
       <Interactive.Div
         name="Jendela terminal"
         style={{
@@ -55,7 +88,7 @@ export const LirikSlowDancing: React.FC = () => {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
-          opacity: interpolate(frame, [durationInFrames - 24, durationInFrames - 1], [1, 0], {
+          opacity: interpolate(frame, [durationInFrames - 36, durationInFrames - 1], [1, 0], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
             easing: Easing.bezier(0.33, 0, 0.67, 1),
@@ -115,17 +148,16 @@ export const LirikSlowDancing: React.FC = () => {
 
         <div style={{ flex: 1, position: "relative" }}>
           <TransitionSeries>
-            <TransitionSeries.Sequence name="Buka skrip" durationInFrames={60}>
+            <TransitionSeries.Sequence name="Buka skrip" durationInFrames={durasi(0)}>
               <Baris
                 perintah={[{ teks: ".\\slow-dancing-in-the-dark.ps1", warna: W.perintah }]}
                 keluaran={[{ teks: "Now playing: Joji - SLOW DANCING IN THE DARK", warna: W.parameter }]}
                 lirik={[]}
-                mulaiLirik={28}
-                lamaLirik={1}
+                kata={[]}
               />
             </TransitionSeries.Sequence>
             {geser}
-            <TransitionSeries.Sequence name="complete" durationInFrames={162}>
+            <TransitionSeries.Sequence name="complete" durationInFrames={durasi(1)}>
               <Baris
                 perintah={[
                   { teks: "Get-Reason", warna: W.perintah },
@@ -133,14 +165,13 @@ export const LirikSlowDancing: React.FC = () => {
                   { teks: "$us", warna: W.variabel },
                 ]}
                 lirik={[{ teks: "give me reasons we should be " }, { teks: "complete", sorot: true }]}
-                mulaiLirik={26}
-                lamaLirik={70}
+                kata={kataDi(1, KATA.complete)}
                 susulan={[{ teks: "Get-Reason : No reasons found.", warna: W.galat }]}
-                mulaiSusulan={108}
+                mulaiSusulan={lokal(1, 71.35)}
               />
             </TransitionSeries.Sequence>
             {geser}
-            <TransitionSeries.Sequence name="compete" durationInFrames={162}>
+            <TransitionSeries.Sequence name="compete" durationInFrames={durasi(2)}>
               <Baris
                 perintah={[
                   { teks: "Compare-Object", warna: W.perintah },
@@ -148,24 +179,23 @@ export const LirikSlowDancing: React.FC = () => {
                   { teks: " $him", warna: W.variabel },
                 ]}
                 lirik={[{ teks: "you should be with him, i " }, { teks: "can't compete", sorot: true }]}
-                mulaiLirik={26}
-                lamaLirik={84}
+                kata={kataDi(2, KATA.compete)}
+                kecepatan={2}
               />
             </TransitionSeries.Sequence>
             {geser}
-            <TransitionSeries.Sequence name="someone else" durationInFrames={162}>
+            <TransitionSeries.Sequence name="someone else" durationInFrames={durasi(3)}>
               <Baris
                 perintah={[{ teks: "whoami", warna: W.perintah }]}
                 keluaran={[{ teks: "pc\\someone-else" }]}
                 lirik={[{ teks: "you looked at me like i was " }, { teks: "someone else", sorot: true }]}
-                mulaiLirik={24}
-                lamaLirik={80}
+                kata={kataDi(3, KATA.someone)}
                 susulan={[{ teks: "# oh well", warna: W.komentar }]}
-                mulaiSusulan={112}
+                mulaiSusulan={lokal(3, 83.76)}
               />
             </TransitionSeries.Sequence>
             {geser}
-            <TransitionSeries.Sequence name="can't you see" durationInFrames={81}>
+            <TransitionSeries.Sequence name="can't you see" durationInFrames={durasi(4)}>
               <Baris
                 perintah={[
                   { teks: "Test-Path", warna: W.perintah },
@@ -173,12 +203,12 @@ export const LirikSlowDancing: React.FC = () => {
                 ]}
                 keluaran={[{ teks: "False" }]}
                 lirik={[{ teks: "can't you " }, { teks: "see?", sorot: true }]}
-                mulaiLirik={22}
-                lamaLirik={24}
+                kata={kataDi(4, KATA.see)}
+                kecepatan={2}
               />
             </TransitionSeries.Sequence>
             {geser}
-            <TransitionSeries.Sequence name="slow dance" durationInFrames={96}>
+            <TransitionSeries.Sequence name="slow dance" durationInFrames={durasi(5)}>
               <Baris
                 perintah={[
                   { teks: "Stop-Process", warna: W.perintah },
@@ -186,12 +216,12 @@ export const LirikSlowDancing: React.FC = () => {
                   { teks: "slow-dance", warna: W.teks },
                 ]}
                 lirik={[{ teks: "i don't wanna " }, { teks: "slow dance", sorot: true }]}
-                mulaiLirik={30}
-                lamaLirik={36}
+                kata={kataDi(5, KATA.slowDance)}
+                kecepatan={3}
               />
             </TransitionSeries.Sequence>
             {geser}
-            <TransitionSeries.Sequence name="in the dark" durationInFrames={96}>
+            <TransitionSeries.Sequence name="in the dark" durationInFrames={durasi(6)}>
               <Baris
                 perintah={[
                   { teks: "$Host.UI.RawUI.BackgroundColor", warna: W.variabel },
@@ -199,8 +229,7 @@ export const LirikSlowDancing: React.FC = () => {
                   { teks: "'Black'", warna: W.string },
                 ]}
                 lirik={[{ teks: "in the " }, { teks: "dark", sorot: true }]}
-                mulaiLirik={44}
-                lamaLirik={24}
+                kata={kataDi(6, KATA.inTheDark)}
                 gelap
               />
             </TransitionSeries.Sequence>
@@ -208,8 +237,8 @@ export const LirikSlowDancing: React.FC = () => {
               presentation={fade()}
               timing={linearTiming({ durationInFrames: 15 })}
             />
-            <TransitionSeries.Sequence name="dark" durationInFrames={120}>
-              <Gelap />
+            <TransitionSeries.Sequence name="dark" durationInFrames={durasi(7)}>
+              <Gelap mulai={lokal(7, 99.4)} selesai={lokal(7, 100.4)} />
             </TransitionSeries.Sequence>
           </TransitionSeries>
         </div>
