@@ -46,3 +46,36 @@ fixed; d (ponsel muncul di tangan) still there; h (pembuka panjang) partly. P0: 
 | 9 | P2 dengung akhir lebih keras dari tengah; -16 LUFS kurang "pelan" | master -18 LUFS; ambience turun 6 dB di 4 s terakhir | -16.3 LUFS | cek file ronde 3 | open |
 
 Open after this round: 6, 9 (cek di video). Rounds used: 2 of 3.
+
+## Round 3 · critic 3 (baru) · file 6caef164 (sha256 prefix) · verdict: one more pass
+
+Daftar ronde 2: 3 (penolakan) dan 4 (siku saklar) fixed; 1, 2, 5, 6, 7, 8 partly; 9 (ambience akhir) still there.
+P0: tidak ada. Ronde 3 adalah batas review; perbaikan di bawah diverifikasi oleh pembuat (self-check: frame,
+strip, motionscan, ebur128), BUKAN oleh kritikus independen.
+
+| # | Problem (time) | Fix | Check (self) | Status |
+|---|---|---|---|---|
+| 1 | P1 tubuh meloncat saat kepala terangkat f271->272 | kunci angkat easeOut -> easeInOut (start lembut); lengan pindah dari peluk ke lutut di kurva sendiri | strip f257-280 | fixed (self) |
+| 2 | P1 ponsel mendahului tangan f346-348 | (sudah satu lempeng kaku); framing S7 diperlebar | f340-352: ponsel di tangan tiap frame | fixed (self) |
+| 3 | P1 pose condong: lutut/bahu/siku menumpuk di bawah dagu | S6: peluk dengan kepala tertunduk (tilt 14, headTilt 36), bukan seluruh badan; S12: saklar ditekan dengan ujung kaki (saklar kaki), tanpa membungkuk | f257, f271, f725, f737 | fixed (self) |
+| 4 | P1 tangan:ponsel beda; ponsel di tangan properti lain | ponsel di tangan menghadap kamera (1 : 2.05), bezel gelap dan notch seperti di insert | f352 | partly: rasio ukur kritikus 0.62 / 0.43 / 0.37 sebagian karena konvensi insert; konstruksi dan properti kini sama |
+| 5 | P2 jump cut S6->S7 | S7 jadi medium-long (zoom 1.8, dulu 2.3) | f321 | fixed (self) |
+| 6 | P2 lengan S10 tumbuh dari sepatu; tunggul tanpa tangan saat keluar | bahu di tepi kiri di samping kaki; tangan keluar penuh dari frame | f600, f620 | fixed (self) |
+| 7 | P2 siku tertinggal di tepi kanan S11 | tangan tiba tepat di frame sentuhan dan keluar penuh | f700 | fixed (self) |
+| 8 | P2 jeda mati setelah kirim f540-578 | ibu jari lepas dari layar, kamera mendekat ke gelembung pesan | cek motionscan final | lihat di bawah |
+| 12 | P2 bunyi sentuhan komidi putar telat 3-4 frame | tangan tiba di frame bunyi (EV.touch) | kode | fixed (self) |
+| 9 | ambience akhir lebih keras | turun 7 dB mulai lampu pohon menyala | cek ebur128 final | lihat di bawah |
+| 10, 11 | setup 8.6 s; pohon masuk zona UI saat push-in S12 | dibiarkan: setup = suasana untuk lagu; push-in sengaja ke wajah | - | left open (P2) |
+
+## Final · file dengan-suara 5ce99a4c, tanpa-audio 00b2a19a (sha256 prefix)
+
+Diukur pada file yang dikirim: 1080x1920, 30 fps konstan, H.264 High yuv420p, 964 frame = 32.133 s; audio AAC 48 kHz
+stereo 32.20 s (selisih 2 frame); -18.0 LUFS terintegrasi, true peak -1.6 dBTP; per bagian: 15-16 s -26.4, 18.3-20.2 s
+-26.3, 25.3-28 s -26.6, 28-30.5 s -29.9 LUFS (akhir kini lebih pelan dari tengah); blackdetect: 0. motionscan: tidak ada
+frame identik; diam > 0.5 s hanya 30.4-31.5 s (penutup, mata terpejam, disengaja); pop satu-frame hanya pada getar
+ponsel, ketukan ibu jari, flip, dan gelembung pesan (disengaja). Belum diperiksa: menonton sekali dengan suara pada
+kecepatan normal (butuh manusia), dan sinkron terhadap lagu yang ditambahkan di aplikasi.
+
+Left open: (P2) setup 8.6 s sebelum aksi pertama (suasana untuk lagu); (P2) push-in akhir S12 membawa sebagian pohon ke
+zona UI kanan; (P2) rasio tangan:ponsel di insert vs shot badan masih sedikit berbeda menurut ukuran kritikus
+(konstruksi dan properti sudah sama).

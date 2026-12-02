@@ -197,7 +197,7 @@ export const Sitter: React.FC<{ p: Pose; floor: number; rim: string; look?: Look
 /**
  * The phone in the hand, as one rigid slab whose corners travel from where it lay on the floor (the floor quad,
  * moved with the hand) to upright in front of the face (k 0 -> 1): no frame where it swaps for another drawing.
- * Upright it faces mostly toward camera (sx 0.85), 38 x 78 at scale 1: the same 1 : 2.05 phone as the inserts.
+ * Upright it faces the camera, 38 x 78 at scale 1, dark bezel and notch: the same 1 : 2.05 phone as the inserts.
  */
 export const GrabPhone: React.FC<{ floorQuad: XY[]; hand: XY; grabHand: XY; s: number; k: number; rot: number; f: number; jx?: number }> = ({ floorQuad, hand, grabHand, s, k, rot, f, jx = 0 }) => {
   const sc = screen(f);
@@ -206,7 +206,7 @@ export const GrabPhone: React.FC<{ floorQuad: XY[]; hand: XY; grabHand: XY; s: n
   const dx = hand.x - grabHand.x + jx;
   const dy = hand.y - grabHand.y;
   const A = floorQuad.map((q) => ({ x: q.x + dx, y: q.y + dy }));
-  const w = 38 * s * 0.85;
+  const w = 38 * s;
   const h = 78 * s;
   const r = (rot * Math.PI) / 180;
   const c = { x: hand.x + 4 * s + jx, y: hand.y - h * 0.38 };
@@ -219,8 +219,11 @@ export const GrabPhone: React.FC<{ floorQuad: XY[]; hand: XY; grabHand: XY; s: n
   return (
     <g>
       {lit ? <circle cx={mid.x} cy={mid.y} r={90 * s} fill="url(#g3cool)" opacity={0.55} style={{ mixBlendMode: 'screen' }} /> : null}
-      <polygon points={poly(P)} fill="#17161E" stroke="#44424F" strokeWidth={2 * s} strokeLinejoin="round" />
-      <polygon points={poly(inner)} fill={sc === 'call' ? '#33508A' : lit ? '#1E2A48' : '#0B0A10'} />
+      <polygon points={poly(P)} fill="#17161E" stroke="#44424F" strokeWidth={3 * s} strokeLinejoin="round" />
+      <polygon points={poly(inner)} fill={sc === 'call' ? '#33508A' : lit ? '#1E2A48' : '#0B0A10'} stroke="#17161E" strokeWidth={2 * s} strokeLinejoin="round" />
+      {k > 0.4 ? (
+        <path d={`M ${at(0.4, 0.035).x} ${at(0.4, 0.035).y} L ${at(0.6, 0.035).x} ${at(0.6, 0.035).y}`} stroke="#000" strokeWidth={3.2 * s} strokeLinecap="round" opacity={clamp((k - 0.4) * 4)} />
+      ) : null}
       {sc === 'call' && k > 0.5 ? (
         <g opacity={clamp((k - 0.5) * 3)}>
           <circle cx={at(0.5, 0.25).x} cy={at(0.5, 0.25).y} r={6 * s} fill="#9AAACC" />

@@ -20,7 +20,7 @@ export const CAROUSEL_K = 0.42;
 export const SPOT = {
   hero: { u: 0.25, w: 0.56 },
   phone: { u: 0.335, w: 0.6 },
-  sw: { u: 0.43, w: 0.56 },
+  sw: { u: 0.405, w: 0.585 }, // where the near foot reaches when the leg goes out
   tree: { u: 0.78, w: 0.16 },
   table: { u: 0.08, w: 0.15, v: 0.74 },
   carousel: { u: 0.07, w: 0.6, v: 0.78 }, // on the sofa seat, beside the hero's shoulder: within reach from the floor

@@ -230,9 +230,9 @@ export const S5: React.FC<ShotProps> = ({ t, len, f }) => {
 // ================================================================== S6: THE TURN: the head lifts (close-up, profile)
 const s6Keys = (t: number, len: number) =>
   poseAt(Math.max(0, t), [
-    { f: 0, p: { ...sitBase(ROOM), tilt: 28, headTilt: 26, look: 0 } },
-    { f: 14, p: { tilt: 29, headTilt: 28 } },
-    { f: 28, p: { tilt: -4, headTilt: 0, look: 0.3 }, ease: easeOut },
+    { f: 0, p: { ...sitBase(ROOM), tilt: 14, headTilt: 36, look: 0 } },
+    { f: 12, p: { tilt: 15, headTilt: 37 } },
+    { f: 30, p: { tilt: -4, headTilt: 0, look: 0.3 }, ease: easeInOut },
     { f: 34, p: { tilt: -7, headTilt: -3 } },
     { f: len, p: { tilt: -6, headTilt: 0, look: 0.6 } },
   ]);
@@ -240,12 +240,12 @@ export const S6: React.FC<ShotProps> = ({ t, len, f }) => {
   const s = seat(ROOM);
   const b = s6Keys(t, len);
   // a breath: the shoulders rise as the head comes up, then settle
-  const lift = kf(t, [[18, 0], [30, -7], [44, 0]]);
-  const fa = faceAt(t, [[0, 'tired'], [32, 'resolve']]);
+  const lift = kf(t, [[16, 0], [30, -6], [46, 0]]);
+  const fa = faceAt(t, [[0, 'tired'], [33, 'resolve']]);
   const pose: Pose = { ...b, expr: fa.expr, blink: t < 24 ? 1 : fa.blink, rings: ringsAt(f) };
   const hug = hugging(pose);
   const rest = onKnees(pose);
-  const k = clamp((t - 16) / 14);
+  const k = easeInOut(clamp((t - 12) / 18));
   const p: Pose = { ...hug, y: b.y + lift, armR: mixLimb(hug.armR, rest.armR, k), armL: mixLimb(hug.armL, rest.armL, k) };
   // the camera rises with the head, half as far and a few frames behind, so the lift itself shows in the frame
   // the camera rises with the head, half as far, on its own eased curve (no jolt when the lift starts)
@@ -253,7 +253,7 @@ export const S6: React.FC<ShotProps> = ({ t, len, f }) => {
   const down = headAt(s6Keys(0, len));
   const camA = mixXY({ x: up.x + 30, y: up.y }, down, 0.62);
   const camB = { x: up.x + 20, y: up.y };
-  const c = mixXY(camA, camB, easeInOut(clamp((t - 12) / 24)));
+  const c = mixXY(camA, camB, easeInOut(clamp((t - 8) / 34)));
   return (
     <g transform={camT(c.x + 10, c.y + 95, zoomKf(t, [[0, 2.75], [len, 2.95]]))}>
       <Flat f={f} id="s6" veil={0.5} />
@@ -294,7 +294,7 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
   // the phone leaves the floor exactly as it lay there, under the hand, then turns up toward the face
   const phone = held ? <GrabPhone floorQuad={floorPhoneQuad(ROOM)} hand={hand} grabHand={grab} s={b.scale} k={lift} rot={-8} f={f} jx={jx} /> : null;
   return (
-    <g transform={camT(s.x + 75, s.y - 95, zoomKf(t, [[0, 2.3], [len, 2.42]]))}>
+    <g transform={camT(s.x + 85, s.y - 40, zoomKf(t, [[0, 1.8], [len, 1.9]]))}>
       <Flat f={f} id="s7" veil={0.44} phone={!held} />
       <Sitter p={p} floor={s.floor} rim="rimBlue" held={phone} />
       <Glow x={held ? hand.x : phoneAt.x} y={held ? hand.y - 50 : phoneAt.y} r={held ? 170 : 140} kind="cool" o={0.4} />
@@ -420,10 +420,12 @@ export const S8: React.FC<ShotProps> = ({ t, f }) => {
   if (f < EV.decline + 4) thumb = mixXY(key(3), red, easeOut(clamp((f - (EV.decline - 10)) / 8)));
   else if (f < taps[0]) thumb = mixXY(red, key(0), clamp((f - EV.decline - 6) / 8));
   if (f >= EV.send - 8) thumb = mixXY(key(idx), scr(0.905, 0.6), clamp((f - (EV.send - 8)) / 6));
+  // sent: the thumb comes off the glass and the hand settles lower on the phone
+  if (f > EV.send + 3) thumb = mixXY(scr(0.905, 0.6), scr(0.8, 0.95), easeInOut(clamp((f - EV.send - 3) / 22)));
   const tap = f - last >= 0 ? clamp(1 - (f - last) / 3) : 0;
   const press = Math.max(tap, clamp(1 - Math.abs(f - EV.send) / 4), clamp(1 - Math.abs(f - EV.decline) / 4));
   return (
-    <g transform={camT(930, 600, zoomKf(t, [[0, 1.0], [193, 1.06]]))}>
+    <g transform={camT(lerp(930, 960, kf(f, [[EV.send, 0], [EV.send + 40, 1]])), lerp(600, 470, kf(f, [[EV.send, 0], [EV.send + 40, 1]])), zoomKf(t, [[0, 1.0], [EV.send - CUT.S8, 1.04], [193, 1.16]]))}>
       {/* the dark room behind, out of focus: the carousel's warm glow, the window's cool */}
       <rect x={-600} y={-1000} width={3200} height={3200} fill="#100E1A" />
       <circle cx={480} cy={-160} r={420} fill="url(#g3warm)" opacity={0.26} />
@@ -482,7 +484,7 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
   // the hand keeps hold of the phone's near edge as it turns it over, then lets go and leaves
   const edge = Math.abs(Math.cos(flip * Math.PI));
   const K = TOPK; // the rig's hand at the top-down inserts' scale (same as the feet)
-  const palm = { x: lerp(px - 150 * (1 + lift) * Math.max(0.12, edge), 60, away), y: lerp(py + 110 - 30 * (1 - edge), 1560, away) };
+  const palm = { x: lerp(px - 150 * (1 + lift) * Math.max(0.12, edge), 160, away), y: lerp(py + 110 - 30 * (1 - edge), 1150, away) };
   const hand = { x: palm.x - 0.42 * PALMOFF * K, y: palm.y + 0.9 * PALMOFF * K };
   const glow = 1 - clamp(flip * 2);
   return (
@@ -496,7 +498,7 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
         </Handset>
       </g>
       <BuzzMarks x={px} y={py} bz={t >= B ? bz : 0} />
-      {away < 1 ? <InsertHand from={{ x: hand.x - 420, y: hand.y + 900 }} at={hand} k={K} side={-1} shoulder={{ x: 280, y: 1440 }} bend={1} /> : null}
+      {away < 1 ? <InsertHand from={{ x: hand.x - 420, y: hand.y + 900 }} at={hand} k={K} side={-1} shoulder={{ x: -20, y: 1260 }} bend={1} /> : null}
     </g>
   );
 };
@@ -504,10 +506,10 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
 // ================================================================== S11: a hand stops the carousel (insert, closer)
 export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
   const T = EV.touch - CUT.S11;
-  const reach = kf(t, [[0, 0], [T - 2, 1], [T + 24, 1], [len, 0.3]], easeInOut);
+  const reach = kf(t, [[0, 0], [T, 1], [T + 22, 1], [len - 2, 0]], easeInOut);
   const K = (4.4 / (CAROUSEL_K * ROOM.s(SPOT.carousel.w))) * seat(ROOM).scale; // the hero's hand at the carousel's scale
-  const px = lerp(1800, 1170, reach);
-  const py = lerp(900, 470, reach) + (t > T ? kf(t, [[T, 0], [T + 3, 3], [T + 9, 0]]) : 0);
+  const px = lerp(2250, 1170, reach);
+  const py = lerp(1080, 470, reach) + (t > T ? kf(t, [[T, 0], [T + 3, 3], [T + 9, 0]]) : 0);
   const hand = { x: px + 0.81 * PALMOFF * K, y: py + 0.58 * PALMOFF * K };
   return (
     <g transform={camT(980, 640, zoomKf(t, [[0, 1.12], [len, 1.2]]))}>
@@ -515,35 +517,31 @@ export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
       <TableTop y={1000} />
       <Carousel x={940} y={1010} s={4.4} theta={carouselAngle(f)} speed={carouselSpeed(f)} />
       <Glow x={940} y={500} r={600} o={0.3} />
-      <InsertHand from={{ x: hand.x + 1020, y: hand.y + 730 }} at={hand} k={K} side={1} rim="rimR" shoulder={{ x: 1880, y: 1260 }} bend={-1} />
+      <InsertHand from={{ x: hand.x + 1020, y: hand.y + 730 }} at={hand} k={K} side={1} rim="rimR" shoulder={{ x: 1980, y: 1300 }} bend={-1} />
     </g>
   );
 };
 
-// ================================================================== S12: the foot switch, the tree comes on (medium wide)
+// ================================================================== S12: the foot switch, pressed with the foot; the tree comes on
 export const S12: React.FC<ShotProps> = ({ t, len, f }) => {
   const s = seat(ROOM);
   const T = EV.treeOn - CUT.S12;
-  const sw = ROOM.P(SPOT.sw.u, 1, SPOT.sw.w);
   const b = poseAt(t, [
     { f: 0, p: { ...sitBase(ROOM), tilt: -5, headTilt: 2, look: -0.5, yaw: 0.55 } },
-    { f: 12, p: { yaw: 0.9, look: 0.6 }, ease: easeInOut },
-    { f: T - 10, p: { tilt: 30, headTilt: 6, look: 0.8 }, ease: easeInOut },
-    { f: T, p: { tilt: 33 } },
-    { f: T + 4, p: { tilt: 30 } },
-    { f: T + 24, p: { tilt: -7, headTilt: -8, look: 0.9, yaw: 0.85 }, ease: easeOut },
-    { f: len, p: { tilt: -9, headTilt: -10, look: 0.95 } },
+    { f: 12, p: { yaw: 0.9, look: 0.7, headTilt: 10 }, ease: easeInOut },
+    // the toe goes out to the switch: the knee lifts a touch first, then the leg reaches and presses
+    { f: T - 14, p: { legR: { a: 140, b: -130 } } },
+    { f: T - 2, p: { legR: { a: 120, b: -94 }, tilt: -2, headTilt: 12 }, ease: easeInOut },
+    { f: T, p: { legR: { a: 118, b: -90 } } },
+    { f: T + 4, p: { legR: { a: 119, b: -92 } } },
+    { f: T + 26, p: { legR: { a: 128, b: -108 }, tilt: -8, headTilt: -8, look: 0.9, yaw: 0.85 }, ease: easeOut },
+    { f: len, p: { tilt: -10, headTilt: -10, look: 0.95 } },
   ]);
   const lit = treeLevel(f);
   const fa = face(t, f, [[0, 'resolve'], [T + 16, 'neutral']], 19);
-  const base = onKnees({ ...b, ...fa });
-  const kR = knee(b, 1);
-  const rest = ahead(b, 1, { x: kR.x - 6 * b.scale, y: kR.y - 12 * b.scale });
-  const press = { x: sw.x - 4, y: sw.y - 14 + (t >= T && t < T + 4 ? 5 : 0) };
-  const k = t < T ? kf(t, [[T - 12, 0], [T - 1, 1]], easeOut) : kf(t, [[T + 3, 1], [T + 18, 0]], easeInOut);
-  const p: Pose = { ...base, y: base.y + breath(f) * 0.5, armR: ikArm(b, 1, mixXY(rest, press, k)) };
+  const p: Pose = { ...onKnees({ ...b, ...fa }), y: b.y + breath(f) * 0.5 };
   return (
-    <g transform={camT(lerp(955, s.x + 120, kf(t, [[T + 20, 0], [len, 1]])), lerp(690, s.y - 170, kf(t, [[T + 20, 0], [len, 1]])), zoomKf(t, [[0, 1.45], [T + 20, 1.5], [len, 2.0]]))}>
+    <g transform={camT(lerp(955, s.x + 60, kf(t, [[T + 20, 0], [len, 1]])), lerp(690, s.y - 170, kf(t, [[T + 20, 0], [len, 1]])), zoomKf(t, [[0, 1.45], [T + 20, 1.5], [len, 2.0]]))}>
       <Flat f={f} id="s12" veil={0.4} />
       <Sitter p={p} floor={s.floor} rim={lit > 0.3 ? 'rimR' : 'rimBlue'} />
       {lit > 0 ? <Glow x={s.x + 180} y={s.y - 200} r={260} o={0.3 * lit} /> : null}
