@@ -466,8 +466,44 @@ rencana ini:
 6. Lalu ikuti pipeline skill: `new_episode.py cicak-komodo --format 9x16 --lang id` → isi `script`, `science`
    (dari §3), `shots`, `edit` → `plan.py` → still per shot → `board.py`.
 
-**Caption untuk posting:** "Dokumenter singkat tentang satwa paling ditakuti di dapur Indonesia. Kalau cicak di
-rumahmu sebesar ini, kamu masih berani ambil camilan tengah malam?"
+## 11. Deskripsi TikTok
+
+Baris pertama yang terlihat sebelum "lainnya" adalah hook-nya. Penjelasan sains ditaruh di bawahnya supaya penonton
+yang bertanya "beneran?" langsung dapat jawaban, tanpa membocorkan kalimat terakhir film ("di belakangmu").
+
+**Utama**
+
+```text
+Dokumenter paling serius tentang cicak di plafonmu 🦎
+
+Bagaimana kalau cicak di rumahmu sebesar komodo? Seram, iya. Tapi dia nggak bakal lama di plafon.
+
+Kaki cicak nempel pakai bulu-bulu super halus. Makin berat badannya, makin luas bagian tubuh yang harus lengket. Untuk badan seberat manusia, sekitar 40% kulitnya harus jadi telapak lengket. Kaki cicak jelas nggak segede itu.
+
+Animasinya fiksi, sainsnya nyata (Labonte dkk., PNAS 2016).
+
+Kalau ini kejadian di dapurmu jam 10 malam, kamu ngapain? 👇
+
+#cicak #komodo #bagaimanakalau #faktasains #animasi #dokumenter
+```
+
+**Alternatif pendek** (cocok kalau ini jadi seri "catatan lapangan")
+
+```text
+Catatan lapangan. Bekasi, 22.00. Spesies: cicak. Ukuran: komodo. Status: lapar. 🦎
+
+Animasinya fiksi, sainsnya nyata (Labonte dkk., PNAS 2016).
+
+#cicak #komodo #bagaimanakalau #faktasains #animasi
+```
+
+**Komentar untuk di-pin** (tautan di caption TikTok tidak bisa diklik)
+
+```text
+Sumber: Labonte dkk. 2016, "Extreme positive allometry of animal adhesive pads and the size limits of adhesion-based climbing", PNAS. Angka 40% itu perkiraan peneliti untuk hewan seberat manusia (80 kg), dihitung dari 225 spesies pemanjat.
+```
+
+Kalau narasinya memakai suara TTS, pertimbangkan menyalakan label konten AI saat mengunggah.
 
 ## Sumber
 
