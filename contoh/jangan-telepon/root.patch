@@ -1,0 +1,18 @@
+--- src/Root.tsx	2026-12-02 15:53:09.656756856 +0000
++++ src/Root.tsx	2026-12-02 16:46:09.746911962 +0000
+@@ -4,6 +4,7 @@
+ import { STUDIO } from './studio.config';
+ import { EPISODES } from './episodes';
+ import { CastSheet } from './CastSheet';
++import { ModelSheet } from './episodes/jangan-telepon/model';
+ 
+ // Every episode gets two compositions: <Id> (the film) and <Id>Board (one frame per shot, at its key frame, for the
+ // storyboard). Cast renders the cast sheet. An episode's `format` (16x9 default, 9x16, 1x1, 4x5) sets its size.
+@@ -20,6 +21,7 @@
+         </React.Fragment>
+       ))}
+       <Composition id="Cast" component={CastSheet} durationInFrames={1} {...common} />
++      <Composition id="JanganTeleponModel" component={ModelSheet} durationInFrames={1} fps={30} width={2400} height={1700} />
+     </>
+   );
+ };

@@ -1,0 +1,884 @@
+{
+ "id": "JanganTelepon",
+ "slug": "jangan-telepon",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Tafsir visual \"Merry Christmas, Please Don't Call\" (Bleachers): malam Natal sendirian, ponsel yang terus bergetar, lalu satu batas yang ditegaskan.",
+ "title": [
+  "MALAM NATAL,",
+  "JANGAN TELEPON"
+ ],
+ "script": [
+  {
+   "beat": "1 hook (S1)",
+   "text": "[tanpa narasi] Ponsel menyala dan bergetar di lantai gelap."
+  },
+  {
+   "beat": "2 setup (S2-S5)",
+   "text": "[tanpa narasi] Sendirian di lantai; lampu jalan berkedip; komidi putar berputar, bayangan kudanya mengelilingi dinding."
+  },
+  {
+   "beat": "3 turn (S6)",
+   "text": "[tanpa narasi] Kepala terangkat dari lutut."
+  },
+  {
+   "beat": "4 transform (S7-S11)",
+   "text": "[tanpa narasi] Tolak panggilan, ketik \"Merry Christmas. Please don't call.\", telungkupkan ponsel, hentikan komidi putar."
+  },
+  {
+   "beat": "5 payoff (S12-S13)",
+   "text": "[tanpa narasi] Lampu pohon menyala; kamar yang sama kini hangat dan diam."
+  }
+ ],
+ "science": [],
+ "gaps": {
+  "word": 0.12,
+  "comma": 0.2,
+  "sentence": 0.3,
+  "question": 0.45,
+  "pairs": {}
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "insert, top-down",
+   "set": "flat (floor)",
+   "key": 20,
+   "note": "the phone face up on the floorboards, ringing, buzzing; cold blue light; window light flickers across the boards"
+  },
+  {
+   "id": "S2",
+   "size": "wide",
+   "set": "flat",
+   "key": 40,
+   "note": "the room on Christmas Eve: hero on the floor against the sofa, phone glowing by their feet, tree dark, snow and a flickering street light, carousel turning"
+  },
+  {
+   "id": "S3",
+   "size": "close-up, from below",
+   "set": "flat",
+   "key": 34,
+   "note": "the tired face lit blue by the phone; the street light flickers on the wall behind"
+  },
+  {
+   "id": "S4",
+   "size": "insert",
+   "set": "flat (side table)",
+   "key": 30,
+   "note": "the music-box carousel on the sofa seat, turning on its own, horses rising and falling, their shadows on the wall"
+  },
+  {
+   "id": "S6",
+   "size": "close-up, profile",
+   "set": "flat",
+   "key": 44,
+   "note": "THE TURN: head down on the knees, the carousel shadows behind; it lifts, a breath, eyes open (resolve, not a smile)"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "set": "flat",
+   "key": 40,
+   "note": "reaches, picks up the buzzing phone, thumb declines: the buzzing stops"
+  },
+  {
+   "id": "S8",
+   "size": "insert, POV",
+   "set": "phone screen",
+   "key": 40,
+   "note": "typing: \"Merry Christmas.\" (then, after S9: \" Please don't call.\" and send)"
+  },
+  {
+   "id": "S9",
+   "size": "extreme close-up",
+   "set": "flat",
+   "key": 20,
+   "note": "the eyes hesitate, a blink, then steady"
+  },
+  {
+   "id": "S10",
+   "size": "insert, top-down",
+   "set": "flat",
+   "key": 34,
+   "note": "rhymes with S1: the hand turns the phone face down on the boards; the blue light dies; it buzzes once more; the hand leaves it"
+  },
+  {
+   "id": "S11",
+   "size": "insert",
+   "set": "flat (side table)",
+   "key": 34,
+   "note": "the hero's hand (from the right, where they sit) touches the carousel: it slows and stops; the shadows stop"
+  },
+  {
+   "id": "S12",
+   "size": "medium wide",
+   "set": "flat",
+   "key": 70,
+   "note": "they press the foot switch: the tree lights come on, bottom to top"
+  },
+  {
+   "id": "S13",
+   "size": "close-up pulling back to wide",
+   "set": "flat",
+   "key": 120,
+   "note": "the warm face, pulling back to S2's frame: phone face down, carousel still, tree lit, eyes closed; ends on the room"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "f:64"
+  },
+  {
+   "shot": "S3",
+   "at": "f:129"
+  },
+  {
+   "shot": "S4",
+   "at": "f:193"
+  },
+  {
+   "shot": "S6",
+   "at": "f:257"
+  },
+  {
+   "shot": "S7",
+   "at": "f:321"
+  },
+  {
+   "shot": "S8",
+   "at": "f:386"
+  },
+  {
+   "shot": "S9",
+   "at": "f:450"
+  },
+  {
+   "shot": "S8",
+   "at": "f:482",
+   "from": 96
+  },
+  {
+   "shot": "S10",
+   "at": "f:579"
+  },
+  {
+   "shot": "S11",
+   "at": "f:643"
+  },
+  {
+   "shot": "S12",
+   "at": "f:707"
+  },
+  {
+   "shot": "S13",
+   "at": "f:804"
+  }
+ ],
+ "fx": [],
+ "sound": {
+  "clips": {
+   "room": {
+    "file": "library/sfx/jt_room.wav"
+   },
+   "wind": {
+    "file": "library/sfx/jt_wind.wav"
+   },
+   "buzz": {
+    "file": "library/sfx/jt_buzz.wav"
+   },
+   "buzz_down": {
+    "file": "library/sfx/jt_buzz_down.wav"
+   },
+   "tap": {
+    "file": "library/sfx/jt_tap.wav"
+   },
+   "knock": {
+    "file": "library/sfx/jt_knock.wav"
+   },
+   "tick": {
+    "file": "library/sfx/jt_tick.wav"
+   },
+   "send": {
+    "file": "library/sfx/pop-99ba70e6.mp3"
+   },
+   "switch": {
+    "file": "library/sfx/switch_off-9588c15a.mp3"
+   },
+   "sparkle": {
+    "file": "library/sfx/sparkle-595dbfb7.mp3"
+   }
+  },
+  "events": [
+   [
+    "f:0",
+    "buzz",
+    0.85,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:32",
+    "buzz",
+    0.85,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:64",
+    "buzz",
+    0.5,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:96",
+    "buzz",
+    0.5,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:129",
+    "buzz",
+    0.5,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:161",
+    "buzz",
+    0.5,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:193",
+    "buzz",
+    0.28,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:225",
+    "buzz",
+    0.28,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:257",
+    "buzz",
+    0.45,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:289",
+    "buzz",
+    0.45,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:321",
+    "buzz",
+    0.75,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:354",
+    "buzz",
+    0.75,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:386",
+    "buzz",
+    0.8,
+    "onset",
+    "f:392"
+   ],
+   [
+    "f:392",
+    "tap",
+    0.5
+   ],
+   [
+    "f:400",
+    "tap",
+    0.3
+   ],
+   [
+    "f:402",
+    "tap",
+    0.22
+   ],
+   [
+    "f:403",
+    "tap",
+    0.3
+   ],
+   [
+    "f:405",
+    "tap",
+    0.22
+   ],
+   [
+    "f:406",
+    "tap",
+    0.3
+   ],
+   [
+    "f:408",
+    "tap",
+    0.22
+   ],
+   [
+    "f:409",
+    "tap",
+    0.3
+   ],
+   [
+    "f:411",
+    "tap",
+    0.22
+   ],
+   [
+    "f:412",
+    "tap",
+    0.3
+   ],
+   [
+    "f:414",
+    "tap",
+    0.22
+   ],
+   [
+    "f:415",
+    "tap",
+    0.3
+   ],
+   [
+    "f:417",
+    "tap",
+    0.22
+   ],
+   [
+    "f:418",
+    "tap",
+    0.3
+   ],
+   [
+    "f:420",
+    "tap",
+    0.22
+   ],
+   [
+    "f:421",
+    "tap",
+    0.3
+   ],
+   [
+    "f:423",
+    "tap",
+    0.22
+   ],
+   [
+    "f:486",
+    "tap",
+    0.3
+   ],
+   [
+    "f:488",
+    "tap",
+    0.22
+   ],
+   [
+    "f:489",
+    "tap",
+    0.3
+   ],
+   [
+    "f:491",
+    "tap",
+    0.22
+   ],
+   [
+    "f:492",
+    "tap",
+    0.3
+   ],
+   [
+    "f:494",
+    "tap",
+    0.22
+   ],
+   [
+    "f:495",
+    "tap",
+    0.3
+   ],
+   [
+    "f:497",
+    "tap",
+    0.22
+   ],
+   [
+    "f:498",
+    "tap",
+    0.3
+   ],
+   [
+    "f:500",
+    "tap",
+    0.22
+   ],
+   [
+    "f:501",
+    "tap",
+    0.3
+   ],
+   [
+    "f:503",
+    "tap",
+    0.22
+   ],
+   [
+    "f:504",
+    "tap",
+    0.3
+   ],
+   [
+    "f:506",
+    "tap",
+    0.22
+   ],
+   [
+    "f:507",
+    "tap",
+    0.3
+   ],
+   [
+    "f:509",
+    "tap",
+    0.22
+   ],
+   [
+    "f:510",
+    "tap",
+    0.3
+   ],
+   [
+    "f:512",
+    "tap",
+    0.22
+   ],
+   [
+    "f:513",
+    "tap",
+    0.3
+   ],
+   [
+    "f:532",
+    "tap",
+    0.5
+   ],
+   [
+    "f:533",
+    "send",
+    0.28
+   ],
+   [
+    "f:605",
+    "knock",
+    0.7
+   ],
+   [
+    "f:619",
+    "buzz_down",
+    0.55
+   ],
+   [
+    "f:10",
+    "tick",
+    0.05
+   ],
+   [
+    "f:20",
+    "tick",
+    0.05
+   ],
+   [
+    "f:30",
+    "tick",
+    0.05
+   ],
+   [
+    "f:40",
+    "tick",
+    0.05
+   ],
+   [
+    "f:50",
+    "tick",
+    0.05
+   ],
+   [
+    "f:60",
+    "tick",
+    0.05
+   ],
+   [
+    "f:70",
+    "tick",
+    0.14
+   ],
+   [
+    "f:80",
+    "tick",
+    0.14
+   ],
+   [
+    "f:90",
+    "tick",
+    0.14
+   ],
+   [
+    "f:100",
+    "tick",
+    0.14
+   ],
+   [
+    "f:111",
+    "tick",
+    0.14
+   ],
+   [
+    "f:120",
+    "tick",
+    0.14
+   ],
+   [
+    "f:130",
+    "tick",
+    0.05
+   ],
+   [
+    "f:140",
+    "tick",
+    0.05
+   ],
+   [
+    "f:151",
+    "tick",
+    0.05
+   ],
+   [
+    "f:160",
+    "tick",
+    0.05
+   ],
+   [
+    "f:170",
+    "tick",
+    0.05
+   ],
+   [
+    "f:180",
+    "tick",
+    0.05
+   ],
+   [
+    "f:190",
+    "tick",
+    0.05
+   ],
+   [
+    "f:200",
+    "tick",
+    0.32
+   ],
+   [
+    "f:210",
+    "tick",
+    0.32
+   ],
+   [
+    "f:221",
+    "tick",
+    0.32
+   ],
+   [
+    "f:230",
+    "tick",
+    0.32
+   ],
+   [
+    "f:240",
+    "tick",
+    0.32
+   ],
+   [
+    "f:250",
+    "tick",
+    0.32
+   ],
+   [
+    "f:260",
+    "tick",
+    0.1
+   ],
+   [
+    "f:270",
+    "tick",
+    0.1
+   ],
+   [
+    "f:280",
+    "tick",
+    0.1
+   ],
+   [
+    "f:290",
+    "tick",
+    0.1
+   ],
+   [
+    "f:301",
+    "tick",
+    0.1
+   ],
+   [
+    "f:310",
+    "tick",
+    0.1
+   ],
+   [
+    "f:320",
+    "tick",
+    0.1
+   ],
+   [
+    "f:330",
+    "tick",
+    0.05
+   ],
+   [
+    "f:340",
+    "tick",
+    0.05
+   ],
+   [
+    "f:350",
+    "tick",
+    0.05
+   ],
+   [
+    "f:360",
+    "tick",
+    0.05
+   ],
+   [
+    "f:370",
+    "tick",
+    0.05
+   ],
+   [
+    "f:380",
+    "tick",
+    0.05
+   ],
+   [
+    "f:390",
+    "tick",
+    0.05
+   ],
+   [
+    "f:400",
+    "tick",
+    0.05
+   ],
+   [
+    "f:410",
+    "tick",
+    0.05
+   ],
+   [
+    "f:420",
+    "tick",
+    0.05
+   ],
+   [
+    "f:430",
+    "tick",
+    0.05
+   ],
+   [
+    "f:441",
+    "tick",
+    0.05
+   ],
+   [
+    "f:450",
+    "tick",
+    0.05
+   ],
+   [
+    "f:460",
+    "tick",
+    0.05
+   ],
+   [
+    "f:470",
+    "tick",
+    0.05
+   ],
+   [
+    "f:480",
+    "tick",
+    0.05
+   ],
+   [
+    "f:490",
+    "tick",
+    0.05
+   ],
+   [
+    "f:500",
+    "tick",
+    0.05
+   ],
+   [
+    "f:510",
+    "tick",
+    0.05
+   ],
+   [
+    "f:520",
+    "tick",
+    0.05
+   ],
+   [
+    "f:530",
+    "tick",
+    0.05
+   ],
+   [
+    "f:540",
+    "tick",
+    0.05
+   ],
+   [
+    "f:550",
+    "tick",
+    0.05
+   ],
+   [
+    "f:560",
+    "tick",
+    0.05
+   ],
+   [
+    "f:570",
+    "tick",
+    0.05
+   ],
+   [
+    "f:580",
+    "tick",
+    0.05
+   ],
+   [
+    "f:590",
+    "tick",
+    0.05
+   ],
+   [
+    "f:601",
+    "tick",
+    0.05
+   ],
+   [
+    "f:610",
+    "tick",
+    0.05
+   ],
+   [
+    "f:620",
+    "tick",
+    0.05
+   ],
+   [
+    "f:630",
+    "tick",
+    0.05
+   ],
+   [
+    "f:640",
+    "tick",
+    0.05
+   ],
+   [
+    "f:650",
+    "tick",
+    0.32
+   ],
+   [
+    "f:660",
+    "tick",
+    0.32
+   ],
+   [
+    "f:672",
+    "tick",
+    0.32
+   ],
+   [
+    "f:663",
+    "knock",
+    0.3
+   ],
+   [
+    "f:737",
+    "switch",
+    0.6
+   ],
+   [
+    "f:740",
+    "sparkle",
+    0.26
+   ]
+  ],
+  "beds": [
+   [
+    "f:0",
+    "room",
+    0.9,
+    "f:964"
+   ],
+   [
+    "f:0",
+    "wind",
+    0.75,
+    "f:964"
+   ]
+  ],
+  "levels": {
+   "sfx_lu": 1.5,
+   "music_lu": -11
+  }
+ },
+ "fps": 30,
+ "bpm": 112,
+ "cast": [
+  "pipHood"
+ ],
+ "end": "f:964"
+}

@@ -1,0 +1,230 @@
+{
+ "slug": "jangan-telepon",
+ "title": "MALAM NATAL, JANGAN TELEPON",
+ "fps": 30,
+ "total": 964,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 64,
+   "t0": 0,
+   "t1": 64,
+   "line": ""
+  },
+  {
+   "shot": "S2",
+   "a": 64,
+   "b": 129,
+   "t0": 0,
+   "t1": 65,
+   "line": ""
+  },
+  {
+   "shot": "S3",
+   "a": 129,
+   "b": 193,
+   "t0": 0,
+   "t1": 64,
+   "line": ""
+  },
+  {
+   "shot": "S4",
+   "a": 193,
+   "b": 257,
+   "t0": 0,
+   "t1": 64,
+   "line": ""
+  },
+  {
+   "shot": "S6",
+   "a": 257,
+   "b": 321,
+   "t0": 0,
+   "t1": 64,
+   "line": ""
+  },
+  {
+   "shot": "S7",
+   "a": 321,
+   "b": 386,
+   "t0": 0,
+   "t1": 65,
+   "line": ""
+  },
+  {
+   "shot": "S8",
+   "a": 386,
+   "b": 450,
+   "t0": 0,
+   "t1": 64,
+   "line": ""
+  },
+  {
+   "shot": "S9",
+   "a": 450,
+   "b": 482,
+   "t0": 0,
+   "t1": 32,
+   "line": ""
+  },
+  {
+   "shot": "S8",
+   "a": 482,
+   "b": 579,
+   "t0": 96,
+   "t1": 193,
+   "line": ""
+  },
+  {
+   "shot": "S10",
+   "a": 579,
+   "b": 643,
+   "t0": 0,
+   "t1": 64,
+   "line": ""
+  },
+  {
+   "shot": "S11",
+   "a": 643,
+   "b": 707,
+   "t0": 0,
+   "t1": 64,
+   "line": ""
+  },
+  {
+   "shot": "S12",
+   "a": 707,
+   "b": 804,
+   "t0": 0,
+   "t1": 97,
+   "line": ""
+  },
+  {
+   "shot": "S13",
+   "a": 804,
+   "b": 964,
+   "t0": 0,
+   "t1": 160,
+   "line": ""
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "insert, top-down",
+   "key": 20,
+   "len": 64,
+   "first": 0,
+   "line": "",
+   "note": "the phone face up on the floorboards, ringing, buzzing; cold blue light; window light flickers across the boards"
+  },
+  {
+   "id": "S2",
+   "size": "wide",
+   "key": 40,
+   "len": 65,
+   "first": 64,
+   "line": "",
+   "note": "the room on Christmas Eve: hero on the floor against the sofa, phone glowing by their feet, tree dark, snow and a flickering street light, carousel turning"
+  },
+  {
+   "id": "S3",
+   "size": "close-up, from below",
+   "key": 34,
+   "len": 64,
+   "first": 129,
+   "line": "",
+   "note": "the tired face lit blue by the phone; the street light flickers on the wall behind"
+  },
+  {
+   "id": "S4",
+   "size": "insert",
+   "key": 30,
+   "len": 64,
+   "first": 193,
+   "line": "",
+   "note": "the music-box carousel on the sofa seat, turning on its own, horses rising and falling, their shadows on the wall"
+  },
+  {
+   "id": "S6",
+   "size": "close-up, profile",
+   "key": 44,
+   "len": 64,
+   "first": 257,
+   "line": "",
+   "note": "THE TURN: head down on the knees, the carousel shadows behind; it lifts, a breath, eyes open (resolve, not a smile)"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 40,
+   "len": 65,
+   "first": 321,
+   "line": "",
+   "note": "reaches, picks up the buzzing phone, thumb declines: the buzzing stops"
+  },
+  {
+   "id": "S8",
+   "size": "insert, POV",
+   "key": 40,
+   "len": 193,
+   "first": 386,
+   "line": "",
+   "note": "typing: \"Merry Christmas.\" (then, after S9: \" Please don't call.\" and send)"
+  },
+  {
+   "id": "S9",
+   "size": "extreme close-up",
+   "key": 20,
+   "len": 32,
+   "first": 450,
+   "line": "",
+   "note": "the eyes hesitate, a blink, then steady"
+  },
+  {
+   "id": "S10",
+   "size": "insert, top-down",
+   "key": 34,
+   "len": 64,
+   "first": 579,
+   "line": "",
+   "note": "rhymes with S1: the hand turns the phone face down on the boards; the blue light dies; it buzzes once more; the hand leaves it"
+  },
+  {
+   "id": "S11",
+   "size": "insert",
+   "key": 34,
+   "len": 64,
+   "first": 643,
+   "line": "",
+   "note": "the hero's hand (from the right, where they sit) touches the carousel: it slows and stops; the shadows stop"
+  },
+  {
+   "id": "S12",
+   "size": "medium wide",
+   "key": 70,
+   "len": 97,
+   "first": 707,
+   "line": "",
+   "note": "they press the foot switch: the tree lights come on, bottom to top"
+  },
+  {
+   "id": "S13",
+   "size": "close-up pulling back to wide",
+   "key": 120,
+   "len": 160,
+   "first": 804,
+   "line": "",
+   "note": "the warm face, pulling back to S2's frame: phone face down, carousel still, tree lit, eyes closed; ends on the room"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voiceVol": 0.8,
+  "sfxVol": 0.6888,
+  "musicVol": 0.1312,
+  "sfx": "jangan-telepon/sfx.wav",
+  "music": "jangan-telepon/music.wav"
+ }
+}
