@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+.env
+out
+
+# Lagu berhak cipta: potongan audio disimpan lokal saja, jangan di-commit.
+public/*.mp3
+public/*.m4a
+public/*.wav

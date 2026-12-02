@@ -17,3 +17,16 @@ Untuk satu proyek/tim: salin folder `.claude/skills/create-animation/` ke repo p
 setiap kali diminta membuat animasi ("buat animasi pendek 9:16 tentang ...").
 
 Panduan lengkap (Bahasa Indonesia): `.claude/skills/create-animation/README.md`.
+
+## Skill kedua: ps1-lyric
+
+`/ps1-lyric` membuat video lirik 9:16 bergaya terminal PowerShell dari lirik dan file lagu Anda: setiap baris diketik
+sebagai keluaran perintah yang jadi metaforanya, dan setiap kata diketik tepat saat dinyanyikan. Pasang dengan cara
+yang sama:
+
+```bash
+cp -r create-animation-skill/.claude/skills/ps1-lyric ~/.claude/skills/
+```
+
+Panduan: `.claude/skills/ps1-lyric/README.md`. Contoh hasilnya ada di `contoh/motion-demo` (komposisi
+`LirikSlowDancing`).
