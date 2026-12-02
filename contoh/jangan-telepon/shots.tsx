@@ -1,7 +1,7 @@
 import React from 'react';
 import { Hero, poseAt, faceAt, kf, easeOut, easeIn, easeInOut, camT, clamp, lerp, rnd, Glow, Pose, ShotProps, FONT, WallFrame } from '../../engine';
-import { HERO_LOOK, mixXY, mixLimb, breath, face, ringsAt, ikArm, knee, headAt, handR, onKnees, hugging, sitBase, Sitter, HandPhone, InsertHand, thumbTip, TopFeet } from './cast';
-import { Flat, ROOM, ROOM_LO, SPOT, seat, Carousel, CallScreen, Horse, horseShadow, CAROUSEL_K } from './flat';
+import { HERO_LOOK, mixXY, mixLimb, breath, face, ringsAt, ikArm, knee, headAt, handR, onKnees, hugging, sitBase, Sitter, HandPhone, GrabPhone, ahead, InsertHand, thumbTip, TopFeet } from './cast';
+import { Flat, ROOM, ROOM_LO, SPOT, seat, Carousel, CallScreen, Horse, horseShadow, CAROUSEL_K, floorPhoneQuad } from './flat';
 import { CUT, EV, buzz, typed, MSG_A, carouselAngle, carouselSpeed, flicker, treeLevel, typeFrames, screen } from './story';
 
 // "Jangan telepon" (9x16). Shots draw the state of the room from the global frame f (story.ts) and their own motion
@@ -131,7 +131,7 @@ export const S2: React.FC<ShotProps> = ({ t, len, f }) => {
   const s = seat(ROOM);
   const p = onKnees({ ...sitBase(ROOM, { look: 0.55, headTilt: 12 }), ...face(t, f, [[0, 'tired']], 5) });
   return (
-    <g transform={camT(915, 712, zoomKf(t, [[0, 1.4], [len, 1.47]]))}>
+    <g transform={camT(925, 712, zoomKf(t, [[0, 1.36], [len, 1.42]]))}>
       <Flat f={f} id="s2" veil={0.34} />
       <Sitter p={{ ...p, y: p.y + breath(f) * 0.5 }} floor={s.floor} rim="rimBlue" />
       <Glow x={p.x + 60} y={s.floor - 10} r={170} kind="cool" o={0.32} />
@@ -230,8 +230,8 @@ export const S5: React.FC<ShotProps> = ({ t, len, f }) => {
 // ================================================================== S6: THE TURN: the head lifts (close-up, profile)
 const s6Keys = (t: number, len: number) =>
   poseAt(Math.max(0, t), [
-    { f: 0, p: { ...sitBase(ROOM), tilt: 32, headTilt: 26, look: 0 } },
-    { f: 14, p: { tilt: 33, headTilt: 28 } },
+    { f: 0, p: { ...sitBase(ROOM), tilt: 28, headTilt: 26, look: 0 } },
+    { f: 14, p: { tilt: 29, headTilt: 28 } },
     { f: 28, p: { tilt: -4, headTilt: 0, look: 0.3 }, ease: easeOut },
     { f: 34, p: { tilt: -7, headTilt: -3 } },
     { f: len, p: { tilt: -6, headTilt: 0, look: 0.6 } },
@@ -248,8 +248,12 @@ export const S6: React.FC<ShotProps> = ({ t, len, f }) => {
   const k = clamp((t - 16) / 14);
   const p: Pose = { ...hug, y: b.y + lift, armR: mixLimb(hug.armR, rest.armR, k), armL: mixLimb(hug.armL, rest.armL, k) };
   // the camera rises with the head, half as far and a few frames behind, so the lift itself shows in the frame
+  // the camera rises with the head, half as far, on its own eased curve (no jolt when the lift starts)
   const up = headAt(s6Keys(len, len));
-  const c = mixXY({ x: up.x + 20, y: up.y }, headAt(s6Keys(t - 5, len)), 0.62);
+  const down = headAt(s6Keys(0, len));
+  const camA = mixXY({ x: up.x + 30, y: up.y }, down, 0.62);
+  const camB = { x: up.x + 20, y: up.y };
+  const c = mixXY(camA, camB, easeInOut(clamp((t - 12) / 24)));
   return (
     <g transform={camT(c.x + 10, c.y + 95, zoomKf(t, [[0, 2.75], [len, 2.95]]))}>
       <Flat f={f} id="s6" veil={0.5} />
@@ -281,19 +285,18 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
   const lift = kf(t, [[T + 3, 0], [34, 1]], easeInOut);
   const kR = knee(b, 1);
   const grab = { x: phoneAt.x, y: phoneAt.y - 4 };
-  const tgt = t < T + 3 ? mixXY({ x: kR.x - 6 * b.scale, y: kR.y - 12 * b.scale }, grab, reach) : mixXY(grab, up, lift);
+  const tgt = t < T + 3 ? mixXY(ahead(b, 1, { x: kR.x - 6 * b.scale, y: kR.y - 12 * b.scale }), grab, reach) : mixXY(grab, up, lift);
   const p: Pose = { ...base, y: base.y + breath(f) * 0.5, armR: ikArm(b, 1, tgt) };
   const held = t >= T;
   const hand = handR(p);
   const bz = buzz(f);
   const jx = bz ? Math.sin(f * 9.1) * 2.2 * bz : 0;
-  // picked up lying flat, as it lay on the floor, then turned up toward the face
-  const sy = lerp(0.48, 1, lift);
+  // the phone leaves the floor exactly as it lay there, under the hand, then turns up toward the face
+  const phone = held ? <GrabPhone floorQuad={floorPhoneQuad(ROOM)} hand={hand} grabHand={grab} s={b.scale} k={lift} rot={-8} f={f} jx={jx} /> : null;
   return (
     <g transform={camT(s.x + 75, s.y - 95, zoomKf(t, [[0, 2.3], [len, 2.42]]))}>
       <Flat f={f} id="s7" veil={0.44} phone={!held} />
-      <Sitter p={p} floor={s.floor} rim="rimBlue" />
-      {held ? <HandPhone at={{ x: hand.x + 2 * lift, y: hand.y + 6 + 40 * sy * b.scale * (1 - lift) }} s={b.scale} rot={lerp(0, -8, lift)} sx={lerp(1, 0.6, lift)} sy={sy} f={f} jx={jx} /> : null}
+      <Sitter p={p} floor={s.floor} rim="rimBlue" held={phone} />
       <Glow x={held ? hand.x : phoneAt.x} y={held ? hand.y - 50 : phoneAt.y} r={held ? 170 : 140} kind="cool" o={0.4} />
     </g>
   );
@@ -377,7 +380,22 @@ const Thread: React.FC<{ w: number; h: number; f: number }> = ({ w, h, f }) => {
     </g>
   );
 };
-const PhoneScreen: React.FC<{ w: number; h: number; f: number }> = ({ w, h, f }) => (f < EV.decline + 3 ? <CallScreen w={w} h={h} f={f} /> : <Thread w={w} h={h} f={f} />);
+/** The call, declined: the screen goes to a dim red "ended" card with the hang-up button large, before the chat. */
+const EndedScreen: React.FC<{ w: number; h: number; f: number }> = ({ w, h, f }) => {
+  const k = easeOut(clamp((f - EV.decline) / 5));
+  return (
+    <g>
+      <rect width={w} height={h} fill="#1E2A48" />
+      <rect width={w} height={h} fill="#5A1E26" opacity={0.85 * k} />
+      <circle cx={w / 2} cy={h * 0.34} r={w * 0.19} fill="#5A6E96" opacity={1 - 0.6 * k} />
+      <circle cx={w / 2} cy={h * 0.31} r={w * 0.075} fill="#9AAACC" opacity={1 - 0.6 * k} />
+      <circle cx={lerp(w * 0.27, w / 2, k)} cy={lerp(h * 0.82, h * 0.6, k)} r={w * lerp(0.1, 0.16, k)} fill="#D9564C" />
+      <path d={`M ${lerp(w * 0.22, w * 0.42, k)} ${lerp(h * 0.825, h * 0.605, k)} Q ${lerp(w * 0.27, w / 2, k)} ${lerp(h * 0.8, h * 0.575, k)} ${lerp(w * 0.32, w * 0.58, k)} ${lerp(h * 0.825, h * 0.605, k)}`} stroke="#F6EFE3" strokeWidth={w * lerp(0.03, 0.045, k)} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
+const PhoneScreen: React.FC<{ w: number; h: number; f: number }> = ({ w, h, f }) =>
+  f < EV.decline ? <CallScreen w={w} h={h} f={f} /> : f < EV.decline + 10 ? <EndedScreen w={w} h={h} f={f} /> : <Thread w={w} h={h} f={f} />;
 
 export const S8: React.FC<ShotProps> = ({ t, f }) => {
   const PW = 520;
@@ -397,8 +415,10 @@ export const S8: React.FC<ShotProps> = ({ t, f }) => {
   const idx = Math.max(0, taps.indexOf(last));
   const key = (i: number) => scr(0.12 + rnd(5, i) * 0.76, 0.71 + rnd(6, i) * 0.2);
   let thumb = key(idx);
-  if (f < EV.decline + 4) thumb = scr(0.27, 0.82);
-  else if (f < taps[0]) thumb = mixXY(scr(0.27, 0.82), key(0), clamp((f - EV.decline - 4) / 6));
+  // the thumb comes to the red button from below and presses its lower right edge, so the button stays in view
+  const red = scr(0.33, 0.87);
+  if (f < EV.decline + 4) thumb = mixXY(key(3), red, easeOut(clamp((f - (EV.decline - 10)) / 8)));
+  else if (f < taps[0]) thumb = mixXY(red, key(0), clamp((f - EV.decline - 6) / 8));
   if (f >= EV.send - 8) thumb = mixXY(key(idx), scr(0.905, 0.6), clamp((f - (EV.send - 8)) / 6));
   const tap = f - last >= 0 ? clamp(1 - (f - last) / 3) : 0;
   const press = Math.max(tap, clamp(1 - Math.abs(f - EV.send) / 4), clamp(1 - Math.abs(f - EV.decline) / 4));
@@ -414,12 +434,12 @@ export const S8: React.FC<ShotProps> = ({ t, f }) => {
       {/* the hero's own hands at the phone's scale: the left holds its edge, the right thumb works the screen */}
       {(() => {
         const palm = { x: cx - PW * 0.5 + 30, y: cy + PH * 0.5 - 10 };
-        const from = { x: palm.x - 420, y: palm.y + 1000 };
+        const from = { x: palm.x - 160, y: palm.y + 1000 };
         const d = Math.hypot(palm.x - from.x, palm.y - from.y);
         return <InsertHand from={from} at={{ x: palm.x - ((palm.x - from.x) / d) * PALMOFF * K, y: palm.y - ((palm.y - from.y) / d) * PALMOFF * K }} k={K} side={-1} />;
       })()}
       {(() => {
-        const from = { x: cx + PW * 0.5 + 520, y: cy + PH * 0.5 + 1100 };
+        const from = { x: cx + PW * 0.5 + 180, y: cy + PH * 0.5 + 1150 };
         const tip = { x: thumb.x, y: thumb.y + press * 6 };
         const off = { x: thumbTip(from, tip, K, 1).x - tip.x, y: thumbTip(from, tip, K, 1).y - tip.y };
         return <InsertHand from={from} at={{ x: tip.x - off.x, y: tip.y - off.y }} k={K} side={1} thumb={press} />;
@@ -476,7 +496,7 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
         </Handset>
       </g>
       <BuzzMarks x={px} y={py} bz={t >= B ? bz : 0} />
-      {away < 1 ? <InsertHand from={{ x: hand.x - 420, y: hand.y + 900 }} at={hand} k={K} side={-1} /> : null}
+      {away < 1 ? <InsertHand from={{ x: hand.x - 420, y: hand.y + 900 }} at={hand} k={K} side={-1} shoulder={{ x: 280, y: 1440 }} bend={1} /> : null}
     </g>
   );
 };
@@ -495,7 +515,7 @@ export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
       <TableTop y={1000} />
       <Carousel x={940} y={1010} s={4.4} theta={carouselAngle(f)} speed={carouselSpeed(f)} />
       <Glow x={940} y={500} r={600} o={0.3} />
-      <InsertHand from={{ x: hand.x + 1020, y: hand.y + 730 }} at={hand} k={K} side={1} rim="rimR" />
+      <InsertHand from={{ x: hand.x + 1020, y: hand.y + 730 }} at={hand} k={K} side={1} rim="rimR" shoulder={{ x: 1880, y: 1260 }} bend={-1} />
     </g>
   );
 };
@@ -518,12 +538,12 @@ export const S12: React.FC<ShotProps> = ({ t, len, f }) => {
   const fa = face(t, f, [[0, 'resolve'], [T + 16, 'neutral']], 19);
   const base = onKnees({ ...b, ...fa });
   const kR = knee(b, 1);
-  const rest = { x: kR.x - 6 * b.scale, y: kR.y - 12 * b.scale };
+  const rest = ahead(b, 1, { x: kR.x - 6 * b.scale, y: kR.y - 12 * b.scale });
   const press = { x: sw.x - 4, y: sw.y - 14 + (t >= T && t < T + 4 ? 5 : 0) };
   const k = t < T ? kf(t, [[T - 12, 0], [T - 1, 1]], easeOut) : kf(t, [[T + 3, 1], [T + 18, 0]], easeInOut);
   const p: Pose = { ...base, y: base.y + breath(f) * 0.5, armR: ikArm(b, 1, mixXY(rest, press, k)) };
   return (
-    <g transform={camT(lerp(912, s.x + 120, kf(t, [[T + 20, 0], [len, 1]])), lerp(690, s.y - 170, kf(t, [[T + 20, 0], [len, 1]])), zoomKf(t, [[0, 1.55], [T + 20, 1.6], [len, 2.05]]))}>
+    <g transform={camT(lerp(955, s.x + 120, kf(t, [[T + 20, 0], [len, 1]])), lerp(690, s.y - 170, kf(t, [[T + 20, 0], [len, 1]])), zoomKf(t, [[0, 1.45], [T + 20, 1.5], [len, 2.0]]))}>
       <Flat f={f} id="s12" veil={0.4} />
       <Sitter p={p} floor={s.floor} rim={lit > 0.3 ? 'rimR' : 'rimBlue'} />
       {lit > 0 ? <Glow x={s.x + 180} y={s.y - 200} r={260} o={0.3 * lit} /> : null}
@@ -542,9 +562,9 @@ export const S13: React.FC<ShotProps> = ({ t, len, f }) => {
   // at peace: the eyes close and stay closed as the room settles; the film ends on the room, not on black
   const p = onKnees({ ...b, y: b.y + breath(f) * 0.6, expr: fc.expr, rings: 0, blink: t >= 104 ? 1 : fc.blink });
   const head = headAt(p);
-  const z = zoomKf(t, [[0, 3.3], [128, 1.4], [len, 1.36]]);
-  const k = clamp(Math.log(3.3 / z) / Math.log(3.3 / 1.4));
-  const cx = lerp(head.x + 40, 915, k);
+  const z = zoomKf(t, [[0, 3.3], [128, 1.34], [len, 1.3]]);
+  const k = clamp(Math.log(3.3 / z) / Math.log(3.3 / 1.34));
+  const cx = lerp(head.x + 40, 925, k);
   const cy = lerp(head.y + 40, 712, k);
   return (
     <g transform={camT(cx, cy, z)}>

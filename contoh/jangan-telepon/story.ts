@@ -13,7 +13,7 @@ export const b = (n: number) => Math.round(n * BEAT);
 export const CUT = {
   S1: b(0),
   S2: b(4),
-  S3: b(8),
+  S3: b(9),
   S4: b(12),
   S6: b(16), // (S5, a second slumped wide, was cut after the first review: it repeated S2)
   S7: b(20),
@@ -29,8 +29,8 @@ export const CUT = {
 
 /** Story events, global frames. */
 export const EV = {
-  decline: CUT.S8 + 6, // the thumb declines the call (in the phone insert): the buzzing stops
-  typeA: CUT.S8 + 14, // "Merry Christmas." starts appearing
+  decline: CUT.S8 + 12, // the thumb declines the call (in the phone insert): the buzzing stops, the screen ends the call
+  typeA: CUT.S8 + 23, // "Merry Christmas." starts appearing
   typeB: CUT.S8b + 4, // " Please don't call." starts
   send: CUT.S8b + 50, // the send tap: the bubble rises
   down: CUT.S10 + 26, // the phone lands face down on the floor

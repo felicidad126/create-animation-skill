@@ -428,6 +428,8 @@ export const CallScreen: React.FC<{ w: number; h: number; f: number }> = ({ w, h
   );
 };
 
+/** The four corners of the phone lying on the floor at (u, w): far-left, far-right, near-right, near-left. */
+export const floorPhoneQuad = (r: Room, u = SPOT.phone.u, w = SPOT.phone.w) => [r.P(u - 0.03, 1, w - 0.05), r.P(u + 0.03, 1, w - 0.05), r.P(u + 0.03, 1, w + 0.05), r.P(u - 0.03, 1, w + 0.05)];
 /** The phone lying flat on the floor in perspective: a quad from (u, w), face up (screen) or face down. */
 export const FloorPhone: React.FC<{ r: Room; f: number; u?: number; w?: number }> = ({ r, f, u = SPOT.phone.u, w = SPOT.phone.w }) => {
   const bz = buzz(f);

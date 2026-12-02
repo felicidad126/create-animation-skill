@@ -11,9 +11,9 @@ import json, math, pathlib
 EP = pathlib.Path(__file__).with_name('episode.json')
 B = 30 * 60 / 112
 b = lambda n: round(n * B)
-CUT = {'S1': b(0), 'S2': b(4), 'S3': b(8), 'S4': b(12), 'S6': b(16), 'S7': b(20), 'S8': b(24), 'S9': b(28),
+CUT = {'S1': b(0), 'S2': b(4), 'S3': b(9), 'S4': b(12), 'S6': b(16), 'S7': b(20), 'S8': b(24), 'S9': b(28),
        'S8b': b(30), 'S10': b(36), 'S11': b(40), 'S12': b(44), 'S13': b(50), 'END': b(60)}
-EV = {'decline': CUT['S8'] + 6, 'typeA': CUT['S8'] + 14, 'typeB': CUT['S8b'] + 4, 'send': CUT['S8b'] + 50,
+EV = {'decline': CUT['S8'] + 12, 'typeA': CUT['S8'] + 23, 'typeB': CUT['S8b'] + 4, 'send': CUT['S8b'] + 50,
       'down': CUT['S10'] + 26, 'lastBuzz': CUT['S10'] + 40, 'touch': CUT['S11'] + 20, 'treeOn': CUT['S12'] + 30}
 ORDER = ['S1', 'S2', 'S3', 'S4', 'S6', 'S7', 'S8', 'S9', 'S8b', 'S10', 'S11', 'S12', 'S13']
 

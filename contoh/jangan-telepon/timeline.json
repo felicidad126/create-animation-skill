@@ -15,17 +15,17 @@
   {
    "shot": "S2",
    "a": 64,
-   "b": 129,
+   "b": 145,
    "t0": 0,
-   "t1": 65,
+   "t1": 81,
    "line": ""
   },
   {
    "shot": "S3",
-   "a": 129,
+   "a": 145,
    "b": 193,
    "t0": 0,
-   "t1": 64,
+   "t1": 48,
    "line": ""
   },
   {
@@ -123,7 +123,7 @@
    "id": "S2",
    "size": "wide",
    "key": 40,
-   "len": 65,
+   "len": 81,
    "first": 64,
    "line": "",
    "note": "the room on Christmas Eve: hero on the floor against the sofa, phone glowing by their feet, tree dark, snow and a flickering street light, carousel turning"
@@ -132,8 +132,8 @@
    "id": "S3",
    "size": "close-up, from below",
    "key": 34,
-   "len": 64,
-   "first": 129,
+   "len": 48,
+   "first": 145,
    "line": "",
    "note": "the tired face lit blue by the phone; the street light flickers on the wall behind"
   },
@@ -222,7 +222,7 @@
  "fx": [],
  "audio": {
   "voiceVol": 0.8,
-  "sfxVol": 0.6888,
+  "sfxVol": 0.6809,
   "musicVol": 0.1312,
   "sfx": "jangan-telepon/sfx.wav",
   "music": "jangan-telepon/music.wav"

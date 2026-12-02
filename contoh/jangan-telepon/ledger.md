@@ -27,3 +27,22 @@ hoodie menggantung (rig: tanda kemiringan terbalik); pinggul tetap di lantai saa
 | 9 | P2 rotasi komidi putar "lompat" 25.4 s | benturan tangan diperkecil (6 -> 3 px); kecepatan sudut kontinu (tak diubah) | 37.6 | cek video v3 | open |
 
 Open after this round: 4, 5, 7, 9 (perlu dicek di video). Rounds used: 1 of 3.
+
+## Round 2 · critic 2 (baru) · file 6a80ce32 (sha256 prefix) · verdict: one more pass
+
+Ronde 1 diperiksa ulang oleh kritikus baru: a (kaki hilang) partly; b (tangan insert) still there; c, e, f, g, i, j, k, l
+fixed; d (ponsel muncul di tangan) still there; h (pembuka panjang) partly. P0: tidak ada.
+
+| # | Problem (time) | Fix | Before | After | Status |
+|---|---|---|---|---|---|
+| 1 | P1 tangan insert: batang tanpa siku dari sudut; rasio tangan:ponsel 0.45-0.5 vs 1.2 di S7 | `InsertHand` dengan bahu di luar frame: lengan rig dua segmen (62/58 x k) dengan siku terlihat, masuk dari arah tubuh; S8 lengan bawah dari bawah frame; ponsel di S7 kini menghadap kamera 0.85 (bukan 0.6) sehingga bentuk 1 : 2.05 sama dengan insert | batang lurus, ponsel ramping 1 : 2.5 | siku terlihat di S10/S11 (f590-663); ponsel S7 1 : 2.05 | fixed di stills; cek video ronde 3 |
+| 2 | P1 ponsel muncul di tangan f336->337 | `GrabPhone`: satu lempeng kaku yang sudutnya berpindah dari quad lantai (ikut tangan) ke posisi tegak; digambar di bawah tangan dekat (slot `held` di `Sitter`) | lantai -> tegak dalam 1 frame | f335-352 kontinu | fixed di stills |
+| 3 | P1 penolakan tak terlihat f388-395 | panggilan 12 frame dulu; ibu jari menekan tepi kanan-bawah tombol merah; layar "panggilan diakhiri" merah 10 frame dengan tombol tutup besar; baru chat | layar panggilan -> chat kosong | f392 panggilan, f398 tekan, f403 kartu merah | fixed di stills |
+| 4 | P2 siku menekuk ke belakang saat meraih saklar f723-728 | target istirahat di lutut lewat `ahead()` (selalu di depan bahu) | "<" di belakang punggung | f724 siku menggantung | fixed di stills |
+| 5 | P2 pinggul cakram terpisah; sendi bertumpuk di bawah kepala | `Sitter`: satu kontur dari sudut bawah badan (ikut condong) ke dudukan di lantai; pelukan S6 sedikit lebih terbuka (tilt 28) | dua bentuk | satu bentuk | fixed di stills |
+| 6 | P2 kamera S6 tersentak di f277 | kamera pada kurva easeInOut sendiri (t 12-36), setengah gerak kepala | lompat 13 -> 22 | cek video ronde 3 | open |
+| 7 | P2 grid tempo seragam | pembuka 4-5-3-4 ketukan (S3 di ketukan 9) | 4-4-4-4 | 4-5-3-4 | fixed |
+| 8 | P2 pohon di zona UI kanan saat reveal | S12 pusat 955 zoom 1.45; S2/S13 pusat 925, akhir zoom 1.3 | tepi kanan pohon ~98% | ~90% | fixed di stills |
+| 9 | P2 dengung akhir lebih keras dari tengah; -16 LUFS kurang "pelan" | master -18 LUFS; ambience turun 6 dB di 4 s terakhir | -16.3 LUFS | cek file ronde 3 | open |
+
+Open after this round: 6, 9 (cek di video). Rounds used: 2 of 3.

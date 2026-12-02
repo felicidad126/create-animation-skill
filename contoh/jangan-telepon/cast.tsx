@@ -1,5 +1,5 @@
 import React from 'react';
-import { Hero, LOOKS, Look, poseAt, faceAt, clamp, lerp, rnd, joints, toWorld, limbSpread, Pose, Expr, Limb } from '../../engine';
+import { Hero, LOOKS, Look, poseAt, faceAt, clamp, lerp, rnd, joints, toWorld, limbSpread, turnWidth, Pose, Expr, Limb } from '../../engine';
 import { ROOM, seat } from './flat';
 import { buzz, screen, EV } from './story';
 
@@ -84,7 +84,7 @@ export const shoulder = (p: Pose, side: 1 | -1) => W(p, side > 0 ? joints(p).arm
  * A hand target kept in front of its shoulder. When the body leans far over the knees the knee ends up behind the
  * shoulder, and a hand sent back there cocks the elbow up behind the back; the hand slides down the shin instead.
  */
-const ahead = (p: Pose, side: 1 | -1, t: XY): XY => {
+export const ahead = (p: Pose, side: 1 | -1, t: XY): XY => {
   const sh = shoulder(p, side);
   const minX = sh.x + 22 * p.scale;
   if (t.x >= minX) return t;
@@ -154,7 +154,7 @@ const MittenW: React.FC<{ p: Pose; o: { mid: XY; end: XY }; side: 1 | -1; look: 
  * legs. Here: a contact shadow, the rig, then the seat of the hoodie (it stays planted on the floor while the torso
  * pivots at the hip), then the near leg and the near arm again on top, in the rig's own widths and ink.
  */
-export const Sitter: React.FC<{ p: Pose; floor: number; rim: string; look?: Look }> = ({ p, floor, rim, look = HERO_LOOK }) => {
+export const Sitter: React.FC<{ p: Pose; floor: number; rim: string; look?: Look; held?: React.ReactNode }> = ({ p, floor, rim, look = HERO_LOOK, held }) => {
   const fx = Math.max(foot(p, 1).x, foot(p, -1).x);
   const x0 = p.x - 40 * p.scale;
   const k = p.scale;
@@ -163,20 +163,76 @@ export const Sitter: React.FC<{ p: Pose; floor: number; rim: string; look?: Look
   const leg = nearR ? j.legR : j.legL;
   const arm = nearR ? j.armR : j.armL;
   const shoeAt = W(p, { x: leg.end.x + p.facing * 9, y: leg.end.y + 4 });
-  const seatD = `M ${p.x - 40 * k} ${p.y + 6 * k} Q ${p.x - 46 * k} ${p.y - 20 * k} ${p.x - 16 * k} ${p.y - 24 * k} L ${p.x + 22 * k} ${p.y - 20 * k} Q ${p.x + 34 * k} ${p.y + 2 * k} ${p.x + 20 * k} ${p.y + 12 * k} Q ${p.x - 10 * k} ${p.y + 16 * k} ${p.x - 40 * k} ${p.y + 6 * k} Z`;
-  const seatEdge = `M ${p.x - 41 * k} ${p.y + 2 * k} Q ${p.x - 40 * k} ${p.y + 8 * k} ${p.x - 30 * k} ${p.y + 10 * k} Q ${p.x - 6 * k} ${p.y + 16 * k} ${p.x + 20 * k} ${p.y + 12 * k}`;
+  // the torso's lower corners as the rig draws them (narrowed by the turn, shifted, rotated by the lean), and the seat
+  // points that stay on the floor: one filled outline joins them, so hips and torso read as one body on every lean
+  const kw = turnWidth(p.yaw);
+  const T = (p.tilt * Math.PI) / 180;
+  const tor = (x: number, y: number) => {
+    const lx = x * kw + p.yaw * 6;
+    return { x: p.x + (lx * Math.cos(T) - y * Math.sin(T)) * k, y: p.y + (lx * Math.sin(T) + y * Math.cos(T)) * k };
+  };
+  const seat = (x: number, y: number) => ({ x: p.x + x * k, y: p.y + y * k });
+  const pts = [tor(-44, -46), tor(-40, 2), seat(-44, -8), seat(-40, 6), seat(-10, 16), seat(20, 12), seat(30, 0), tor(40, 2), tor(42, -46)];
+  const bridge = `M ${pts.map((q) => `${q.x} ${q.y}`).join(' L ')} Z`;
+  const seatEdge = `M ${p.x - 44 * k} ${p.y - 6 * k} Q ${p.x - 42 * k} ${p.y + 6 * k} ${p.x - 30 * k} ${p.y + 10 * k} Q ${p.x - 6 * k} ${p.y + 16 * k} ${p.x + 20 * k} ${p.y + 12 * k}`;
   return (
     <g>
       <ellipse cx={(x0 + fx) / 2 + 6 * k} cy={floor + 2} rx={(fx - x0) / 2 + 34 * k} ry={11 * k} fill="#000" opacity={0.45} />
       <Hero look={look} pose={p} rimId={rim} shadow={0} />
       <g filter={`url(#${rim})`}>
-        <path d={seatD} fill={look.jacket} />
+        <path d={bridge} fill={look.jacket} strokeLinejoin="round" />
         <path d={seatEdge} stroke={look.line} strokeWidth={4 * k} fill="none" strokeLinecap="round" />
         <LimbW p={p} o={leg} w={12} look={look} />
         <ellipse cx={shoeAt.x} cy={shoeAt.y} rx={22 * k} ry={11 * k} fill={look.shoe} stroke={look.line} strokeWidth={4 * k} />
+      </g>
+      {held}
+      <g filter={`url(#${rim})`}>
         <LimbW p={p} o={arm} w={11} look={look} />
         <MittenW p={p} o={arm} side={nearR ? -1 : 1} look={look} />
       </g>
+    </g>
+  );
+};
+
+/**
+ * The phone in the hand, as one rigid slab whose corners travel from where it lay on the floor (the floor quad,
+ * moved with the hand) to upright in front of the face (k 0 -> 1): no frame where it swaps for another drawing.
+ * Upright it faces mostly toward camera (sx 0.85), 38 x 78 at scale 1: the same 1 : 2.05 phone as the inserts.
+ */
+export const GrabPhone: React.FC<{ floorQuad: XY[]; hand: XY; grabHand: XY; s: number; k: number; rot: number; f: number; jx?: number }> = ({ floorQuad, hand, grabHand, s, k, rot, f, jx = 0 }) => {
+  const sc = screen(f);
+  const lit = sc === 'off' ? 0 : 1;
+  const bz = buzz(f);
+  const dx = hand.x - grabHand.x + jx;
+  const dy = hand.y - grabHand.y;
+  const A = floorQuad.map((q) => ({ x: q.x + dx, y: q.y + dy }));
+  const w = 38 * s * 0.85;
+  const h = 78 * s;
+  const r = (rot * Math.PI) / 180;
+  const c = { x: hand.x + 4 * s + jx, y: hand.y - h * 0.38 };
+  const up = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => ({ x: c.x + x * Math.cos(r) - y * Math.sin(r), y: c.y + x * Math.sin(r) + y * Math.cos(r) }));
+  const P = A.map((a, i) => ({ x: lerp(a.x, up[i].x, k), y: lerp(a.y, up[i].y, k) }));
+  const mid = { x: (P[0].x + P[2].x) / 2, y: (P[0].y + P[2].y) / 2 };
+  const inner = P.map((q) => ({ x: lerp(q.x, mid.x, 0.12), y: lerp(q.y, mid.y, 0.07) }));
+  const poly = (a: XY[]) => a.map((q) => `${q.x},${q.y}`).join(' ');
+  const at = (u: number, v: number) => ({ x: lerp(lerp(inner[0].x, inner[1].x, u), lerp(inner[3].x, inner[2].x, u), v), y: lerp(lerp(inner[0].y, inner[1].y, u), lerp(inner[3].y, inner[2].y, u), v) });
+  return (
+    <g>
+      {lit ? <circle cx={mid.x} cy={mid.y} r={90 * s} fill="url(#g3cool)" opacity={0.55} style={{ mixBlendMode: 'screen' }} /> : null}
+      <polygon points={poly(P)} fill="#17161E" stroke="#44424F" strokeWidth={2 * s} strokeLinejoin="round" />
+      <polygon points={poly(inner)} fill={sc === 'call' ? '#33508A' : lit ? '#1E2A48' : '#0B0A10'} />
+      {sc === 'call' && k > 0.5 ? (
+        <g opacity={clamp((k - 0.5) * 3)}>
+          <circle cx={at(0.5, 0.25).x} cy={at(0.5, 0.25).y} r={6 * s} fill="#9AAACC" />
+          <circle cx={at(0.28, 0.82).x} cy={at(0.28, 0.82).y} r={4.5 * s} fill="#D9564C" />
+          <circle cx={at(0.72, 0.82).x} cy={at(0.72, 0.82).y} r={4.5 * s} fill="#4CAF72" />
+        </g>
+      ) : null}
+      {bz > 0
+        ? [-1, 1].map((sd) => (
+            <path key={sd} d={`M ${mid.x + sd * 30 * s} ${mid.y - 16 * s} q ${sd * 6 * s} ${14 * s} 0 ${28 * s}`} stroke="#CFE6FF" strokeWidth={3 * s} fill="none" strokeLinecap="round" opacity={0.75 * bz} />
+          ))
+        : null}
     </g>
   );
 };
@@ -219,15 +275,28 @@ export const HandPhone: React.FC<{ at: XY; s: number; rot: number; f: number; jx
  * (light, with the ink outline 7 wider), the mitten the rig's palm, thumb and knuckle marks. `from` is off frame
  * (toward the elbow), `at` the wrist. thumb (0..1) presses the thumb down for a tap. side: which way the thumb sits.
  */
-export const InsertHand: React.FC<{ from: XY; at: XY; k: number; thumb?: number; side?: 1 | -1; look?: Look; rim?: string }> = ({ from, at, k, thumb = 0, side = -1, look = HERO_LOOK, rim = 'rimBlue' }) => {
-  const ang = (Math.atan2(at.x - from.x, at.y - from.y) * 180) / Math.PI; // 0 = pointing down
-  const d = `M ${from.x} ${from.y} L ${at.x} ${at.y}`;
+export const InsertHand: React.FC<{ from: XY; at: XY; k: number; thumb?: number; side?: 1 | -1; look?: Look; rim?: string; shoulder?: XY; bend?: 1 | -1 }> = ({ from, at, k, thumb = 0, side = -1, look = HERO_LOOK, rim = 'rimBlue', shoulder, bend = 1 }) => {
+  // with a shoulder: solve the rig's own upper arm (62) and forearm (58) at this scale, so an elbow shows
+  let elbow: XY | null = null;
+  if (shoulder) {
+    const L1 = UA * k;
+    const L2 = FA * k;
+    const dx = at.x - shoulder.x;
+    const dy = at.y - shoulder.y;
+    const d = clamp(Math.hypot(dx, dy), Math.abs(L1 - L2) + 1, L1 + L2 - 1);
+    const a = Math.atan2(dy, dx);
+    const al = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+    elbow = { x: shoulder.x + L1 * Math.cos(a + bend * al), y: shoulder.y + L1 * Math.sin(a + bend * al) };
+  }
+  const base = elbow ?? from;
+  const ang = (Math.atan2(at.x - base.x, at.y - base.y) * 180) / Math.PI; // 0 = pointing down
+  const d = elbow && shoulder ? `M ${shoulder.x} ${shoulder.y} L ${elbow.x} ${elbow.y} L ${at.x} ${at.y}` : `M ${from.x} ${from.y} L ${at.x} ${at.y}`;
   const tA = side * 10 - side * thumb * 3;
   const tY = 3 + thumb * 5;
   return (
     <g filter={`url(#${rim})`}>
-      <path d={d} stroke={look.line} strokeWidth={(LIMB_W + 7) * k} strokeLinecap="round" fill="none" />
-      <path d={d} stroke={look.limb} strokeWidth={LIMB_W * k} strokeLinecap="round" fill="none" />
+      <path d={d} stroke={look.line} strokeWidth={(LIMB_W + 7) * k} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={d} stroke={look.limb} strokeWidth={LIMB_W * k} strokeLinecap="round" strokeLinejoin="round" fill="none" />
       <g transform={`translate(${at.x} ${at.y}) rotate(${-ang}) scale(${k})`}>
         <ellipse cx={tA} cy={tY} rx={5.5} ry={9} transform={`rotate(${side * -28} ${tA} ${tY})`} fill={look.hand} stroke={look.line} strokeWidth={4} />
         <ellipse cx={0} cy={PALM.cy} rx={PALM.rx} ry={PALM.ry} fill={look.hand} stroke={look.line} strokeWidth={4} />
