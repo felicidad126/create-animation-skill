@@ -100,7 +100,7 @@ export const ArgaFace: React.FC<{ fp: FaceP; yaw?: number; blink?: number; t?: n
   const open = Math.max(0, fp.eye * (1 - blink));
   const ex = fp.look * 7;
   const ey = fp.lookY * 3;
-  const by = EYE_Y - 24 + fp.browY;
+  const by = EYE_Y - 21 + fp.browY;
   const eye = (cx: number) => {
     if (farHidden && Math.sign(cx) === farSide) return null;
     const s = Math.sign(cx);
@@ -111,7 +111,14 @@ export const ArgaFace: React.FC<{ fp: FaceP; yaw?: number; blink?: number; t?: n
         ) : (
           <>
             <ellipse cx={cx + ex} cy={EYE_Y + ey + (1 - open) * 3} rx={7.5} ry={10 * open} fill={INK} />
-            {open < 0.88 ? <path d={`M ${cx - 13} ${EYE_Y - 10 * open + 2} Q ${cx} ${EYE_Y - 10 * open - 2} ${cx + 13} ${EYE_Y - 10 * open + 2}`} stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" /> : null}
+            {open < 0.88
+              ? (() => {
+                  // the upper lid: on a sad face it droops toward the outside, so it never reads as a stern brow
+                  const ly = EYE_Y - 10 * open + 2;
+                  const sad = Math.max(0, fp.brow);
+                  return <path d={`M ${cx + s * 13} ${ly + sad * 5} Q ${cx} ${ly - 4} ${cx - s * 12} ${ly - sad * 2}`} stroke={INK} strokeWidth={3.5} fill="none" strokeLinecap="round" />;
+                })()
+              : null}
             {fp.wet > 0.02 ? <circle cx={cx + ex + 3} cy={EYE_Y + ey - 3 * open} r={2.8} fill="#FFFFFF" opacity={fp.wet} /> : null}
           </>
         )}
@@ -206,7 +213,7 @@ export const Arga: React.FC<{ pose: Pose; fp: FaceP; blink?: number; rimId?: str
 );
 
 /** A headscarf over the rig's head, leaving the face open (the nurse, a colleague). */
-export const Hijab: React.FC<{ pose: Pose; color: string; edge?: string }> = ({ pose, color, edge = INK }) => {
+export const Hijab: React.FC<{ pose: Pose; color: string; edge?: string; nurse?: boolean }> = ({ pose, color, edge = INK, nurse }) => {
   const fx = pose.yaw * 24;
   const sx = 1 - 0.25 * Math.min(1, Math.abs(pose.yaw));
   return (
@@ -219,6 +226,12 @@ export const Hijab: React.FC<{ pose: Pose; color: string; edge?: string }> = ({ 
         strokeWidth={4}
         strokeLinejoin="round"
       />
+      {nurse ? (
+        <g>
+          <path d="M -40 -246 L 40 -246 L 32 -222 L -32 -222 Z" fill="#F4F7F9" stroke={edge} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M -6 -240 h 12 M 0 -246 v 12" stroke="#7C93A8" strokeWidth={4} transform="translate(0 6)" />
+        </g>
+      ) : null}
     </g>
   );
 };

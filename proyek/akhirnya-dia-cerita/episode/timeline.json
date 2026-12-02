@@ -167,17 +167,17 @@
   {
    "shot": "S21",
    "a": 1464,
-   "b": 1587,
+   "b": 1590,
    "t0": 0,
-   "t1": 123,
+   "t1": 126,
    "line": "Nggak apa-apa. Cerita aja, aku dengerin. Ayah..."
   },
   {
    "shot": "S22",
-   "a": 1587,
+   "a": 1590,
    "b": 1800,
    "t0": 0,
-   "t1": 213,
+   "t1": 210,
    "line": "masuk rumah sakit lagi."
   }
  ],
@@ -366,7 +366,7 @@
    "id": "S21",
    "size": "ms dari kursi belakang",
    "key": 70,
-   "len": 123,
+   "len": 126,
    "first": 1464,
    "line": "Nggak apa-apa. Cerita aja, aku dengerin. Ayah...",
    "note": "bahu turun; tawa kecil di sela tangis; mulai bercerita"
@@ -375,8 +375,8 @@
    "id": "S22",
    "size": "ews sudut tinggi, mundur",
    "key": 130,
-   "len": 213,
-   "first": 1587,
+   "len": 210,
+   "first": 1590,
    "line": "masuk rumah sakit lagi.",
    "note": "mobil sendirian, kabin hangat; titik hijau 1%; teks penutup"
   }
@@ -391,8 +391,8 @@
  ],
  "audio": {
   "voiceVol": 0.8,
-  "sfxVol": 0.1812,
-  "musicVol": 0.1633,
+  "sfxVol": 0.2361,
+  "musicVol": 0.1791,
   "voice": "akhirnya-dia-cerita/voice.wav",
   "sfx": "akhirnya-dia-cerita/sfx.wav",
   "music": "akhirnya-dia-cerita/music.wav"

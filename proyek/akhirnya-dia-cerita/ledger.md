@@ -28,4 +28,29 @@ Scores: Point 4, First second 4, Drawing 3, Style 3, Motion 3, Seams 3, Pacing 4
 | 17 | Music bed drops out during the walk, then returns faintly (P2, 24.5–31 s) | not changed: it is the score's last chords falling apart before the cut to silence | | | left open |
 | 18 | Dual mono, rain has no width (P2) | not changed: the studio's mix is mono | | | left open |
 
-Open after this round: to be checked by critic 2. Rounds used: 1 of 3.
+Rounds used: 1 of 3. Statuses below were judged by critic 2 on the next file, not by the builder.
+
+## Round 2 · critic 2 · file 089575ea426f (sha256 prefix) · verdict: one more pass
+
+Round-1 items as critic 2 found them on this file: fixed 2, 3, 4, 7, 10, 12, 14 (and 8 at its cut); partly 1, 5, 9, 11,
+13, 15, 16; still there 6; 17 and 18 confirmed left open. No P0 or P1. Scores: Point 5, First second 4, Drawing 3,
+Style 3, Motion 3, Seams 3, Pacing 4, Sound 4 (measured), Finish 4.
+
+| # | Problem (time) | Fix | Before | After | Status |
+|---|---|---|---|---|---|
+| R1-1 / 2-2 | S18 and S21: the lower 38–45 % is a flat black slab; both scan near-still (P2) | S18 door with armrest, speaker grille and warm spill; S21 seat back with stitching and the phone's light; lamp light through the wet glass sliding over both shots | dead air 41.0–44.5, 50.7–52.9 | to scan | to check |
+| 2-1 | Phone continuity in the call: left ear in S18, none in S19, right ear in S20, none in S21 (P2) | phone at his left ear in every call shot (S19 and S20 frame-right; S21 at the back of the head, seen from behind-left) | | | to check |
+| 2-3 | Third hand in S20, two mittens under the wheel (P2) | the rig's arms hang straight and the dashboard rises to cover them | hands at y≈1840 | covered from y 1700 | to check |
+| 2-4 | He vanishes into the car in one frame (P2, 26.33 s) | he sits down behind the open door over 9 frames before the door shuts | 1-frame vanish | 9-frame sit | to check |
+| R1-6 / 2-5 | Payoff not the loudest; desk buzz −8.7 LUFS loudest; in-car rain nearly inaudible in the silence; S15 buzzes as loud as dialogue (P2, measured) | desk buzz 0.55→0.3, ringtone 0.42→0.3, soft buzzes 0.3→0.15; rain on the roof 0.6→0.8 (S13–S15) and 0.75 (S16–S17), 0.42 under the dialogue; Arga's "Aku nggak baik" +1.5 dB more; the warm chord doubled with its own clip | buzz −8.7, chord −10.3, line −10.4 LUFS momentary | to measure | to check |
+| 2-6 | "Laras" header in S4 inside the top zone (P2) | phone 25 px lower, push centred on the messages | header y 244–282 | to check | to check |
+| 2-7 | The nurse's role is unclear; could be taken for Laras (P2) | nurse's cap over the headscarf and a name badge | | | to check |
+| 2-8 | "Ayah..." up only 0.63 s, split at the cut (P2) | the S21→S22 cut moves to 53.0 s | 52.27–52.90 | 52.27–53.00 | to check |
+| 2-9 | Expression jump at the 2.0 s cut (P2) | S1 keeps the tired face through to the cut | | | to check |
+| 2-10 | Departing cars fade out like ghosts (P2, S15) | they drive off the top of the frame with headlight streaks, no fade | | | to check |
+| R1-9 | Even halos round every figure (P2) | warm rim glow 0.3 → 0.1 (cold was already 0.1) | | | to check |
+| R1-16 | Bill turns translucent through his hand (P2) | it goes behind his hand and shrinks into the pocket | | | to check |
+| R1-5 | Colleague still enters during drop 2 (P2) | colleague walks in after the drain ends | enters f509 | enters f518 | to check |
+| (own) | On the ECU the heavy upper lids read as stern brows (found by the builder on a 2x crop) | sad faces get lids that droop toward the outside; brows a little closer to the eyes | stern read | sad read | fixed, f1380 looked at |
+
+Rounds used: 2 of 3.

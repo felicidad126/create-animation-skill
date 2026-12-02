@@ -32,8 +32,8 @@ export const EpDefs: React.FC = () => (
     </filter>
     {/* the phone's warm light once Laras calls */}
     <filter id="rimWarm" x="-40%" y="-40%" width="180%" height="180%">
-      <feDropShadow dx={3} dy={2} stdDeviation={1.8} floodColor="#FFC58A" floodOpacity={0.95} />
-      <feDropShadow dx={0} dy={0} stdDeviation={14} floodColor="#FF9E5A" floodOpacity={0.3} />
+      <feDropShadow dx={3} dy={2} stdDeviation={1.8} floodColor="#FFC58A" floodOpacity={0.9} />
+      <feDropShadow dx={0} dy={0} stdDeviation={10} floodColor="#FF9E5A" floodOpacity={0.1} />
     </filter>
     <filter id="rimWarmL" x="-40%" y="-40%" width="180%" height="180%">
       <feDropShadow dx={-3} dy={2} stdDeviation={1.8} floodColor="#FFC58A" floodOpacity={0.95} />
@@ -104,6 +104,19 @@ export const Rain: React.FC<{ t: number; seed?: number; n?: number; o?: number; 
       }
       const l = len * (0.6 + 0.6 * rnd(seed + 4, i));
       return <line key={i} x1={x} y1={y} x2={x - l * slant} y2={y - l} stroke="#C8D8F0" strokeWidth={2 + rnd(seed + 5, i) * 1.5} opacity={Math.min(0.9, a)} />;
+    })}
+  </g>
+);
+
+/** Lamp light through a rainy windscreen: soft patches that slide down over everything (drawn on top). */
+export const RainLight: React.FC<{ t: number; seed?: number; n?: number; o?: number; g?: string }> = ({ t, seed = 61, n = 16, o = 0.16, g = 'gCold' }) => (
+  <g style={{ mixBlendMode: 'screen' }}>
+    {Array.from({ length: n }).map((_, i) => {
+      const sp = 3 + 5 * rnd(seed + 2, i);
+      const y = ((rnd(seed + 1, i) * (H + 600) + t * sp) % (H + 600)) - 300;
+      const x = rnd(seed, i) * W + Math.sin(t / 30 + i) * 10;
+      const r = 60 + 110 * rnd(seed + 3, i);
+      return <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 1.5} fill={`url(#${g})`} opacity={o * (0.5 + 0.5 * rnd(seed + 4, i))} />;
     })}
   </g>
 );
@@ -304,7 +317,12 @@ export const CarTop: React.FC<{ x: number; y: number; s?: number; body?: string;
   const glass = warm > 0 ? `rgb(${lerp(28, 255, glow * warm)}, ${lerp(36, 196, glow * warm) * 1 + lerp(0, 0, 0)}, ${lerp(52, 130, glow * warm)})` : `rgb(${lerp(26, 200, glow)}, ${lerp(32, 216, glow)}, ${lerp(48, 240, glow)})`;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {trail > 0 ? <rect x={-80} y={-400 * trail} width={160} height={400 * trail} fill="#E6EEF8" opacity={0.12} /> : null}
+      {trail > 0 ? (
+        <g opacity={0.5}>
+          <rect x={-74} y={-560} width={14} height={420} rx={7} fill="#F2F6FF" />
+          <rect x={60} y={-560} width={14} height={420} rx={7} fill="#F2F6FF" />
+        </g>
+      ) : null}
       <ellipse cx={0} cy={150} rx={120} ry={34} fill="#000" opacity={0.45} />
       {[-1, 1].map((sd) => (
         <g key={sd}>
@@ -369,7 +387,7 @@ export const ParkingLot: React.FC<{ t: number; flicker?: number; cars?: { x: num
           })}
         </g>
       ))}
-      {cars.map((c, i) => (c.gone < 1 ? <g key={i} opacity={1 - c.gone} transform={`translate(0 ${-c.gone * 420})`}><CarTop x={c.x} y={c.y} body={c.body} trail={c.gone > 0 ? 1 : 0} /></g> : null))}
+      {cars.map((c, i) => (c.gone < 1 ? <g key={i} transform={`translate(0 ${-c.gone * 1100})`}><CarTop x={c.x} y={c.y} body={c.body} trail={c.gone > 0 ? 1 : 0} /></g> : null))}
     </g>
   );
 };

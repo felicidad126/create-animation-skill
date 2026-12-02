@@ -3,7 +3,7 @@ import { ShotProps, Hero, Pose, poseAt, kf, clamp, lerp, easeOut, easeIn, easeIn
 import { Arga, ARGA, LARAS, NURSE, COLLEAGUE, Hijab, BOSS, COWORKER, INK, FACES, FaceP, faceKeys, blinkAt, breath, headPoint, Mitten, Arm, pose0, headT } from './cast';
 import { Battery, BatState, drain, steady, lowBlink, death, dead, one } from './battery';
 import { Phone, ChatScreen, LockScreen, CallScreen, Msg, keyPos, chipPos, typedAt, deletedAt, PW, PH, SX, SW, SH } from './phone';
-import { Scr, Flat, EpDefs, Light, Rain, GlassDrops, MIRROR, MirrorRoom, BedroomWall, MirrorFrame, Corridor, WardDoor, Desk, OfficeBack, MeetingRoom, MeetingTable, ParkingLot, LampPost, CarTop, ARGA_CAR, LAMP, CabinSide, WheelSide, Windscreen, BigLine, W, H } from './sets';
+import { Scr, Flat, EpDefs, Light, Rain, RainLight, GlassDrops, MIRROR, MirrorRoom, BedroomWall, MirrorFrame, Corridor, WardDoor, Desk, OfficeBack, MeetingRoom, MeetingTable, ParkingLot, LampPost, CarTop, ARGA_CAR, LAMP, CabinSide, WheelSide, Windscreen, BigLine, W, H } from './sets';
 import words from './words.json';
 
 // "Akhirnya Dia Cerita": 22 shots, 9:16, each a pure function of its own clock t (frames at 30 fps). Times in the
@@ -11,7 +11,7 @@ import words from './words.json';
 
 const FPS = 30;
 // where the dialogue shots start in the film (frames), to cue acting to the recorded words
-const START: Record<string, number> = { S18: 1230, S19: 1335, S20: 1410, S21: 1464, S22: 1587 };
+const START: Record<string, number> = { S18: 1230, S19: 1335, S20: 1410, S21: 1464, S22: 1590 };
 type Wd = { w: string; s: number; e: number; p?: string };
 const WORDS = words as Wd[];
 const ARGA_WORDS = ['Aku', 'nggak', 'baik', 'Ayah', 'masuk', 'rumah', 'sakit', 'lagi'];
@@ -92,7 +92,7 @@ export const S1: React.FC<ShotProps> = ({ t, len }) => {
     { f: 52, p: { headTilt: 3, yaw: -0.08, look: -0.4 } },
     { f: 60, p: { headTilt: 2 } },
   ]);
-  const fp = faceKeys(t, [[0, 'flat'], [38, 'neutral', 10]]);
+  const fp = faceKeys(t, [[0, 'flat']]);
   return (
     <g>
       <EpDefs />
@@ -194,16 +194,30 @@ export const S3: React.FC<ShotProps> = ({ t, len }) => {
         <WardDoor t={t + 100} x={300} y={590} s={0.78} />
         <Light x={470} y={820} rx={280} g="gDay" o={0.25} />
         <Hero look={NURSE} pose={{ ...nurse, expr: 'neutral', blink: blinkAt(t, 0.6) }} rimId="rimCold" shadow={0.7} />
-        <Hijab pose={nurse} color="#8FA6B8" />
-        <Arga pose={{ ...pose, y: pose.y + breath(t) }} fp={fp} blink={blinkAt(t, 0.2)} rimId="rimCold" shadow={0.7} />
+        <Hijab pose={nurse} color="#8FA6B8" nurse />
+        <rect x={nurse.x + 8} y={nurse.y - 100 * nurse.scale} width={16 * nurse.scale} height={11 * nurse.scale} rx={2} fill="#F4F7F9" stroke={INK} strokeWidth={2.5} />
+        {pocket > 0 ? (<>
         {t < 64 ? (
-          <g opacity={1 - pocket} transform={`translate(${hold.x + (t < 16 ? 10 : 18 - pocket * 14)} ${hold.y - 22 + pocket * 20}) rotate(${t < 16 ? -8 : -18 + fold * 30}) scale(${(1 - fold * 0.45) * (1 - pocket * 0.5)} ${(1 - fold * 0.6) * (1 - pocket * 0.5)})`}>
+          <g opacity={pocket > 0.95 ? 0 : 1} transform={`translate(${hold.x + (t < 16 ? 10 : 18 - pocket * 14)} ${hold.y - 22 + pocket * 20}) rotate(${t < 16 ? -8 : -18 + fold * 30}) scale(${(1 - fold * 0.45) * (1 - pocket * 0.7)} ${(1 - fold * 0.6) * (1 - pocket * 0.7)})`}>
             <rect x={-34} y={-44} width={68} height={88} rx={3} fill="#EEF2F6" stroke={INK} strokeWidth={3} />
             {[0, 1, 2, 3, 4].map((i) => (
               <rect key={i} x={-24} y={-32 + i * 14} width={i === 4 ? 30 : 48} height={5} fill="#9AA6B4" />
             ))}
           </g>
         ) : null}
+        </>) : null}
+        <Arga pose={{ ...pose, y: pose.y + breath(t) }} fp={fp} blink={blinkAt(t, 0.2)} rimId="rimCold" shadow={0.7} />
+        {pocket === 0 ? (<>
+        {t < 64 ? (
+          <g opacity={pocket > 0.95 ? 0 : 1} transform={`translate(${hold.x + (t < 16 ? 10 : 18 - pocket * 14)} ${hold.y - 22 + pocket * 20}) rotate(${t < 16 ? -8 : -18 + fold * 30}) scale(${(1 - fold * 0.45) * (1 - pocket * 0.7)} ${(1 - fold * 0.6) * (1 - pocket * 0.7)})`}>
+            <rect x={-34} y={-44} width={68} height={88} rx={3} fill="#EEF2F6" stroke={INK} strokeWidth={3} />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <rect key={i} x={-24} y={-32 + i * 14} width={i === 4 ? 30 : 48} height={5} fill="#9AA6B4" />
+            ))}
+          </g>
+        ) : null}
+        </>) : null}
+
         <BatOver pose={P(t - 3)} s={steady(100)} minW={86} />
       </Scr>
     </g>
@@ -216,7 +230,7 @@ const S4_SHOW = 'Ayah masuk RS lagi...';
 export const S4: React.FC<ShotProps> = ({ t, len }) => {
   const s = 1.45;
   const X0 = 105;
-  const Y0 = 175;
+  const Y0 = 200;
   const map = ph(X0, Y0, s);
   const TA = 26;
   const TP = 1.5;
@@ -259,7 +273,7 @@ export const S4: React.FC<ShotProps> = ({ t, len }) => {
   return (
     <g>
       <EpDefs />
-      <Scr z={kf(t, [[0, 1], [60, 1], [84, 1.07], [len, 1.08]])} fx={540} fy={1180}>
+      <Scr z={kf(t, [[0, 1], [60, 1], [84, 1.07], [len, 1.08]])} fx={540} fy={640}>
         <rect x={-300} y={-300} width={W + 600} height={H + 600} fill="#232A36" />
         <g filter="url(#blur16)">
           <rect x={-300} y={1500} width={W + 600} height={700} fill="#2E3846" />
@@ -415,7 +429,7 @@ export const S8: React.FC<ShotProps> = ({ t, len }) => {
   const pose = P(t);
   const fp = faceKeys(t, [[0, 'strain'], [30, 'forced', 4], [48, 'flat', 8]]);
   const palms = clamp(1 - (t - 24) / 5);
-  const px = kf(t, [[10, -250], [50, 1300]], (u) => u);
+  const px = kf(t, [[22, -250], [56, 1300]], (u) => u);
   const eye = headPoint(pose, { x: 48, y: -170 });
   return (
     <g>
@@ -571,14 +585,15 @@ export const S12: React.FC<ShotProps> = ({ t, len }) => {
     const gx = kf(tt, [[0, 40], [30, 730], [walkEnd, 768]], (u) => u);
     const gy = kf(tt, [[0, 1430], [30, 1400], [walkEnd, 1150]], (u) => u);
     if (tt < walkEnd) return walkPose(gx, tt * 0.42, gy, scale, { tilt: 8, headTilt: 10 }, 1);
-    return pose0({ x: 768, y: 1150 - 140 * scale, scale, yaw: 0.6, tilt: 4, headTilt: 8 });
+    const sit = easeInOut(clamp((tt - 48) / 9));
+    return pose0({ x: 768 - sit * 40, y: 1150 - 140 * scale + sit * 70, scale: scale * (1 - sit * 0.1), yaw: 0.6, tilt: 4 + sit * 10, headTilt: 8, legL: { a: 5 + sit * 60, b: -sit * 70 }, legR: { a: -5 + sit * 60, b: -sit * 70 } });
   };
   const pose = P(t);
   const door = kf(t, [[44, 0], [50, 1], [58, 1], [64, 0]]);
-  const inCar = t >= 56;
+  const inCar = t >= 58;
   const hd = headPoint(P(t - 3));
   const roof = { x: ARGA_CAR.x - 33, y: ARGA_CAR.y - 170 };
-  const go = easeInOut(clamp((t - 56) / 8));
+  const go = easeInOut(clamp((t - 58) / 8));
   const bx = inCar ? lerp(hd.x - 33, roof.x, go) : hd.x - 33;
   const by = inCar ? lerp(hd.y - 85, roof.y, go) : hd.y - 85;
   return (
@@ -587,7 +602,7 @@ export const S12: React.FC<ShotProps> = ({ t, len }) => {
       <Scr z={kf(t, [[0, 1.02], [len, 1.05]])} fx={540} fy={960}>
         <ParkingLot t={t + 200} cars={LOT_CARS.map((c) => ({ ...c, gone: 0 }))} />
         <CarTop x={ARGA_CAR.x} y={ARGA_CAR.y} body="#38405A" glow={t > 66 ? 0.25 : 0} />
-        {!inCar ? <Arga pose={pose} fp={FACES.flat} blink={blinkAt(t, 0.3)} rimId="rimCold" shadow={1} /> : null}
+        {!inCar ? <Arga pose={pose} fp={FACES.flat} blink={blinkAt(t, 0.3)} rimId="rimCold" shadow={t < 50 ? 1 : 0} /> : null}
         {door > 0 ? <CarTop x={ARGA_CAR.x} y={ARGA_CAR.y} body="#38405A" door={door} /> : null}
         <LampPost />
         <Battery x={bx - 12} y={by - 8} w={88} s={lowBlink(t, 0)} />
@@ -848,10 +863,19 @@ export const S18: React.FC<ShotProps> = ({ t, len }) => {
         <Arga pose={pose} fp={fp} blink={0} rimId="rimWarm" />
         <PhoneAtEar pose={pose} ex={18} ang={16} side={-1} />
         <Light x={760} y={760} rx={300} g="gWarm" o={0.3} />
-        <rect x={-300} y={1180} width={W + 600} height={1000} fill="#0B0E17" />
-        <path d="M -300 1180 L 1380 1170" stroke="#1E2434" strokeWidth={14} />
+        <rect x={-300} y={1180} width={W + 600} height={1000} fill="#121724" />
+        <path d="M -300 1180 L 1380 1170" stroke="#262D40" strokeWidth={16} />
+        <path d="M 60 1300 Q 540 1270 1100 1290 L 1100 1350 Q 540 1330 60 1360 Z" fill="#1B2232" stroke="#262D40" strokeWidth={4} />
+        <rect x={760} y={1250} width={120} height={26} rx={10} fill="#2A3246" />
+        {Array.from({ length: 30 }).map((_, i) => (
+          <circle key={i} cx={260 + (i % 10) * 26} cy={1560 + Math.floor(i / 10) * 26} r={6} fill="#0A0D15" />
+        ))}
+        <Light x={760} y={1380} rx={460} ry={220} g="gWarm" o={0.12} />
         <BatOver pose={P(t - 3)} s={dead()} k={0.8} />
       </Scr>
+      <Flat>
+        <RainLight t={t + 1230} />
+      </Flat>
     </g>
   );
 };
@@ -859,7 +883,7 @@ export const S18: React.FC<ShotProps> = ({ t, len }) => {
 // S19 44.5-47.0: very close: his mouth opens and nothing comes; a shaking breath; then, "Aku nggak baik."
 export const S19: React.FC<ShotProps> = ({ t, len }) => {
   const s = 6.8;
-  const trem = t > 8 && t < 32 ? Math.sin(t * 1.15) * 1.4 * Math.sin(((t - 8) / 24) * Math.PI) : t > 56 ? Math.sin((t - 56) * 0.9) * 1.2 * Math.exp(-(t - 56) / 14) : 0;
+  const trem = t > 8 && t < 32 ? Math.sin(t * 0.7) * 1.2 * Math.sin(((t - 8) / 24) * Math.PI) : t > 56 ? Math.sin((t - 56) * 0.6) * 1.0 * Math.exp(-(t - 56) / 14) : 0;
   const pose = pose0({ x: 540, y: 820 + 176 * s + trem * 2, scale: s, yaw: 0.08, headTilt: -1 + Math.sin(t / 25) * 0.6 });
   const base = faceKeys(t, [[0, 'lift'], [4, 'silent', 14], [30, 'speak', 4]]);
   const talk = jaw(t, 'S19');
@@ -870,6 +894,7 @@ export const S19: React.FC<ShotProps> = ({ t, len }) => {
       <Scr z={kf(t, [[0, 1], [len, 1.09]], (u) => u)} fx={540} fy={900}>
         <Windscreen t={t + 600} lamp={0.6} warm={1} />
         <Arga pose={pose} fp={fp} blink={0} rimId="rimWarm" />
+        <PhoneAtEar pose={pose} ex={60} ang={-6} side={1} />
         <Light x={980} y={1300} rx={700} g="gWarm" o={0.3} />
       </Scr>
     </g>
@@ -893,13 +918,13 @@ export const S20: React.FC<ShotProps> = ({ t, len }) => {
         <path d="M -300 -300 L 1380 -300 L 1380 420 Q 540 520 -300 440 Z" fill="#171B28" />
         <path d="M -300 440 Q 540 520 1380 420 L 1380 760 L -300 760 Z" fill="#1E2840" />
         <Light x={260} y={600} rx={460} g="gCold" o={0.45} />
-        <Arga pose={{ ...pose, y: pose.y + breath(t, 4, 50) }} fp={fp} rimId="rimWarm" />
-        <PhoneAtEar pose={{ ...pose, y: pose.y + breath(t, 4, 50) }} ex={-58} ang={8} side={-1} />
+        <Arga pose={{ ...pose, y: pose.y + breath(t, 4, 50), armL: { a: 4, b: 0 }, armR: { a: 4, b: 0 } }} fp={fp} rimId="rimWarm" />
+        <PhoneAtEar pose={{ ...pose, y: pose.y + breath(t, 4, 50) }} ex={58} ang={-8} side={1} />
         <LowShade y={1500} />
         <Light x={820} y={1200} rx={560} g="gWarm" o={0.35} />
         <path d="M -260 2100 Q 540 1240 1340 2100" stroke="#090B12" strokeWidth={120} fill="none" />
         <path d="M -200 1990 Q 540 1215 1280 1990" stroke="#2C3346" strokeWidth={8} fill="none" opacity={0.8} />
-        <rect x={-300} y={1800} width={W + 600} height={400} fill="#07080D" />
+        <rect x={-300} y={1700} width={W + 600} height={500} fill="#07080D" />
         <BatOver pose={P(t - 3)} s={t < 9 ? dead() : one(t, 9)} k={0.95} />
         {t >= 9 && t < 20 ? <circle cx={hd.x - 30} cy={hd.y - 62 * 3.4 - 160} r={lerp(30, 260, easeOut(ring))} fill="none" stroke="#4FD27A" strokeWidth={6} opacity={0.4 * (1 - ring)} /> : null}
       </Scr>
@@ -932,9 +957,14 @@ export const S21: React.FC<ShotProps> = ({ t, len }) => {
       <Scr z={kf(t, [[0, 1], [len, 1.1]], (u) => u)} fx={600} fy={900}>
         <Windscreen t={t + 700} lamp={0.9} warm={0.8} />
         <Arga pose={pose} fp={fp} blink={blinkAt(t, 0.4, 70)} rimId="rimWarm" />
+        <PhoneAtEar pose={pose} ex={-20} ang={-16} side={1} />
         <Light x={1000} y={860} rx={420} g="gWarm" o={0.4} />
         {wipe > 0.01 ? <Arm pts={[sh, { x: lerp(sh.x + 40, eye.x - 60, wipe), y: lerp(sh.y + 200, eye.y + 120, wipe) }, { x: lerp(sh.x + 80, eye.x + 6, wipe), y: lerp(sh.y + 260, eye.y + 30, wipe) }]} w={25} hand={{ ang: lerp(170, 200, wipe), s: 2.4, side: 1, ring: true }} /> : null}
-        <path d={`M 300 2200 L 330 1240 Q 360 1150 520 1140 L 980 1130 Q 1080 1140 1090 1240 L 1120 2200 Z`} fill="#0F121B" stroke="#232838" strokeWidth={6} />
+        <path d={`M 300 2200 L 330 1240 Q 360 1150 520 1140 L 980 1130 Q 1080 1140 1090 1240 L 1120 2200 Z`} fill="#141926" stroke="#2A3145" strokeWidth={6} />
+        {[0, 1, 2, 3].map((i) => (
+          <path key={i} d={`M ${350 + i * 4} ${1330 + i * 150} Q 710 ${1300 + i * 150} ${1080 - i * 4} ${1330 + i * 150}`} stroke="#0C0F17" strokeWidth={10} fill="none" />
+        ))}
+        <Light x={820} y={1200} rx={360} ry={160} g="gWarm" o={0.2} />
         <rect x={360} y={760} width={170} height={300} rx={70} fill="#0F121B" stroke="#232838" strokeWidth={6} />
         <BatOver pose={P(t - 3)} s={one(t + 60, 0)} k={0.75} />
         {/* the front passenger seat's headrest, near and soft */}
@@ -943,6 +973,9 @@ export const S21: React.FC<ShotProps> = ({ t, len }) => {
           <rect x={-200} y={1100} width={520} height={1100} rx={60} fill="#0D1018" />
         </g>
       </Scr>
+      <Flat>
+        <RainLight t={t + 1470} seed={71} g="gCold" o={0.13} />
+      </Flat>
     </g>
   );
 };
