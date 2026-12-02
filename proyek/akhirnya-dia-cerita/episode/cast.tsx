@@ -15,7 +15,8 @@ export const HAIR = '#22202B';
 export const ARGA: Look = { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: SHIRT, jacketShade: SHIRT_SHADE, accent: '#9CB1CE', limb: SHIRT, line: INK, shoe: '#2A2C36', face: 'transparent', hair: 'transparent' };
 export const LARAS: Look = { skin: '#F3E6D6', skinShade: '#E0CDB6', hand: '#F3E6D6', jacket: '#E08A5C', jacketShade: '#C4704A', accent: '#F4C27A', limb: '#E08A5C', line: '#2A1A14', shoe: '#5A3A2A', face: '#2A1A14', hair: '#3A2218', extra: 'bob' };
 export const IBU: Look = { ...LOOKS.mom, jacket: '#6E6A86', jacketShade: '#5A5670', hair: '#8D8796', limb: '#6E6A86' };
-export const NURSE: Look = { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#BFD2DC', jacketShade: '#9FB6C2', accent: '#E8F0F4', limb: '#BFD2DC', line: '#18202A', shoe: '#E8EEF2', face: C.ink, hair: '#2A2230', extra: 'bob' };
+export const NURSE: Look = { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#BFD2DC', jacketShade: '#9FB6C2', accent: '#E8F0F4', limb: '#BFD2DC', line: '#18202A', shoe: '#E8EEF2', face: C.ink, hair: 'transparent' };
+export const COLLEAGUE: Look = { skin: '#E9D9C4', skinShade: '#D6C3AA', hand: '#E9D9C4', jacket: '#5A5E74', jacketShade: '#4A4E62', accent: '#7A7E94', limb: '#5A5E74', line: '#14121C', shoe: '#2A2A34', face: C.ink, hair: 'transparent' };
 export const BOSS: Look = { skin: '#141522', skinShade: '#10111C', hand: '#141522', jacket: '#151724', jacketShade: '#10121C', accent: '#151724', limb: '#151724', line: '#0A0B12', shoe: '#0A0B12', face: 'transparent', hair: '#141522', extra: 'suit' };
 export const COWORKER: Look = { ...LOOKS.mo, jacket: '#4E5A6E', jacketShade: '#3E485A', limb: '#4E5A6E', accent: '#8A96AA' };
 
@@ -203,6 +204,24 @@ export const Arga: React.FC<{ pose: Pose; fp: FaceP; blink?: number; rimId?: str
     </g>
   </g>
 );
+
+/** A headscarf over the rig's head, leaving the face open (the nurse, a colleague). */
+export const Hijab: React.FC<{ pose: Pose; color: string; edge?: string }> = ({ pose, color, edge = INK }) => {
+  const fx = pose.yaw * 24;
+  const sx = 1 - 0.25 * Math.min(1, Math.abs(pose.yaw));
+  return (
+    <g transform={headT(pose)}>
+      <path
+        fillRule="evenodd"
+        d={`M -76 -170 A 76 80 0 0 1 76 -170 L 86 -92 Q 0 -66 -86 -92 Z M ${fx - 44 * sx} -168 A ${44 * sx} 54 0 1 0 ${fx + 44 * sx} -168 A ${44 * sx} 54 0 1 0 ${fx - 44 * sx} -168 Z`}
+        fill={color}
+        stroke={edge}
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+    </g>
+  );
+};
 
 /** A blink every ~2.6 s, staggered by seed (0..1, 1 = shut). */
 export const blinkAt = (t: number, seed = 0, every = 78) => {

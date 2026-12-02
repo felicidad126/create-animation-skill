@@ -327,11 +327,11 @@ export const CallScreen: React.FC<{ t: number; Photo: React.FC; answered?: numbe
       </text>
       {answered < 0.5 ? (
         <g>
-          <circle cx={140} cy={1040} r={62} fill="#B5483F" />
-          <path d="M 112 1046 q 28 -22 56 0" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" />
-          <circle cx={SW - 140} cy={1040} r={62 + ringPulse * 8} fill="#3F9E6A" opacity={0.35} />
-          <circle cx={SW - 140} cy={1040} r={62} fill="#3F9E6A" />
-          <path d={`M ${SW - 168} ${1030} q 28 22 56 0`} stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t / 3) * 10} ${SW - 140} 1040)`} />
+          <circle cx={140} cy={930} r={62} fill="#B5483F" />
+          <path d="M 112 936 q 28 -22 56 0" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" />
+          <circle cx={SW - 140} cy={930} r={62 + ringPulse * 8} fill="#3F9E6A" opacity={0.35} />
+          <circle cx={SW - 140} cy={930} r={62} fill="#3F9E6A" />
+          <path d={`M ${SW - 168} ${920} q 28 22 56 0`} stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" transform={`rotate(${Math.sin(t / 3) * 10} ${SW - 140} 930)`} />
         </g>
       ) : (
         <g>

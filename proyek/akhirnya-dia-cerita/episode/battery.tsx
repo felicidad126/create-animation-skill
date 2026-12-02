@@ -35,7 +35,7 @@ export const death = (t: number, at: number): BatState => {
     return { level: 10, num: 10, color: BAT.red, outline: BAT.outline, fillO: on, bolt: 0 };
   }
   const u = clamp((k - 20) / 10);
-  return { level: lerp(10, 0, u), num: u < 0.5 ? 1 : 0, color: BAT.red, outline: u < 1 ? BAT.outline : BAT.dead, fillO: 1 - u, bolt: 0 };
+  return { level: lerp(10, 0, u), num: u < 0.3 ? 10 : 0, color: BAT.red, outline: u < 1 ? BAT.outline : BAT.dead, fillO: 1 - u, bolt: 0 };
 };
 export const dead = (): BatState => ({ level: 0, num: 0, color: BAT.red, outline: BAT.dead, fillO: 0, bolt: 0 });
 /** 1 %: a hairline of green with a small bolt; the outline turns white again. Calm, no blink. */
@@ -48,7 +48,7 @@ export const one = (t: number, at: number, pulse = false): BatState => {
  * The icon: centre (x, y), width w (height is 0.42 w), percent text to the right. `pop` scales it in with a bounce
  * (0..1 progress of the appear).
  */
-export const Battery: React.FC<{ x: number; y: number; w: number; s: BatState; pop?: number; glow?: number; num?: boolean }> = ({ x, y, w, s, pop = 1, glow = 1, num = true }) => {
+export const Battery: React.FC<{ x: number; y: number; w: number; s: BatState; pop?: number; glow?: number; num?: boolean }> = ({ x, y, w, s, pop = 1, glow = 0, num = true }) => {
   const h = w * 0.42;
   const sw = w * 0.055;
   const inner = { x: -w / 2 + sw * 1.6, y: -h / 2 + sw * 1.6, w: w - sw * 3.2, h: h - sw * 3.2 };

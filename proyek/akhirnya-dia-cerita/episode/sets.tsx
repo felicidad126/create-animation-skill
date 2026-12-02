@@ -23,12 +23,12 @@ export const EpDefs: React.FC = () => (
     </filter>
     {/* cold LED street light and fluorescent tubes: a white-blue rim */}
     <filter id="rimCold" x="-40%" y="-40%" width="180%" height="180%">
-      <feDropShadow dx={-3} dy={-2} stdDeviation={1.6} floodColor="#DCEBFF" floodOpacity={0.95} />
-      <feDropShadow dx={0} dy={0} stdDeviation={12} floodColor="#9EC0FF" floodOpacity={0.25} />
+      <feDropShadow dx={-3} dy={-2} stdDeviation={1.6} floodColor="#DCEBFF" floodOpacity={0.9} />
+      <feDropShadow dx={0} dy={0} stdDeviation={10} floodColor="#9EC0FF" floodOpacity={0.1} />
     </filter>
     <filter id="rimColdR" x="-40%" y="-40%" width="180%" height="180%">
-      <feDropShadow dx={3} dy={-2} stdDeviation={1.6} floodColor="#DCEBFF" floodOpacity={0.95} />
-      <feDropShadow dx={0} dy={0} stdDeviation={12} floodColor="#9EC0FF" floodOpacity={0.25} />
+      <feDropShadow dx={3} dy={-2} stdDeviation={1.6} floodColor="#DCEBFF" floodOpacity={0.9} />
+      <feDropShadow dx={0} dy={0} stdDeviation={10} floodColor="#9EC0FF" floodOpacity={0.1} />
     </filter>
     {/* the phone's warm light once Laras calls */}
     <filter id="rimWarm" x="-40%" y="-40%" width="180%" height="180%">

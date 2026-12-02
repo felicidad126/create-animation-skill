@@ -51,7 +51,7 @@ for who, a, b, at, ws in LINES:
     f = int(0.012 * SR)
     seg[:f] *= np.linspace(0, 1, f)
     seg[-f:] *= np.linspace(1, 0, f)
-    target = -24.0 if who == 'laras' else -22.0  # speech RMS; master.py sets the final loudness
+    target = -25.0 if who == 'laras' else -19.5  # speech RMS; master.py sets the final loudness
     seg *= 10 ** ((target - rms_db(seg[np.abs(seg) > 0.01])) / 20)
     if who == 'arga' and a < 7:
         # a shaky in-breath before he finally says it: band-passed noise, swelling, with a tremble
