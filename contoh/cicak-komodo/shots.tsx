@@ -119,15 +119,17 @@ const ShotWrap: React.FC<{ f: number; children: React.ReactNode }> = ({ f, child
 // ---------------------------------------------------------------- S1: the hook
 const s1Pose = (t: number, len: number): CicakPose => ({
   ...CEIL_POSE,
+  x: CEIL_POSE.x + kf(t, [[0, 34], [18, 0]], easeOut), // it creeps forward a half step
+  y: CEIL_POSE.y + kf(t, [[0, -10], [18, 0]], easeOut),
   headTurn: kf(t, [[0, -14], [12, -64], [17, -54], [len, -58]], easeOut) + Math.sin(t / 6) * 3,
   pupil: kf(t, [[8, 0.1], [20, 0.7]]),
   blink: t >= 27 && t < 30 ? 1 : 0,
   bend: 16 + Math.sin(t / 7) * 8,
   tailBend: kf(t, [[0, -70], [len, -44]]),
-  tailWave: 24,
-  tailPhase: t / 12,
-  walk: kf(t, [[0, 0], [16, 0.25]], easeOut), // a quarter step: the legs shift their grip on the plaster
-  stride: 22,
+  tailWave: 32,
+  tailPhase: t / 11,
+  walk: kf(t, [[0, 0], [18, 0.5]], easeOut), // a half step: every leg moves
+  stride: 28,
   peel: [0, kf(t, [[0, 0.7], [7, 1], [13, 0]], easeInOut), 0, 0],
 });
 export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
@@ -141,7 +143,7 @@ export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
   const l = life(t, 3);
   return (
     <ShotWrap f={f}>
-      <g transform={camT(960 + Math.sin(t / 20) * 6, 540, kf(t, [[0, 1.0], [len, 1.07]]))}>
+      <g transform={camT(960 + Math.sin(t / 20) * 6, 540, kf(t, [[0, 1.0], [len, 1.1]]))}>
         <Dapur t={t + 60} id="d1" />
         <g filter="url(#ckShadow)" opacity={0.85}>
           <Cicak id="c1s" p={{ ...p, x: p.x - 90, y: p.y + 40, scale: p.scale * 1.3 }} proj={ceilProj} />
@@ -385,8 +387,8 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
         <Schematic t={t} id="sch7" />
         <rect x={-600} y={-900} width={3200} height={3000} fill="url(#darkPool)" opacity={0.4} />
         {/* the stand and the beam */}
-        <DrawOn d={`M ${cx} ${cy} L ${cx - 70} 940 L ${cx + 70} 940 Z`} t={t + 6} dur={8} width={6} />
-        <DrawOn d="M 760 940 L 1160 940" t={t + 4} dur={6} width={6} />
+        <DrawOn d={`M ${cx} ${cy} L ${cx - 70} 880 L ${cx + 70} 880 Z`} t={t + 6} dur={8} width={6} />
+        <DrawOn d="M 760 880 L 1160 880" t={t + 4} dur={6} width={6} />
         <path d={`M ${L.x} ${L.y} L ${R.x} ${R.y}`} stroke={SCH.line} strokeWidth={10} strokeLinecap="round" opacity={clamp(t / 4)} />
         <circle cx={cx} cy={cy} r={16} fill={SCH.ground} stroke={level ? SCH.live : SCH.line} strokeWidth={6} />
         {/* the level mark lights when the beam settles */}
@@ -545,52 +547,29 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
 // ---------------------------------------------------------------- S11: silence. Two eyes open behind him
 export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
   const bel = cueIn('S11', 'belakangmu');
-  const open = kf(t, [[bel - 4, 1], [bel + 3, 0]], easeOut);
+  const open = kf(t, [[bel - 6, 1], [bel + 2, 0]], easeOut);
   const gasp = cueEndIn('S11', 'belakangmu') + 2;
   const pose = poseAt(t, [
-    { f: 0, p: { ...AT_FRIDGE, yaw: 0.45, look: -0.2, armR: { a: 46, b: -30 }, armL: { a: 22, b: -30 }, headTilt: -2 } },
-    { f: bel + 2, p: { look: -0.85 } },
+    { f: 0, p: { ...AT_FRIDGE_EYE, yaw: 0.45, look: -0.2, armR: { a: 46, b: -30 }, armL: { a: 22, b: -30 }, headTilt: -2 } },
+    { f: bel + 2, p: { look: -0.85, headTilt: 4 } },
     { f: gasp, p: { squash: 0 } },
     { f: gasp + 2, p: { squash: -0.05, headTilt: -6, armR: { a: 56, b: -40 }, armL: { a: 30, b: -40 } }, ease: easeOut },
     { f: gasp + 6, p: { squash: 0, headTilt: -4 } },
   ]);
-  const head = { x: pose.x, y: pose.y - 176 * pose.scale };
-  const eyeC = { x: head.x - 118, y: head.y - 26 };
   const shiver = Math.sin(t * 0.8) * 0.6;
-  const ER = 26;
+  const p: CicakPose = { ...FLOOR_POSE, pupil: kf(t, [[bel, 0.2], [bel + 8, 0.8]]), blink: open, headTurn: kf(t, [[0, -24], [len, -16]]), shine: 1 - open };
   return (
     <ShotWrap f={f}>
-      <g transform={camT(head.x - 56, head.y + 40, kf(t, [[0, 3.0], [len, 3.25]], easeInOut))}>
-        <Dapur t={t + 420} id="d11" veil={0.62} />
-        <rect x={-600} y={-900} width={3200} height={3000} fill="#05040A" opacity={0.25} />
-        {/* the head behind him, a darker shape against the dark, its eyes opening */}
-        <g>
-          <ellipse cx={eyeC.x + 4} cy={eyeC.y + 16} rx={92} ry={58} fill="#17141A" />
-          <path d={`M ${eyeC.x - 88} ${eyeC.y + 4} Q ${eyeC.x} ${eyeC.y - 50} ${eyeC.x + 88} ${eyeC.y + 4}`} stroke="#5E6C7A" strokeWidth={3} fill="none" opacity={0.5} />
-          {[-1, 1].map((s) => {
-            const ex = eyeC.x + s * 52;
-            const ey = eyeC.y;
-            return (
-              <g key={s}>
-                <circle cx={ex} cy={ey} r={ER * 2.6} fill="url(#c11eye)" opacity={(1 - open) * 0.8} style={{ mixBlendMode: 'screen' }} />
-                <circle cx={ex} cy={ey} r={ER + 4} fill="#100C10" />
-                <circle cx={ex} cy={ey} r={ER} fill="#D9A73A" />
-                <ellipse cx={ex} cy={ey} rx={4 + (1 - open) * 3} ry={ER * 0.86} fill="#1A1210" />
-                <circle cx={ex - 8} cy={ey - 9} r={5} fill="#FFF6E0" />
-                <rect x={ex - ER - 5} y={ey - ER - 5} width={(ER + 5) * 2} height={(ER + 5) * 2 * open} fill="#2A2228" />
-              </g>
-            );
-          })}
-          <defs>
-            <radialGradient id="c11eye">
-              <stop offset="0%" stopColor="#FFD36A" stopOpacity={0.7} />
-              <stop offset="100%" stopColor="#FFD36A" stopOpacity={0} />
-            </radialGradient>
-          </defs>
+      <g transform={camT(940, 892, kf(t, [[0, 1.86], [len, 1.94]], easeInOut))}>
+        <EYE.Dapur t={t + 420} id="d11" veil={0.62} hole={{ X: CEIL_POSE.x - 40, Z: CEIL_POSE.y, amt: 1 }} />
+        {/* the cicak lies in the dark behind him: only its eyes catch the fridge light as they open */}
+        <g style={{ filter: 'brightness(0.32)' }}>
+          <Cicak id="c11" p={{ ...p, shine: 0, blink: 1 }} proj={EYE.floorProj} />
+        </g>
+        <g style={{ opacity: 1 - open * 0.999 }}>
+          <Cicak id="c11e" p={{ ...p, blink: Math.min(0.97, open) }} proj={EYE.floorProj} paint={{ base: 'transparent', shade: 'transparent', line: 'transparent', pad: 'transparent', lam: 'transparent', mark: 'transparent' }} />
         </g>
         <Hero look={HERO} pose={{ ...pose, x: pose.x + shiver, ...faceAt(t, [[0, 'worried'], [gasp, 'shock']]) }} shadow={0} rimId="rimBlue" />
-        {/* a bead of sweat */}
-        <path d={`M ${head.x + 56} ${head.y - 40 + kf(t, [[6, 0], [len, 40]])} q -8 14 0 20 q 8 -6 0 -20`} fill="#CFE9FF" opacity={0.9} />
       </g>
     </ShotWrap>
   );
@@ -645,7 +624,7 @@ export const S12: React.FC<ShotProps> = ({ t, len, f }) => {
   const sp = EYE.floorProj(p.x, p.y);
   return (
     <ShotWrap f={f}>
-      <g transform={camT(860, 1000, kf(t, [[0, 1.56], [len, 1.64]]))}>
+      <g transform={camT(915, 1000, kf(t, [[0, 1.52], [len, 1.6]]))}>
         <EYE.Dapur t={t + 470} id="d12" hole={{ X: CEIL_POSE.x - 40, Z: CEIL_POSE.y, amt: 1 }} />
         <ellipse cx={sp.x} cy={sp.y + 10} rx={260} ry={40} fill="#000" opacity={0.3 * (1 - jump * 0.5)} />
         <g transform={`translate(0 ${-lift})`}>
@@ -704,11 +683,11 @@ export const S13: React.FC<ShotProps> = ({ t, len, f }) => {
 // ---------------------------------------------------------------- S14: the tail beside a tape measure: past 100 cm
 export const S14: React.FC<ShotProps> = ({ t, len, f }) => {
   const TL = 1.4; // metres of tail (half of a ~2.8 m animal)
-  const sc = 1.6;
+  const sc = 1.4;
   const tailLen = 500 * sc; // world units for TL metres
   const perM = tailLen / TL;
   const x0 = 900;
-  const y0 = 340;
+  const y0 = 410;
   const pull = kf(t, [[0, 0.3], [len - 6, 1.5]], easeOut); // metres of tape out
   const tapeX = x0 + 150;
   return (
@@ -786,12 +765,12 @@ export const S15: React.FC<ShotProps> = ({ t, len, f }) => {
         <EYE.Dapur t={t + 520} id="d15" hole={{ X: CEIL_POSE.x - 40, Z: CEIL_POSE.y, amt: 1 }} />
         <Stool X={STOOL.X} Z={STOOL.Z} h={STOOL.h} />
         <Hero look={HERO} pose={{ ...pose, ...faceAt(t, [[0, 'shock']]), blink: 0 }} shadow={0} rimId="rimBlue" />
-        <Tail x={ABOVE.X - 10} y={ABOVE.Z + 290} rot={175 + slap * 16} scale={BIG} wave={36 + slap * 14} phase={t / 5.5} bend={slap * 30} proj={EYE.floorProj} />
+        <Tail x={ABOVE.X - 70} y={ABOVE.Z + 240} rot={175 + slap * 16} scale={BIG} wave={36 + slap * 14} phase={t / 5.5} bend={slap * 30} proj={EYE.floorProj} />
         {/* slap marks: little dust puffs where the tail tip hits */}
         {Math.abs(slap) > 0.92 ? (
           <g opacity={0.6}>
             {(() => {
-              const q = EYE.floorProj(ABOVE.X - 10 - 300 * (slap > 0 ? 0.6 : 1), ABOVE.Z + 290 + (slap > 0 ? 140 : -50));
+              const q = EYE.floorProj(ABOVE.X - 70 - 300 * (slap > 0 ? 0.6 : 1), ABOVE.Z + 240 + (slap > 0 ? 140 : -50));
               return [0, 1, 2].map((i) => <ellipse key={i} cx={q.x + (i - 1) * 40} cy={q.y} rx={34} ry={12} fill="#9A98A0" opacity={0.6} />);
             })()}
           </g>
@@ -817,22 +796,23 @@ export const S16: React.FC<ShotProps> = ({ t, len, f }) => {
     tailBend: -20,
     walk: t < walkEnd ? t / 7 : walkEnd / 7,
     stride: t < walkEnd ? 30 : 0,
-    headTurn: kf(t, [[kan - 2, -6], [kan + 6, -70], [kan + 10, -62]], easeOut),
-    pupil: kf(t, [[kan, 0.1], [kan + 8, 0.9]]),
+    headTurn: kf(t, [[kan - 3, -6], [kan + 5, -78], [kan + 9, -70]], easeOut),
+    pupil: kf(t, [[kan, 0.1], [kan + 6, 1]]),
     tailWave: 12,
     tailPhase: t / 9,
   };
+  if (t > kan - 3) small.bend = kf(t, [[kan - 3, 8], [kan + 6, -26]], easeOut);
   const sp = ceilProj(small.x, small.y);
   // one eased tilt and one eased push that overlap, so the move never stalls; the last frame puts the little
   // cicak where the giant one sits in frame 0 (screen ~520, 640, just under the headline), so the loop cut is a match on position
   // the tilt goes first, with him held on the right third, so his face drops out of frame clear of the subtitle;
   // only then does the camera slide across to the little one
-  const Z1 = 7.4;
+  const Z1 = 9.5;
   const z = Math.exp(lerp(Math.log(2.0), Math.log(Z1), kf(t, [[12, 0], [Math.max(36, kan - 2), 1]], easeInOut)));
   const endX = sp.x + 20 / z;
   const endY = sp.y + 320 / z;
-  const cy = lerp(700, endY, kf(t, [[2, 0], [28, 1]], easeInOut));
-  const cx = lerp(HERO_AT.x - 190, endX, kf(t, [[22, 0], [Math.max(40, kecil), 1]], easeInOut));
+  const cy = lerp(700, endY, kf(t, [[2, 0], [34, 1]], easeInOut));
+  const cx = lerp(HERO_AT.x - 190, endX, kf(t, [[16, 0], [Math.max(42, kecil), 1]], easeInOut));
   const pose = poseAt(t, [{ f: 0, p: { ...AT_FRIDGE, armR: { a: 58, b: -20 } } }, { f: 30, p: AT_FRIDGE }]);
   const l = life(t, 9);
   return (

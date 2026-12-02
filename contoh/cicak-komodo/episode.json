@@ -78,7 +78,7 @@
    "id": "S1",
    "size": "wide, low angle (ceiling + fridge)",
    "set": "dapur",
-   "key": 10,
+   "key": 14,
    "note": "hook: the giant cicak already spread on the ceiling right above the stick figure at the open fridge; its head swings toward camera, plaster dust falls"
   },
   {
@@ -146,10 +146,10 @@
   },
   {
    "id": "S11",
-   "size": "close-up on his face",
+   "size": "medium, eye level",
    "set": "dapur",
-   "key": 32,
-   "note": "silence; frozen, fridge light on his face; behind him in the dark two big eyes open"
+   "key": 28,
+   "note": "silence; frozen at the fridge; in the dark behind his legs, on the floor, two big eyes open"
   },
   {
    "id": "S12",
@@ -162,7 +162,7 @@
    "id": "S13",
    "size": "insert, top-down floor",
    "set": "dapur",
-   "key": 22,
+   "key": 20,
    "note": "the tail snaps off at the base; the cicak scrambles out of frame"
   },
   {
@@ -184,7 +184,7 @@
    "size": "tilt up to the wide (ends on S1 framing)",
    "set": "dapur",
    "key": 70,
-   "note": "a normal kitchen ceiling: a small ordinary cicak, still; on \"kan?\" its head turns to us (cut to frame 0)"
+   "note": "tilt up past him (kept on the right third) to a normal ceiling, push in on a small ordinary cicak; on \"kan?\" it turns its head to us; hard cut to frame 0"
   }
  ],
  "edit": [
@@ -321,106 +321,106 @@
    [
     "f:0",
     "creak",
-    0.44
+    0.295
    ],
    [
     "S3+2",
     "creak",
-    0.24
+    0.161
    ],
    [
     "jatuh+11",
     "crack",
-    0.68
+    0.456
    ],
    [
     "S4+14",
     "click",
-    0.2
+    0.134
    ],
    [
     "bulu+0",
     "sparkle",
-    0.24,
+    0.161,
     "onset"
    ],
    [
     "gram+0",
     "click",
-    0.24
+    0.161
    ],
    [
     "manusia+12",
     "clink",
-    0.36
+    0.241
    ],
    [
     "persen+7",
     "ding",
-    0.304,
+    0.204,
     "onset",
     "lengket"
    ],
    [
     "S9+1",
     "crack",
-    0.28
+    0.188
    ],
    [
     "dia#2+0",
     "crack",
-    0.44
+    0.121
    ],
    [
     "dia#2+2",
     "shatter",
-    0.28
+    0.08
    ],
    [
     "jatuh#2+13",
     "whoosh",
-    0.224,
+    0.08,
     "peak"
    ],
    [
     "jatuh#2+13",
     "boom",
-    0.24,
+    0.35,
     "onset",
     "Tepat"
    ],
    [
     "belakangmu+16",
     "gasp",
-    0.28,
+    0.188,
     "onset",
     "Kabar#3"
    ],
    [
     "kaget+2",
     "pop",
-    0.32,
+    0.214,
     "onset",
     "Ekornya"
    ],
    [
     "lepas+4",
     "pop",
-    0.32,
+    0.214,
     "onset",
     "Panjangnya"
    ],
    [
     "lepas+8",
     "tumble",
-    0.28,
+    0.188,
     "onset",
     "Panjangnya"
    ],
    [
     "S14+3",
     "tick",
-    0.176,
+    0.118,
     "onset",
     "S15"
    ],
@@ -428,6 +428,13 @@
     "jatuh#2+13",
     "buk",
     1.0
+   ],
+   [
+    "jatuh#2+13",
+    "shatter",
+    0.9,
+    "onset",
+    "Tepat"
    ]
   ],
   "repeats": [
@@ -437,8 +444,8 @@
     "n": 4,
     "every": 8,
     "gain": [
-     0.24,
-     0.36
+     0.161,
+     0.241
     ],
     "pitch": [
      0.8,
@@ -457,7 +464,7 @@
    "clip": "score"
   },
   "levels": {
-   "sfx_lu": -0.5,
+   "sfx_lu": 1.5,
    "music_lu": -11.0
   }
  },

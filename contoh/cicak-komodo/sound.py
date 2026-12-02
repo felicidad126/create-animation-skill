@@ -71,7 +71,7 @@ rng = np.random.default_rng(11)
 # 1. tense bed: D2 + A2 drone with a slow swell, a low rumble
 k = env(T_TENSE, T_LAND, fade_in=1.4)
 grow = np.clip((t - T_TENSE) / (T_LAND - T_TENSE), 0, 1)
-y += k * (0.05 + 0.05 * grow) * (np.sin(2 * np.pi * hz(38) * t) + 0.55 * np.sin(2 * np.pi * hz(45) * t + 0.3)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
+y += k * (0.05 + 0.03 * grow) * (np.sin(2 * np.pi * hz(38) * t) + 0.55 * np.sin(2 * np.pi * hz(45) * t + 0.3)) * (0.85 + 0.15 * np.sin(2 * np.pi * 0.3 * t))
 noise = rng.standard_normal(n)
 rumble = np.convolve(noise, np.ones(400) / 400, mode='same')
 y += k * 0.6 * rumble * (0.4 + 0.6 * grow)
@@ -85,7 +85,7 @@ while at < T_LAND - 0.15:
         m = min(int(0.25 * SR), n - i)
         if m > 0:
             s = np.arange(m) / SR
-            y[i:i + m] += amp * (0.10 + 0.10 * g) * np.sin(2 * np.pi * (58 - 20 * s) * s) * np.exp(-s * 18) * np.minimum(1, s / 0.003)
+            y[i:i + m] += amp * (0.10 + 0.06 * g) * np.sin(2 * np.pi * (58 - 20 * s) * s) * np.exp(-s * 18) * np.minimum(1, s / 0.003)
     at += 60.0 / bpm
 # 3. a thin high tone from the science beat that creeps up a whole tone to the fall
 T_HI = seg['S7']
@@ -133,7 +133,7 @@ def ff(*a):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 
 
-ff('-stream_loop', '9', '-i', str(LIB / 'power_hum-ae629acb.mp3'), '-t', f'{L:.2f}', '-af', 'lowpass=f=900,highpass=f=60', '-ar', str(SR), '-ac', '2', str(LIB / 'fridge_hum.wav'))
+ff('-stream_loop', '9', '-i', str(LIB / 'power_hum-ae629acb.mp3'), '-t', f'{L:.2f}', '-af', 'atrim=start=0.08,asetpts=PTS-STARTPTS,lowpass=f=900,highpass=f=60', '-ar', str(SR), '-ac', '2', str(LIB / 'fridge_hum.wav'))
 ff('-i', str(LIB / 'crack-3cbd3c57.mp3'), '-af', 'asetrate=44100*0.62,aresample=48000,lowpass=f=1600,aecho=0.6:0.4:40:0.25', '-ac', '2', str(LIB / 'creak.wav'))
 s = np.arange(int(0.22 * SR)) / SR
 burst = np.random.default_rng(5).standard_normal(len(s))
@@ -150,6 +150,14 @@ thump = np.tanh(3.5 * np.sin(ph)) * np.exp(-s * 6)
 knock = np.sin(2 * np.pi * 210 * s) * np.exp(-s * 30)
 crunch = np.random.default_rng(9).standard_normal(len(s))
 crunch = np.convolve(crunch, np.hanning(9) / 4.5, mode='same') - np.convolve(crunch, np.hanning(60) / 30, mode='same')
-buk = thump * 0.9 + knock * 0.5 + crunch * np.exp(-s * 16) * 0.55
+# a body slam in the speaker's range: a 330 Hz knock and band-passed noise (300-2000 Hz) that decay over ~150 ms
+slam = np.random.default_rng(13).standard_normal(len(s))
+slam = np.convolve(slam, np.hanning(24) / 12, mode='same') - np.convolve(slam, np.hanning(160) / 80, mode='same')
+mid = np.sin(2 * np.pi * 330 * s) * np.exp(-s * 14) + 0.6 * np.sin(2 * np.pi * 520 * s) * np.exp(-s * 20)
+buk = thump * 0.45 + knock * 0.7 + crunch * np.exp(-s * 10) * 0.8 + slam * np.exp(-s * 6) * 1.6 + mid * 1.1
 buk *= np.minimum(1, s / 0.002)
+# make it dense, not spiky: hold the body ~250 ms and saturate, so it is loud at the same true peak (a spiky hit
+# just gets pulled down by the -1.5 dBTP ceiling at mastering)
+hold = np.where(s < 0.25, 1.0, np.exp(-(s - 0.25) * 9))
+buk = np.tanh(3.0 * buk / np.abs(buk).max() * (0.55 + 0.45 * hold))
 write('buk.wav', buk)

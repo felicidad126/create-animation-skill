@@ -137,7 +137,7 @@
   {
    "id": "S1",
    "size": "wide, low angle (ceiling + fridge)",
-   "key": 10,
+   "key": 14,
    "len": 39,
    "first": 0,
    "line": "Bagaimana kalau cicak di rumahmu",
@@ -226,12 +226,12 @@
   },
   {
    "id": "S11",
-   "size": "close-up on his face",
-   "key": 32,
+   "size": "medium, eye level",
+   "key": 28,
    "len": 38,
    "first": 445,
    "line": "Tepat di belakangmu.",
-   "note": "silence; frozen, fridge light on his face; behind him in the dark two big eyes open"
+   "note": "silence; frozen at the fridge; in the dark behind his legs, on the floor, two big eyes open"
   },
   {
    "id": "S12",
@@ -245,7 +245,7 @@
   {
    "id": "S13",
    "size": "insert, top-down floor",
-   "key": 22,
+   "key": 20,
    "len": 32,
    "first": 537,
    "line": "Ekornya lepas.",
@@ -276,14 +276,14 @@
    "len": 73,
    "first": 635,
    "line": "Untung cicak di rumahmu kecil… kan?",
-   "note": "a normal kitchen ceiling: a small ordinary cicak, still; on \"kan?\" its head turns to us (cut to frame 0)"
+   "note": "tilt up past him (kept on the right third) to a normal ceiling, push in on a small ordinary cicak; on \"kan?\" it turns its head to us; hard cut to frame 0"
   }
  ],
  "fx": [],
  "audio": {
-  "voiceVol": 0.482,
+  "voiceVol": 0.415,
   "sfxVol": 0.8,
-  "musicVol": 0.0908,
+  "musicVol": 0.0828,
   "voice": "cicak-komodo/voice.wav",
   "sfx": "cicak-komodo/sfx.wav",
   "music": "cicak-komodo/music.wav"
