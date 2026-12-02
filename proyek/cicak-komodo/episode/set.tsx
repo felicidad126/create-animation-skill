@@ -447,7 +447,7 @@ export const SideKitchen: React.FC<{ t: number; id: string; swing: number; bulbO
         <path d="M -28 -34 Q 0 -50 28 -34 L 22 -22 L -22 -22 Z" fill="#3A3A44" />
         {burst < 0.5 ? <ellipse cx={0} cy={4} rx={17} ry={21} fill={bulbOn > 0.5 ? '#FFF2CC' : '#4A4650'} /> : <path d="M -14 -16 L -9 -4 L -13 4 L -5 0 L 0 9 L 4 -1 L 10 4 L 8 -7 L 14 -16 Z" fill="#6A6672" />}
       </g>
-      <LightVeil id={`${id}veil`} lights={[...(bulbOn > 0.5 ? ([[bx, by + 60, 640]] as [number, number, number][]) : []), [fx - 120, F - 300, 520]]} o={bulbOn > 0.5 ? 0.5 : 0.72} />
+      <LightVeil id={`${id}veil`} lights={[...(bulbOn > 0.5 ? ([[bx, by + 60, 640]] as [number, number, number][]) : []), [fx - 220, F - 260, 700]]} o={bulbOn > 0.5 ? 0.5 : 0.64} />
       {bulbOn > 0.5 ? <Glow x={bx} y={by} r={140} o={0.9} /> : null}
       {bulbOn > 0.5 ? <Glow x={bx} y={by} r={500} o={0.4} /> : null}
       <Glow x={fx} y={F - 340} r={360} kind="cool" o={0.38} />

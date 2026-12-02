@@ -10,5 +10,5 @@ export const cicakKomodo = defineEpisode('CicakKomodo', {
   shots: { S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14 },
   format: '9x16',
   bg: '#07060A',
-  captions: { words, maxChars: 29, size: 50, y: 0.715 },
+  captions: { words, maxChars: 29, size: 50, y: 0.715, tail: 0.45 },
 });

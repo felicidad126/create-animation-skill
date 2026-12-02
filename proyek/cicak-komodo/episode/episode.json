@@ -139,7 +139,7 @@
    "id": "S6",
    "size": "ins top-down, late camera",
    "set": "kitchen floor",
-   "key": 40,
+   "key": 26,
    "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
   },
   {
@@ -147,7 +147,7 @@
    "size": "ws eye level, tele",
    "set": "kitchen night",
    "key": 44,
-   "note": "the whole gecko on the ceiling, lying right over Pip at the fridge; an ordinary cicak on the wall by his head for scale"
+   "note": "the giant gecko lying right over Pip at the fridge; an ordinary 12 cm cicak scurries by its snout in the bulb light, for scale"
   },
   {
    "id": "S8",
@@ -222,7 +222,7 @@
   },
   {
    "shot": "S6",
-   "at": "melepas"
+   "at": "ekornya"
   },
   {
    "shot": "S7",
@@ -311,12 +311,12 @@
     "S5"
    ],
    [
-    "S6+34",
+    "S6+20",
     "land",
     0.6
    ],
    [
-    "S6+36",
+    "S6+22",
     "tail_slap",
     0.45,
     "onset",

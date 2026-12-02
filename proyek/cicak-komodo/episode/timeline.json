@@ -39,18 +39,18 @@
   {
    "shot": "S5",
    "a": 197,
-   "b": 225,
+   "b": 239,
    "t0": 0,
-   "t1": 28,
-   "line": "Terancam,"
+   "t1": 42,
+   "line": "Terancam, ia melepas"
   },
   {
    "shot": "S6",
-   "a": 225,
+   "a": 239,
    "b": 272,
    "t0": 0,
-   "t1": 47,
-   "line": "ia melepas ekornya."
+   "t1": 33,
+   "line": "ekornya."
   },
   {
    "shot": "S7",
@@ -158,18 +158,18 @@
    "id": "S5",
    "size": "ws worm (floor camera)",
    "key": 12,
-   "len": 28,
+   "len": 42,
    "first": 197,
-   "line": "Terancam,",
+   "line": "Terancam, ia melepas",
    "note": "the cat in the doorway, fur up, looking up; the gecko pressed flat to the ceiling; swinging lamp shadow"
   },
   {
    "id": "S6",
    "size": "ins top-down, late camera",
-   "key": 40,
-   "len": 47,
-   "first": 225,
-   "line": "ia melepas ekornya.",
+   "key": 26,
+   "len": 33,
+   "first": 239,
+   "line": "ekornya.",
    "note": "the dropped tail lands on the tiles and wriggles; the cat paws jump back"
   },
   {
@@ -179,7 +179,7 @@
    "len": 81,
    "first": 272,
    "line": "Bagaimana kalau cicak— sebesar komodo?",
-   "note": "the whole gecko on the ceiling, lying right over Pip at the fridge; an ordinary cicak on the wall by his head for scale"
+   "note": "the giant gecko lying right over Pip at the fridge; an ordinary 12 cm cicak scurries by its snout in the bulb light, for scale"
   },
   {
    "id": "S8",

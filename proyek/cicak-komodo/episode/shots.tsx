@@ -16,7 +16,7 @@ const HERO = LOOKS.pipHood;
 const seg = (id: string) => (timeline as { segments: { shot: string; a: number; b: number }[] }).segments.find((s) => s.shot === id) ?? { a: 0, b: 0 };
 const S4_TONGUE = 22; // S4's clock when the tongue snaps (just after "laron")
 const KNOCK = () => seg('S4').a + S4_TONGUE + 2; // the bulb starts to swing when the tongue comes back past it
-const TAIL_LAND = 34; // S6's clock when the tail hits the tiles (just after "ekornya")
+const TAIL_LAND = 20; // S6's clock when the tail hits the tiles (just after "ekornya")
 const LANDED = () => seg('S6').a + TAIL_LAND;
 const S13_HIT = 37; // S13's clock: the body hits the floor (after "jatuh"); the bulb bursts here
 /** The bulb's swing in degrees at global frame f: still until the tongue knocks it, then a pendulum (about 1.27 s
@@ -80,13 +80,13 @@ const Plaster: React.FC<{ id: string; light: V; o?: number; sq?: number }> = ({ 
 export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
   const R = nk(650, 930);
   // a push that is strongest at frame 0, slowing as the line ends
-  const z = kf(t, [[0, 1.24], [len + 10, 1.5]], easeOut);
+  const z = kf(t, [[0, 1.24], [len + 10, 1.5]], (u) => 1 - Math.pow(1 - u, 1.5));
   const dx = Math.sin(t / 23) * 7;
   const dy = Math.cos(t / 29) * 5;
   // the one sign of life: the shape on the ceiling moves one front foot, and its tail curls a little
   const step = kf(t, [[6, 0], [20, 1]], easeInOut);
   const lift = kf(t, [[6, 0], [12, 1], [20, 0]], easeInOut);
-  const gp = ceilPose(f, { fl: { a: lerp(-18, -34, step), b: lerp(66, 76, step), lift }, tail: -55 + Math.sin(t / 14) * 12, head: -6 + kf(t, [[0, 0], [20, -6], [44, 4]]) });
+  const gp = ceilPose(f, { fl: { a: lerp(-18, -34, step), b: lerp(66, 76, step), lift }, tail: -55 + Math.sin(t / 14) * 12, head: -6 + kf(t, [[0, 0], [20, -6], [44, 4], [54, 4], [78, -12]]) });
   const pp = pipFridgePose(R, f);
   return (
     <g transform={camT(1010 + dx, kf(t, [[0, 360], [len, 400]]) + dy, z)}>
@@ -260,11 +260,19 @@ const CatUp: React.FC<{ x: number; y: number; s: number; f: number; up: number; 
       <ellipse cx={0} cy={6} rx={78} ry={11} fill="#000" opacity={0.35} />
       <path d={`M 52 -10 Q ${96 + fl} -60 ${74 + fl * 1.4} -112`} stroke={body} strokeWidth={15} fill="none" strokeLinecap="round" />
       {/* the fur up along the arched back: short tufts on the outline */}
-      <path d="M -66 -20 Q -60 -80 0 -86 Q 60 -80 66 -20 Z" fill={body} />
-      {Array.from({ length: 9 }).map((_, i) => {
-        const a = Math.PI * (1.12 + (i / 8) * 0.76);
-        return <path key={i} d={`M ${Math.cos(a) * 60} ${-30 + Math.sin(a) * 54} l ${Math.cos(a) * 8} ${Math.sin(a) * 8}`} stroke={body} strokeWidth={9} strokeLinecap="round" />;
-      })}
+      <path
+        d={
+          'M -66 -20 ' +
+          Array.from({ length: 23 }).map((_, i) => {
+            const a = Math.PI * (1.0 + i / 22);
+            const r = i % 2 ? 66 : 60;
+            return `L ${(Math.cos(a) * r).toFixed(1)} ${(-24 + Math.sin(a) * r * 0.95).toFixed(1)}`;
+          }).join(' ') +
+          ' L 66 -20 Z'
+        }
+        fill={body}
+        strokeLinejoin="round"
+      />
       <rect x={-52} y={-24} width={14} height={28} rx={6} fill={body} transform={`rotate(${run * 30} -45 -24)`} />
       <rect x={40} y={-24} width={14} height={28} rx={6} fill={body} transform={`rotate(${-run * 30} 47 -24)`} />
       <path d="M -50 -50 Q -40 -72 -10 -76" stroke="#FFD7A0" strokeWidth={3} fill="none" opacity={0.45} />
@@ -320,12 +328,12 @@ const Tiles: React.FC<{ x0: number; y0: number; size: number }> = ({ x0, y0, siz
 export const S6: React.FC<ShotProps> = ({ t, f }) => {
   const L = TAIL_LAND;
   // the camera is late: the tail lands half out of frame on the left, and the camera only catches up 5 frames later
-  const cx = kf(t, [[0, 1000], [L + 5, 1000], [L + 15, 820]], easeInOut) + Math.sin(t / 9) * 8;
+  const cx = kf(t, [[0, 1000], [L + 3, 1000], [L + 11, 780]], easeInOut) + Math.sin(t / 9) * 8;
   const cy = 480 + Math.cos(t / 11) * 6;
   const fall = clamp((t - (L - 20)) / 20);
-  const tailScale = lerp(11, 4.6, easeIn(fall));
+  const tailScale = lerp(11, 5.2, easeIn(fall));
   const ty = lerp(-520, 470, easeIn(fall));
-  const tx = lerp(420, 330, easeIn(fall));
+  const tx = lerp(420, 360, easeIn(fall));
   const landed = t >= L;
   const w = landed ? Math.exp(-(t - L) / 60) : 0.6;
   const fallPh = landed ? 0 : t / 2;
@@ -395,12 +403,19 @@ export const S7: React.FC<ShotProps> = ({ t, len, f }) => {
             <PipWithCookie pose={{ ...pp, blink: life(t, 9).blink }} bite={kf(t, [[0, 0.35], [44, 0.35], [50, 0.6]])} />
           </g>
         }
-        ceiling={<GeckoPlan pose={gp} proj={placed(CEIL_AT.x, CEIL_AT.y, CEIL_AT.rot, ceilProj(R))} id="g7" pupil={0.3} shadow={{ dx: 0, dy: 14, o: 0.35 }} />}
-        wall={
-          // an ordinary cicak, 12 cm, on the back wall in the fridge light: what "sebesar komodo" is measured against
+        ceiling={
           <g>
-            <Glow x={R.P(0.66, 0.21, 0).x} y={R.P(0.66, 0.21, 0).y} r={60} o={0.25} />
-            <GeckoPlan pose={gpose({ head: kf(t, [[30, 0], [44, 24]]), bend: 6, tail: 30, breath: 0.5 })} proj={placed(0, 0, 100, flat(R.P(0.665, 0.21, 0).x, R.P(0.665, 0.21, 0).y, 0.13))} id="small7" />
+            <GeckoPlan pose={gp} proj={placed(CEIL_AT.x, CEIL_AT.y, CEIL_AT.rot, ceilProj(R))} id="g7" pupil={0.3} shadow={{ dx: 0, dy: 14, o: 0.35 }} />
+            {(() => {
+              // an ordinary cicak, 12 cm, in the bulb's pool by the giant's snout, scurrying off: the yardstick
+              const ph = t / 2.2;
+              const sw = Math.sin(ph);
+              const small = gpose({ bend: sw * 10, tail: sw * 18, fl: { a: -18 + 22 * sw, b: 62 }, fr: { a: -18 - 22 * sw, b: 62 }, hl: { a: 20 - 22 * sw, b: -70 }, hr: { a: 20 + 22 * sw, b: -70 } });
+              const X = lerp(98, 76, clamp(t / 81));
+              const Y = lerp(160, 150, clamp(t / 81));
+              const to = ceilProj(R);
+              return <GeckoPlan pose={small} proj={placed(0, 0, 10, (q) => to({ x: X + q.x * 0.06, y: Y + q.y * 0.06 }))} id="small7" />;
+            })()}
           </g>
         }
       />
@@ -533,10 +548,10 @@ export const S11: React.FC<ShotProps> = ({ t, len }) => {
   const py = 600 + sa * 280;
   const lx = 960 - ca * 280;
   const ly = 600 - sa * 280;
-  const gx = lerp(px, 1010, merge);
+  const gx = lerp(px, 960, merge);
   const gy = lerp(py - 120, 430, merge);
   const gk = lerp(1.6, 5.2, merge);
-  const proj = placed(-30, 0, 90, flat(gx, gy, gk));
+  const proj = placed(0, 0, 90, flat(gx, gy, gk));
   const sil = diagOutline.map(proj);
   const ys = sil.map((p) => p.y);
   const yTop = Math.min(...ys);
@@ -567,6 +582,13 @@ export const S11: React.FC<ShotProps> = ({ t, len }) => {
       finalLevel = yBot - ((i + 1) / rows) * (yBot - yTop);
       break;
     }
+  }
+  // the body's right edge at that level, so the label sits just beside the fill
+  let rightAt = gx;
+  for (let k = 0; k < sil.length; k++) {
+    const a2 = sil[k];
+    const b2 = sil[(k + 1) % sil.length];
+    if ((a2.y - finalLevel) * (b2.y - finalLevel) < 0) rightAt = Math.max(rightAt, a2.x + ((finalLevel - a2.y) / (b2.y - a2.y)) * (b2.x - a2.x));
   }
   let level = yBot;
   for (let i = 0; i < rows; i++) {
@@ -618,10 +640,10 @@ export const S11: React.FC<ShotProps> = ({ t, len }) => {
         <g>
           <defs>
             <clipPath id="sc11w">
-              <rect x={440} y={finalLevel - 110} width={250 * write} height={200} />
+              <rect x={rightAt + 30} y={finalLevel - 110} width={250 * write} height={200} />
             </clipPath>
           </defs>
-          <text x={450} y={finalLevel + 30} fontFamily={FONT.hand} fontWeight={700} fontSize={112} fill={SCH.live} clipPath="url(#sc11w)" style={{ filter: `drop-shadow(0 0 14px ${SCH.glow}66)` }}>
+          <text x={rightAt + 40} y={finalLevel + 30} fontFamily={FONT.hand} fontWeight={700} fontSize={112} fill={SCH.live} clipPath="url(#sc11w)" style={{ filter: `drop-shadow(0 0 14px ${SCH.glow}66)` }}>
             40%
           </text>
         </g>
@@ -666,12 +688,12 @@ export const S12: React.FC<ShotProps> = ({ t, len, f }) => {
 // ---------------------------------------------------------------- S13 · "Jadi ia jatuh." from the side: slow fall, the bulb bursts
 export const S13: React.FC<ShotProps> = ({ t, len, f }) => {
   const H = S13_HIT;
-  const k = SIDE.k * 1.2; // nearer the camera than Pip, so a touch larger
+  const k = SIDE.k * 1.1; // a little nearer the camera than Pip, so a touch larger
   // slow motion: the last foot lets go, the body drops belly-up very slowly, then speeds back to normal just
   // before the floor; it lands on its back right behind Pip
   const p = t < 3 ? 0 : t < H - 6 ? 0.3 * Math.pow((t - 3) / (H - 9), 1.3) : lerp(0.3, 1, easeIn(clamp((t - (H - 6)) / 6)));
-  const top = { x: 790, y: SIDE.ceil + 33 * k };
-  const bottom = { x: 735, y: SIDE.floor + 10 };
+  const top = { x: 850, y: SIDE.ceil + 33 * k };
+  const bottom = { x: 835, y: SIDE.floor + 10 };
   const hit = t >= H;
   const bounce = hit ? settle(t - H, 0.06, 1.6, 4) : 0;
   const gx = lerp(top.x, bottom.x, clamp(p));
@@ -740,11 +762,12 @@ export const S14: React.FC<ShotProps> = ({ t, len }) => {
   const x = 920;
   const y = 650;
   // frozen mid-bite since the crash: not a muscle, except the eyes, which slide left on the first "ck"
-  const look = kf(t, [[S14_CK, 0.45], [S14_CK + 4, -0.75]], easeOut);
-  const pose = poseAt(0, [{ f: 0, p: { x, y, scale: 1, yaw: 0.45, look, headTilt: -5, armR: { a: 62, b: 100 }, armL: { a: 14, b: -10 } } }]);
+  const look = kf(t, [[S14_CK, 0.45], [S14_CK + 4, -1]], easeOut);
+  const yaw = kf(t, [[S14_CK + 1, 0.45], [S14_CK + 6, 0.18]], easeOut);
+  const pose = poseAt(0, [{ f: 0, p: { x, y, scale: 1, yaw, look, headTilt: -5, armR: { a: 62, b: 100 }, armL: { a: 14, b: -10 } } }]);
   // behind him, the head rises out of the dark and stops at his shoulder, its snout hidden behind his hood
   const rise = kf(t, [[0, 0], [20, 1]], easeInOut);
-  const tongue = kf(t, [[20, 0], [22, 0.45], [25, 0]], easeOut);
+  const emerge = kf(t, [[0, 0], [16, 1]], easeInOut);
   const hand = toWorld(pose, joints(pose).armR.end);
   return (
     <g transform={camT(x - 30, y - 160, z)}>
@@ -753,7 +776,9 @@ export const S14: React.FC<ShotProps> = ({ t, len }) => {
       {/* the open fridge just off the right: its cold light */}
       <rect x={1092} y={-200} width={400} height={1400} fill="#B4C6E2" opacity={0.8} />
       <Glow x={1100} y={460} r={460} kind="cool" o={0.6} />
-      <GeckoSide pose={gside({ pupil: 0.1, tongue, headPitch: 6 })} x={462} y={lerp(860, 470, rise)} k={5.4} face={1} only="head" id="g14" dark={0.86} rim="rimFridgeK" />
+      <g opacity={emerge}>
+        <GeckoSide pose={gside({ pupil: 0.1, headPitch: 6 })} x={462} y={lerp(570, 470, rise)} k={5.4} face={1} only="head" id="g14" dark={0.86} rim="rimFridgeK" />
+      </g>
       <Hero look={HERO} pose={{ ...pose, expr: 'shock', blink: 0 }} rimId="rimFridge" shadow={0} />
       <Cookie x={hand.x + 6} y={hand.y + 4} s={0.55} rot={-12} bite={0.6} seed={14} />
     </g>
