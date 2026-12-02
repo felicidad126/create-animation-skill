@@ -468,23 +468,16 @@ rencana ini:
 
 ## 11. Deskripsi TikTok
 
-Baris pertama yang terlihat sebelum "lainnya" adalah hook-nya. Penjelasan sains ditaruh di bawahnya supaya penonton
-yang bertanya "beneran?" langsung dapat jawaban, tanpa membocorkan kalimat terakhir film ("di belakangmu").
+Pendek: hook, satu baris penegas, ajakan komentar, hashtag. Penjelasan sains dan sumbernya ada di komentar yang
+di-pin. Kalimat terakhir film ("di belakangmu") tidak dibocorkan.
 
 **Utama**
 
 ```text
-Dokumenter paling serius tentang cicak di plafonmu 🦎
+Bagaimana kalau cicak di rumahmu sebesar komodo? 🦎
+Animasinya fiksi, sainsnya nyata. Kamu ngapain? 👇
 
-Bagaimana kalau cicak di rumahmu sebesar komodo? Seram, iya. Tapi dia nggak bakal lama di plafon.
-
-Kaki cicak nempel pakai bulu-bulu super halus. Makin berat badannya, makin luas bagian tubuh yang harus lengket. Untuk badan seberat manusia, sekitar 40% kulitnya harus jadi telapak lengket. Kaki cicak jelas nggak segede itu.
-
-Animasinya fiksi, sainsnya nyata (Labonte dkk., PNAS 2016).
-
-Kalau ini kejadian di dapurmu jam 10 malam, kamu ngapain? 👇
-
-#cicak #komodo #bagaimanakalau #faktasains #animasi #dokumenter
+#cicak #komodo #bagaimanakalau #faktasains
 ```
 
 **Alternatif pendek** (cocok kalau ini jadi seri "catatan lapangan")
