@@ -24,6 +24,9 @@ export type Layar = {
   kecepatan?: number;
   // Latar terminal memudar ke hitam setelah perintah selesai.
   gelap?: boolean;
+  // Mode galat: setelah Enter tercetak pesan error merah, dan lirik terselip di sela-selanya (baris "{lirik}"),
+  // disorot seperti stabilo kata demi kata saat dinyanyikan. Lirik besar dan `susulan` tidak dipakai di mode ini.
+  galat?: string[];
 };
 
 export type Lagu = {
@@ -61,8 +64,15 @@ export const LAGU: Lagu = {
       ],
       lirik: [{ teks: "give me reasons we should be " }, { teks: "complete", sorot: true }],
       kata: [67.5, 68.26, 68.64, 69.26, 69.64, 69.96, 70.38, 71.28],
-      susulan: [{ teks: "Get-Reason : No reasons found.", warna: W.galat }],
-      susulanDi: 71.35,
+      galat: [
+        "Get-Reason : No reasons found for",
+        "{lirik}",
+        "At line:1 char:1",
+        "+ Get-Reason -Complete $us",
+        "+ ~~~~~~~~~~~~~~~~~~~~~~~~",
+        "    + CategoryInfo          : ObjectNotFound: ($us:Reason) [Get-Reason]",
+        "    + FullyQualifiedErrorId : NoReasonsFound",
+      ],
     },
     {
       nama: "compete",
@@ -100,7 +110,7 @@ export const LAGU: Lagu = {
     },
     {
       nama: "slow dance",
-      masuk: 87.7,
+      masuk: 87.6,
       perintah: [
         { teks: "Stop-Process", warna: W.perintah },
         { teks: " -Name ", warna: W.parameter },
@@ -109,6 +119,15 @@ export const LAGU: Lagu = {
       lirik: [{ teks: "i don't wanna " }, { teks: "slow dance", sorot: true }],
       kata: [88.25, 88.6, 89.0, 89.5, 90.0, 90.75],
       kecepatan: 3,
+      galat: [
+        "Stop-Process : Cannot find a process with the name",
+        "{lirik}",
+        "At line:1 char:1",
+        "+ Stop-Process -Name slow-dance",
+        "+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "    + CategoryInfo          : ObjectNotFound: (slow-dance:String) [Stop-Process], ProcessCommandException",
+        "    + FullyQualifiedErrorId : NoProcessFoundForGivenName",
+      ],
     },
     {
       nama: "in the dark",

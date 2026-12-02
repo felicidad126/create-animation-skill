@@ -1,6 +1,6 @@
 ---
 name: ps1-lyric
-description: Make a "motion lirik" lyric video (9:16 MP4 for TikTok, Reels, Shorts) styled as a PowerShell terminal, where each lyric line is typed as the output of a PowerShell command that works as its metaphor (whoami answers "someone-else", Test-Path .\us returns False, the last line turns the terminal black) and every word is typed exactly when it is sung. Takes the user's lyrics and their own audio file, picks the most meaningful lines, finds word timings from the vocals, clips the song and renders with Remotion. Use whenever someone wants a lyric video, lyric motion, kinetic lyrics, a coding/terminal/hacker/PowerShell/CMD-themed lyric edit, or says "motion lirik", "video lirik", "bikin lirik lagu", "lirik ala coding", "lirik terminal", "ps1 lyric", even if they only paste lyrics and name a song.
+description: Make a "motion lirik" lyric video (9:16 MP4 for TikTok, Reels, Shorts) styled as a PowerShell terminal, where each lyric line is typed as the output of a PowerShell command that works as its metaphor (whoami answers "someone-else", Test-Path .\us returns False, the last line turns the terminal black), lyrics can hide inside red error dumps and get highlighted as sung, every word is typed exactly when it is sung, and a POV camera follows the sung word. Takes the user's lyrics and their own audio file, picks the most meaningful lines, finds word timings from the vocals, clips the song and renders with Remotion. Use whenever someone wants a lyric video, lyric motion, kinetic lyrics, a coding/terminal/hacker/PowerShell/CMD-themed lyric edit, or says "motion lirik", "video lirik", "bikin lirik lagu", "lirik ala coding", "lirik terminal", "ps1 lyric", even if they only paste lyrics and name a song.
 ---
 
 # ps1-lyric
@@ -36,7 +36,17 @@ PowerShell Verb-Noun call (real cmdlets when one fits), and the terminal's reply
 result, a `# comment`) is where the meaning lands. Save the darkest or final line for the
 `$Host.UI.RawUI.BackgroundColor = 'Black'` beat, or another command that changes the terminal itself.
 
-Show the user the line/command/reply table before rendering; it is the creative heart and cheap to change.
+Give the video rhythm by mixing two screen types (about one error screen for every two or three plain ones):
+
+- **Plain screen**: the lyric types in large letters under the command, with an optional small reply.
+- **Error screen** (`galat` in `lagu.ts`): on Enter a red PowerShell error dump prints (`At line:1 char:1`,
+  `CategoryInfo`, `FullyQualifiedErrorId`, ...) with the lyric tucked between its lines; each word gets a
+  highlighter-pen mark as it is sung (yellow for the key phrase). Use it where the line is a refusal, a failure or
+  a "can't". The dump is a list of strings with exactly one `"{lirik}"` line; make the rest realistic for the
+  cmdlet (see `references/metafora.md`).
+
+Show the user the line/command/reply table (and which lines are error screens) before rendering; it is the creative
+heart and cheap to change.
 
 ### 3. Find the timings
 
@@ -97,7 +107,16 @@ replace all of it. For each line:
 - `susulanDi`: when the small reply line appears (e.g. right as the line ends, or on an ad-lib like "oh well").
 
 `LirikTerminal.tsx` checks these rules on every render and throws a message that names the line and the number to
-change, so a wrong timing fails loudly instead of rendering out of sync.
+change, so a wrong timing fails loudly instead of rendering out of sync. Error screens need a few more frames
+before the first word (the dump prints after Enter); the message tells you the latest `masuk` that works.
+
+**The camera needs no configuration.** `src/kamera.ts` derives a POV camera from the same timings and the computed
+layout (`src/geometri.ts`): it frames the command while it types, pushes in on the first word of each lyric row and
+widens as the row fills (so typed words are never cut off), punches in with a slight tilt on highlighted phrases,
+shakes when an error prints, pulls back when a line ends, and drifts like a handheld shot throughout. To make it
+calmer or wilder, change the `ZOOM` table at the top of `kamera.ts`. Text positions are computed, not left to the
+browser, so keep the lyric font JetBrains Mono (monospace, exactly 0.6 em per character) or the camera will aim
+at the wrong place.
 
 ### 5. Check, render, deliver
 

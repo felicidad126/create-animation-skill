@@ -17,16 +17,18 @@ total durasinya 90 + 120 + 120 + 90 − 20 − 20 − 15 = 365 frame. Font: Plus
 ## Video lirik: `LirikSlowDancing`
 
 Komposisi kedua di proyek ini: video lirik 9:16 (1215 frame, 40,5 detik) untuk reff pertama "SLOW DANCING IN THE DARK"
-(Joji) bergaya terminal PowerShell. Setiap baris lirik diketik sebagai keluaran sebuah perintah yang jadi metaforanya,
-dan tiap kata diketik tepat saat dinyanyikan:
+(Joji) bergaya terminal PowerShell, dibuat dengan skill `ps1-lyric` (`.claude/skills/ps1-lyric`). Setiap baris lirik
+diketik sebagai keluaran sebuah perintah yang jadi metaforanya, dan tiap kata diketik tepat saat dinyanyikan. Kamera
+POV mengikuti kata yang sedang dinyanyikan: mendekat di awal baris, melebar seiring baris terisi, menghentak di kata
+kunci, bergetar saat error muncul, dan mundur saat baris selesai.
 
 | Lirik | Perintah | Jawaban terminal |
 | --- | --- | --- |
-| give me reasons we should be complete | `Get-Reason -Complete $us` | `No reasons found.` (galat merah) |
+| give me reasons we should be complete | `Get-Reason -Complete $us` | layar galat: lirik terselip di pesan error merah, disorot kata demi kata |
 | you should be with him, i can't compete | `Compare-Object $me $him` | |
 | you looked at me like i was someone else | `whoami` | `pc\someone-else`, lalu `# oh well` |
 | can't you see? | `Test-Path .\us` | `False` |
-| i don't wanna slow dance | `Stop-Process -Name slow-dance` | |
+| i don't wanna slow dance | `Stop-Process -Name slow-dance` | layar galat: `Cannot find a process with the name ...` |
 | in the dark | `$Host.UI.RawUI.BackgroundColor = 'Black'` | latar terminal benar-benar menjadi hitam |
 | dark | | kata redup dan kursor berkedip, lalu layar padam |
 
@@ -54,10 +56,10 @@ npx remotion render LirikSlowDancing out/lirik-slow-dancing-tanpa-suara.mp4 --mu
 
 ### Menggeser waktu lirik
 
-Semua waktu ada di bagian atas `src/lirik/LirikSlowDancing.tsx`, ditulis dalam detik di lagu asli (hasil deteksi vokal):
-`LAYAR` untuk kapan tiap layar masuk, dan `KATA` untuk kapan tiap kata mulai dinyanyikan, plus kapan barisnya selesai.
-Ubah angkanya saja; durasi tiap layar dan total video ikut dihitung ulang. Kalau potongan lagu dimulai dari detik lain,
-ubah `MULAI_KLIP` dan `AKHIR_KLIP`.
+Semua lirik, perintah, dan waktu ada di `src/lirik/lagu.ts`, ditulis dalam detik di lagu asli (hasil deteksi vokal):
+`masuk` untuk kapan tiap layar masuk, dan `kata` untuk kapan tiap kata mulai dinyanyikan, plus kapan barisnya selesai.
+Ubah angkanya saja; durasi tiap layar, total video, dan gerak kamera ikut dihitung ulang. Kalau potongan lagu dimulai
+dari detik lain, ubah `mulaiKlip` dan `akhirKlip`. Kode di folder ini sama dengan `template/src` skill `ps1-lyric`.
 
 ## Menjalankan
 

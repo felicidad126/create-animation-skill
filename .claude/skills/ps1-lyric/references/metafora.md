@@ -20,6 +20,27 @@ types in big, then the terminal answers. The answer is where the line hits, so s
   fades the console to black before the lyric types. Other closers: `Clear-Host` then the last word, or `exit`.
 - **Variables carry the characters.** `$me`, `$you`, `$him`, `$us`, `$love` read instantly and color green.
 
+## Error screens: the lyric inside the error
+
+An error screen prints a red PowerShell error dump on Enter, with the lyric on its own line between the error's
+lines, highlighted word by word as it is sung. Write the dump the way PowerShell 5.1 prints it, so it reads as
+real at a glance:
+
+```
+<Cmdlet> : <first part of the error message>
+{lirik}
+At line:1 char:1
++ <the full command>
++ ~~~~~~~~~~~~~~~~~ (tildes under the command, same length)
+    + CategoryInfo          : <Category>: (<target>:<Type>) [<Cmdlet>], <ExceptionType>
+    + FullyQualifiedErrorId : <IdInPascalCase>
+```
+
+Good fits: a refusal or impossibility in the lyric ("i can't", "i don't wanna", "no reason"), and cmdlets whose real
+errors are recognisable (`Stop-Process` → `NoProcessFoundForGivenName`, `Get-Item` → `PathNotFound`,
+`Remove-Item` → `UnauthorizedAccess`). Don't put two error screens back to back; the shake and red flash lose
+their punch.
+
 ## Color roles (`W` in `Baris.tsx`, PSReadLine defaults on the Campbell Powershell scheme)
 
 | Token | Color key | Example |
@@ -40,11 +61,11 @@ First chorus of "SLOW DANCING IN THE DARK" (Joji):
 
 | Lyric | Command | Terminal reply |
 | --- | --- | --- |
-| give me reasons we should be **complete** | `Get-Reason -Complete $us` | red: `Get-Reason : No reasons found.` |
+| give me reasons we should be **complete** | `Get-Reason -Complete $us` | error screen: the lyric sits inside `Get-Reason : No reasons found for ...` |
 | you should be with him, i **can't compete** | `Compare-Object $me $him` | (none; the comparison is the point) |
 | you looked at me like i was **someone else** | `whoami` | `pc\someone-else` before the lyric, `# oh well` after |
 | can't you **see?** | `Test-Path .\us` | `False` |
-| i don't wanna **slow dance** | `Stop-Process -Name slow-dance` | (none) |
+| i don't wanna **slow dance** | `Stop-Process -Name slow-dance` | error screen: inside `Cannot find a process with the name ...` |
 | in the **dark** | `$Host.UI.RawUI.BackgroundColor = 'Black'` | the terminal goes black |
 | dark (penutup) | | one dim word, blinking cursor, fade out |
 
