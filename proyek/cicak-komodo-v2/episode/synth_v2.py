@@ -24,6 +24,7 @@ TAPI = START['S7']
 MUSTAHIL = START['S8']
 JADI = START['S9']          # the rise into the fall
 HIT = START['S9'] + 27 / FPS  # the impact (S9_HIT in shots.tsx): the score stops dead
+SUCK = HIT - 0.08            # ...a breath before it: 2-3 frames of nothing, so the hit lands in a hole
 PAY = START['S11']          # "Kabar buruknya?": the nervy pulse
 STABS = [START['S12'], START['S13'], START['S14']]
 LOOP = START['S15']         # "Untung…": the swell, cut on the last frame
@@ -173,7 +174,7 @@ timp = lowpass(timp, 900)
 
 mix = reverb(pad + pluck + timp, 1.8, 0.3, 5)
 # hard stops: dead on the impact (silence until "Kabar buruknya?"), and on the last frame
-for a_, b_ in [(HIT, PAY), (END - 0.01, END)]:
+for a_, b_ in [(SUCK, PAY), (END - 0.01, END)]:
     i0, i1 = int(a_ * SR), int(b_ * SR)
     f = int(0.008 * SR)
     mix[i0 - f:i0] *= np.linspace(1, 0, f)
@@ -185,7 +186,7 @@ left = mix + 0.12 * np.roll(pad, 240)
 right = mix + 0.12 * np.roll(pad, -240)
 for ch in (left, right):
     ch[: int(MUS0 * SR)] = 0
-    ch[int(HIT * SR):int(PAY * SR)] = 0
+    ch[int(SUCK * SR):int(PAY * SR)] = 0
     ch[int((END - 0.01) * SR):] = 0
 save('v2_score', mix, np.stack([left, right], 1))
 
@@ -252,6 +253,16 @@ for i, (at, a) in enumerate([(0.0, 1.0), (0.18, 0.55), (0.36, 0.3)]):
     v = bandpass(r.standard_normal(k) * np.exp(-s * 55) * a, 250, 1500) + 0.4 * a * np.sin(2 * np.pi * 110 * s) * np.exp(-s * 40)
     sl[int(at * SR):int(at * SR) + k] += v
 save('tail_slap', reverb(sl, 0.3, 0.2, 12))
+
+# ---------------------------------------------------------------- the body of the BUK: a short low thump under the
+# library hit (75 -> 38 Hz over 0.4 s), loud without adding a sharp peak
+k = int(0.5 * SR)
+s = np.arange(k) / SR
+f = 38 + 37 * np.exp(-s * 9)
+ph = 2 * np.pi * np.cumsum(f) / SR
+sub = np.sin(ph) * np.exp(-s * 7) * np.clip(s / 0.004, 0, 1)
+sub += 0.25 * lowpass(rng.standard_normal(k), 180) * np.exp(-s * 25)
+save('buk_sub', sub)
 
 # ---------------------------------------------------------------- crickets outside, and the open fridge's hum
 L2 = END + 1.0

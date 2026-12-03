@@ -41,8 +41,8 @@ const CAPTIONS: Cue[] = [
   { a: at('Untung'), text: 'Untung cicak di rumahmu kecil… kan?' },
 ];
 const HEADLINES: { a: number; b: number; lines: string[]; size: number }[] = [
-  { a: 0, b: at('Kabar', 1), lines: ['CICAK DI RUMAHMU', 'SEBESAR KOMODO? 🦎'], size: 84 },
-  { a: at('Untung'), b: END, lines: ['Kamu lari atau', 'ambil sapu? 👇'], size: 84 },
+  { a: 0, b: at('Kabar', 1), lines: ['CICAK DI RUMAHMU', 'SEBESAR KOMODO? 🦎'], size: 78 },
+  { a: at('Untung'), b: END, lines: ['Kamu lari atau', 'ambil sapu? 👇'], size: 78 },
 ];
 
 const stroke = (size: number) => ({
@@ -64,7 +64,7 @@ const OnScreenText: React.FC = () => {
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       {hl ? (
-        <div style={{ position: 'absolute', left: w * 0.06, right: w * 0.06, top: h * 0.155, textAlign: 'center', fontFamily: EMOJI, fontWeight: 800, fontSize: hl.size, lineHeight: 1.08, color: '#FFFFFF', letterSpacing: -0.5, whiteSpace: 'nowrap', ...stroke(hl.size) }}>
+        <div style={{ position: 'absolute', left: w * 0.03, right: w * 0.1, top: h * 0.155, textAlign: 'center', fontFamily: EMOJI, fontWeight: 800, fontSize: hl.size, lineHeight: 1.08, color: '#FFFFFF', letterSpacing: -0.5, whiteSpace: 'nowrap', ...stroke(hl.size) }}>
           {hl.lines.map((l, i) => (
             <div key={i}>{l}</div>
           ))}

@@ -302,6 +302,9 @@
    },
    "pop": {
     "file": "library/sfx/pop-99ba70e6.mp3"
+   },
+   "buk_sub": {
+    "file": "library/sfx/buk_sub.wav"
    }
   },
   "events": [
@@ -353,6 +356,13 @@
     1.6,
     "onset",
     "S10"
+   ],
+   [
+    "S9+27",
+    "buk_sub",
+    0.9,
+    "onset",
+    "S10+6"
    ],
    [
     "S9+27",
@@ -410,18 +420,18 @@
     "f:0",
     "fridge_room",
     0.16,
-    "S9+27"
+    "S9+25"
    ],
    [
-    "S9+27",
+    "S9+29",
     "fridge_room",
-    0.2
+    0.12
    ],
    [
     "f:0",
     "crickets",
     0.09,
-    "S9+27"
+    "S9+25"
    ],
    [
     "S11",

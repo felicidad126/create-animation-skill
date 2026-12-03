@@ -30,7 +30,7 @@ lim = 10 ** ((CEIL - 0.3) / 20)
 
 
 def chain(g):
-    return f'volume={g:.2f}dB,aresample=192000,alimiter=limit={lim:.4f}:attack=1:release=60:level=false,aresample=48000'
+    return f'volume={g:.2f}dB,aresample=192000,alimiter=limit={lim:.4f}:attack=5:release=80:asc=1:level=false,aresample=48000'
 
 
 g = TARGET - i0

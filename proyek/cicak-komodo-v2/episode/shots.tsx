@@ -85,6 +85,7 @@ const CeilingDust: React.FC<{ R: Room; f: number; n?: number; o?: number }> = ({
 };
 
 // ---------------------------------------------------------------- S1 · HOOK: the giant is already there
+const S1_CHUNK = 44; // a second beat in the hook: a chunk of plaster gives under the front foot and drops
 export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
   const R = HOOK_R();
   // a slow push that is moving from frame 0
@@ -93,7 +94,7 @@ export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
   const cx = kf(t, [[0, HOOK.cx], [len, HOOK.cx + 6]], ease) + Math.sin(t / 23) * 3;
   const cy = kf(t, [[0, HOOK.cy], [len, HOOK.cy - 12]], ease) + Math.cos(t / 29) * 2;
   // the head turns to the camera from frame 0 (carried on from the end of S15), overshoots and settles
-  const head = kf(t, [[0, HEAD_SEAM], [7, 30], [11, 25], [16, 27]], easeOut);
+  const head = kf(t, [[0, HEAD_SEAM], [7, 30], [11, 25], [16, 27], [52, 27], [57, 44], [61, 38]], easeOut);
   // the weight shifts once: the ceiling creaks on frame 0
   const sag = settle(t, 4, 1.4, 5);
   // one slow step toward the bulb: the near front foot lifts and reaches, the body creeps after it, the hind foot follows
@@ -126,6 +127,20 @@ export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
         front={
           <g>
             <CeilingDust R={R} f={f} n={30} o={0.9} />
+            {t > S1_CHUNK && t < S1_CHUNK + 30
+              ? (() => {
+                  const o = ceilGecko(R, 1)(planFoot(gp, 1));
+                  const q = t - S1_CHUNK;
+                  return [0, 1, 2, 3, 4, 5].map((i) => {
+                    const big = i === 0;
+                    const dx = big ? 0 : (rnd(371, i) - 0.5) * 60;
+                    const x = o.x + dx + q * (big ? 2.2 : 2.2 + dx * 0.05);
+                    const y = o.y + 6 + q * (big ? 3 : 2 + rnd(372, i) * 3) + q * q * (big ? 1.5 : 1.3);
+                    const sz = big ? 20 : 5 + rnd(373, i) * 6;
+                    return <polygon key={i} points={`${x - sz},${y - sz * 0.5} ${x + sz * 0.8},${y - sz * 0.7} ${x + sz},${y + sz * 0.4} ${x - sz * 0.3},${y + sz * 0.7}`} fill="#D2C6B2" stroke="#6E6456" strokeWidth={big ? 3 : 1.5} transform={`rotate(${q * (big ? 13 : 30) * (i % 2 ? -1 : 1)} ${x} ${y})`} />;
+                  });
+                })()
+              : null}
             {t < 18
               ? ([0, 1, 2, 3] as const).map((w) => {
                   const foot = ceilGecko(R, 1)(planFoot(gp, w));
@@ -360,9 +375,9 @@ export const S6: React.FC<ShotProps> = ({ t, len }) => {
   // the holding leg counter-turns so it keeps reaching straight up to the plaster while the body swings down
   const pose: GSide = gside({
     pupil: 0.35,
-    headPitch: kf(t, [[22, 0], [34, -12]], easeInOut),
+    headPitch: kf(t, [[22, 0], [34, -70]], easeInOut),
     legs: [
-      { a: 34 + ang * 0.92, b: lerp(-58, -20, dang) },
+      { a: 34 + ang * 0.92, b: lerp(-58, 4, dang) },
       { a: lerp(20, -30, dang) + sway, b: lerp(-45, 50, dang) },
       { a: lerp(-28, 40, dang) - sway, b: lerp(55, 10, dang) },
       { a: lerp(-18, 20, dang) + sway, b: lerp(45, 20, dang) },
@@ -719,11 +734,11 @@ export const S12: React.FC<ShotProps> = ({ t, len }) => {
 
 // ---------------------------------------------------------------- S13 · "Ekornya lepas." it scrabbles, the tail parts, it bolts
 const S13_SNAP = 22; // just after "lepas": the tail parts; the body is gone a few frames later
-const S13_RUN = (t: number) => kf(t, [[0, 0], [S13_SNAP, 0.05], [32, 1]], easeIn);
+const S13_RUN = (t: number) => kf(t, [[0, 0], [S13_SNAP, 0.04], [S13_SNAP + 2, 0.16], [30, 1]]);
 export const S13: React.FC<ShotProps> = ({ t }) => {
   const k = SIDE.k * 1.1;
   const X0 = 720;
-  const gx = lerp(X0, -1100, S13_RUN(t));
+  const gx = lerp(X0, -420, S13_RUN(t));
   // legs scrabbling on the tiles, going nowhere at first, then gone
   const ph = t / 1.2;
   const st = Math.sin(ph);
@@ -735,7 +750,7 @@ export const S13: React.FC<ShotProps> = ({ t }) => {
     { a: -30 + st * 34, b: 55 },
   ];
   // where the tail parted: the vent, 44 cm behind the trunk's middle (face -1: to the right); it stays there
-  const base = { x: lerp(X0, -1100, S13_RUN(S13_SNAP)) + 44 * k, y: SIDE.floor - 8 };
+  const base = { x: lerp(X0, -420, S13_RUN(S13_SNAP)) + 44 * k, y: SIDE.floor - 8 };
   const scale = (170 * k) / 378;
   const hop = snapped ? settle(t - S13_SNAP, 1, 1.6, 3) : 0;
   const pose = poseAt(0, [{ f: 0, p: { x: PIP_SIDE_X + 30, y: SIDE.floor - 140 * scale - Math.max(0, hop) * 24, scale, yaw: -0.86, facing: -1, look: -0.4, armR: { a: 104, b: 52 }, armL: { a: 104, b: 52 }, tilt: -6, legL: { a: snapped ? -14 : 0, b: snapped ? 20 : 0 } } }]);
@@ -743,7 +758,7 @@ export const S13: React.FC<ShotProps> = ({ t }) => {
     <g transform={camT(800, 600, kf(t, [[0, 1.0], [30, 1.05]]))}>
       <DarkSide t={t + 80} id="sk13">
         {/* the fridge's cold light spilling across the floor, so the tail reads against the dark tiles */}
-        <ellipse cx={base.x + 170} cy={SIDE.floor + 4} rx={330} ry={30} fill="#B4C6E2" opacity={0.2} />
+        <ellipse cx={base.x + 170} cy={SIDE.floor + 4} rx={340} ry={34} fill="#B4C6E2" opacity={0.32} />
         {snapped ? <DroppedTail x={base.x} y={base.y} k={k} rot={2} sy={0.3} w={1} ph={(t - S13_SNAP) / 1.5} id="dt13" kom={1} /> : null}
         <GeckoSide
           pose={gside({ pupil: 0.85, headPitch: 6, legs, tailLen: snapped ? 0.06 : 1, waveAmp: snapped ? 0 : 10, wave: t / 1.6, tailCurl: snapped ? 0 : -3 })}
@@ -829,8 +844,8 @@ export const S14: React.FC<ShotProps> = ({ t, len, f }) => {
 };
 
 // ---------------------------------------------------------------- S15 · "Untung cicak di rumahmu kecil… kan?" the loop
-const S15_TURN = 50; // on "kan?": the little cicak turns its head to us
-const S15_BACK = 58; // then the pull back to the hook's framing
+const S15_TURN = 46; // just before "kan?": the little cicak turns its head to us
+const S15_BACK = 55; // then, on "kan?", the pull back to the hook's framing (11 frames)
 export const S15: React.FC<ShotProps> = ({ t, len, f }) => {
   const R = HOOK_R();
   const pp = pipFridgePose(R, f);
