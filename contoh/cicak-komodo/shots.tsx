@@ -798,8 +798,9 @@ export const S16: React.FC<ShotProps> = ({ t, len, f }) => {
     stride: t < walkEnd ? 30 : 0,
     headTurn: kf(t, [[kan - 3, -6], [kan + 5, -78], [kan + 9, -70]], easeOut),
     pupil: kf(t, [[kan, 0.1], [kan + 6, 1]]),
-    tailWave: 12,
+    tailWave: 12 + (t > walkEnd && t < kan - 4 ? 16 * Math.max(0, Math.sin(((t - walkEnd) / 10) * Math.PI)) : 0),
     tailPhase: t / 9,
+    blink: t >= kan - 12 && t < kan - 9 ? 1 : 0, // it waits, blinks, then looks at us
   };
   if (t > kan - 3) small.bend = kf(t, [[kan - 3, 8], [kan + 6, -26]], easeOut);
   const sp = ceilProj(small.x, small.y);
@@ -809,11 +810,10 @@ export const S16: React.FC<ShotProps> = ({ t, len, f }) => {
   // only then does the camera slide across to the little one
   const Z1 = 9.5;
   const Z0 = 1.4;
-  const z = Math.exp(lerp(Math.log(Z0), Math.log(Z1), kf(t, [[12, 0], [Math.max(36, kan - 2), 1]], easeInOut)));
-  const endX = sp.x + 20 / z;
-  const endY = sp.y + 320 / z;
-  const cy = lerp(700, endY, kf(t, [[2, 0], [34, 1]], easeInOut));
-  const cx = lerp(HERO_AT.x + 320 / Z0, endX, kf(t, [[20, 0], [Math.max(42, kecil), 1]], easeInOut));
+  const z = Math.exp(lerp(Math.log(Z0), Math.log(Z1), kf(t, [[14, 0], [Math.max(36, kan - 2), 1]], easeInOut)));
+  // aim the tilt at the final framing (not the moving one), so his face is below the subtitle row once it lands
+  const cy = lerp(700, sp.y + 320 / Z1, kf(t, [[2, 0], [22, 1]], easeInOut));
+  const cx = lerp(HERO_AT.x + 400 / Z0, sp.x + 20 / Z1, kf(t, [[20, 0], [Math.max(42, kecil), 1]], easeInOut));
   const pose = poseAt(t, [{ f: 0, p: { ...AT_FRIDGE, armR: { a: 58, b: -20 } } }, { f: 30, p: AT_FRIDGE }]);
   const l = life(t, 9);
   return (
