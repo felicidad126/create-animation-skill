@@ -161,3 +161,21 @@ buk *= np.minimum(1, s / 0.002)
 hold = np.where(s < 0.25, 1.0, np.exp(-(s - 0.25) * 9))
 buk = np.tanh(3.0 * buk / np.abs(buk).max() * (0.55 + 0.45 * hold))
 write('buk.wav', buk)
+
+# ---------------------------------------------------------------- hits that belong in the pause after a word
+# episode.json "sound.word_end_events": [word, occurrence, frames after the word ends, clip, gain, align, until]. sfx.py
+# cues only on word starts, so these are resolved here to frames and written into "events" (after "events_base").
+EP = HERE / 'episode.json'
+ep = json.loads(EP.read_text())
+snd = ep['sound']
+resolved = []
+for wd, occ, off, clip, gain, align, until in snd.get('word_end_events', []):
+    f = round(word(wd, occ)['e'] * FPS) + off
+    ev = [f'f:{f}', clip, gain, align]
+    if until:
+        ev.append(until)
+    resolved.append(ev)
+snd['events'] = list(snd.get('events_base', [])) + resolved
+EP.write_text(json.dumps(ep, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+print(f'{len(resolved)} word-end hits written to episode.json sound.events')
+

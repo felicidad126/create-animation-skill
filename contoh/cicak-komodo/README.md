@@ -5,9 +5,9 @@ pertama: cicak raksasa sudah menempel di plafon, tepat di atas stickman yang ber
 itu sains (bulu halus di telapak kaki, 3 g, 40% kulit harus lengket), lalu jatuh, "tepat di belakangmu", ekor putus,
 dan loop kembali ke frame 0.
 
-`words.json` dan `timeline.json` di sini mengikuti narasi "Brave Cloud" (TTS, kecepatan 100%) yang sudah diolah dengan
-`prosody.py` (intonasi) lalu `humanize_voice.py` (jeda, tempo, warna mic) supaya tidak kaku dan tidak terlalu terdengar
-seperti AI. Semua potongan, aksi, teks atas, efek, dan musik
+Narasinya memakai persona **teman tongkrongan** (santai, lo-gue, sedikit lebay, berbisik di momen horor); teksnya ada
+di `episode.json` (`script`, `persona`). `words.json` dan `timeline.json` saat ini ditiming ke **suara uji** untuk
+memastikan cue-nya jalan; setelah take persona direkam, jalankan langkah di bagian Narasi. Semua potongan, aksi, teks atas, efek, dan musik
 dipasang pada kata (bukan detik), jadi narasi lain cukup ditiming ulang dan semuanya ikut bergeser sendiri.
 
 ## Isi folder
@@ -19,6 +19,7 @@ dipasang pada kata (bukan detik), jadi narasi lain cukup ditiming ulang dan semu
 | `cicak.tsx` | rig cicak: satu gambar tampak atas (perut untuk plafon, punggung untuk lantai), diproyeksikan ke bidang plafon/lantai |
 | `dapur.tsx` | dapur malam yang digambar asli untuk 9:16. Ada dua tinggi kamera: `LOW` (plafon mendominasi) dan `EYE` (setinggi mata, untuk aksi di lantai) |
 | `hud.tsx` | teks besar di sepertiga atas per beat (wajib dari skrip), dipasang pada kata. Juga berisi helper waktu kata |
+| `voicetext.py` | skrip sebagai kata dan kalimat (dipecah di . ? … : !), dicocokkan dengan timing take; pengaturan per kalimat diberi kunci teks kalimatnya |
 | `prosody.py` | membentuk ulang intonasi narasi TTS (Praat/PSOLA): puncak nada di kata kunci, pertanyaan naik, "Tepat di belakangmu." rendah dan datar |
 | `humanize_voice.py` | mengolah narasi TTS: jeda per kalimat sesuai makna, tempo dan level per kalimat, warna mic, ruang kecil, noise floor tipis |
 | `sound.py` | membuat musik (bed tegang yang berhenti saat BUK, music box yang naik di loop), dengung kulkas, "krek", dan "slap" dari kode + klip library gratis |
@@ -58,31 +59,36 @@ dan suara kering di atas hening digital. `humanize_voice.py` mengatasinya tanpa 
   dan tanpa kompresor: keduanya memperpanjang ekor kata sehingga terdengar bergema (ekor 250 -> 680 ms). Expander halus
   justru merapatkan ekornya (±190 ms, lebih kering dari aslinya).
 
-Dari folder studio:
+Dari folder studio (`<take>` = file narasi; `words_raw.json` ditulis ulang oleh setiap `voice_local.py`):
 
 ```bash
-python <engine>/scripts/voice_local.py cicak-komodo --audio narasi.mp3 --lang id --model small --no-tighten && cp out/cicak-komodo/words_raw.json narasi-words.json
+python <engine>/scripts/voice_local.py cicak-komodo --audio <take> --lang id --model small --no-tighten && cp out/cicak-komodo/words_raw.json w-take.json
 ```
 
 ```bash
-python src/episodes/cicak-komodo/prosody.py narasi.mp3 narasi-words.json narasi-pros.wav
+python src/episodes/cicak-komodo/prosody.py <take> w-take.json pros.wav
 ```
 
 ```bash
-python src/episodes/cicak-komodo/humanize_voice.py narasi-pros.wav narasi-human.wav
+python <engine>/scripts/voice_local.py cicak-komodo --audio pros.wav --lang id --model small --no-tighten && cp out/cicak-komodo/words_raw.json w-pros.json
 ```
 
 ```bash
-python <engine>/scripts/voice_local.py cicak-komodo --audio narasi-human.wav --lang id --model small --no-tighten
+python src/episodes/cicak-komodo/humanize_voice.py pros.wav w-pros.json narasi-final.wav
+```
+
+```bash
+python <engine>/scripts/voice_local.py cicak-komodo --audio narasi-final.wav --lang id --model small --no-tighten
 ```
 
 ```bash
 python <engine>/scripts/plan.py cicak-komodo && python src/episodes/cicak-komodo/sound.py && python <engine>/scripts/sfx.py cicak-komodo && python <engine>/scripts/master.py cicak-komodo
 ```
 
-`--no-tighten` penting: jedanya sudah diatur, jangan dipotong rata lagi. Skrip olahan mencari 17 jeda ≥0,15 detik di
-antara 18 kalimat; take lain dengan jeda berbeda perlu `PAUSES`/`LINES` dicek dulu. Hasil: `out/cicak-komodo/
-cicak-komodo-final.mp4` (-14 LUFS) dan `cicak-komodo.srt`.
+`--no-tighten` penting: jedanya sudah diatur, jangan dipotong rata lagi. Pengaturan intonasi, jeda, tempo, dan level ada
+di bagian atas `prosody.py` dan `humanize_voice.py`, diberi kunci teks kalimat atau pasangan kata, jadi take lain dari
+skrip yang sama langsung memakainya. `sound.py` juga menulis efek yang harus jatuh di jeda setelah kata
+(`sound.word_end_events`) ke `sound.events`.
 
 ## Catatan
 

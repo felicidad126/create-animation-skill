@@ -1,68 +1,72 @@
-"""Make a TTS read of the cicak-komodo script sound less machine-made, before it is timed (voice_local.py).
+"""Give a TTS read of the cicak-komodo script a human rhythm and a dry, close sound. Run after prosody.py, then time
+the result with voice_local.py --no-tighten (the pauses are set here; don't let them be cut flat again).
 
-python src/episodes/cicak-komodo/humanize_voice.py <narration.mp3|wav> <out.wav>      (from the studio folder)
+python src/episodes/cicak-komodo/humanize_voice.py <narration> <words_raw.json> <out.wav>     (from the studio folder)
+
+<words_raw.json>: the word timing of <narration> itself (voice_local.py --no-tighten on the take writes
+out/cicak-komodo/words_raw.json; time prosody.py's output the same way before running this).
 
 What gives a TTS read away, and what this does about each:
-  * every sentence ends with the same ~0.45 s of silence  -> pauses set one by one by meaning (PAUSES): quick in the
-    rapid-fire payoff, held on "Kabar buruknya...", a silent beat after "Jadi dia jatuh." for the BUK, a comic wait
-    before "kan?"
-  * one speed and one level for every line                 -> each sentence gets its own tempo and level (LINES):
-    the payoff runs a little faster and louder, "Tepat di belakangmu." slower and quieter, "Mustahil." punchier
-    (rubberband, formants preserved, so the voice itself does not change)
-  * a dry, band-limited voice in digital silence            -> light mic colour (low cut, warmth, tamed 3 kHz edge,
-    de-esser) and a very faint noise floor under the gaps. No reverb and no compressor: both lengthened the tails of
-    words, which reads as echo; a soft expander tightens the tails instead.
-The voice's words and pitch are untouched. Sentences are found as the 18 stretches of speech between the 17 pauses
-of 0.15 s or more; a different read (a new take with other pauses) needs PAUSES/LINES checked against it.
+  * the same ~0.45 s after every sentence -> every pause set from its punctuation (DEFAULT) and, where the story
+    needs it, by the word pair around it (PAIR): a held beat after "Kabar buruknya...", silence after "Jadi... dia
+    jatuh." for the BUK, a comic wait before "ya kan?"; every line still gets room to breathe
+  * one speed and one level for every line -> per sentence tempo and level (LINE): the payoff a touch faster and
+    louder, the whispered "Tepat. Di belakang lo." slower and quieter (rubberband, formants kept)
+  * a dry voice on digital silence -> light mic colour (low cut, the 3 kHz TTS edge down, a touch of air, de-esser)
+    and a very faint noise floor. No reverb and no compressor: both lengthened the tails of words (250 -> 680 ms),
+    which reads as echo; a soft expander tightens the tails instead.
 """
 import subprocess, sys, tempfile, wave, pathlib
 
 import numpy as np
 
-SR = 48000
-src, out = sys.argv[1], sys.argv[2]
+from voicetext import load, norm
 
-# the pause after each of the first 17 sentences (seconds of silence between the end of one and the start of the next)
-PAUSES = [
-    0.45,  # "...sebesar komodo?"            -> "Kabar baiknya:"
-    0.25,  # "Kabar baiknya:"                 -> "dia bakal jatuh."     (a colon: short, but there)
-    0.35,  # "dia bakal jatuh."               -> "Kabar buruknya..."
-    0.65,  # "Kabar buruknya..."              -> "Cicak nempel..."      (let it hang)
-    0.35,  # "...telapak kakinya."            -> "Cukup buat badan..."
-    0.45,  # "...beberapa gram."              -> "Tapi seberat manusia?"
-    0.40,  # "Tapi seberat manusia?"          -> "Empat puluh persen..."
-    0.45,  # "...harus lengket."              -> "Mustahil."            (a beat before the verdict)
-    0.40,  # "Mustahil."                      -> "Jadi dia jatuh."
-    0.80,  # "Jadi dia jatuh."                -> "Tepat di belakangmu." (room for the BUK, then silence)
-    0.55,  # "Tepat di belakangmu."           -> "Kabar buruknya?"      (room for the gasp)
-    0.30,  # "Kabar buruknya?"                -> "Dia kaget."
-    0.30,  # "Dia kaget."                     -> "Ekornya lepas."       (quicker, but every line breathes)
-    0.35,  # "Ekornya lepas."                 -> "Panjangnya semeter lebih."
-    0.35,  # "Panjangnya semeter lebih."      -> "Dan masih gerak."
-    0.55,  # "Dan masih gerak."               -> "Untung cicak..."      (exhale)
-    0.65,  # "...rumahmu kecil..."            -> "kan?"                 (the comic wait)
-]
-# (tempo, gain dB) per sentence
-LINES = [
-    (1.03, 0.0),   # Bagaimana kalau cicak di rumahmu sebesar komodo?
-    (1.05, 0.0),   # Kabar baiknya:
-    (1.05, 0.0),   # dia bakal jatuh.
-    (0.97, -1.5),  # Kabar buruknya...            (hushed)
-    (1.06, 0.0),   # Cicak nempel pakai bulu super halus di telapak kakinya.
-    (1.06, 0.0),   # Cukup buat badan beberapa gram.
-    (1.02, 0.0),   # Tapi seberat manusia?
-    (1.04, 0.0),   # Empat puluh persen kulitnya harus lengket.
-    (1.00, 1.5),   # Mustahil.                     (punch; prosody.py already lengthens it)
-    (1.00, 0.0),   # Jadi dia jatuh.
-    (0.97, -3.5),  # Tepat di belakangmu.          (slow, close, quiet; prosody.py slows it too)
-    (1.06, 1.0),   # Kabar buruknya?
-    (1.04, 1.0),   # Dia kaget.
-    (1.04, 1.0),   # Ekornya lepas.
-    (1.06, 1.0),   # Panjangnya semeter lebih.
-    (1.04, 1.0),   # Dan masih gerak.
-    (1.00, 0.0),   # Untung cicak di rumahmu kecil...
-    (1.00, -1.5),  # kan?                          (prosody.py lengthens it)
-]
+SR = 48000
+src, words_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
+W, SENTS = load(words_path)
+
+# pause after a word, by the punctuation that ends it (seconds of silence)
+DEFAULT = {'…': 0.50, '.': 0.38, '?': 0.42, '!': 0.40, ':': 0.25, ',': 0.18}
+# pause by word pair "word|next" (lower case), where the story wants something else
+PAIR = {
+    'lo|segede': 0.30,        # the hook keeps moving: the question lands inside 2.5 s
+    'komodo|tenang': 0.45,
+    'tenang|kabar': 0.30,
+    'baiknya|dia': 0.25,
+    'jatuh|kabar': 0.35,
+    'buruknya|cicak': 0.65,   # let "Kabar buruknya..." hang
+    'kakinya|buat': 0.35,
+    'gram|gampang': 0.28,     # a quick comeback
+    'gampang|tapi': 0.45,
+    'manusia|empat': 0.40,
+    'lengket|ya': 0.40,
+    'lah|jadi': 0.45,
+    'jadi|dia': 0.40,
+    'jatuh|tepat': 0.85,      # room for the BUK, then silence
+    'tepat|di': 0.35,
+    'lo|kabar': 0.55,         # room for the gasp
+    'buruknya|dia': 0.30,
+    'kaget|ekornya': 0.30,
+    'lepas|panjangnya': 0.35,
+    'lebih|dan': 0.35,
+    'goyang|untung': 0.55,
+    'kecil|ya': 0.60,         # the comic wait
+}
+# (tempo, gain dB) per sentence, keyed by its text (see voicetext.py)
+LINE = {
+    'kabar buruknya': (1.0, -1.5),            # the first, hanging one (the second is in SECOND)
+    'gampang': (1.0, 1.0),
+    'ya mustahil lah': (1.0, 1.0),
+    'tepat': (0.97, -3.5),
+    'di belakang lo': (0.97, -3.5),
+    'dia juga kaget': (1.03, 1.0),
+    'ekornya lepas': (1.03, 1.0),
+    'panjangnya semeter lebih': (1.03, 1.0),
+    'dan masih goyang goyang': (1.03, 1.0),
+    'ya kan': (1.0, -1.0),
+}
+SECOND = {'kabar buruknya': (1.03, 1.0)}
 LEAD, TAIL, PAD = 0.06, 0.25, 0.03
 
 
@@ -80,58 +84,81 @@ def write(path, x):
 
 
 x = decode(src)
-# speech vs silence on 10 ms frames at -45 dBFS (-40 also catches the stop before a 'p'); pauses: 0.15 s or more
-hop = SR // 100
-lv = np.array([np.sqrt(np.mean(x[i:i + hop] ** 2) + 1e-12) for i in range(0, len(x), hop)])
-loud = 20 * np.log10(lv) > -45
-runs, i = [], 0
-while i < len(loud):
-    if not loud[i]:
-        j = i
-        while j < len(loud) and not loud[j]:
-            j += 1
-        if (j - i) * hop / SR >= 0.15:
-            runs.append((i * hop, min(len(x), j * hop)))
-        i = j
-    else:
-        i += 1
-inner = [r for r in runs if r[0] > 0 and r[1] < len(x)]
-start = runs[0][1] if runs and runs[0][0] == 0 else 0
-end = runs[-1][0] if runs and runs[-1][1] >= len(x) else len(x)
-if len(inner) != len(PAUSES):
-    raise SystemExit(f'found {len(inner)} pauses, expected {len(PAUSES)}: check PAUSES/LINES against this take')
-bounds = [start] + [v for r in inner for v in r] + [end]
-segs = [(bounds[2 * k], bounds[2 * k + 1]) for k in range(len(LINES))]
+hop = SR // 200  # 5 ms frames
+lv = 20 * np.log10(np.array([np.sqrt(np.mean(x[i:i + hop] ** 2) + 1e-12) for i in range(0, len(x), hop)]))
+quiet = lv < lv.max() - 45
 
+
+def gap_between(i):
+    """The silent stretch between word i and i+1 as (start, end) samples; a zero-length cut at the quietest point
+    when the words run together."""
+    a = max(0, int((W[i]['e'] - 0.06) * 200))
+    b = min(len(lv) - 1, int((W[i + 1]['s'] + 0.06) * 200))
+    if b <= a:
+        b = min(len(lv) - 1, a + 1)
+    best, start = None, None
+    for k in range(a, b + 1):
+        if quiet[k]:
+            if start is None:
+                start = k
+            if best is None or (k + 1 - start) > best[1] - best[0]:
+                best = (start, k + 1)
+        else:
+            start = None
+    if best and best[1] - best[0] >= 4:  # 20 ms of real silence
+        return best[0] * hop, best[1] * hop
+    m = a + int(np.argmin(lv[a:b + 1]))
+    return m * hop, m * hop
+
+
+cuts = []
+for i in range(len(W) - 1):
+    p = PAIR.get(f"{norm(W[i]['w'])}|{norm(W[i + 1]['w'])}")
+    if p is None:
+        ends = [DEFAULT[c] for c in W[i]['p'] if c in DEFAULT]
+        if not ends:
+            continue
+        p = max(ends)
+    g0, g1 = gap_between(i)
+    cuts.append((i, g0, g1, p))
+
+count, line_of = {}, {}
+for sn in SENTS:
+    count[sn['key']] = count.get(sn['key'], 0) + 1
+    setting = LINE.get(sn['key'], (1.0, 0.0)) if count[sn['key']] == 1 else SECOND.get(sn['key'], LINE.get(sn['key'], (1.0, 0.0)))
+    for k in range(sn['a'], sn['b'] + 1):
+        line_of[k] = setting
+
+start = int(max(0.0, W[0]['s'] - 0.05) * SR)
+end = int(min(len(x) / SR, W[-1]['e'] + 0.12) * SR)
 tmp = pathlib.Path(tempfile.mkdtemp())
 pieces = [np.zeros(int(LEAD * SR))]
-for k, ((a, b), (tempo, gain)) in enumerate(zip(segs, LINES)):
-    a0, b0 = max(0, a - int(PAD * SR)), min(len(x), b + int(PAD * SR))
-    seg = x[a0:b0].copy()
-    if abs(tempo - 1) > 1e-3:
+prev_end, first_word = start, 0
+for i, g0, g1, p in cuts + [(len(W) - 1, end, end, 0.0)]:
+    seg = x[max(0, prev_end - int(PAD * SR)):min(len(x), g0 + int(PAD * SR))].copy()
+    tempo, gain = line_of.get(first_word, (1.0, 0.0))
+    if abs(tempo - 1) > 1e-3 and len(seg) > SR // 10:
         write(tmp / 'in.wav', seg)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp / 'in.wav'), '-af', f'rubberband=tempo={tempo}:formant=preserved:pitchq=quality:transients=smooth', str(tmp / 'out.wav')], check=True)
         seg = decode(tmp / 'out.wav')
     seg *= 10 ** (gain / 20)
-    f = int(0.006 * SR)
-    seg[:f] *= np.linspace(0, 1, f)
-    seg[-f:] *= np.linspace(1, 0, f)
+    f = min(len(seg) // 2, int(0.006 * SR))
+    if f:
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-f:] *= np.linspace(1, 0, f)
     pieces.append(seg)
-    if k < len(PAUSES):
-        pieces.append(np.zeros(max(0, int((PAUSES[k] - 2 * PAD) * SR))))
+    if p:
+        pieces.append(np.zeros(max(0, int((p - 2 * PAD) * SR))))
+    prev_end, first_word = g1, i + 1
 pieces.append(np.zeros(int(TAIL * SR)))
 y = np.concatenate(pieces)
 
 rng = np.random.default_rng(3)
-# no added room: an earlier version mixed in a small-room reverb, and it read as echo (tails 250 -> 680 ms)
-# a faint noise floor (pink-ish), so the gaps are not digital silence
-nf = np.cumsum(rng.standard_normal(len(y))) ; nf -= np.convolve(nf, np.ones(2000) / 2000, mode='same')
+nf = np.cumsum(rng.standard_normal(len(y)))
+nf -= np.convolve(nf, np.ones(2000) / 2000, mode='same')
 y = y + nf / max(1e-9, np.abs(nf).max()) * 10 ** (-68 / 20)
 write(tmp / 'mix.wav', y / max(1e-9, np.abs(y).max()) * 0.7)
-
-# mic colour: low cut, the TTS edge at ~3 kHz taken down, a touch of air, de-essing; no compressor (it lifted the tails
-# of words, which reads as echo) but a soft downward expander that tightens them a little below the original's
 chain = ('highpass=f=75,equalizer=f=220:t=q:w=1:g=0.5,equalizer=f=3100:t=q:w=1.2:g=-2,equalizer=f=6500:t=q:w=1:g=1,'
          'deesser=i=0.35,agate=threshold=0.035:ratio=3:range=0.18:attack=4:release=50:knee=3')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp / 'mix.wav'), '-af', chain, '-ar', str(SR), '-ac', '1', out], check=True)
-print(f'{len(x) / SR:.2f} s in -> {len(y) / SR:.2f} s out: {out}')
+print(f'{len(cuts)} pauses set; {len(x) / SR:.2f} s in -> {len(y) / SR:.2f} s out: {out}')

@@ -546,9 +546,9 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
 
 // ---------------------------------------------------------------- S11: silence. Two eyes open behind him
 export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
-  const bel = cueIn('S11', 'belakangmu');
+  const bel = cueIn('S11', 'belakang');
   const open = kf(t, [[bel - 6, 1], [bel + 2, 0]], easeOut);
-  const gasp = cueEndIn('S11', 'belakangmu') + 2;
+  const gasp = cueEndIn('S11', 'lo') + 2;
   const pose = poseAt(t, [
     { f: 0, p: { ...AT_FRIDGE_EYE, yaw: 0.45, look: -0.2, armR: { a: 46, b: -30 }, armL: { a: 22, b: -30 }, headTilt: -2 } },
     { f: bel + 2, p: { look: -0.85, headTilt: 4 } },

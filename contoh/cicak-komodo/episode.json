@@ -10,36 +10,36 @@
  ],
  "script": [
   {
-   "beat": "1 hook 0.0-2.3",
-   "text": "Bagaimana kalau cicak di rumahmu sebesar komodo?"
+   "beat": "1 hook",
+   "text": "Bagaimana kalau cicak di rumah lo… segede komodo?"
   },
   {
-   "beat": "2 open loop 2.3-4.6",
-   "text": "Kabar baiknya: dia bakal jatuh. Kabar buruknya…"
+   "beat": "2 open loop",
+   "text": "Tenang. Kabar baiknya: dia pasti jatuh. Kabar buruknya…"
   },
   {
-   "beat": "3 sains 1 4.6-8.6",
-   "text": "Cicak nempel pakai bulu super halus di telapak kakinya. Cukup buat badan beberapa gram."
+   "beat": "3 sains 1",
+   "text": "Cicak tuh nempel pakai bulu super halus di telapak kakinya. Buat badan beberapa gram? Gampang."
   },
   {
-   "beat": "4 sains 2 8.6-12.0",
-   "text": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket. Mustahil."
+   "beat": "4 sains 2",
+   "text": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket. Ya mustahil lah."
   },
   {
-   "beat": "5 jatuh 12.0-13.5",
-   "text": "Jadi dia jatuh."
+   "beat": "5 jatuh",
+   "text": "Jadi… dia jatuh."
   },
   {
-   "beat": "6 twist 13.5-15.0",
-   "text": "Tepat di belakangmu."
+   "beat": "6 twist (berbisik)",
+   "text": "Tepat. Di belakang lo."
   },
   {
-   "beat": "7 payoff 15.0-19.0",
-   "text": "Kabar buruknya? Dia kaget. Ekornya lepas. Panjangnya semeter lebih. Dan masih gerak."
+   "beat": "7 payoff",
+   "text": "Kabar buruknya? Dia juga kaget. Ekornya lepas. Panjangnya semeter lebih… dan masih goyang-goyang."
   },
   {
-   "beat": "8 loop 19.0-21.0",
-   "text": "Untung cicak di rumahmu kecil… kan?"
+   "beat": "8 loop",
+   "text": "Untung cicak di rumah lo kecil… ya kan?"
   }
  ],
  "science": [
@@ -194,15 +194,15 @@
   },
   {
    "shot": "S2",
-   "at": "sebesar"
+   "at": "segede"
   },
   {
    "shot": "S3",
-   "at": "Kabar"
+   "at": "Tenang"
   },
   {
    "shot": "S4",
-   "at": "Kabar"
+   "at": "Kabar#2"
   },
   {
    "shot": "S5",
@@ -210,7 +210,7 @@
   },
   {
    "shot": "S6",
-   "at": "Cukup"
+   "at": "Buat"
   },
   {
    "shot": "S7",
@@ -222,7 +222,7 @@
   },
   {
    "shot": "S9",
-   "at": "Mustahil"
+   "at": "Ya"
   },
   {
    "shot": "S10",
@@ -246,7 +246,7 @@
   },
   {
    "shot": "S15",
-   "at": "Dan"
+   "at": "dan"
   },
   {
    "shot": "S16",
@@ -329,72 +329,14 @@
     0.161
    ],
    [
-    "jatuh+11",
-    "crack",
-    0.456
-   ],
-   [
     "S4+14",
     "click",
     0.134
    ],
    [
-    "bulu+0",
-    "sparkle",
-    0.161,
-    "onset"
-   ],
-   [
-    "gram+0",
-    "click",
-    0.161
-   ],
-   [
-    "manusia+12",
-    "clink",
-    0.241
-   ],
-   [
-    "persen+7",
-    "ding",
-    0.204,
-    "onset",
-    "lengket"
-   ],
-   [
     "S9+1",
     "crack",
     0.188
-   ],
-   [
-    "dia#2+0",
-    "crack",
-    0.121
-   ],
-   [
-    "dia#2+2",
-    "shatter",
-    0.08
-   ],
-   [
-    "jatuh#2+13",
-    "whoosh",
-    0.08,
-    "peak"
-   ],
-   [
-    "jatuh#2+13",
-    "boom",
-    0.35,
-    "onset",
-    "Tepat"
-   ],
-   [
-    "belakangmu+16",
-    "gasp",
-    0.188,
-    "onset",
-    "Kabar#3"
    ],
    [
     "kaget+2",
@@ -425,16 +367,79 @@
     "S15"
    ],
    [
-    "jatuh#2+13",
-    "buk",
-    1.0
+    "bulu+0",
+    "sparkle",
+    0.2,
+    "onset"
    ],
    [
-    "jatuh#2+13",
+    "gram+0",
+    "click",
+    0.2
+   ],
+   [
+    "f:189",
+    "crack",
+    0.57,
+    "onset"
+   ],
+   [
+    "f:454",
+    "clink",
+    0.24,
+    "onset"
+   ],
+   [
+    "f:493",
+    "ding",
+    0.2,
+    "onset",
+    "lengket"
+   ],
+   [
+    "f:620",
+    "crack",
+    0.18,
+    "onset"
+   ],
+   [
+    "f:622",
+    "shatter",
+    0.12,
+    "onset"
+   ],
+   [
+    "f:635",
+    "whoosh",
+    0.12,
+    "peak"
+   ],
+   [
+    "f:635",
+    "boom",
+    0.35,
+    "onset",
+    "Tepat"
+   ],
+   [
+    "f:635",
+    "buk",
+    1.0,
+    "onset"
+   ],
+   [
+    "f:635",
     "shatter",
     0.9,
     "onset",
     "Tepat"
+   ],
+   [
+    "f:708",
+    "gasp",
+    0.19,
+    "onset",
+    "Kabar#3"
    ]
   ],
   "repeats": [
@@ -466,7 +471,161 @@
   "levels": {
    "sfx_lu": 1.5,
    "music_lu": -11.0
-  }
+  },
+  "word_end_events": [
+   [
+    "jatuh",
+    1,
+    1,
+    "crack",
+    0.57,
+    "onset",
+    null
+   ],
+   [
+    "manusia",
+    1,
+    0,
+    "clink",
+    0.24,
+    "onset",
+    null
+   ],
+   [
+    "persen",
+    1,
+    0,
+    "ding",
+    0.2,
+    "onset",
+    "lengket"
+   ],
+   [
+    "jatuh",
+    2,
+    -14,
+    "crack",
+    0.18,
+    "onset",
+    null
+   ],
+   [
+    "jatuh",
+    2,
+    -12,
+    "shatter",
+    0.12,
+    "onset",
+    null
+   ],
+   [
+    "jatuh",
+    2,
+    1,
+    "whoosh",
+    0.12,
+    "peak",
+    null
+   ],
+   [
+    "jatuh",
+    2,
+    1,
+    "boom",
+    0.35,
+    "onset",
+    "Tepat"
+   ],
+   [
+    "jatuh",
+    2,
+    1,
+    "buk",
+    1.0,
+    "onset",
+    null
+   ],
+   [
+    "jatuh",
+    2,
+    1,
+    "shatter",
+    0.9,
+    "onset",
+    "Tepat"
+   ],
+   [
+    "lo",
+    2,
+    2,
+    "gasp",
+    0.19,
+    "onset",
+    "Kabar#3"
+   ]
+  ],
+  "events_base": [
+   [
+    "f:0",
+    "creak",
+    0.295
+   ],
+   [
+    "S3+2",
+    "creak",
+    0.161
+   ],
+   [
+    "S4+14",
+    "click",
+    0.134
+   ],
+   [
+    "S9+1",
+    "crack",
+    0.188
+   ],
+   [
+    "kaget+2",
+    "pop",
+    0.214,
+    "onset",
+    "Ekornya"
+   ],
+   [
+    "lepas+4",
+    "pop",
+    0.214,
+    "onset",
+    "Panjangnya"
+   ],
+   [
+    "lepas+8",
+    "tumble",
+    0.188,
+    "onset",
+    "Panjangnya"
+   ],
+   [
+    "S14+3",
+    "tick",
+    0.118,
+    "onset",
+    "S15"
+   ],
+   [
+    "bulu+0",
+    "sparkle",
+    0.2,
+    "onset"
+   ],
+   [
+    "gram+0",
+    "click",
+    0.2
+   ]
+  ]
  },
- "end": "kan+20"
+ "end": "kan+20",
+ "persona": "teman tongkrongan yang suka nakut-nakutin tapi ngerti sains: santai, lo-gue, sedikit lebay, berbisik di momen horor"
 }
