@@ -26,5 +26,6 @@ Tanpa file lagu, video tetap bisa dibuat dengan waktu perkiraan.
 | `scripts/new_project.sh` | salin template dan pasang dependensinya |
 | `scripts/sync_sheet.py` | lembar cek sinkron dari frame-frame video |
 
-Butuh Node.js 20+, Python 3, dan ffmpeg. Potongan lagu tidak pernah di-commit (`public/*.mp3` ada di `.gitignore`
-template).
+Butuh Node.js 20+, Python 3, dan ffmpeg. Potongan lagu tidak pernah di-commit (`new_project.sh` menulis `.gitignore`
+yang mengecualikan audio di `public/`). Font JetBrains Mono sudah dibundel di `template/public/fonts` (lisensi OFL),
+jadi render tidak butuh internet. Lagu berbahasa Indonesia ditranskripsi dengan `--model medium --bahasa id`.

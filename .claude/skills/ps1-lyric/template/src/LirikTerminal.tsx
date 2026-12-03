@@ -42,6 +42,10 @@ const periksa = () => {
     if (l.kata[l.kata.length - 1] > berikut + 0.05) {
       salah.push(`"${l.nama}": baris masih diketik (sampai ${l.kata[l.kata.length - 1]}) saat layar berikutnya masuk (${berikut})`);
     }
+    // Susulan butuh waktu tayang. Kalau baris berikutnya langsung disambung, susulan tergeser sebelum terbaca.
+    if (l.susulan && !l.galat && berikut - (l.susulanDi ?? l.masuk) < 0.5) {
+      salah.push(`"${l.nama}": susulan muncul di ${l.susulanDi} tapi layar berikutnya masuk di ${berikut}, kurang dari 0,5 detik untuk terbaca; majukan susulanDi, atau pindahkan jawabannya ke keluaran (muncul sebelum lirik)`);
+    }
   });
   // Satu baris saja: CLI Remotion hanya menampilkan baris pertama pesan galat.
   if (salah.length) throw new Error(`Waktu di src/lagu.ts belum pas: ${salah.join(" | ")}`);

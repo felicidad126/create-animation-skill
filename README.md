@@ -18,3 +18,10 @@ Untuk satu proyek/tim: salin folder `.claude/skills/create-animation/` ke repo p
 setiap kali diminta membuat animasi ("buat animasi pendek 9:16 tentang ...").
 
 Panduan lengkap (Bahasa Indonesia): `.claude/skills/create-animation/README.md`.
+
+## ps1-lyric
+
+`.claude/skills/ps1-lyric/` adalah skill video lirik 9:16 bergaya terminal PowerShell ("motion lirik"): tiap baris
+lirik diketik sebagai keluaran perintah yang jadi metaforanya, tepat saat kata itu dinyanyikan. Pasang dengan cara
+yang sama (`cp -r create-animation-skill/.claude/skills/ps1-lyric ~/.claude/skills/`), lalu ketik `/ps1-lyric` dan
+tempel liriknya. Panduan: `.claude/skills/ps1-lyric/README.md`.
