@@ -1,6 +1,6 @@
 # Contoh: cicak-komodo ("Bagaimana kalau cicak di rumahmu sebesar komodo?", v2)
 
-Sumber episode 9:16 (±25,4 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
+Sumber episode 9:16 (±27,8 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
 pertama: cicak raksasa sudah menempel di plafon, tepat di atas stickman yang berdiri di depan kulkas terbuka. Setelah
 itu sains (bulu halus di telapak kaki, 3 g, 40% kulit harus lengket), lalu jatuh, "tepat di belakangmu", ekor putus,
 dan loop kembali ke frame 0.

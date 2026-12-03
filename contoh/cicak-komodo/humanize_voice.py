@@ -24,23 +24,23 @@ src, out = sys.argv[1], sys.argv[2]
 
 # the pause after each of the first 17 sentences (seconds of silence between the end of one and the start of the next)
 PAUSES = [
-    0.30,  # "...sebesar komodo?"            -> "Kabar baiknya:"
-    0.14,  # "Kabar baiknya:"                 -> "dia bakal jatuh."     (quick, conspiratorial)
-    0.18,  # "dia bakal jatuh."               -> "Kabar buruknya..."    (rush into the bad news)
-    0.50,  # "Kabar buruknya..."              -> "Cicak nempel..."      (let it hang)
-    0.16,  # "...telapak kakinya."            -> "Cukup buat badan..."
-    0.30,  # "...beberapa gram."              -> "Tapi seberat manusia?"
-    0.26,  # "Tapi seberat manusia?"          -> "Empat puluh persen..."
-    0.36,  # "...harus lengket."              -> "Mustahil."            (a beat before the verdict)
-    0.22,  # "Mustahil."                      -> "Jadi dia jatuh."
-    0.72,  # "Jadi dia jatuh."                -> "Tepat di belakangmu." (room for the BUK, then silence)
-    0.45,  # "Tepat di belakangmu."           -> "Kabar buruknya?"      (room for the gasp)
-    0.16,  # "Kabar buruknya?"                -> "Dia kaget."
-    0.12,  # "Dia kaget."                     -> "Ekornya lepas."       (rapid fire)
-    0.16,  # "Ekornya lepas."                 -> "Panjangnya semeter lebih."
-    0.24,  # "Panjangnya semeter lebih."      -> "Dan masih gerak."
-    0.42,  # "Dan masih gerak."               -> "Untung cicak..."      (exhale)
-    0.55,  # "...rumahmu kecil..."            -> "kan?"                 (the comic wait)
+    0.45,  # "...sebesar komodo?"            -> "Kabar baiknya:"
+    0.25,  # "Kabar baiknya:"                 -> "dia bakal jatuh."     (a colon: short, but there)
+    0.35,  # "dia bakal jatuh."               -> "Kabar buruknya..."
+    0.65,  # "Kabar buruknya..."              -> "Cicak nempel..."      (let it hang)
+    0.35,  # "...telapak kakinya."            -> "Cukup buat badan..."
+    0.45,  # "...beberapa gram."              -> "Tapi seberat manusia?"
+    0.40,  # "Tapi seberat manusia?"          -> "Empat puluh persen..."
+    0.45,  # "...harus lengket."              -> "Mustahil."            (a beat before the verdict)
+    0.40,  # "Mustahil."                      -> "Jadi dia jatuh."
+    0.80,  # "Jadi dia jatuh."                -> "Tepat di belakangmu." (room for the BUK, then silence)
+    0.55,  # "Tepat di belakangmu."           -> "Kabar buruknya?"      (room for the gasp)
+    0.30,  # "Kabar buruknya?"                -> "Dia kaget."
+    0.30,  # "Dia kaget."                     -> "Ekornya lepas."       (quicker, but every line breathes)
+    0.35,  # "Ekornya lepas."                 -> "Panjangnya semeter lebih."
+    0.35,  # "Panjangnya semeter lebih."      -> "Dan masih gerak."
+    0.55,  # "Dan masih gerak."               -> "Untung cicak..."      (exhale)
+    0.65,  # "...rumahmu kecil..."            -> "kan?"                 (the comic wait)
 ]
 # (tempo, gain dB) per sentence
 LINES = [
@@ -56,8 +56,8 @@ LINES = [
     (1.00, 0.0),   # Jadi dia jatuh.
     (0.97, -3.5),  # Tepat di belakangmu.          (slow, close, quiet; prosody.py slows it too)
     (1.06, 1.0),   # Kabar buruknya?
-    (1.08, 1.0),   # Dia kaget.
-    (1.08, 1.0),   # Ekornya lepas.
+    (1.04, 1.0),   # Dia kaget.
+    (1.04, 1.0),   # Ekornya lepas.
     (1.06, 1.0),   # Panjangnya semeter lebih.
     (1.04, 1.0),   # Dan masih gerak.
     (1.00, 0.0),   # Untung cicak di rumahmu kecil...
