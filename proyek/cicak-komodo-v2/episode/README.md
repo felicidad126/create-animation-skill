@@ -11,6 +11,7 @@ Naskah tim dan waktu nyata tiap baris ada di `../naskah-dan-storyboard.md`; cata
 | `set.tsx` | dapur malam di Bekasi dari v1 (tampak depan dan tampak samping) |
 | `shots.tsx` | 15 shot, masing-masing fungsi murni dari waktunya sendiri |
 | `index.tsx` | teks di layar sesuai kolom "Teks di layar" naskah: judul hook di sepertiga atas, satu baris per kalimat narasi, tanya penutup di tempat judul hook (jadi sambungan loop menukar satu judul dengan yang lain) |
+| `remaster.py` | langkah terakhir setelah `master.py`: audio dinormalkan ulang ke −14 LUFS dengan satu gain tetap dan limiter puncak (−1,5 dBTP), supaya dinamika (BUK keras, hening setelahnya) tidak diratakan, dan audio dipotong tepat sepanjang video (loop tanpa ekor) |
 | `synth_v2.py` | musik tegang dan efek baru (gratis, seeded): `v2_score`, `creak`, `crumble`, `gecko_ck`, `gecko_startle`, `tail_slap`, `crickets_v2`, `fridge_v2`. Waktunya dibaca dari `timeline.json` |
 
 ## Memasang ke studio
@@ -44,6 +45,15 @@ python <engine>/scripts/voice_local.py cicak-komodo-v2 --audio <narasi.mp3> --la
 ```bash
 python <engine>/scripts/plan.py cicak-komodo-v2 && python3 src/episodes/cicak-komodo-v2/synth_v2.py library/sfx src/episodes/cicak-komodo-v2/timeline.json && python <engine>/scripts/sfx.py cicak-komodo-v2 && python <engine>/scripts/master.py cicak-komodo-v2
 ```
+
+```bash
+python3 src/episodes/cicak-komodo-v2/remaster.py out/cicak-komodo-v2
+```
+
+`master.py` meminta loudnorm memakai gain linear, tetapi puncak campuran ini (BUK) ±21 dB di atas kenyaringannya, lebih
+dari 12,5 dB yang diizinkan −14 LUFS / −1,5 dBTP, sehingga loudnorm beralih ke mode dinamis: rentang film tinggal ±2 LU
+dan hening setelah benturan ikut dinaikkan. `remaster.py` menggantinya dengan gain tetap + limiter, video disalin apa
+adanya. File `.srt` yang dipakai adalah satu kalimat per baris (lihat `../cicak-komodo-v2.srt`).
 
 Teks di layar menempel pada kata pembuka tiap kalimat (`at('Kabar', 2)` dan seterusnya di `index.tsx`), jadi ikut
 bergeser bila narasi diganti. Konstanta aksi di `shots.tsx` (`S2_SLIP`, `S7_FILL0/1`, `S8_SLIP`, `S9_HIT`,

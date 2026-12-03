@@ -266,9 +266,9 @@
  "audio": {
   "voice": "cicak-komodo-v2/voice.wav",
   "sfx": "cicak-komodo-v2/sfx.wav",
-  "voiceVol": 0.8,
-  "sfxVol": 0.6428,
+  "voiceVol": 0.7908,
+  "sfxVol": 0.8,
   "music": "cicak-komodo-v2/music.wav",
-  "musicVol": 0.0773
+  "musicVol": 0.1374
  }
 }

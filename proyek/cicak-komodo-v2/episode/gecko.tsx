@@ -414,6 +414,25 @@ export const GeckoPlan: React.FC<{ pose: GPose; proj: Proj; id: string; dark?: n
 
 /** The silhouette of the plan view (for the schematic): outline points in plan cm, before projection. */
 export const geckoOutline = (pose: GPose) => planPrims(pose, { spots: false, eyes: false });
+/** Where a foot lands in plan cm (before projection): 0 fl, 1 fr, 2 hl, 3 hr. The same maths as the legs in planPrims. */
+export const planFoot = (P: GPose, which: 0 | 1 | 2 | 3): V => {
+  const pts = spine(P);
+  const hind = which >= 2;
+  const side: 1 | -1 = which % 2 === 0 ? -1 : 1;
+  const g = [P.fl, P.fr, P.hl, P.hr][which];
+  const s = hind ? HIND : FRONT;
+  const i = Math.round(s * N);
+  const t = tangentAt(pts, i);
+  const fwd = { x: -t.x, y: -t.y };
+  const out = { x: -t.y * side, y: t.x * side };
+  const toward = (base: V, deg: number) => {
+    const r = (deg * Math.PI) / 180;
+    return { x: base.x * Math.cos(r) + fwd.x * Math.sin(r), y: base.y * Math.cos(r) + fwd.y * Math.sin(r) };
+  };
+  const root = add(pts[i], out, halfW(s) * 0.7);
+  const knee = add(root, toward(out, g.a), hind ? 21 : 19);
+  return add(knee, toward(out, g.a + g.b), (hind ? 19 : 17) * (1 - 0.12 * (g.lift ?? 0)));
+};
 /** The plan view as a line drawing: outlines of body, legs and toe pads only, in one colour. */
 export const GeckoLines: React.FC<{ pose: GPose; proj: Proj; id: string; color: string; width: number; fill?: string }> = ({ pose, proj, id, color, width, fill = 'none' }) => {
   const { prims } = planPrims(pose, { spots: false, eyes: false });

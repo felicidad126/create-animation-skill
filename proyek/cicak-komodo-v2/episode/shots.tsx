@@ -1,10 +1,10 @@
 import React from 'react';
 import {
   Hero, LOOKS, poseAt, kf, easeOut, easeIn, easeInOut, camT, ShotProps, Cookie, joints, toWorld, clamp, lerp, rnd, stand,
-  Schematic, DrawOn, SCH, Glow, Room, settle, Pose,
+  Schematic, DrawOn, SCH, Glow, Room, settle, Pose, HEAD,
 } from '../../engine';
 import timeline from './timeline.json';
-import { GeckoPlan, GeckoSide, GeckoEye, DroppedTail, FootMacro, GeckoLines, toePadPath, lamellaePaths, gpose, gside, placed, flat, geckoOutline, sideFootLocal, GPose, GSide, V } from './gecko';
+import { GeckoPlan, GeckoSide, GeckoEye, DroppedTail, FootMacro, GeckoLines, toePadPath, lamellaePaths, gpose, gside, placed, flat, geckoOutline, sideFootLocal, planFoot, GPose, GSide, V } from './gecko';
 import { NightKitchen, nk, ceilProj, PIP_AT, SideKitchen, SIDE, NightDefs } from './set';
 
 // "Cicak di rumahmu sebesar komodo?" v2, 9:16. The v1 kitchen, rig and science shots, re-ordered for retention:
@@ -12,12 +12,25 @@ import { NightKitchen, nk, ceilProj, PIP_AT, SideKitchen, SIDE, NightDefs } from
 // drops off, and the last shot is the same kitchen with an ordinary little cicak, so the film loops to frame 0.
 // Every shot is a pure function of its own clock t (and the global frame f where something carries across cuts).
 
-const HERO = LOOKS.pipHood;
+const HERO = { ...LOOKS.pipHood, limb: '#3F3A57' };
 const seg = (id: string) => (timeline as { segments: { shot: string; a: number; b: number }[] }).segments.find((s) => s.shot === id) ?? { a: 0, b: 0 };
 void seg;
 
 // A breath and an uneven blink so no living pose goes dead.
 const life = (t: number, seed: number) => ({ y: Math.sin((t + seed) / 10) * 2.5, blink: (t + seed * 7) % 83 < 3 || (t + seed * 3) % 131 < 3 ? 1 : 0 });
+
+/** A wide-open screaming mouth drawn over Pip's face (the rig's 'shock' mouth is a small o), in the face's own frame. */
+const Scream: React.FC<{ pose: Pose; open: number }> = ({ pose, open }) => {
+  const ay = Math.min(1, Math.abs(pose.yaw));
+  const my = HEAD.y + 34;
+  return (
+    <g transform={`translate(${pose.x} ${pose.y}) scale(${pose.scale}) rotate(${pose.spin} 0 -90) rotate(${pose.tilt}) rotate(${pose.headTilt} 0 ${HEAD.y + 40}) translate(${pose.yaw * 30} 0) scale(${1 - 0.28 * ay} 1)`}>
+      <ellipse cx={0} cy={my} rx={15 + 5 * open} ry={12 + 15 * open} fill="#F2EEE4" />
+      <ellipse cx={0} cy={my} rx={13 + 5 * open} ry={10 + 15 * open} fill="#1A1820" />
+      <ellipse cx={0} cy={my + 6 + 9 * open} rx={8 + 2 * open} ry={4 + 3 * open} fill="#C9506A" />
+    </g>
+  );
+};
 
 // ---------------------------------------------------------------- Pip at the open fridge
 const pipFridgePose = (R: Room, f: number, extra: Partial<Pose> = {}) => {
@@ -88,13 +101,17 @@ export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
   const lift = kf(t, [[22, 0], [28, 1], [36, 1], [42, 0]], easeInOut);
   const hind = kf(t, [[44, 0], [60, 1]], easeInOut);
   const hlift = kf(t, [[44, 0], [49, 1], [55, 1], [60, 0]], easeInOut);
-  const creep = kf(t, [[30, 0], [62, 1]], easeInOut);
+  // and the far front foot: the second step runs to the cut, so the hook never settles
+  const reach2 = kf(t, [[58, 0], [76, 1]], easeInOut);
+  const lift2 = kf(t, [[58, 0], [63, 1], [71, 1], [76, 0]], easeInOut);
+  const creep = kf(t, [[30, 0], [62, 0.55], [79, 1]], easeInOut);
   const gp = ceilPose(f, {
     head,
     tail: -40 + Math.sin(t / 7) * 10,
     bend: 4 - creep * 3,
     fr: { a: lerp(-6, -34, reach), b: lerp(58, 70, reach), lift },
     hl: { a: lerp(22, 8, hind), b: lerp(-74, -64, hind), lift: hlift },
+    fl: { a: lerp(-18, -40, reach2), b: lerp(66, 76, reach2), lift: lift2 },
   });
   const pp = pipFridgePose(R, f);
   return (
@@ -104,9 +121,25 @@ export const S1: React.FC<ShotProps> = ({ t, len, f }) => {
         t={t + 600}
         id="k1"
         veil={0.6}
-        ceiling={<GeckoPlan pose={gp} proj={ceilGecko(R, 1, -9 * creep, sag * 0.3 - 3 * creep)} id="g1" pupil={0.3} kom={1} shadow={{ dx: 0, dy: 22, o: 0.5 }} />}
+        ceiling={<GeckoPlan pose={gp} proj={ceilGecko(R, 1, -14 * creep, sag * 0.3 - 4 * creep)} id="g1" pupil={0.3} kom={1} shadow={{ dx: 0, dy: 22, o: 0.5 }} />}
         mid={<PipWithCookie pose={{ ...pp, blink: life(t, 9).blink }} bite={0.35} />}
-        front={<CeilingDust R={R} f={f} n={30} o={0.9} />}
+        front={
+          <g>
+            <CeilingDust R={R} f={f} n={30} o={0.9} />
+            {t < 18
+              ? ([0, 1, 2, 3] as const).map((w) => {
+                  const foot = ceilGecko(R, 1)(planFoot(gp, w));
+                  return Array.from({ length: 6 }).map((_, i) => {
+                    const q = clamp((t - rnd(361, w * 6 + i) * 3) / 15);
+                    const a = rnd(362, w * 6 + i) * Math.PI * 2;
+                    const r = (14 + rnd(363, w * 6 + i) * 30) * Math.sqrt(q);
+                    const sz = 3 + rnd(364, w * 6 + i) * 4;
+                    return q > 0 && q < 1 ? <circle key={`${w}-${i}`} cx={foot.x + Math.cos(a) * r} cy={foot.y + Math.sin(a) * r * 0.5 + q * q * 70} r={sz} fill="#D6CBBA" opacity={0.85 * (1 - q)} /> : null;
+                  });
+                })
+              : null}
+          </g>
+        }
       />
     </g>
   );
@@ -155,6 +188,28 @@ const FallingFlakes: React.FC<{ t: number; from: number; at: V; n: number; sprea
 
 // ---------------------------------------------------------------- S2 · "Kabar baiknya: dia bakal jatuh." the crack
 const S2_SLIP = 54; // just after "jatuh": one foot gives a little
+/** A jagged crack from a point, heading `deg`, with one branch (world units on the plaster). */
+const crackFrom = (o: V, deg: number, len: number, seed: number) => {
+  const pts: V[] = [o];
+  let a = (deg * Math.PI) / 180;
+  for (let i = 1; i <= 6; i++) {
+    a += (rnd(seed, i) - 0.5) * 0.9;
+    const prev = pts[pts.length - 1];
+    pts.push({ x: prev.x + Math.cos(a) * (len / 6), y: prev.y + Math.sin(a) * (len / 6) });
+  }
+  const b0 = pts[3];
+  const ba = a + (rnd(seed + 1, 0) > 0.5 ? 0.9 : -0.9);
+  const br = [b0, { x: b0.x + Math.cos(ba) * len * 0.22, y: b0.y + Math.sin(ba) * len * 0.22 }, { x: b0.x + Math.cos(ba + 0.3) * len * 0.42, y: b0.y + Math.sin(ba + 0.3) * len * 0.42 }];
+  const d = (q: V[]) => q.map((v, i) => `${i ? 'L' : 'M'} ${v.x.toFixed(1)} ${v.y.toFixed(1)}`).join(' ');
+  return `${d(pts)} ${d(br)}`;
+};
+const S2_FEET = gpose({ fl: { a: -14, b: 60 }, fr: { a: -8, b: 56 }, hl: { a: 24, b: -74 }, hr: { a: 14, b: -68 } });
+const S2_PROJ0 = placed(0, 0, 90, flat(960, 470, 5.6));
+const S2_CRACKS = ([0, 1, 2, 3] as const).map((w) => {
+  const foot = S2_PROJ0(planFoot(S2_FEET, w));
+  const out = Math.atan2(foot.y - 470, foot.x - 960) * (180 / Math.PI);
+  return [crackFrom(foot, out - 20, 170, 400 + w * 7), crackFrom(foot, out + 35, 120, 450 + w * 7)];
+});
 const crack2 = 'M 860 300 L 822 270 L 800 284 L 760 236 L 716 240 L 690 196 L 632 182 L 600 120 M 760 236 L 744 190 L 706 160 M 880 318 L 930 296 L 962 316 L 1016 290 L 1050 312 L 1110 300 L 1150 330 M 1016 290 L 1030 246 L 1074 222';
 export const S2: React.FC<ShotProps> = ({ t, len, f }) => {
   const z = kf(t, [[0, 1.02], [len, 1.15]], easeOut);
@@ -172,11 +227,14 @@ export const S2: React.FC<ShotProps> = ({ t, len, f }) => {
   });
   const light = { x: 760, y: 780 };
   const proj = placed(0, drop, 90, flat(960, 470, 5.6));
-  const crack = clamp((t - 1) / 40, 0, 1);
+  const crack = clamp((t - 1) / 30, 0, 1);
+  // out from under every foot, spreading through "dia bakal jatuh" and lurching on the slip
+  const spread = (w: number) => clamp((t - 14 - w * 4) / 30) * 0.8 + (t >= S2_SLIP ? 0.2 * clamp((t - S2_SLIP) / 4) : 0);
   return (
     <g transform={camT(960, 470 + drop * 0.4, z)}>
       <Plaster id="p2" light={light} />
-      <Crack d={crack2} p={crack} />
+      <Crack d={crack2} p={crack} w={9} />
+      {S2_CRACKS.map((cs, w) => cs.map((d, i) => <Crack key={`${w}${i}`} d={d} p={spread(w) * (i ? 0.9 : 1)} w={i ? 6 : 8.5} />))}
       <GeckoPlan pose={gp} proj={proj} id="g2" pupil={0.3} kom={1} shadow={{ dx: 8, dy: 18, o: 0.55 }} />
       <FallingFlakes t={t} from={4} at={{ x: 820, y: 280 }} n={6} spread={60} seed={210} />
       <FallingFlakes t={t} from={22} at={{ x: 1010, y: 300 }} n={6} spread={70} seed={230} />
@@ -330,10 +388,6 @@ export const S6: React.FC<ShotProps> = ({ t, len }) => {
       <ellipse cx={1170} cy={CEIL + 430} rx={95} ry={110} fill="#FFF2CC" />
       <Glow x={1170} y={CEIL + 430} r={300} o={0.9} />
       <Glow x={1170} y={CEIL + 430} r={700} o={0.4} />
-      {/* its shadow on the far wall, thrown left by the bulb: it hangs in the air, in front of the wall */}
-      <g transform={`translate(-150 40) rotate(${ang} ${pivot.x} ${pivot.y})`} opacity={0.35 * dang} filter="url(#blur10)">
-        <GeckoSide pose={pose} x={gx} y={gy} k={K6} flip={-1} face={-1} id="g6s" dark={1} />
-      </g>
       <g transform={`rotate(${ang} ${pivot.x} ${pivot.y})`}>
         <GeckoSide pose={pose} x={gx} y={gy} k={K6} flip={-1} face={-1} id="g6" rim="rimBulbL" />
       </g>
@@ -403,7 +457,7 @@ export const S7: React.FC<ShotProps> = ({ t, len }) => {
       <rect x={-1500} y={-1500} width={5000} height={5000} fill={SCH.ground} />
       <Schematic t={t} id="sc7" />
       <g opacity={1 - merge * 0.88}>
-        <DrawOn d="M 960 900 L 960 600 M 860 900 L 1060 900" t={t} dur={8} width={6} />
+        <DrawOn d="M 960 770 L 960 600 M 890 770 L 1030 770" t={t} dur={8} width={6} />
         <DrawOn d={`M ${lx} ${ly} L ${px} ${py}`} t={t - 2} dur={8} width={6} />
         <DrawOn d={`M ${lx - 100} ${ly + 54} L ${lx + 100} ${ly + 54} M ${lx} ${ly} L ${lx - 100} ${ly + 54} M ${lx} ${ly} L ${lx + 100} ${ly + 54}`} t={t - 4} dur={8} width={4} color={SCH.dim} />
         <DrawOn d={`M ${px - 100} ${py + 54} L ${px + 100} ${py + 54} M ${px} ${py} L ${px - 100} ${py + 54} M ${px} ${py} L ${px + 100} ${py + 54}`} t={t - 4} dur={8} width={4} color={SCH.dim} />
@@ -481,7 +535,7 @@ export const S9: React.FC<ShotProps> = ({ t, len, f }) => {
   // it has already let go: the body drops belly-up, slow at first, then fast into the floor right behind Pip
   const p = t < H - 8 ? 0.28 * Math.pow(t / (H - 8), 1.4) : lerp(0.28, 1, easeIn(clamp((t - (H - 8)) / 8)));
   const top = { x: 850, y: SIDE.ceil + 33 * k };
-  const bottom = { x: 835, y: SIDE.floor + 10 };
+  const bottom = { x: 835, y: SIDE.floor - 6 };
   const hit = t >= H;
   const bounce = hit ? settle(t - H, 0.06, 1.6, 4) : 0;
   const gx = lerp(top.x, bottom.x, clamp(p));
@@ -522,7 +576,7 @@ export const S9: React.FC<ShotProps> = ({ t, len, f }) => {
               return <circle key={`d${i}`} cx={gx + Math.cos(a) * (200 + q * 300)} cy={SIDE.floor + Math.sin(a) * (10 + q * 80)} r={11 * (1 - q)} fill="#8E8678" opacity={0.6 * (1 - q)} />;
             })
           : null}
-        <PipWithCookie pose={{ ...pip, ...pipFace }} bite={0.6} />
+        {/* behind him: drawn before Pip, landing a little upstage of his feet */}
         <GeckoSide
           pose={gside({ pupil: 0.12, jaw: hit ? 0 : 0.25, legs: [{ a: 40 + flail * 16, b: -40 }, { a: 18 - flail * 12, b: -30 }, { a: -40 - flail * 12, b: 50 }, { a: -16 + flail * 10, b: 40 }], arch: hit ? 0 : 10, tailCurl: hit ? 6 : -14 + flail * 10 })}
           x={gx}
@@ -535,6 +589,7 @@ export const S9: React.FC<ShotProps> = ({ t, len, f }) => {
           kom={1}
           rim={hit ? 'rimFridge' : 'rimBulbL'}
         />
+        <PipWithCookie pose={{ ...pip, ...pipFace }} bite={0.6} />
       </SideKitchen>
       {hit && t < H + 3 ? <Glow x={SIDE.bulbX} y={SIDE.ceil + SIDE.cord} r={320} o={1 - (t - H) / 3} /> : null}
     </g>
@@ -592,6 +647,7 @@ const pipSide = (k: number, p: Partial<Pose>) => {
 };
 
 // ---------------------------------------------------------------- S11 · "Kabar buruknya?" Pip spins round and screams
+const G11_ROT = -30;
 export const S11: React.FC<ShotProps> = ({ t }) => {
   const k = SIDE.k * 1.1;
   const spin = kf(t, [[0, 0], [5, 1]], easeOut);
@@ -602,24 +658,33 @@ export const S11: React.FC<ShotProps> = ({ t }) => {
     look: lerp(0.3, -0.6, spin),
     tilt: lerp(0, 6, spin) + jolt * 2,
     headTilt: 4,
-    armR: { a: lerp(44, 160, spin), b: lerp(100, 30, spin) },
-    armL: { a: lerp(16, -150, spin), b: lerp(-10, -30, spin) },
+    armR: { a: lerp(44, 104, spin), b: lerp(100, 52, spin) },
+    armL: { a: lerp(16, 104, spin), b: lerp(-10, 52, spin) },
     legL: { a: lerp(0, -12, spin), b: 0 },
     legR: { a: lerp(0, 10, spin), b: 0 },
-    squash: -0.04 * Math.max(0, jolt),
+    squash: -0.07 * spin - 0.04 * Math.max(0, jolt),
   });
+  const scream = t < 4 ? 0 : clamp((t - 4) / 2) * (0.85 + 0.15 * Math.sin(t * 2.3));
   // the cookie flies off on the scream
   const cq = clamp((t - 4) / 20);
   const c0 = toWorld(pose, joints(pose).armR.end);
   const cookie = t < 4 ? c0 : { x: 1150 + cq * 260, y: 600 - Math.sin(cq * Math.PI) * 260 + cq * cq * 300 };
   // the giant, standing now, its head right behind where Pip was looking away
   const gk = k * 1.05;
+  // reared up on its hind legs (the near hind foot pinned to the floor from the rig's own foot position), front claws
+  // up and out in fright, like Pip's hands
+  const claws = Math.sin(t / 2.2) * 6;
+  const g11 = gside({ pupil: 0.14, headPitch: 22, jaw: 0, arch: 8, legs: [{ a: 70 + claws, b: 46 }, { a: 58 - claws, b: 52 }, { a: 4, b: 26 }, { a: 12, b: 20 }], tailCurl: 14 });
+  const ff = sideFootLocal(g11, 2);
+  const rr = (G11_ROT * Math.PI) / 180;
+  const g11y = SIDE.floor - 4 - (ff.x * Math.sin(rr) + ff.y * Math.cos(rr)) * gk;
   const sh = t >= 5 && t < 14 ? { x: Math.sin(t * 3.1) * 10 * (1 - (t - 5) / 9), y: Math.cos(t * 3.9) * 7 * (1 - (t - 5) / 9) } : { x: 0, y: 0 };
   return (
     <g transform={camT(1010 + sh.x, 470 + sh.y, kf(t, [[0, 1.55], [30, 1.65]]))}>
       <DarkSide t={t + 40} id="sk11">
-        <GeckoSide pose={gside({ pupil: 0.14, headPitch: 18, jaw: 0, arch: 8, legs: [{ a: -4, b: -10 }, { a: -8, b: -8 }, { a: -24, b: 40 }, { a: -14, b: 30 }], tailCurl: 10 })} x={770} y={SIDE.floor - 60 * gk} k={gk} face={1} rot={-22} id="g11" kom={1} dark={0.35} rim="rimFridgeK" />
+        <GeckoSide pose={g11} x={770} y={g11y} k={gk} face={1} rot={G11_ROT} id="g11" kom={1} dark={0.35} rim="rimFridgeK" />
         <Hero look={HERO} pose={{ ...pose, expr: spin > 0.4 ? 'shock' : 'neutral', blink: 0 }} rimId="rimFridge" shadow={0.6} />
+        {scream > 0 ? <Scream pose={pose} open={scream} /> : null}
         <Cookie x={cookie.x} y={cookie.y} s={0.5 * pose.scale} rot={-12 + cq * 500} bite={0.6} seed={3} />
         {spin > 0.6 && t < 22
           ? [0, 1, 2].map((i) => {
@@ -639,14 +704,15 @@ const S12_JERK = 4;
 export const S12: React.FC<ShotProps> = ({ t, len }) => {
   const j = t < S12_JERK ? 0 : 1 - Math.exp(-(t - S12_JERK) / 1.6);
   const back = j * 70 + (t >= S12_JERK ? settle(t - S12_JERK, 10, 2.2, 3) : 0);
-  const pose = gside({ pupil: lerp(0.12, 0.95, j), headPitch: 6 + j * 16, jaw: j * 0.7, throat: j });
+  // the front claws jerk up with the head (the same fright as S11), clear of the caption
+  const pose = gside({ pupil: lerp(0.12, 0.95, j), headPitch: 6 + j * 16, jaw: j * 0.7, throat: j, legs: [{ a: lerp(66, 52, j), b: lerp(24, 64, j) }, { a: lerp(58, 44, j), b: lerp(30, 70, j) }, { a: -20, b: 40 }, { a: -14, b: 30 }] });
   return (
-    <g transform={camT(980, 600, kf(t, [[0, 2.5], [len, 2.62]]))}>
+    <g transform={camT(980, 520, kf(t, [[0, 2.5], [len, 2.62]]))}>
       <NightDefs />
       <rect x={-1500} y={-1500} width={5000} height={5000} fill="#08070C" />
       <rect x={1150} y={-200} width={400} height={1400} fill="#B4C6E2" opacity={0.55} />
       <Glow x={1180} y={460} r={420} kind="cool" o={0.5} />
-      <GeckoSide pose={pose} x={760 - back} y={540} k={5.2} face={1} only="head" id="g12" kom={1} dark={0.3} rim="rimFridgeK" />
+      <GeckoSide pose={pose} x={760 - back} y={540} k={5.2} face={1} id="g12" kom={1} dark={0.3} rim="rimFridgeK" />
     </g>
   );
 };
@@ -672,10 +738,12 @@ export const S13: React.FC<ShotProps> = ({ t }) => {
   const base = { x: lerp(X0, -1100, S13_RUN(S13_SNAP)) + 44 * k, y: SIDE.floor - 8 };
   const scale = (170 * k) / 378;
   const hop = snapped ? settle(t - S13_SNAP, 1, 1.6, 3) : 0;
-  const pose = poseAt(0, [{ f: 0, p: { x: PIP_SIDE_X + 30, y: SIDE.floor - 140 * scale - Math.max(0, hop) * 24, scale, yaw: -0.86, facing: -1, look: -0.4, armR: { a: 150, b: 30 }, armL: { a: -150, b: -30 }, tilt: -6, legL: { a: snapped ? -14 : 0, b: snapped ? 20 : 0 } } }]);
+  const pose = poseAt(0, [{ f: 0, p: { x: PIP_SIDE_X + 30, y: SIDE.floor - 140 * scale - Math.max(0, hop) * 24, scale, yaw: -0.86, facing: -1, look: -0.4, armR: { a: 104, b: 52 }, armL: { a: 104, b: 52 }, tilt: -6, legL: { a: snapped ? -14 : 0, b: snapped ? 20 : 0 } } }]);
   return (
     <g transform={camT(800, 600, kf(t, [[0, 1.0], [30, 1.05]]))}>
       <DarkSide t={t + 80} id="sk13">
+        {/* the fridge's cold light spilling across the floor, so the tail reads against the dark tiles */}
+        <ellipse cx={base.x + 170} cy={SIDE.floor + 4} rx={330} ry={30} fill="#B4C6E2" opacity={0.2} />
         {snapped ? <DroppedTail x={base.x} y={base.y} k={k} rot={2} sy={0.3} w={1} ph={(t - S13_SNAP) / 1.5} id="dt13" kom={1} /> : null}
         <GeckoSide
           pose={gside({ pupil: 0.85, headPitch: 6, legs, tailLen: snapped ? 0.06 : 1, waveAmp: snapped ? 0 : 10, wave: t / 1.6, tailCurl: snapped ? 0 : -3 })}
@@ -689,11 +757,11 @@ export const S13: React.FC<ShotProps> = ({ t }) => {
           rim="rimFridgeK"
         />
         <Hero look={HERO} pose={{ ...pose, expr: 'shock', blink: 0 }} rimId="rimFridge" shadow={0.6} />
-        {snapped && t < S13_SNAP + 7
-          ? Array.from({ length: 6 }).map((_, i) => {
-              const q = (t - S13_SNAP) / 7;
-              const a = -Math.PI * (0.15 + i * 0.14);
-              return <path key={i} d={`M ${base.x + Math.cos(a) * (30 + q * 50)} ${base.y - 20 + Math.sin(a) * (30 + q * 50)} l ${Math.cos(a) * 26} ${Math.sin(a) * 26}`} stroke="#E8EEFF" strokeWidth={5} strokeLinecap="round" opacity={1 - q} />;
+        {snapped && t < S13_SNAP + 10
+          ? Array.from({ length: 8 }).map((_, i) => {
+              const q = (t - S13_SNAP) / 10;
+              const a = -Math.PI * (0.08 + i * 0.12);
+              return <path key={i} d={`M ${base.x + Math.cos(a) * (34 + q * 60)} ${base.y - 20 + Math.sin(a) * (34 + q * 60)} l ${Math.cos(a) * 40} ${Math.sin(a) * 40}`} stroke="#FFF6D8" strokeWidth={7} strokeLinecap="round" opacity={1 - q * q} />;
             })
           : null}
       </DarkSide>
@@ -734,7 +802,7 @@ export const S14: React.FC<ShotProps> = ({ t, len, f }) => {
   const w = 0.75 + 0.25 * Math.sin(t / 9);
   const ph = t / 2.0;
   const cx = 960 + Math.sin(t / 13) * 6;
-  const cy = kf(t, [[0, 600], [len, 585]]) + Math.cos(t / 11) * 5;
+  const cy = kf(t, [[0, 720], [len, 705]]) + Math.cos(t / 11) * 5;
   void f;
   return (
     <g transform={camT(cx, cy, kf(t, [[0, 1.02], [len, 1.08]]))}>
@@ -742,7 +810,7 @@ export const S14: React.FC<ShotProps> = ({ t, len, f }) => {
       <rect x={-1500} y={-1500} width={5000} height={5000} fill="#07040C" opacity={0.36} />
       {/* the fridge's cold light from the right */}
       <rect x={1180} y={-600} width={600} height={2400} fill="#B4C6E2" opacity={0.08} style={{ mixBlendMode: 'screen' }} />
-      <DroppedTail x={900} y={130} k={6.67} rot={84} w={w} ph={ph} id="dt14" kom={1} />
+      <DroppedTail x={900} y={110} k={6.67} rot={84} w={w} ph={ph} id="dt14" kom={1} />
       {[0, 1].map((i) => (
         <Sneaker key={i} x={880 + i * 150 - hop * 10 * (i ? -1 : 1)} y={-70 - hop * 190 - i * 24} s={1.6} rot={180 + (i ? -8 : 8)} />
       ))}
@@ -752,7 +820,7 @@ export const S14: React.FC<ShotProps> = ({ t, len, f }) => {
         return q > 0 && q < 1
           ? Array.from({ length: 7 }).map((_, i) => {
               const ang = (i / 7) * Math.PI * 2;
-              return <circle key={`${j}-${i}`} cx={990 + Math.cos(ang) * (30 + q * 70)} cy={900 + Math.sin(ang) * (12 + q * 30)} r={6 * (1 - q)} fill="#CFC3AE" opacity={0.5 * (1 - q)} />;
+              return <circle key={`${j}-${i}`} cx={990 + Math.cos(ang) * (30 + q * 70)} cy={880 + Math.sin(ang) * (12 + q * 30)} r={6 * (1 - q)} fill="#CFC3AE" opacity={0.5 * (1 - q)} />;
             })
           : null;
       })}
@@ -761,7 +829,8 @@ export const S14: React.FC<ShotProps> = ({ t, len, f }) => {
 };
 
 // ---------------------------------------------------------------- S15 · "Untung cicak di rumahmu kecil… kan?" the loop
-const S15_TURN = 52; // on "kan?": the little cicak turns its head to us; then the cut back to frame 0
+const S15_TURN = 50; // on "kan?": the little cicak turns its head to us
+const S15_BACK = 58; // then the pull back to the hook's framing
 export const S15: React.FC<ShotProps> = ({ t, len, f }) => {
   const R = HOOK_R();
   const pp = pipFridgePose(R, f);
@@ -769,18 +838,24 @@ export const S15: React.FC<ShotProps> = ({ t, len, f }) => {
   const g = ceilGecko(R, SMALL)({ x: -20, y: 0 });
   // the camera cranes up from Pip at the fridge to the ceiling, and settles close on an ordinary little cicak
   const u = kf(t, [[0, 0], [40, 1]], easeInOut);
-  const cx = lerp(pipAt.x - 40, g.x, u);
-  const cy = lerp(pipAt.y + 60, g.y + 24, u);
-  const z = lerp(2.2, 6.2, u) * kf(t, [[40, 1], [len, 1.12]]);
+  const cx1 = lerp(pipAt.x - 40, g.x, u);
+  const cy1 = lerp(pipAt.y + 60, g.y + 24, u);
+  const z1 = lerp(2.2, 6.2, u) * kf(t, [[40, 1], [S15_BACK, 1.08]]);
+  // after "kan?" a fast pull back to exactly the hook's framing and light, so the cut to frame 0 only swaps the little
+  // cicak for the giant in the same spot: the loop's seam is a match cut
+  const back = kf(t, [[S15_BACK, 0], [len - 1, 1]], easeInOut);
+  const cx = lerp(cx1, HOOK.cx, back);
+  const cy = lerp(cy1, HOOK.cy + 2, back);
+  const z = Math.exp(lerp(Math.log(z1), Math.log(HOOK.z), back));
   const head = kf(t, [[S15_TURN, -8], [S15_TURN + 6, 30], [S15_TURN + 9, 25]], easeOut);
   const gp = ceilPose(f, { head, bend: 2, tail: -24 + Math.sin(t / 11) * 3 });
   return (
     <g transform={camT(cx, cy, z)}>
       <NightKitchen
         R={R}
-        t={t + 900}
+        t={t + 600 - len}
         id="k15"
-        veil={0.5}
+        veil={0.6}
         ceiling={<GeckoPlan pose={gp} proj={ceilGecko(R, SMALL)} id="g15" pupil={0.35} kom={0} shadow={{ dx: 0, dy: 3, o: 0.5 }} />}
         mid={<PipWithCookie pose={{ ...pp, blink: life(t, 5).blink }} bite={0.25} />}
       />
