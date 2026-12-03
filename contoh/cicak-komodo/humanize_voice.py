@@ -10,7 +10,8 @@ What gives a TTS read away, and what this does about each:
     the payoff runs a little faster and louder, "Tepat di belakangmu." slower and quieter, "Mustahil." punchier
     (rubberband, formants preserved, so the voice itself does not change)
   * a dry, band-limited voice in digital silence            -> light mic colour (low cut, warmth, tamed 3 kHz edge,
-    de-esser, gentle compression), a small-room reverb at a few percent, and a faint noise floor under the gaps
+    de-esser) and a very faint noise floor under the gaps. No reverb and no compressor: both lengthened the tails of
+    words, which reads as echo; a soft expander tightens the tails instead.
 The voice's words and pitch are untouched. Sentences are found as the 18 stretches of speech between the 17 pauses
 of 0.15 s or more; a different read (a new take with other pauses) needs PAUSES/LINES checked against it.
 """
@@ -121,25 +122,16 @@ for k, ((a, b), (tempo, gain)) in enumerate(zip(segs, LINES)):
 pieces.append(np.zeros(int(TAIL * SR)))
 y = np.concatenate(pieces)
 
-# a small room: early reflections and a short diffuse tail (RT ~0.25 s), mixed low, so the voice sits in a space
 rng = np.random.default_rng(3)
-n_ir = int(0.35 * SR)
-t = np.arange(n_ir) / SR
-ir = rng.standard_normal(n_ir) * np.exp(-t / 0.045) * (t > 0.008)
-for d, g in ((0.011, 0.5), (0.017, 0.35), (0.026, 0.28), (0.033, 0.2)):
-    ir[int(d * SR)] += g
-ir /= np.sqrt(np.sum(ir ** 2))
-L = len(y) + n_ir
-nfft = 1 << (L - 1).bit_length()
-wet = np.fft.irfft(np.fft.rfft(y, nfft) * np.fft.rfft(ir, nfft), nfft)[: len(y)]
-y = y + wet * 0.06 * np.abs(y).max() / max(1e-9, np.abs(wet).max())
+# no added room: an earlier version mixed in a small-room reverb, and it read as echo (tails 250 -> 680 ms)
 # a faint noise floor (pink-ish), so the gaps are not digital silence
 nf = np.cumsum(rng.standard_normal(len(y))) ; nf -= np.convolve(nf, np.ones(2000) / 2000, mode='same')
-y = y + nf / max(1e-9, np.abs(nf).max()) * 10 ** (-60 / 20)
+y = y + nf / max(1e-9, np.abs(nf).max()) * 10 ** (-68 / 20)
 write(tmp / 'mix.wav', y / max(1e-9, np.abs(y).max()) * 0.7)
 
-# mic colour: low cut, a little warmth, the TTS edge at ~3 kHz taken down, a touch of air, de-essing, gentle compression
-chain = ('highpass=f=75,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3100:t=q:w=1.2:g=-2,equalizer=f=6500:t=q:w=1:g=1,'
-         'deesser=i=0.35,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140:makeup=2')
+# mic colour: low cut, the TTS edge at ~3 kHz taken down, a touch of air, de-essing; no compressor (it lifted the tails
+# of words, which reads as echo) but a soft downward expander that tightens them a little below the original's
+chain = ('highpass=f=75,equalizer=f=220:t=q:w=1:g=0.5,equalizer=f=3100:t=q:w=1.2:g=-2,equalizer=f=6500:t=q:w=1:g=1,'
+         'deesser=i=0.35,agate=threshold=0.035:ratio=3:range=0.18:attack=4:release=50:knee=3')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp / 'mix.wav'), '-af', chain, '-ar', str(SR), '-ac', '1', out], check=True)
 print(f'{len(x) / SR:.2f} s in -> {len(y) / SR:.2f} s out: {out}')

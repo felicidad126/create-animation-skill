@@ -54,8 +54,9 @@ dan suara kering di atas hening digital. `humanize_voice.py` mengatasinya tanpa 
   setelah "Jadi dia jatuh." untuk BUK, jeda komedi sebelum "kan?";
 - tempo dan level per kalimat (`LINES`): payoff sedikit lebih cepat dan keras, "Tepat di belakangmu." lebih pelan dan
   lirih, "Mustahil." lebih tegas (rubberband, formant dipertahankan);
-- warna mic (low cut, sedikit hangat, ujung tajam 3 kHz diturunkan, de-esser, kompresi halus), ruang kecil beberapa
-  persen, dan noise floor tipis di sela kata.
+- warna mic (low cut, ujung tajam 3 kHz diturunkan, de-esser) dan noise floor sangat tipis di sela kata. Tanpa reverb
+  dan tanpa kompresor: keduanya memperpanjang ekor kata sehingga terdengar bergema (ekor 250 -> 680 ms). Expander halus
+  justru merapatkan ekornya (±190 ms, lebih kering dari aslinya).
 
 Dari folder studio:
 
