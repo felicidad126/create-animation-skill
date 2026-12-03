@@ -1,12 +1,13 @@
 # Contoh: cicak-komodo ("Bagaimana kalau cicak di rumahmu sebesar komodo?", v2)
 
-Sumber episode 9:16 (±25 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
+Sumber episode 9:16 (±25,4 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
 pertama: cicak raksasa sudah menempel di plafon, tepat di atas stickman yang berdiri di depan kulkas terbuka. Setelah
 itu sains (bulu halus di telapak kaki, 3 g, 40% kulit harus lengket), lalu jatuh, "tepat di belakangmu", ekor putus,
 dan loop kembali ke frame 0.
 
 `words.json` dan `timeline.json` di sini mengikuti narasi "Brave Cloud" (TTS, kecepatan 100%) yang sudah diolah dengan
-`humanize_voice.py` supaya tidak terlalu terdengar seperti AI. Semua potongan, aksi, teks atas, efek, dan musik
+`prosody.py` (intonasi) lalu `humanize_voice.py` (jeda, tempo, warna mic) supaya tidak kaku dan tidak terlalu terdengar
+seperti AI. Semua potongan, aksi, teks atas, efek, dan musik
 dipasang pada kata (bukan detik), jadi narasi lain cukup ditiming ulang dan semuanya ikut bergeser sendiri.
 
 ## Isi folder
@@ -18,6 +19,7 @@ dipasang pada kata (bukan detik), jadi narasi lain cukup ditiming ulang dan semu
 | `cicak.tsx` | rig cicak: satu gambar tampak atas (perut untuk plafon, punggung untuk lantai), diproyeksikan ke bidang plafon/lantai |
 | `dapur.tsx` | dapur malam yang digambar asli untuk 9:16. Ada dua tinggi kamera: `LOW` (plafon mendominasi) dan `EYE` (setinggi mata, untuk aksi di lantai) |
 | `hud.tsx` | teks besar di sepertiga atas per beat (wajib dari skrip), dipasang pada kata. Juga berisi helper waktu kata |
+| `prosody.py` | membentuk ulang intonasi narasi TTS (Praat/PSOLA): puncak nada di kata kunci, pertanyaan naik, "Tepat di belakangmu." rendah dan datar |
 | `humanize_voice.py` | mengolah narasi TTS: jeda per kalimat sesuai makna, tempo dan level per kalimat, warna mic, ruang kecil, noise floor tipis |
 | `sound.py` | membuat musik (bed tegang yang berhenti saat BUK, music box yang naik di loop), dengung kulkas, "krek", dan "slap" dari kode + klip library gratis |
 
@@ -38,7 +40,14 @@ export const EPISODES = [rewind, copyPaste, cicakKomodo];
 
 ## Narasi
 
-Narasi TTS mudah dikenali dari jeda yang selalu sama (±0,45 detik di setiap akhir kalimat), tempo dan level yang datar,
+Narasi TTS terdengar kaku karena setiap kalimat memakai lagu yang sama: kata pertama paling tinggi, lalu turun rata
+dan jatuh di kata terakhir, termasuk pertanyaan ("…sebesar komodo?" turun 5,8 semitone). `prosody.py` (perlu
+`pip install praat-parselmouth`) menurunkan awal kalimat yang selalu tinggi, memberi aksen nada pada kata kunci
+("jatuh", "super halus", "Empat puluh persen", "Mustahil", "semeter") dan sedikit memanjangkannya, membuat pertanyaan
+benar-benar naik ("komodo?", "kan?"), membiarkan "Kabar buruknya…" dan "kecil…" menggantung, dan membuat "Tepat di
+belakangmu." rendah, datar, dan lebih pelan.
+
+Selain itu, narasi TTS mudah dikenali dari jeda yang selalu sama (±0,45 detik di setiap akhir kalimat), tempo dan level yang datar,
 dan suara kering di atas hening digital. `humanize_voice.py` mengatasinya tanpa mengubah suara atau kata:
 
 - jeda diatur satu per satu (`PAUSES`): cepat di rentetan payoff, menggantung di "Kabar buruknya…", hening ±0,7 detik
@@ -51,7 +60,15 @@ dan suara kering di atas hening digital. `humanize_voice.py` mengatasinya tanpa 
 Dari folder studio:
 
 ```bash
-python src/episodes/cicak-komodo/humanize_voice.py narasi.mp3 narasi-human.wav
+python <engine>/scripts/voice_local.py cicak-komodo --audio narasi.mp3 --lang id --model small --no-tighten && cp out/cicak-komodo/words_raw.json narasi-words.json
+```
+
+```bash
+python src/episodes/cicak-komodo/prosody.py narasi.mp3 narasi-words.json narasi-pros.wav
+```
+
+```bash
+python src/episodes/cicak-komodo/humanize_voice.py narasi-pros.wav narasi-human.wav
 ```
 
 ```bash

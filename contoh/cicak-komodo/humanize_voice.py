@@ -51,16 +51,16 @@ LINES = [
     (1.06, 0.0),   # Cukup buat badan beberapa gram.
     (1.02, 0.0),   # Tapi seberat manusia?
     (1.04, 0.0),   # Empat puluh persen kulitnya harus lengket.
-    (0.98, 1.5),   # Mustahil.                     (punch)
+    (1.00, 1.5),   # Mustahil.                     (punch; prosody.py already lengthens it)
     (1.00, 0.0),   # Jadi dia jatuh.
-    (0.92, -3.5),  # Tepat di belakangmu.          (slow, close, quiet)
+    (0.97, -3.5),  # Tepat di belakangmu.          (slow, close, quiet; prosody.py slows it too)
     (1.06, 1.0),   # Kabar buruknya?
     (1.08, 1.0),   # Dia kaget.
     (1.08, 1.0),   # Ekornya lepas.
     (1.06, 1.0),   # Panjangnya semeter lebih.
     (1.04, 1.0),   # Dan masih gerak.
     (1.00, 0.0),   # Untung cicak di rumahmu kecil...
-    (0.95, -1.5),  # kan?
+    (1.00, -1.5),  # kan?                          (prosody.py lengthens it)
 ]
 LEAD, TAIL, PAD = 0.06, 0.25, 0.03
 
