@@ -425,3 +425,4 @@ ffmpeg -i short.wav -i rev.wav -i short.wav -i rev.wav -filter_complex "[0][1]ac
 | Bass vanishes on a phone | lows with nothing above 150-200 Hz | add harmonics; keep under 120 Hz mono |
 | A new BGM doubled the old one | new score laid over the mixed master | replace only the music stem |
 | Film delivered with no human listen | meters passed | one person hears the 8-second sample and the final file; say if not |
+| The film sounds like a template | a whoosh on every cut, risers before every reveal, a stock corporate or lo-fi bed, meme sounds | `anti-slop.md` 6; `slopcheck.py` counts whooshes on cuts, risers, booms and the music brief |

@@ -235,6 +235,10 @@ second** (2.0-2.7: What-If lands 2.7 after cutting pauses; the 10 s-block templa
   directions in [brackets] (see `voice-and-captions.md` for tags).
 - **Say each fact once.** The same number on two beats ("about 400", then "400+") is one fact told twice.
 - **Read it aloud at pace.** Anything you stumble on, the voice model will too.
+- **No model-shaped lines**: a throat-clearing opener, an announced twist ("But here's the catch"), "not X, but Y",
+  inflated words, a narrated feeling, a spelled-out moral, "comment below". In Indonesian also the report register
+  ("hal tersebut", "merupakan", "Di era digital ini") and *Anda* mixed with *kamu*. Lists and rewrites:
+  `anti-slop.md` 3; run `scripts/slopcheck.py` on the script before any voice is made.
 
 ## 6. Every line is a picture
 
@@ -324,3 +328,4 @@ second** (2.0-2.7: What-If lands 2.7 after cutting pauses; the 10 s-block templa
 | The same number is said twice | repetition across hook and card | say it once, or record why the repeat earns its place |
 | Every joke has the same shape | one device carries the comedy | pitch across four devices, at most 60% on one |
 | An invented statistic slips in when a source is thin | filling a gap | ask for the source text; cut or mark the claim as metaphor |
+| The script sounds like an AI wrote it | stock openers, announced twists, morals, engagement bait; written register in Indonesian | `anti-slop.md` 3; `slopcheck.py` before the voice; read it aloud as the viewer |

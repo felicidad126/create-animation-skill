@@ -16,8 +16,13 @@ musik, dan pemeriksaan kualitas. Skill ini menggabungkan delapan skill referensi
   graphic 3D), Blender (karakter 3D kotak-kotak), model video AI (Veo, Kling, Runway, Sora) dengan karakter yang
   dikunci, dan cara meniru gerak animasi referensi frame demi frame.
 - **Ilmu kerajinan:** struktur cerita (7 beat What-If, hook-problem-twist-payoff, viral 5 beat, dll.), tata visual,
-  prinsip gerak (12 prinsip Disney, easing, koreografi), suara dan mixing, serta gerbang kualitas dan daftar
-  "anti-slop" supaya hasil tidak terlihat seperti buatan AI.
+  prinsip gerak (12 prinsip Disney, easing, koreografi), suara dan mixing, serta gerbang kualitas.
+- **Anti-slop** (`references/anti-slop.md`): supaya hasil tidak terasa "dibuat AI". Mencakup naskah (pembuka klise
+  seperti "Tahukah kamu" atau "Bayangkan jika", "bukan sekadar X, melainkan Y", "Pelajarannya?", "tulis di kolom
+  komentar", bahasa laporan seperti "hal tersebut" dan "merupakan"), metafora visual pasaran (bola lampu di atas
+  kepala, roda gigi di otak, panah naik), suara (whoosh di setiap potongan, musik korporat), prompt video AI
+  ("cinematic, 8k, masterpiece"), sampai caption posting (#fyp, deretan emoji). Alat `scripts/slopcheck.py`
+  menghitung ciri-ciri itu secara otomatis dalam bahasa Indonesia dan Inggris, sebelum kredit suara terpakai.
 
 ## Pasang
 
@@ -49,7 +54,7 @@ cd animation-studio && npm install
 python ~/.claude/skills/create-animation/engines/remotion-studio/scripts/new_episode.py bekukan-waktu --format 9x16 --lang id
 ```
 
-Lalu Claude menulis naskah → suara → `plan.py` (daftar shot) → `stills.mjs` + `board.py` (storyboard) → animasi →
+Lalu Claude menulis naskah → `slopcheck.py` (cek slop sebelum suara dibuat) → suara → `plan.py` (daftar shot) → `stills.mjs` + `board.py` (storyboard) → animasi →
 `sfx.py` (suara) → `master.py` (MP4 final -14 LUFS + laporan). Rincian lengkap ada di `SKILL.md` dan
 `references/engine-remotion.md`.
 
@@ -74,6 +79,6 @@ Catatan lisensi: paket gratis ElevenLabs tidak untuk komersial; Remotion gratis 
 | `references/` | panduan rinci: cerita, visual, gaya, gerak, suara, kualitas, dan tiap engine |
 | `engines/remotion-studio/studio/` | proyek Remotion yang disalin per proyek |
 | `engines/remotion-studio/scripts/` | skrip pipeline (scaffold, suara, plan, storyboard, sfx, mixcheck, motion grid, master) |
-| `scripts/` | alat bantu lintas engine: `motionscan.py` (deteksi bagian diam/frame meloncat), `stemcheck.py` (cek musik/efek menutupi suara), `bgm.py` (musik latar gratis), `capture_html.js` (halaman HTML jadi MP4 frame demi frame) |
-| `evals/` | tiga kasus uji untuk `claude plugin eval` |
+| `scripts/` | alat bantu lintas engine: `slopcheck.py` (cek ciri "buatan AI" di naskah, `.srt`, prompt, caption, rencana suara, dan kode UI), `motionscan.py` (deteksi bagian diam/frame meloncat), `stemcheck.py` (cek musik/efek menutupi suara), `bgm.py` (musik latar gratis), `capture_html.js` (halaman HTML jadi MP4 frame demi frame) |
+| `evals/` | empat kasus uji untuk `claude plugin eval` (termasuk naskah bahasa Indonesia tanpa slop) |
 | `NOTICE.md` | sumber dan lisensi tiap bagian |

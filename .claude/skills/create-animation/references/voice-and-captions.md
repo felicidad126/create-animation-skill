@@ -98,6 +98,9 @@ make the final takes with the chosen voice.
 - **Numbers, money, symbols**: spell them as spoken in the voice text and keep the figures for the screen. Keep two
   fields per line, `text` (spoken) and `display` (shown); "24" on screen takes the frames of "twenty four".
 - **Names**: keep an alias list for the transcriber (a name it hears another way); install eSpeak NG for Kokoro.
+- **Spoken register**: an Indonesian narration is spoken Indonesian (one pronoun, plain verbs, no "hal tersebut" or
+  "merupakan"); no dashes, semicolons or emoji in the voice text. `scripts/slopcheck.py` checks the script and the
+  `.srt` (`anti-slop.md` 3 and 5).
 - **Not spoken**: words in `[brackets]` or `(parentheses)` are direction, not speech; make sure the TTS step strips
   them, or the voice reads them aloud.
 - **One take or one per line.** One take of the whole script (the studio's `voice.py`) flows naturally but any word
