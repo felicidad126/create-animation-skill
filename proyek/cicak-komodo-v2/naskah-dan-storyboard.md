@@ -15,14 +15,14 @@ super halus").
 
 | Bagian | Naskah | Jadi | Shot | Visual | Teks di layar |
 |---|---|---|---|---|---|
-| HOOK | 0–2,3 | 0,0–2,6 | S1 | cicak raksasa di plafon di atas Pip yang membuka kulkas; kepala menoleh ke kamera di frame 0, satu langkah pelan, debu jatuh, kamera mendorong | **CICAK DI RUMAHMU / SEBESAR KOMODO? 🦎** + "Bekasi, 22.00" |
+| HOOK | 0–2,3 | 0,0–2,6 | S1 | cicak raksasa di plafon di atas Pip yang membuka kulkas; kepala menoleh ke kamera di frame 0, dua langkah pelan, bongkahan plaster jatuh ke tudung Pip, kepala menoleh penuh pada "komodo", kamera mendorong | **CICAK DI RUMAHMU / SEBESAR KOMODO? 🦎** + "Bekasi, 22.00" |
 | OPEN LOOP | 2,3–4,6 | 2,6–5,7 | S2, S3 | retakan menjalar di bawah kakinya (dilihat dari bawah), satu kaki tergelincir; Pip mengunyah, serpih plaster jatuh di tudungnya | "Kabar baiknya: dia bakal jatuh." → "Kabar buruknya…" |
 | SAINS 1 | 4,6–8,6 | 5,7–10,4 | S4, S5, S6 | telapak kaki makro dengan retakan; zoom ke bulu super halus; cicak biasa bergantung santai pada satu jari | "Telapak cicak = bulu super halus" → "Cukup buat badan beberapa gram" |
 | SAINS 2 | 8,6–12,0 | 10,4–14,7 | S7, S8 | diagram siluet terisi sampai garis 40% (ding); mata cicak, pupil menyempit, cengkeraman lepas | "Seberat manusia?" → "**40% kulitnya harus lengket**" → "Mustahil." |
 | Jatuh | 12,0–13,5 | 14,7–16,1 | S9 | plafon jebol, cicak jatuh tepat di belakang Pip, bohlam pecah; BUK, musik berhenti | "Jadi dia jatuh." |
 | TWIST | 13,5–15,0 | 16,1–17,8 | S10 | hening (hanya dengung kulkas); Pip membeku, kepala besar naik dari gelap di belakangnya, mata Pip melirik; "ck" di jeda | "Tepat di belakangmu." |
 | PAYOFF | 15,0–19,0 | 17,8–23,0 | S11–S14 | Pip berbalik dan menjerit, cicak terkejut, ekor lepas dan menggeliat, cicak kabur; dilihat dari atas di ubin 30 cm, ekor ±1,3 m masih menampar | "Kabar buruknya?" → "Dia kaget." → "Ekornya lepas." → "**1 meter lebih.**" → "**Masih gerak.**" |
-| LOOP | 19,0–21,0 | 23,0–25,3 | S15 | kamera naik dari Pip ke plafon biasa dengan cicak kecil biasa yang menoleh pada "kan?", lalu potong ke frame 0 | "Untung cicak di rumahmu kecil… kan?" + **Kamu lari atau ambil sapu? 👇** |
+| LOOP | 19,0–21,0 | 23,0–25,3 | S15 | kamera naik dari Pip ke plafon biasa dengan cicak kecil biasa yang menoleh, lalu pada "kan?" tarik mundur ke bingkai hook: potongan ke frame 0 hanya menukar cicak kecil dengan raksasa di tempat yang sama | "Untung cicak di rumahmu kecil… kan?" + **Kamu lari atau ambil sapu? 👇** |
 
 ## Cek sebelum render
 

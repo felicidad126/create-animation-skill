@@ -114,8 +114,8 @@ for m, amp in [(38, 0.03), (50, 0.035), (54, 0.035), (57, 0.04), (62, 0.04), (66
 pad = lowpass(pad, 2600)
 pad = pad - lowpass(pad, 55)
 rise = np.ones(n)
-rise = np.where((t >= JADI) & (t < HIT), 1 + 1.6 * np.clip((t - JADI) / (HIT - JADI), 0, 1) ** 2, rise)
-rise = np.where(t >= LOOP, 0.5 + 1.3 * np.clip((t - LOOP) / (END - LOOP), 0, 1) ** 1.5, rise)
+rise = np.where((t >= JADI) & (t < HIT), 1 + 0.7 * np.clip((t - JADI) / (HIT - JADI), 0, 1) ** 2, rise)  # under "Jadi dia jatuh": kept 6 dB under the words
+rise = np.where(t >= LOOP, 0.4 + 0.8 * np.clip((t - LOOP) / (END - LOOP), 0, 1) ** 1.5, rise)
 rise = np.where(t < MUS0 + 2, 0.6 + 0.4 * np.clip((t - MUS0) / 2, 0, 1), rise)
 pad *= rise
 
@@ -164,15 +164,21 @@ def thump(at, m, amp, dec=4.0):
 
 at = JADI
 while at < HIT - 0.02:
-    thump(at, 33, 0.04 + 0.16 * (at - JADI) / (HIT - JADI), 9)
+    thump(at, 33, 0.03 + 0.09 * (at - JADI) / (HIT - JADI), 9)
     at += 0.06
 at = END - 1.0
 while at < END - 0.04:
-    thump(at, 38, 0.03 + 0.12 * (at - (END - 1.0)), 9)
+    thump(at, 38, 0.02 + 0.08 * (at - (END - 1.0)), 9)
     at += 0.06
 timp = lowpass(timp, 900)
 
 mix = reverb(pad + pluck + timp, 1.8, 0.3, 5)
+# the rise gives way under the last word before the impact ("jatuh", the 0.45 s before it), so the word stays clear
+dip = np.ones(n)
+d0, d1, rr = int((HIT - 0.47) * SR), int(SUCK * SR), int(0.04 * SR)
+dip[d0:d1] = 0.5
+dip[d0 - rr:d0] = np.linspace(1, 0.5, rr)
+mix *= dip
 # hard stops: dead on the impact (silence until "Kabar buruknya?"), and on the last frame
 for a_, b_ in [(SUCK, PAY), (END - 0.01, END)]:
     i0, i1 = int(a_ * SR), int(b_ * SR)

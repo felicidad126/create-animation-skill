@@ -1,6 +1,6 @@
 # Ledger produksi: Cicak Sebesar Komodo v2
 
-Catatan pemeriksaan dan putaran review untuk film `cicak-komodo-v2.mp4` (9:16, 25,27 detik; sha256 __SHA__). Setiap
+Catatan pemeriksaan dan putaran review untuk film `cicak-komodo-v2.mp4` (9:16, 25,27 detik; sha256 cf1c63f99950). Setiap
 baris menyebut siapa yang menilai: **alat** (pengukuran), **mata** (pembuat, dari still dan grid gerak), **kritikus**
 (subagent baru yang tidak ikut membangun), **manusia** (belum: perlu ditonton sekali dengan suara).
 
@@ -13,9 +13,9 @@ baris menyebut siapa yang menilai: **alat** (pengukuran), **mata** (pembuat, dar
 | Durasi | disesuaikan | alat | narasi 27,3 detik mentah; jeda dipangkas ke ≤0,3 detik kecuali 1,0 detik setelah "Jadi dia jatuh." → 25,27 detik (target naskah ±21 detik tidak tercapai tanpa merekam ulang atau memendekkan naskah) |
 | Tempo | lulus | alat | `plan.py`: 15 shot, 33 cut per menit, shot terpanjang 3,5 detik (S7, diagram yang terisi) |
 | (b) Still storyboard | lulus | mata | `storyboard.jpg`; perbaikan: cicak S1 menimpa judul, emoji turun ke baris ketiga, cicak S6 melayang, cicak kecil S15 tak terlihat, serpih S3 jatuh di wajah, cicak S11 terlalu rendah |
-| (d) Gerak | lulus | alat + mata | `motionscan.py`: __MOTION__ |
-| (f) Suara | lulus, perlu didengar | alat | __SOUND__ |
-| (g) Pengiriman | lulus | alat | __DELIVERY__ |
+| (d) Gerak | lulus | alat + mata | `motionscan.py`: tidak ada frame kembar atau jendela setengah detik tanpa gerak; pop satu-frame hanya di aksi yang disengaja (benturan, jeritan dan putaran Pip, kaget, ekor lepas, crane dan tarik mundur S15, remah kue S10); grid gerak S1, S6, S9, S11, S13, S15 |
+| (f) Suara | lulus, perlu didengar | alat | cek per kata: efek dan musik ≥5,8 dB di bawah suara pada setiap kata; sisa tanda `mixcheck.py` hanya jendela 0,4 detik yang memuat efek di jeda setelah kata; BUK +4,2 dB di atas median ucapan (momentary 400 ms); musik berhenti 2–3 frame sebelum benturan; hening setelah benturan 12,6 dB lebih pelan dari jeda biasa (hanya dengung kulkas) |
+| (g) Pengiriman | lulus | alat | 1080×1920, 30 fps, H.264 + AAC 48 kHz; −14,1 LUFS; true peak −1,5 dBTP; audio dan video sama-sama 25,267 detik (loop tanpa ekor); `.srt` satu kalimat per baris, tiap baris ≥0,84 detik |
 | Teks di layar | lulus | alat + kritikus | judul hook x 35–926 (batas kanan 14%: x 929), teks di 15,5–25% dan 66,5–73% tinggi layar; setiap teks muncul ±2 frame sebelum katanya |
 | (e) Kritikus | ship (putaran 2) | kritikus | lihat di bawah |
 | Tonton dengan suara | belum | manusia | — |
@@ -51,9 +51,10 @@ Saran polesan:
 - **S6:** moncong cicak menembus plafon.
 - **Teks:** emoji hook masih di margin kanan.
 
-**Polesan setelah putaran 2 · file __SHA__ · cek sendiri (bukan kritikus).** Dikerjakan:
+**Polesan setelah putaran 2 · file cf1c63f99950 · cek sendiri (bukan kritikus).** Dikerjakan:
 - **Hook:** bongkahan plaster lepas di bawah kaki depan dan jatuh ke tudung Pip (f44–74); kepala menoleh penuh ke kamera pada "komodo".
 - **BUK:** diberi "badan" rendah (`buk_sub`, 75→38 Hz); musik dan dengung berhenti 2–3 frame sebelum benturan; dengung setelah benturan lebih pelan.
+- **Musik:** diberi lekukan di bawah "jatuh", dan crescendo akhir diturunkan, supaya setiap kata tetap ≥5,8 dB di atas musik.
 - **S15:** tarik mundur 11 frame mulai "kan?".
 - **S6:** kepala cicak menunduk ke samping di bawah plafon.
 - **S13:** cicak melesat keluar frame tanpa lompatan, cahaya di bawah ekor lebih terang.

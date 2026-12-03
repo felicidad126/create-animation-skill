@@ -12,7 +12,7 @@ Naskah tim dan waktu nyata tiap baris ada di `../naskah-dan-storyboard.md`; cata
 | `shots.tsx` | 15 shot, masing-masing fungsi murni dari waktunya sendiri |
 | `index.tsx` | teks di layar sesuai kolom "Teks di layar" naskah: judul hook di sepertiga atas, satu baris per kalimat narasi, tanya penutup di tempat judul hook (jadi sambungan loop menukar satu judul dengan yang lain) |
 | `remaster.py` | langkah terakhir setelah `master.py`: audio dinormalkan ulang ke −14 LUFS dengan satu gain tetap dan limiter puncak (−1,5 dBTP), supaya dinamika (BUK keras, hening setelahnya) tidak diratakan, dan audio dipotong tepat sepanjang video (loop tanpa ekor) |
-| `synth_v2.py` | musik tegang dan efek baru (gratis, seeded): `v2_score`, `creak`, `crumble`, `gecko_ck`, `gecko_startle`, `tail_slap`, `crickets_v2`, `fridge_v2`. Waktunya dibaca dari `timeline.json` |
+| `synth_v2.py` | musik tegang dan efek baru (gratis, seeded): `v2_score`, `creak`, `crumble`, `gecko_ck`, `gecko_startle`, `tail_slap`, `buk_sub`, `crickets_v2`, `fridge_v2`. Waktunya dibaca dari `timeline.json` |
 
 ## Memasang ke studio
 
