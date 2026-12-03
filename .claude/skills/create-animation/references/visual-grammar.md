@@ -267,6 +267,9 @@ at their real relative size whenever size carries meaning.
   naturally carries text (a wall clock, a scoreboard, a luggage tag).
 - **Avoid abstract liquid morphs** (stairs melting into a clock): they read as mush and make AI
   models flicker. Use physical, character-driven actions.
+- **Skip the first metaphor.** A lightbulb over a head, gears in a brain, a rocket for growth, a
+  handshake for a deal, money raining: every film has them. Find the picture in this story's world
+  (`anti-slop.md` 4).
 
 ## 8. On-screen text and subtitles
 

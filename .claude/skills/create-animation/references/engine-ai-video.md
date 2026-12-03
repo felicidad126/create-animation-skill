@@ -131,6 +131,10 @@ Rules:
 - Text belongs in post, never in the prompt: models misspell it and add their own (signs, labels).
 - Check all four blocks for contradictions before submitting; if a tool's prompt limit cannot take the
   full frozen blocks, change tool or settings, never silently shorten them.
+- No prompt slop: "cinematic, epic, stunning, 8k, masterpiece, hyper-realistic, golden hour" pull every
+  model to the same glossy average. Describe the physical (medium, palette by name, the light's source,
+  materials, timed action). Run `scripts/slopcheck.py prompts.md` before any paid generation
+  (`anti-slop.md` 7); words inside the `[NEGATIVE]` block are skipped.
 
 ## Character lock with reference images
 

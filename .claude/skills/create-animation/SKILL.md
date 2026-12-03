@@ -1,6 +1,6 @@
 ---
 name: create-animation
-description: Make short animated videos and animations end to end, from a one-line idea or a script to a mastered MP4 (16:9, 9:16, 1:1, 4:5) - story, voice, word-timed shot list, storyboard stills, code-drawn animation, sound and QA. Bundles a ready Remotion + SVG studio (stick-figure and "What if...?" explainers, faceless story shorts, subtitles, free or ElevenLabs voice) and runbooks for anidoodle's 32 code-drawn styles and 3D motion graphics, blocky 3D in Blender, AI video models (Veo, Kling, Runway, Sora) with locked characters, cloning a reference animation frame by frame, and motion-design rules for UI animation. Use whenever someone wants an animation, animated video, cartoon, short, Reel, TikTok, explainer, motion graphic, animated loop or logo, stickman video, or says "buat animasi", "bikin video animasi", "animasi pendek", "kartun", "video explainer", even from a single line.
+description: Make short animated videos and animations end to end, from a one-line idea or a script to a mastered MP4 (16:9, 9:16, 1:1, 4:5) - story, voice, word-timed shot list, storyboard stills, code-drawn animation, sound and QA with an anti-slop pass (no AI-sounding script, stock metaphors, whooshes or clickbait captions). Bundles a ready Remotion + SVG studio (stick-figure and "What if...?" explainers, faceless story shorts, subtitles, free or ElevenLabs voice) and runbooks for anidoodle's 32 code-drawn styles and 3D motion graphics, blocky 3D in Blender, AI video models (Veo, Kling, Runway, Sora) with locked characters, cloning a reference animation frame by frame, and motion-design rules for UI animation. Use whenever someone wants an animation, animated video, cartoon, short, Reel, TikTok, explainer, motion graphic, animated loop or logo, stickman video, or says "buat animasi", "bikin video animasi", "animasi pendek", "kartun", "video explainer", even from a single line.
 ---
 
 # create-animation
@@ -46,6 +46,7 @@ Craft references, for every film whatever the engine:
 | `references/voice-and-captions.md` | narration (ElevenLabs, Kokoro, own recording), word timings, cue math, subtitles and `.srt` |
 | `references/sound-and-music.md` | effects as events, ambience, music plans, levels, loudness, ffmpeg recipes |
 | `references/quality-gates.md` | every checkpoint, the approval budget, the fresh-critic loop, delivery checks, the anti-slop craft bar, honest reporting |
+| `references/anti-slop.md` | writing any script, caption or video-model prompt, and at every gate: the tells of a film made by default (AI-sounding lines in English and Indonesian, stock metaphors, voice, sound, prompts, packaging), the three tests, `slopcheck.py` |
 
 ## 2. The laws (the eight sources agree on these; details in the references)
 
@@ -92,6 +93,10 @@ Craft references, for every film whatever the engine:
 14. **Spend approvals and money carefully.** At most three human gates (the look still or storyboard, an 8 s voice or
     music sample, the final film). Estimate any paid call and get a yes first; report credits spent. Keys by
     environment-variable name only; never print, paste or commit one.
+15. **No default nobody chose.** Every line, picture, move and sound earns its place in *this* film: it fails the
+    swap test if another subject would fit it unchanged. Run the slop pass (`anti-slop.md`) on the script before any
+    voice credit, on the storyboard and on the final; `slopcheck.py` counts what can be counted. Fix slop by
+    replacing it with something concrete, never by adding decoration.
 
 ## 3. The pipeline (default engine; the other runbooks map onto the same stages)
 
@@ -101,8 +106,10 @@ studio folder. Then, per film `<slug>`:
 
 1. **Brief and script.** `python <scripts>/new_episode.py <slug> --format 9x16 --lang id` scaffolds an episode that
    already renders. Pick the structure (`story-and-script.md`), write `script` and `science` in
-   `src/episodes/<slug>/episode.json`, and read it aloud at pace (2.5-3 words a second). Show the script and carry on;
-   wait only if the person asked to approve it.
+   `src/episodes/<slug>/episode.json`, and read it aloud at pace (2.5-3 words a second). Then
+   `python3 <skill>/scripts/slopcheck.py src/episodes/<slug>` and fix every FAIL (and every WARN you cannot defend)
+   before any voice is made (`anti-slop.md` 3). Show the script and carry on; wait only if the person asked to
+   approve it.
 2. **Voice.** ElevenLabs: `voice.py <slug>`. Google Chirp 3 HD (natural Indonesian, 1 M characters a month free):
    `voice_cloud.py <slug>` (`--samples` first to pick a voice). Own recording or any file:
    `voice_local.py <slug> --audio narration.wav --lang id` (whisper times every word; text stays the script's). No
@@ -112,17 +119,19 @@ studio folder. Then, per film `<slug>`:
    every pace warning before drawing.
 4. **Storyboard.** Write `shots.tsx` (each shot right at its `key` frame for now); `npx tsc --noEmit`;
    `node <scripts>/stills.mjs <slug>`; `python <scripts>/board.py <slug>`.
-5. **Self-check the stills** with the storyboard gate (`quality-gates.md` (b)), shot by shot at full size; fix and
-   re-render only the failing shots. If the person is in the loop, show `storyboard.jpg` now (approval gate 1).
+5. **Self-check the stills** with the storyboard gate (`quality-gates.md` (b)), shot by shot at full size, including
+   the stock-metaphor and kit-default tells (`anti-slop.md` 4); fix and re-render only the failing shots. If the
+   person is in the loop, show `storyboard.jpg` now (approval gate 1).
 6. **Animate** each shot from its key pose (`motion-principles.md` §6-7). Draft with `master.py <slug>`, read
    `motiongrid.py <slug> <shots>` sheets like a flipbook, run `python3 <skill>/scripts/motionscan.py <draft.mp4> 30`
    for dead air and one-frame pops, and fix until the motion gate (d) passes.
 7. **Sound.** Events cued to picture, ambience, a music bed, levels (`sound-and-music.md`); `sfx.py <slug>` (the
-   bundled library clips are free), then `mixcheck.py <slug>` until only deliberate overlaps remain.
+   bundled library clips are free), then `mixcheck.py <slug>` until only deliberate overlaps remain; `slopcheck.py`
+   on the episode again counts whooshes on cuts, risers and the music brief (`anti-slop.md` 6).
 8. **Master and review.** `master.py <slug>` → `out/<slug>/<slug>-final.mp4`, `<slug>.srt`, `report.json`. Run the
-   delivery gate (g), then send a fresh critic subagent over the storyboard and frames of the final file (e); fix the
-   biggest problems, at most three rounds, logged in `ledger.md`. No subagents on this host: do gate (e)'s cold read
-   and say it was a self-review.
+   delivery gate (g) and `slopcheck.py` on the episode and `out/<slug>/<slug>.srt`, then send a fresh critic subagent
+   over the storyboard and frames of the final file (e); fix the biggest problems, at most three rounds, logged in
+   `ledger.md`. No subagents on this host: do gate (e)'s cold read and say it was a self-review.
 9. **Hand over** (below).
 
 ## 4. Hand-over
@@ -131,7 +140,8 @@ In the person's language, give:
 - the final file path (plus `storyboard.jpg` and the `.srt`), with format, length, fps and loudness from the report;
 - paid credits used (ElevenLabs or video model), or "free";
 - what was verified by measurement and what still needs a human: they should watch it once with sound;
-- a one-line caption or title for posting, and anything you would still improve.
+- a one-line caption or title for posting in plain words, no emoji wall or #fyp (`anti-slop.md` 8), and anything you
+  would still improve. The report itself is numbers and plain words, never self-praise.
 
 ## 5. Files in this skill
 
@@ -139,7 +149,7 @@ In the person's language, give:
 |---|---|
 | `engines/remotion-studio/studio/` | the Remotion project to copy: engine (cast, sets, props, light, captions, formats), offline fonts, ~40 sound clips, two example episodes (`rewind`, `copy-paste`) |
 | `engines/remotion-studio/scripts/` | `new_episode.py`, `voice.py`, `voice_cloud.py`, `voice_local.py`, `plan.py`, `stills.mjs`, `board.py`, `sfx.py`, `mixcheck.py`, `motiongrid.py`, `master.py`, helpers in `wi.py` |
-| `scripts/` | engine-independent helpers, each tested: `motionscan.py` (dead air, frozen frames, one-frame pops in any video), `stemcheck.py` (where music or effects crowd the voice), `bgm.py` (a free seeded music bed that turns from minor to major), `capture_html.js` (an HTML page exposing `window.__renderAt(t)` to an MP4, frame-exact, with Playwright) |
+| `scripts/` | engine-independent helpers, each tested: `slopcheck.py` (counts the anti-slop tells in a script, `.srt`, brief, prompts, caption, sound plan or code; English and Indonesian), `motionscan.py` (dead air, frozen frames, one-frame pops in any video), `stemcheck.py` (where music or effects crowd the voice), `bgm.py` (a free seeded music bed that turns from minor to major), `capture_html.js` (an HTML page exposing `window.__renderAt(t)` to an MP4, frame-exact, with Playwright) |
 | `references/` | the craft and engine runbooks listed in section 1 |
-| `evals/` | three test cases (a free 9:16 short, a UI button, an AI-video prompt package) for `claude plugin eval` |
+| `evals/` | four test cases (a free 9:16 short, a UI button, an AI-video prompt package, an Indonesian script without slop) for `claude plugin eval` |
 | `README.md`, `NOTICE.md` | an overview for the team (Bahasa Indonesia); sources and licences |

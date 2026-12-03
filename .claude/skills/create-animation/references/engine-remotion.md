@@ -38,7 +38,7 @@ Fonts ship in `public/fonts/` (OFL), so renders need no network. To update an ex
 | Step | Command | You look at |
 |---|---|---|
 | 0 Scaffold | `python <engine>/scripts/new_episode.py <slug> --format 9x16 --lang id` | `src/episodes/<slug>/` exists, `npx tsc --noEmit` passes |
-| 1 Script | edit `episode.json` (`script`, `science`) | read it aloud at pace; 15-25 s ≈ 45-65 words |
+| 1 Script | edit `episode.json` (`script`, `science`); `python3 <skill>/scripts/slopcheck.py src/episodes/<slug>` | read it aloud at pace; 15-25 s ≈ 45-65 words; no FAIL from the slop check before any voice |
 | 2 Voice | `python <engine>/scripts/voice.py <slug>` (ElevenLabs) or `voice_local.py <slug> --audio file` / `--estimate` | printed length and word times |
 | 3 Shot list | edit `shots`, `edit`, `fx`; `python <engine>/scripts/plan.py <slug>` | pace warnings, `out/<slug>/shotlist.md` |
 | 4 Storyboard | write `shots.tsx`; `npx tsc --noEmit`; `node <engine>/scripts/stills.mjs <slug>`; `python <engine>/scripts/board.py <slug>` | `out/<slug>/storyboard.jpg` and every still at full size |
@@ -64,6 +64,7 @@ filters inside shots. Iterate on stills; render video only once the board passes
  "title": ["LINE ONE", "LINE TWO?"],
  "script": [{"beat": "1 hook", "text": "..."}],          // one entry per beat; the voice reads them joined
  "science": [{"claim": "...", "working": "...", "source": "https://..."}],   // every number in the script
+ "slop_ok": {"<text or category>": "<why>"},   // optional: a slopcheck.py finding kept on purpose, with its reason
  "voice": {"id": "<elevenlabs voice id>", "model": "eleven_multilingual_v2", "settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true}},
  "gaps": {"word": 0.12, "comma": 0.2, "sentence": 0.3, "question": 0.45, "pairs": {"desk|Rewind": 0.2}},  // max pause kept, seconds
  "shots": [{"id": "S1", "size": "wide", "set": "study", "key": 14, "note": "what we see"}],   // key: frame of the shot's own clock shown on the board
@@ -244,6 +245,9 @@ windows; check a flag on a word's last syllable in finer windows before moving a
 ## 9. Checks and render
 
 - `npx tsc --noEmit` after every edit to TSX.
+- `python3 <skill>/scripts/slopcheck.py src/episodes/<slug>` after the script, after the sound plan and before
+  mastering: the anti-slop tells in the script, title, shot notes, sound plan and `shots.tsx` (`anti-slop.md` 9).
+  Allow a deliberate one in `episode.json` as `"slop_ok": {"<text>": "<why>"}`.
 - `node <engine>/scripts/stills.mjs <slug> [S3 S7] [--scale 0.5]` → `out/<slug>/board/<shot>.png`;
   `--frames 120 240` renders moments of the main composition to `out/<slug>/frames/`.
 - `python <engine>/scripts/board.py <slug> [--cols N]` → `storyboard.jpg` (cells follow the stills' shape).

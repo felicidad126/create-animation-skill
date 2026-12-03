@@ -42,6 +42,7 @@ Before anything is drawn. If you cannot write the first line, stop.
 - [ ] Ratio(s), length, fps, sound (silent / music / narration / effects) and characters are written into the brief.
 - [ ] The hand of moves for this film is dealt (motion-principles.md section 11): opening, close, seams, camera, reveals, each kept, adapted or dropped.
 - [ ] Originality: no channel's characters, story, title, colours or layout; no look that drifts toward a famous character or brand.
+- [ ] Slop pass on the script (`anti-slop.md` 3): `slopcheck.py` shows no FAIL, every WARN is fixed or allowed with a reason, and the script passes the swap, first-idea and noun tests. Before any voice credit.
 - [ ] Pace plan checked: cuts per minute, median and longest shot (below).
 ```
 
@@ -56,6 +57,7 @@ One still per shot at its key frame (the frame that tells the shot), before any 
 3. Look at the sheet, then **open every still at full size**. The sheet is for flow and variety; faults live in the full-size frame.
 4. Write down every failure, fix it, re-render those shots, rebuild the sheet, look again. Only a board that passes goes to animation. Check the drawing traps in `visual-grammar.md` and `engine-remotion.md` before inventing a fix.
 5. A fresh critic gives the board its Director reading (gate e): it retells the story from the rows alone.
+6. No row pictures an idea with its first metaphor (a lightbulb, gears, a rocket, a handshake, money raining) and the kit's example look is not reused untouched (`anti-slop.md` 4).
 
 ```md
 Read
@@ -204,14 +206,15 @@ Do this, in order:
    2x crops of faces, hands, feet and joins on the hardest frames.
 2. Before reading anything else, write in plain words what the film is about, who is in it, what changes,
    and what the last frame says. Then compare with the story above; where they differ, the picture is at fault.
-3. Run the four readings (Director, Illustrator, Motion and finish, Sound and sync).
+3. Run the four readings (Director, Illustrator, Motion and finish, Sound and sync), and list every default nobody
+   chose: a line, picture, move or sound that would fit any other film unchanged (`anti-slop.md` 1).
 4. Report: what works; then problems ranked P0/P1/P2, each with time (s and frame), what is wrong and the
    cause you can see; then a 1-5 score per scorecard line. Last line exactly: ship  or  one more pass.
 ```
 
 | Reading | Looks at | Settles |
 |---|---|---|
-| Director | the silent contact sheet and the retelling; each seam as a before/after pair | could someone who never saw the brief say what it is about and feel the payoff |
+| Director | the silent contact sheet and the retelling; each seam as a before/after pair; the swap test | could someone who never saw the brief say what it is about and feel the payoff; could it only be this film |
 | Illustrator | full-size stills of the hardest frames; 2x crops | would a proud illustrator sign it, or is it shape assembly (gate h) |
 | Motion and finish | the dead-air and pop scan, dense strips over every seam and fast move | does anything pop, stall, jump or smear that was not meant to |
 | Sound and sync | the mix checks (gate f), the cue list against the picture | is the sound one piece with a shape that lands on the picture (measurements only: the critic cannot hear) |
@@ -236,6 +239,7 @@ A storyboard gets the Director reading only; a scene gets Director, Illustrator 
 | Seams | dissolves between unrelated pictures | motivated, one repeated into a preset | something carried across every seam |
 | Pacing | dead holds or everything at once | even, no high point | one high point, calm either side, results held long enough |
 | Sound | out of step or wandering | in step but flat or crowded | every cue on its frame, one loudest moment on the payoff, an ending that takes away |
+| Specific | could be any film: a stock opener, first metaphors, a whoosh on every cut | one or two defaults left | every line, picture and sound passes the swap test; `slopcheck.py` clean or each finding allowed with a reason |
 | Finish | pops, banding, renders that differ | an explained flaw or two | every mechanical check passes, every scan flag answered |
 
 **Ship gate**: every line 3 or more, Finish 5, average 4 or more; no open P0 (a P0 still open after round 3 is told to the person as a blocker, never shipped quietly); the delivery checks pass on the delivered file; a human has listened (scored films); the last verdict is `ship`, or three rounds are used and what remains is in the ledger.
@@ -301,7 +305,7 @@ ffmpeg -v error -ss 7.5 -t 1 -i film.mp4 -an -vf "fps=15,scale=240:-1,tile=15x1"
 
 ## (h) Craft bar and anti-slop
 
-The test: would a proud human animator ship this, or is it mechanical shape assembly? These tells make work read as AI-made or template-made.
+The test: would a proud human animator ship this, or is it mechanical shape assembly? These tells make work read as AI-made or template-made. This table is the picture and motion half; the script, ideas and stock metaphors, voice, sound, video-model prompts and packaging are in `anti-slop.md`, and `scripts/slopcheck.py` counts the tells that can be counted (the UI ones below included).
 
 | Tell | What passes |
 |---|---|
@@ -384,7 +388,7 @@ Costs: <paid credits or API usage, if any>.
 - [ ] Fresh-critic loop run on the full render; ledger written; no open P0.
 - [ ] Sound: mix check clean or overlaps deliberate; hits on frames; a human has listened (or marked not_checked).
 - [ ] Delivery table passed on the exact file, per ratio; subtitles spot-checked at 3+ frames.
-- [ ] Craft bar and template check passed.
+- [ ] Craft bar and template check passed; `slopcheck.py` on the episode, the `.srt` and any changed code shows no FAIL, and every allowed finding has its reason.
 - [ ] Report says what was measured, what was looked at, what was not checked.
 ```
 
@@ -408,3 +412,4 @@ Costs: <paid credits or API usage, if any>.
 | A render differs between runs | randomness or clocks in frame code, or a cache keyed on too little | seeded random only; no `Date` or `Math.random`; cache keys name everything the pixels depend on |
 | A gate failed once and passed on re-run | an intermittent fault | do not re-run until green and say nothing; investigate and report it |
 | "Done" while listening was never possible | a meter treated as a listen | mark listening `not_checked`, ask the person to listen |
+| The film is clean on every meter and still reads as AI-made | stock lines, first metaphors, preset sounds; nobody ran the slop pass | `anti-slop.md`: the three tests, `slopcheck.py`, the Specific line |

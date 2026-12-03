@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: anti-slop-script
+expected_outcome: |
+  An Indonesian narration script of about 25 s (roughly 55-70 spoken words) for a 9:16 animated explainer on why
+  bread goes mouldy, with a shot list where each line is one picture. Line 1 is the conflict with a concrete object
+  (no "Tahukah kamu", "Bayangkan jika" or "Di era ..." opener); the narration is spoken Indonesian with one pronoun
+  for the viewer; there is no announced twist, spelled-out moral or "tulis di kolom komentar"; each idea is pictured
+  in the film's own world rather than with a stock metaphor; every number is sourced. scripts/slopcheck.py was run on
+  the script and no FAIL is left. No voice was generated and no video was rendered.

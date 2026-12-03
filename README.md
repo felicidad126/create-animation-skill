@@ -1,7 +1,8 @@
 # create-animation (Claude Code skill)
 
 Skill Claude Code untuk membuat animasi pendek dari satu kalimat ide sampai MP4 siap unggah: naskah, suara, daftar shot,
-storyboard, animasi yang digambar dengan kode (Remotion + SVG), efek suara, musik, dan pemeriksaan kualitas.
+storyboard, animasi yang digambar dengan kode (Remotion + SVG), efek suara, musik, dan pemeriksaan kualitas,
+termasuk pemeriksaan anti-slop supaya naskah, gambar, dan suaranya tidak terasa dibuat AI.
 Gabungan delapan skill referensi; sumber dan lisensi ada di `.claude/skills/create-animation/NOTICE.md`.
 
 ## Pasang
