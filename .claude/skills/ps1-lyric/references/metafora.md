@@ -16,6 +16,8 @@ types in big, then the terminal answers. The answer is where the line hits, so s
 - **One reply per screen at most.** Options: an immediate output (`False`, `pc\someone-else`) shown right after the
   command and before the lyric; or a `susulan` after the lyric: a red error (`Get-Reason : No reasons found.`) or a
   green comment for an ad-lib (`# oh well`). Lines without a reply are fine; not every screen needs a punchline.
+  A `susulan` only works when there is a breath before the next line; for lines sung back to back, write the
+  reply as an immediate output instead (`$foto -eq $asli` → `False`).
 - **The last line changes the terminal itself.** `$Host.UI.RawUI.BackgroundColor = 'Black'` with `gelap: true`
   fades the console to black before the lyric types. Other closers: `Clear-Host` then the last word, or `exit`.
 - **Variables carry the characters.** `$me`, `$you`, `$him`, `$us`, `$love` read instantly and color green.
@@ -80,3 +82,11 @@ First chorus of "SLOW DANCING IN THE DARK" (Joji):
 | tired, numb | `Start-Sleep -Seconds 999` | (cursor only) |
 | asking if they still care | `Test-Connection $you -Count 1` | red: `Request timed out.` |
 | pretending to be fine | `Write-Host "i'm fine"` | `i'm fine` |
+| it was never real | `Get-Item .\permaisuri` | error screen: `Cannot find path 'C:\permaisuri' because ...` (`PathNotFound`) |
+| they are an illusion | `$kamu \| Get-Member` | `TypeName: System.Mirage` before the lyric |
+| not as good as it looks | `$foto -eq $asli` | `False` |
+| obsessed, can't stop | `while ($true) { $kamu }` | (none; the endless loop is the point) |
+| trusted them and got fooled | `Invoke-WebRequest $kamu` | error screen: `Could not establish trust relationship` (`TrustFailure`) |
+
+Lyrics in a language other than English keep their own words; the code stays English-shaped PowerShell, and the
+variables can take the lyric's language (`$kamu`, `$aku`, `$kita`), since they read as names rather than English.

@@ -57,17 +57,29 @@ each word starts.
 bash <skill>/scripts/setup_whisper.sh ./fw
 ```
 
+Pick the model by the song's language. The `.en` models (`small.en`, `medium.en`) hear only English and are a little
+better at it. For any other language use the multilingual ones (`small`, `medium`) with `--bahasa` set to its ISO
+639-1 code (`id` for Indonesian); a `.en` model on an Indonesian song returns English-sounding nonsense. The script
+requires `--bahasa` with a multilingual model, because whisper's own guess is unreliable on music (it heard an
+Indonesian chorus as Javanese and transcribed gibberish).
+
 Locate the section with a quick pass over the whole song:
 
 ```bash
-./fw/bin/python <skill>/scripts/transcribe.py SONG.mp3 --model small.en
+./fw/bin/python <skill>/scripts/transcribe.py SONG.mp3 --model small --bahasa id
 ```
 
 Then transcribe just the section (start 3-4 s early) with the bigger model and your chosen lines as the prompt:
 
 ```bash
-./fw/bin/python <skill>/scripts/transcribe.py SONG.mp3 --dari 63 --sampai 109 --model medium.en --prompt "give me reasons we should be complete. you should be with him, ..." --json kata.json
+./fw/bin/python <skill>/scripts/transcribe.py SONG.mp3 --dari 59.5 --sampai 93 --model medium --bahasa id --prompt "namun sayang semuanya tak nyata. kau hanyalah fatamorgana. ..." --json kata.json
 ```
+
+Run the same window once more **without** `--prompt`. Where both runs put a word at about the same time (within
+0.2 s), trust it even if the unprompted run misspells it ("tanya" for "tak nyata"). Where they disagree, the prompted
+run may be reciting rather than hearing; narrow the window to that line and decide with the energy method below.
+The script marks suspect words at the end of their row (`<- ...`) and prints `PERINGATAN` under the list for a
+known hallucination.
 
 Whisper on music is good but not perfect. Expect these:
 
@@ -79,6 +91,13 @@ Whisper on music is good but not perfect. Expect these:
 - **First word early**: the first word of a segment can start 0.1-0.3 s early. Low `yakin` on it confirms it.
 - **Held last word**: a long final word ("dark") can get a span of several seconds; the line end is where the
   next sound starts.
+- **A video outro instead of lyrics**: on an instrumental or soft intro, whisper can print a whole window as
+  "Terima kasih telah menonton!" or "Thanks for watching!", one word stretched over many seconds. That is
+  training-data noise, not the song. Start the window 1-2 s later or switch model, and do not take any timing from
+  that run.
+- **First word pinned to the window start**: the first word of a window often gets the window's start time
+  (`<- mulai tepat di awal jendela`). Take that word from a wider run, or from where the energy rises after a run
+  of `.`.
 
 Pick the clip: `mulaiKlip` about 2-2.5 s before the first sung word (room for the opening screen; cut in a quiet
 moment so no word is chopped), and `akhirKlip` about 1 s after the last held word fades.
@@ -105,6 +124,8 @@ replace all of it. For each line:
   `kecepatan` (2-3) or shorten the command rather than letting the screen arrive late.
 - The previous line must finish before the next `masuk`, or its last word is cut off.
 - `susulanDi`: when the small reply line appears (e.g. right as the line ends, or on an ad-lib like "oh well").
+  It needs at least 0.5 s on screen before the next `masuk`. When the singer runs straight into the next line,
+  there is no such gap: move the reply into `keluaran` (shown before the lyric) or drop it.
 
 `LirikTerminal.tsx` checks these rules on every render and throws a message that names the line and the number to
 change, so a wrong timing fails loudly instead of rendering out of sync. Error screens need a few more frames
@@ -147,10 +168,11 @@ lines were estimated rather than detected, and that the audio clip is not commit
 
 ## Things that bite
 
-- **Fonts fail to load during render** with `ERR_CERT_AUTHORITY_INVALID` (proxied or sandboxed machines): Remotion's
-  headless shell does not trust the proxy CA. Point it at a full Chromium that uses the system trust store:
-  `--browser-executable=<path to chrome> --chrome-mode=chrome-for-testing`. Never disable certificate checks.
-- **Copyrighted audio**: the template's `.gitignore` excludes `public/*.mp3`. Keep it that way, and do not put the
-  user's song in a repo, artifact or anywhere public.
+- **Fonts are bundled**, in `template/public/fonts` (JetBrains Mono, OFL), so a render downloads nothing and works
+  offline or behind a proxy. If a render times out on `Loading font JetBrains Mono`, those files are missing from
+  the project; copy them from the skill rather than switching back to a Google Fonts loader.
+- **Copyrighted audio**: `new_project.sh` writes a `.gitignore` that excludes the audio in `public/` (it is written by
+  the script because skill syncing can drop dotfiles). Keep it that way, and do not put the user's song in a repo,
+  artifact or anywhere public.
 - **Format**: the template is 1080x1920 at 30 fps. Key text sits in the middle of the frame, clear of the TikTok
   and Reels UI at the top and bottom.
