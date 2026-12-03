@@ -28,45 +28,41 @@ W, SENTS = load(words_path)
 
 # pause after a word, by the punctuation that ends it (seconds of silence)
 DEFAULT = {'…': 0.50, '.': 0.38, '?': 0.42, '!': 0.40, ':': 0.25, ',': 0.18}
-# pause by word pair "word|next" (lower case), where the story wants something else
+# pause by word pair "word|next" (lower case), where the story wants something else. Set for the take in use
+# ("Persistent Pencil, persona becanda"); pairs that are not in the script are simply never used.
 PAIR = {
-    'lo|segede': 0.30,        # the hook keeps moving: the question lands inside 2.5 s
-    'komodo|tenang': 0.45,
-    'tenang|kabar': 0.30,
+    'komodo|kabar': 0.45,
     'baiknya|dia': 0.25,
     'jatuh|kabar': 0.35,
-    'buruknya|cicak': 0.65,   # let "Kabar buruknya..." hang
-    'kakinya|buat': 0.35,
-    'gram|gampang': 0.28,     # a quick comeback
-    'gampang|tapi': 0.45,
+    'buruknya|tunggu': 0.45,   # "Kabar buruknya... tunggu dulu." hangs
+    'dulu|cicak': 0.45,
+    'gram|seberat': 0.20,
+    'kamu|tapi': 0.45,
     'manusia|empat': 0.40,
-    'lengket|ya': 0.40,
-    'lah|jadi': 0.45,
-    'jadi|dia': 0.40,
-    'jatuh|tepat': 0.85,      # room for the BUK, then silence
-    'tepat|di': 0.35,
-    'lo|kabar': 0.55,         # room for the gasp
+    'lengket|jadi': 0.25,      # set up the joke ("jadi selotip berjalan")
+    'berjalan|mustahil': 0.40,
+    'mustahil|jadi': 0.40,
+    'jatuh|tepat': 0.85,       # room for the BUK, then silence
+    'belakangmu|kabar': 0.55,  # room for the gasp
     'buruknya|dia': 0.30,
     'kaget|ekornya': 0.30,
     'lepas|panjangnya': 0.35,
-    'lebih|dan': 0.35,
-    'goyang|untung': 0.55,
-    'kecil|ya': 0.60,         # the comic wait
+    'lebih|dan': 0.25,
+    'gerak|sendirian': 0.55,   # the joke's beat
+    'sendirian|untung': 0.55,
+    'kecil|kan': 0.60,         # the comic wait
 }
 # (tempo, gain dB) per sentence, keyed by its text (see voicetext.py)
 LINE = {
-    'kabar buruknya': (1.0, -1.5),            # the first, hanging one (the second is in SECOND)
-    'gampang': (1.0, 1.0),
-    'ya mustahil lah': (1.0, 1.0),
-    'tepat': (0.97, -3.5),
-    'di belakang lo': (0.97, -3.5),
-    'dia juga kaget': (1.03, 1.0),
+    'kabar buruknya': (1.0, -1.0),            # the first, hanging one (the second is in SECOND)
+    'tepat di belakangmu': (0.97, -3.0),
+    'dia kaget': (1.03, 1.0),
     'ekornya lepas': (1.03, 1.0),
-    'panjangnya semeter lebih': (1.03, 1.0),
-    'dan masih goyang goyang': (1.03, 1.0),
-    'ya kan': (1.0, -1.0),
+    'panjangnya semeter lebih dan masih gerak': (1.03, 1.0),
 }
 SECOND = {'kabar buruknya': (1.03, 1.0)}
+# the whole read a touch faster: this take is slow (~2.5 words a second) and the film is long
+GLOBAL_TEMPO = 1.05
 LEAD, TAIL, PAD = 0.06, 0.25, 0.03
 
 
@@ -137,6 +133,7 @@ prev_end, first_word = start, 0
 for i, g0, g1, p in cuts + [(len(W) - 1, end, end, 0.0)]:
     seg = x[max(0, prev_end - int(PAD * SR)):min(len(x), g0 + int(PAD * SR))].copy()
     tempo, gain = line_of.get(first_word, (1.0, 0.0))
+    tempo *= GLOBAL_TEMPO
     if abs(tempo - 1) > 1e-3 and len(seg) > SR // 10:
         write(tmp / 'in.wav', seg)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp / 'in.wav'), '-af', f'rubberband=tempo={tempo}:formant=preserved:pitchq=quality:transients=smooth', str(tmp / 'out.wav')], check=True)

@@ -28,56 +28,22 @@ from voicetext import load, norm
 src, words_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
 W, SENTS = load(words_path)
 
-# per sentence: off (st), scale (range about its median), first (st on its first word), end: ('rise'|'level', st)
+# per sentence: off (st), scale (range about its median), first (st on its first word), end: ('rise'|'level', st).
+# Set for the take in use: "Persistent Pencil, persona becanda". That read is already expressive (F0 SD ~4.9 st, varied
+# sentence shapes), so only what it gets wrong is touched: two questions that fell, and the twist, which should be low
+# and close rather than bright. (The flat Brave Cloud read needed much more: accents and lengthening on the focus
+# words, the high starts taken down; see the git history of this file.)
 SENT = {
-    'bagaimana kalau cicak di rumah lo': dict(first=-2.0, end=('rise', 1.5)),
-    'segede komodo': dict(end=('rise', 5.5)),
-    'tenang': dict(off=-1.0),
-    'kabar buruknya': dict(off=-1.5, scale=0.8, end=('rise', 2.0)),   # the first one, "Kabar buruknya..." (hangs);
-    'cicak tuh nempel pakai bulu super halus di telapak kakinya': dict(first=-2.5),
-    'buat badan beberapa gram': dict(first=-1.5, end=('rise', 3.0)),
-    'gampang': dict(off=1.0),
-    'tapi seberat manusia': dict(first=-1.5),
-    'jadi': dict(end=('level', -1.0)),
-    'dia jatuh': dict(off=-1.0),
-    'tepat': dict(off=-3.0, scale=0.5),
-    'di belakang lo': dict(off=-3.5, scale=0.4),
-    'dia juga kaget': dict(off=0.5),
-    'ekornya lepas': dict(off=0.5),
-    'panjangnya semeter lebih': dict(off=0.5, end=('level', -1.0)),
-    'dan masih goyang goyang': dict(off=0.5),
-    'untung cicak di rumah lo kecil': dict(first=-1.5, off=-0.5, end=('level', -2.0)),
-    'ya kan': dict(end=('rise', 7.5)),
+    'bagaimana kalau cicak di rumahmu sebesar komodo': dict(end=('rise', 4.0)),
+    'tepat di belakangmu': dict(off=-3.0, scale=0.5),
+    'kan': dict(end=('rise', 9.0)),
 }
-# the second "Kabar buruknya?" is a real question asked with energy, not the hanging first one
-SECOND = {'kabar buruknya': dict(off=1.0)}
+SECOND = {}
 # per word (text, occurrence): accent st, stressed-syllable position 0..1, duration factor
 ACC = {
-    ('segede', 1): (2.0, 0.5, 1.10),
-    ('tenang', 1): (0.0, 0.5, 1.10),
-    ('pasti', 1): (2.0, 0.3, 1.05),
-    ('buruknya', 1): (0.0, 0.5, 1.10),
-    ('super', 1): (2.0, 0.3, 1.10),
-    ('halus', 1): (1.5, 0.3, 1.10),
-    ('beberapa', 1): (1.5, 0.6, 1.05),
-    ('gampang', 1): (2.5, 0.3, 1.15),
-    ('seberat', 1): (1.5, 0.5, 1.00),
-    ('empat', 1): (2.5, 0.3, 1.12),
-    ('puluh', 1): (0.0, 0.5, 1.08),
-    ('persen', 1): (0.0, 0.5, 1.08),
-    ('mustahil', 1): (2.5, 0.5, 1.12),
-    ('jadi', 1): (0.0, 0.5, 1.15),
-    ('jatuh', 2): (1.5, 0.3, 1.15),
-    ('tepat', 1): (0.0, 0.5, 1.10),
-    ('di', 3): (0.0, 0.5, 1.12),
-    ('belakang', 1): (0.0, 0.5, 1.12),
-    ('lo', 2): (0.0, 0.5, 1.12),
-    ('kaget', 1): (2.0, 0.3, 1.00),
-    ('lepas', 1): (2.0, 0.3, 1.00),
-    ('semeter', 1): (3.0, 0.5, 1.15),
-    ('goyang', 1): (2.0, 0.3, 1.05),
-    ('kecil', 1): (0.0, 0.5, 1.20),
-    ('kan', 1): (0.0, 0.5, 1.15),
+    ('tepat', 1): (0.0, 0.5, 1.08),
+    ('belakangmu', 1): (0.0, 0.5, 1.08),
+    ('kan', 1): (0.0, 0.5, 1.10),
 }
 
 # word (text, occurrence) -> index

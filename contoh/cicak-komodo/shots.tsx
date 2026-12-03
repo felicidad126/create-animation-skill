@@ -332,12 +332,13 @@ export const S6: React.FC<ShotProps> = ({ t, len, f }) => {
   const g = t < onPlate ? 0 : Math.min(3, Math.floor((t - onPlate) / 2) + 1);
   const p: CicakPose = {
     x, y: 690, rot: -6 + Math.sin(t / 5) * 3, scale: 0.36, side: 'back', walk: walking ? t / 9 : onPlate / 9, stride: walking ? 26 : 0,
-    headTurn: walking ? Math.sin(t / 4.5) * 8 : kf(t, [[onPlate + 4, 0], [onPlate + 12, -22], [onPlate + 26, 14]], easeOut), tailWave: walking ? 14 : 10, tailPhase: t / 14, spread: 0.85,
-    blink: t > onPlate + 16 && t < onPlate + 19 ? 1 : 0,
+    headTurn: walking ? Math.sin(t / 4.5) * 8 : kf(t, [[onPlate + 4, 0], [onPlate + 12, -22], [onPlate + 26, 14], [onPlate + 40, -30], [onPlate + 52, 6]], easeOut),
+    tailWave: walking ? 14 : 14, tailPhase: t / 12, spread: 0.85, bend: walking ? 0 : Math.sin(t / 9) * 8,
+    blink: (t > onPlate + 16 && t < onPlate + 19) || (t > onPlate + 44 && t < onPlate + 47) ? 1 : 0,
   };
   return (
     <ShotWrap f={f}>
-      <g transform={camT(960, 690, kf(t, [[0, 1.28], [len, 1.34]]))}>
+      <g transform={camT(960, kf(t, [[0, 690], [onPlate + 10, 690], [len, 700]], easeInOut), kf(t, [[0, 1.28], [onPlate + 10, 1.32], [len, 1.55]], easeInOut))}>
         <rect x={-600} y={-900} width={3200} height={3000} fill="#3E3C3D" />
         {Array.from({ length: 14 }).map((_, i) => (
           <path key={i} d={`M ${-200 + rnd(41, i) * 2300} ${-400 + rnd(42, i) * 1900} q ${120 + rnd(43, i) * 200} ${40 + rnd(44, i) * 60} ${300 + rnd(45, i) * 300} ${-20 + rnd(46, i) * 80}`} stroke="#353334" strokeWidth={3} fill="none" opacity={0.8} />
@@ -410,7 +411,13 @@ const STICKY: Partial<typeof PAL.back> = { base: '#FFD447', shade: '#F2B33D', li
 export const S8: React.FC<ShotProps> = ({ t, len, f }) => {
   const lg = cueEndIn('S8', 'persen');
   const fill = kf(t, [[2, 0], [lg, 1]], easeInOut);
-  const p: CicakPose = { x: 900, y: 740, rot: -90, scale: 0.86, side: 'back', bend: 12, tailBend: 150, spread: 0.95, blink: 0 };
+  // "...jadi selotip berjalan": once it is all sticky, the tape-gecko takes a few steps (only if the line is there)
+  const sel = cueIn('S8', 'selotip');
+  const walk = sel > lg ? Math.max(0, t - sel + 4) : 0;
+  const p: CicakPose = {
+    x: 900, y: 740 - walk * 2.2, rot: -90, scale: 0.86, side: 'back', bend: 12 + Math.sin(walk / 4) * 10, tailBend: 150, spread: 0.95, blink: 0,
+    walk: walk / 14, stride: walk > 0 ? 26 : 0,
+  };
   const feet = [0, 1, 2, 3].map((i) => footAt(p, i as 0 | 1 | 2 | 3));
   const belly = bodyAt(p, 0.3);
   const done = t >= lg;
@@ -546,9 +553,9 @@ export const S10: React.FC<ShotProps> = ({ t, len, f }) => {
 
 // ---------------------------------------------------------------- S11: silence. Two eyes open behind him
 export const S11: React.FC<ShotProps> = ({ t, len, f }) => {
-  const bel = cueIn('S11', 'belakang');
+  const bel = cueIn('S11', 'belakangmu');
   const open = kf(t, [[bel - 6, 1], [bel + 2, 0]], easeOut);
-  const gasp = cueEndIn('S11', 'lo') + 2;
+  const gasp = cueEndIn('S11', 'belakangmu') + 2;
   const pose = poseAt(t, [
     { f: 0, p: { ...AT_FRIDGE_EYE, yaw: 0.45, look: -0.2, armR: { a: 46, b: -30 }, armL: { a: 22, b: -30 }, headTilt: -2 } },
     { f: bel + 2, p: { look: -0.85, headTilt: 4 } },

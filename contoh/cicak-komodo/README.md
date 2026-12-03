@@ -1,14 +1,14 @@
 # Contoh: cicak-komodo ("Bagaimana kalau cicak di rumahmu sebesar komodo?", v2)
 
-Sumber episode 9:16 (±27,8 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
+Sumber episode 9:16 (±36 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
 pertama: cicak raksasa sudah menempel di plafon, tepat di atas stickman yang berdiri di depan kulkas terbuka. Setelah
 itu sains (bulu halus di telapak kaki, 3 g, 40% kulit harus lengket), lalu jatuh, "tepat di belakangmu", ekor putus,
 dan loop kembali ke frame 0.
 
-Narasinya memakai persona **teman tongkrongan** (santai, lo-gue, sedikit lebay, berbisik di momen horor); teksnya ada
-di `episode.json` (`script`, `persona`). `words.json` dan `timeline.json` saat ini ditiming ke **suara uji** untuk
-memastikan cue-nya jalan; setelah take persona direkam, jalankan langkah di bagian Narasi. Semua potongan, aksi, teks atas, efek, dan musik
-dipasang pada kata (bukan detik), jadi narasi lain cukup ditiming ulang dan semuanya ikut bergeser sendiri.
+Narasinya take **"Persistent Pencil, persona becanda"** (TTS): skrip v2 dengan candaan tambahan ("tunggu dulu", "seberat
+HP kamu", "jadi selotip berjalan", "sendirian"). `episode.json` (`script`) mengikuti persis apa yang diucapkan, dan
+`words.json`/`timeline.json` ditiming ke take itu setelah diolah dengan `prosody.py` dan `humanize_voice.py` (±36 detik).
+Persona "teman tongkrongan" yang ditulis sebelumnya ada di riwayat git.
 
 ## Isi folder
 

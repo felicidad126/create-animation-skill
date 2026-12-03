@@ -77,10 +77,10 @@ type Head = { from: number; lines: Line[]; size: number; corner?: string; stagge
 const k = (w: string, n = 1) => wf(w, n) - 2;
 export const HEADS = (): Head[] => [
   { from: 0, size: 80, corner: 'Bekasi, 22.00', lines: [[{ text: 'CICAK DI RUMAHMU' }], [{ text: 'SEBESAR ' }, { text: 'KOMODO?', accent: true }, { text: ' 🦎' }]] },
-  { from: k('Tenang', 1), size: 66, lines: [[{ text: 'Kabar baiknya:' }], [{ text: 'dia bakal ' }, { text: 'jatuh.', accent: true }]] },
+  { from: k('Kabar', 1), size: 66, lines: [[{ text: 'Kabar baiknya:' }], [{ text: 'dia bakal ' }, { text: 'jatuh.', accent: true }]] },
   { from: k('Cicak', 2), size: 66, lines: [[{ text: 'Telapak cicak =' }], [{ text: 'bulu super halus', accent: true }]] },
   { from: k('Tapi', 1), size: 66, lines: [[{ text: 'Seberat manusia?' }], [{ text: '40%', accent: true }, { text: ' kulitnya' }], [{ text: 'harus lengket' }]], stagger: [0, wfe('persen') - k('Tapi'), wfe('persen') - k('Tapi')] },
-  { from: k('Jadi', 1), size: 72, lines: [[{ text: 'Jadi dia ' }, { text: 'jatuh.', accent: true }]] },
+  { from: k('Jadi', 2), size: 72, lines: [[{ text: 'Jadi dia ' }, { text: 'jatuh.', accent: true }]] },
   { from: k('Tepat', 1), size: 72, lines: [[{ text: 'Tepat di ' }, { text: 'belakangmu.', accent: true }]] },
   {
     from: k('Kabar', 3),

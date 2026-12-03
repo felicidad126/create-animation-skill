@@ -11,35 +11,35 @@
  "script": [
   {
    "beat": "1 hook",
-   "text": "Bagaimana kalau cicak di rumah lo… segede komodo?"
+   "text": "Bagaimana kalau cicak di rumahmu sebesar komodo?"
   },
   {
    "beat": "2 open loop",
-   "text": "Tenang. Kabar baiknya: dia pasti jatuh. Kabar buruknya…"
+   "text": "Kabar baiknya: dia bakal jatuh. Kabar buruknya… tunggu dulu."
   },
   {
    "beat": "3 sains 1",
-   "text": "Cicak tuh nempel pakai bulu super halus di telapak kakinya. Buat badan beberapa gram? Gampang."
+   "text": "Cicak nempel pakai bulu super halus di telapak kakinya. Cukup buat badan beberapa gram, seberat HP kamu."
   },
   {
    "beat": "4 sains 2",
-   "text": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket. Ya mustahil lah."
+   "text": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket, jadi selotip berjalan. Mustahil."
   },
   {
    "beat": "5 jatuh",
-   "text": "Jadi… dia jatuh."
+   "text": "Jadi dia jatuh."
   },
   {
-   "beat": "6 twist (berbisik)",
-   "text": "Tepat. Di belakang lo."
+   "beat": "6 twist",
+   "text": "Tepat di belakangmu."
   },
   {
    "beat": "7 payoff",
-   "text": "Kabar buruknya? Dia juga kaget. Ekornya lepas. Panjangnya semeter lebih… dan masih goyang-goyang."
+   "text": "Kabar buruknya? Dia kaget. Ekornya lepas. Panjangnya semeter lebih, dan masih gerak… sendirian."
   },
   {
    "beat": "8 loop",
-   "text": "Untung cicak di rumah lo kecil… ya kan?"
+   "text": "Untung cicak di rumahmu kecil… kan?"
   }
  ],
  "science": [
@@ -194,15 +194,15 @@
   },
   {
    "shot": "S2",
-   "at": "segede"
+   "at": "sebesar"
   },
   {
    "shot": "S3",
-   "at": "Tenang"
+   "at": "Kabar"
   },
   {
    "shot": "S4",
-   "at": "Kabar#2"
+   "at": "Kabar"
   },
   {
    "shot": "S5",
@@ -210,7 +210,7 @@
   },
   {
    "shot": "S6",
-   "at": "Buat"
+   "at": "Cukup"
   },
   {
    "shot": "S7",
@@ -222,7 +222,7 @@
   },
   {
    "shot": "S9",
-   "at": "Ya"
+   "at": "Mustahil"
   },
   {
    "shot": "S10",
@@ -378,64 +378,65 @@
     0.2
    ],
    [
-    "f:189",
+    "f:173",
     "crack",
     0.57,
-    "onset"
+    "onset",
+    "Kabar#2"
    ],
    [
-    "f:454",
+    "f:489",
     "clink",
     0.24,
     "onset"
    ],
    [
-    "f:493",
+    "f:528",
     "ding",
     0.2,
     "onset",
     "lengket"
    ],
    [
-    "f:620",
+    "f:690",
     "crack",
     0.18,
     "onset"
    ],
    [
-    "f:622",
+    "f:692",
     "shatter",
     0.12,
     "onset"
    ],
    [
-    "f:635",
+    "f:705",
     "whoosh",
     0.12,
     "peak"
    ],
    [
-    "f:635",
+    "f:705",
     "boom",
     0.35,
     "onset",
     "Tepat"
    ],
    [
-    "f:635",
+    "f:705",
     "buk",
     1.0,
     "onset"
    ],
    [
-    "f:635",
+    "f:705",
     "shatter",
     0.9,
     "onset",
     "Tepat"
    ],
    [
-    "f:708",
+    "f:763",
     "gasp",
     0.19,
     "onset",
@@ -480,7 +481,7 @@
     "crack",
     0.57,
     "onset",
-    null
+    "Kabar#2"
    ],
    [
     "manusia",
@@ -555,8 +556,8 @@
     "Tepat"
    ],
    [
-    "lo",
-    2,
+    "belakangmu",
+    1,
     2,
     "gasp",
     0.19,
@@ -627,5 +628,5 @@
   ]
  },
  "end": "kan+20",
- "persona": "teman tongkrongan yang suka nakut-nakutin tapi ngerti sains: santai, lo-gue, sedikit lebay, berbisik di momen horor"
+ "persona": "take \"Persistent Pencil, persona becanda\": skrip v2 dengan candaan (tunggu dulu, seberat HP kamu, selotip berjalan, sendirian)"
 }
