@@ -1,0 +1,274 @@
+{
+ "slug": "cicak-komodo-v2",
+ "title": "CICAK DI RUMAHMU SEBESAR KOMODO?",
+ "fps": 30,
+ "total": 758,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 79,
+   "t0": 0,
+   "t1": 79,
+   "line": "Bagaimana kalau cicak di rumahmu sebesar komodo?"
+  },
+  {
+   "shot": "S2",
+   "a": 79,
+   "b": 141,
+   "t0": 0,
+   "t1": 62,
+   "line": "Kabar baiknya: dia bakal jatuh."
+  },
+  {
+   "shot": "S3",
+   "a": 141,
+   "b": 170,
+   "t0": 0,
+   "t1": 29,
+   "line": "Kabar buruknya…"
+  },
+  {
+   "shot": "S4",
+   "a": 170,
+   "b": 196,
+   "t0": 0,
+   "t1": 26,
+   "line": "Cicak nempel pakai"
+  },
+  {
+   "shot": "S5",
+   "a": 196,
+   "b": 260,
+   "t0": 0,
+   "t1": 64,
+   "line": "bulu super halus di telapak kakinya."
+  },
+  {
+   "shot": "S6",
+   "a": 260,
+   "b": 312,
+   "t0": 0,
+   "t1": 52,
+   "line": "Cukup buat badan beberapa gram."
+  },
+  {
+   "shot": "S7",
+   "a": 312,
+   "b": 416,
+   "t0": 0,
+   "t1": 104,
+   "line": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket."
+  },
+  {
+   "shot": "S8",
+   "a": 416,
+   "b": 442,
+   "t0": 0,
+   "t1": 26,
+   "line": "Mustahil."
+  },
+  {
+   "shot": "S9",
+   "a": 442,
+   "b": 484,
+   "t0": 0,
+   "t1": 42,
+   "line": "Jadi dia jatuh."
+  },
+  {
+   "shot": "S10",
+   "a": 484,
+   "b": 534,
+   "t0": 0,
+   "t1": 50,
+   "line": "Tepat di belakangmu."
+  },
+  {
+   "shot": "S11",
+   "a": 534,
+   "b": 564,
+   "t0": 0,
+   "t1": 30,
+   "line": "Kabar buruknya?"
+  },
+  {
+   "shot": "S12",
+   "a": 564,
+   "b": 589,
+   "t0": 0,
+   "t1": 25,
+   "line": "Dia kaget."
+  },
+  {
+   "shot": "S13",
+   "a": 589,
+   "b": 619,
+   "t0": 0,
+   "t1": 30,
+   "line": "Ekornya lepas."
+  },
+  {
+   "shot": "S14",
+   "a": 619,
+   "b": 691,
+   "t0": 0,
+   "t1": 72,
+   "line": "Panjangnya semeter lebih. Dan masih gerak."
+  },
+  {
+   "shot": "S15",
+   "a": 691,
+   "b": 758,
+   "t0": 0,
+   "t1": 67,
+   "line": "Untung cicak di rumahmu kecil… kan?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "ws low wide",
+   "key": 24,
+   "len": 79,
+   "first": 0,
+   "line": "Bagaimana kalau cicak di rumahmu sebesar komodo?",
+   "note": "HOOK frame 0: the komodo-sized cicak already spread across the ceiling right over Pip at the open fridge; its head turns to camera from frame 0, plaster dust falling; slow push"
+  },
+  {
+   "id": "S2",
+   "size": "mcu straight up",
+   "key": 40,
+   "len": 62,
+   "first": 79,
+   "line": "Kabar baiknya: dia bakal jatuh.",
+   "note": "OPEN LOOP: from straight below, a crack races across the plaster from under its feet; on 'jatuh' a foot slips a little, flakes fall"
+  },
+  {
+   "id": "S3",
+   "size": "cu at fridge height",
+   "key": 16,
+   "len": 29,
+   "first": 141,
+   "line": "Kabar buruknya…",
+   "note": "'Kabar buruknya…': Pip chewing happily in the fridge light, unaware; plaster flakes drift down past his hood"
+  },
+  {
+   "id": "S4",
+   "size": "ins macro foot",
+   "key": 18,
+   "len": 26,
+   "first": 170,
+   "line": "Cicak nempel pakai",
+   "note": "one front foot from below: broad toe pads with lamellae pressed on the plaster; push in"
+  },
+  {
+   "id": "S5",
+   "size": "schematic close",
+   "key": 56,
+   "len": 64,
+   "first": 196,
+   "line": "bulu super halus di telapak kakinya.",
+   "note": "match cut: the middle toe becomes a line drawing; push in; fine hairs draw on, lamella by lamella"
+  },
+  {
+   "id": "S6",
+   "size": "mls from below",
+   "key": 40,
+   "len": 52,
+   "first": 260,
+   "line": "Cukup buat badan beberapa gram.",
+   "note": "'Cukup buat badan beberapa gram': a real small pale cicak by the bulb lets go with three feet and hangs by one, unbothered"
+  },
+  {
+   "id": "S7",
+   "size": "schematic wide",
+   "key": 96,
+   "len": 104,
+   "first": 312,
+   "line": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket.",
+   "note": "balance level: human vs the giant; then the silhouette fills with pad pattern to two fifths; the fill line locks with a ding after 'lengket'"
+  },
+  {
+   "id": "S8",
+   "size": "ecu eye",
+   "key": 10,
+   "len": 26,
+   "first": 416,
+   "line": "Mustahil.",
+   "note": "'Mustahil.': the pupil snaps to a slit; after the word the grip slips: a jolt, plaster rains past"
+  },
+  {
+   "id": "S9",
+   "size": "ws side",
+   "key": 30,
+   "len": 42,
+   "first": 442,
+   "line": "Jadi dia jatuh.",
+   "note": "the ceiling gives: chunks break off, it falls belly-up behind Pip; BUK, the bulb bursts, dark; music stops; Pip flinches and freezes"
+  },
+  {
+   "id": "S10",
+   "size": "cu at fridge height",
+   "key": 30,
+   "len": 50,
+   "first": 484,
+   "line": "Tepat di belakangmu.",
+   "note": "silence: Pip frozen mid-bite in the fridge light; a huge mustard eye opens in the dark behind his shoulder on 'Tepat di belakangmu'"
+  },
+  {
+   "id": "S11",
+   "size": "ms side, dark",
+   "key": 12,
+   "len": 30,
+   "first": 534,
+   "line": "Kabar buruknya?",
+   "note": "'Kabar buruknya?': Pip spins round and screams, cookie flying; the giant's head right there"
+  },
+  {
+   "id": "S12",
+   "size": "cu head profile",
+   "key": 8,
+   "len": 25,
+   "first": 564,
+   "line": "Dia kaget.",
+   "note": "'Dia kaget.': the gecko startles: head jerks back, eye wide, mouth agape"
+  },
+  {
+   "id": "S13",
+   "size": "ws side, dark",
+   "key": 22,
+   "len": 30,
+   "first": 589,
+   "line": "Ekornya lepas.",
+   "note": "'Ekornya lepas.': it bolts for the dark hall; the tail snaps off at the base and stays on the floor"
+  },
+  {
+   "id": "S14",
+   "size": "ins top-down",
+   "key": 30,
+   "len": 72,
+   "first": 619,
+   "line": "Panjangnya semeter lebih. Dan masih gerak.",
+   "note": "the 1.3 m tail across four and a half 30 cm floor tiles, wriggling; Pip's sneakers hop back at the top of frame"
+  },
+  {
+   "id": "S15",
+   "size": "ws low wide (= S1)",
+   "key": 50,
+   "len": 67,
+   "first": 691,
+   "line": "Untung cicak di rumahmu kecil… kan?",
+   "note": "LOOP: the same kitchen, bulb on and whole, a small ordinary cicak on the ceiling over Pip, still; on 'kan?' its head turns to camera; cut to frame 0"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "cicak-komodo-v2/voice.wav",
+  "sfx": "cicak-komodo-v2/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.6428,
+  "music": "cicak-komodo-v2/music.wav",
+  "musicVol": 0.0773
+ }
+}

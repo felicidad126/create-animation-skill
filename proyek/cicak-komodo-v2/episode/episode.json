@@ -1,0 +1,440 @@
+{
+ "id": "CicakKomodoV2",
+ "slug": "cicak-komodo-v2",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Bagaimana kalau cicak di rumahmu sebesar komodo? (v2: pertanyaan di frame pertama, loop ke awal)",
+ "title": [
+  "CICAK DI RUMAHMU",
+  "SEBESAR KOMODO?"
+ ],
+ "script": [
+  {
+   "beat": "1 hook (0 s)",
+   "text": "Bagaimana kalau cicak di rumahmu sebesar komodo?"
+  },
+  {
+   "beat": "2 open loop",
+   "text": "Kabar baiknya: dia bakal jatuh. Kabar buruknya…"
+  },
+  {
+   "beat": "3 sains 1",
+   "text": "Cicak nempel pakai bulu super halus di telapak kakinya. Cukup buat badan beberapa gram."
+  },
+  {
+   "beat": "4 sains 2",
+   "text": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket. Mustahil."
+  },
+  {
+   "beat": "5 jatuh",
+   "text": "Jadi dia jatuh."
+  },
+  {
+   "beat": "6 twist",
+   "text": "Tepat di belakangmu."
+  },
+  {
+   "beat": "7 payoff",
+   "text": "Kabar buruknya? Dia kaget. Ekornya lepas. Panjangnya semeter lebih. Dan masih gerak."
+  },
+  {
+   "beat": "8 loop",
+   "text": "Untung cicak di rumahmu kecil… kan?"
+  }
+ ],
+ "science": [
+  {
+   "claim": "Terancam, ia melepas ekornya (ekor menggeliat)",
+   "working": "ADW: geckos \"can detach their tails if they are grabbed or distressed (tail autotomy)... The detached tail will wriggle and often distract the predator\"",
+   "source": "https://animaldiversity.org/accounts/Hemidactylus_frenatus/"
+  },
+  {
+   "claim": "Bunyi ck-ck-ck (desain suara, 3-5 ketukan)",
+   "working": "ADW: \"a distinctive three to five note call... chuck, chuck, chuck\"",
+   "source": "https://animaldiversity.org/accounts/Hemidactylus_frenatus/"
+  },
+  {
+   "claim": "Sebesar komodo = ±2,6 m, ±80 kg (asumsi premis)",
+   "working": "Guinness: komodo jantan rata-rata 2,59 m dan 79-91 kg; Smithsonian: komodo liar biasanya ±70 kg. Cicak asli 75-150 mm (ADW).",
+   "source": "https://www.guinnessworldrecords.com/world-records/70287-largest-lizard"
+  },
+  {
+   "claim": "Seberat manusia, 40% kulitnya harus lengket",
+   "working": "Labonte dkk. 2016 PNAS (225 spesies): \"to support a human's body weight, an unrealistic 40% of the body surface would have to be covered with adhesive pads\" (manusia 80 kg). Ekstrapolasi dari pola skala, bukan pengukuran langsung; jangan diperkuat.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4747726"
+  },
+  {
+   "claim": "Kakinya menempel dengan bulu halus",
+   "working": "Autumn dkk. 2000 Nature 405: hampir 500.000 setae per kaki tokek, tiap seta 1/10 diameter rambut manusia, bekerja dengan gaya van der Waals. Angka untuk Gekko gecko, jadi naskah tidak menyebut jumlah.",
+   "source": "https://people.eecs.berkeley.edu/~ronf/PAPERS/00-AutumnNature.pdf"
+  },
+  {
+   "claim": "Cukup buat badan beberapa gram",
+   "working": "Cicak rumah (Hemidactylus frenatus) dewasa 75-150 mm; beratnya beberapa gram (ADW: kisaran kecil, sekitar 3-5 g untuk dewasa; naskah hanya menyebut 'beberapa gram').",
+   "source": "https://animaldiversity.org/accounts/Hemidactylus_frenatus/"
+  },
+  {
+   "claim": "Ekornya semeter lebih",
+   "working": "Asumsi premis: panjang total sebesar komodo ±2,6 m (Guinness). Pada cicak rumah ekor ±setengah panjang total (rig v1: moncong-kloaka 130 cm, ekor 130 cm), jadi ekor ±1,3 m = 'semeter lebih'. Pip 170 cm, jadi ekor ±3/4 tinggi Pip, bukan lebih panjang dari Pip.",
+   "source": "https://www.guinnessworldrecords.com/world-records/70287-largest-lizard"
+  }
+ ],
+ "pace": "story",
+ "gaps": {
+  "word": 0.15,
+  "comma": 0.3,
+  "sentence": 0.3,
+  "question": 0.3,
+  "pairs": {
+   "jatuh|Tepat": 9
+  }
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "ws low wide",
+   "set": "kitchen night",
+   "key": 24,
+   "note": "HOOK frame 0: the komodo-sized cicak already spread across the ceiling right over Pip at the open fridge; its head turns to camera from frame 0, plaster dust falling; slow push"
+  },
+  {
+   "id": "S2",
+   "size": "mcu straight up",
+   "set": "ceiling",
+   "key": 40,
+   "note": "OPEN LOOP: from straight below, a crack races across the plaster from under its feet; on 'jatuh' a foot slips a little, flakes fall"
+  },
+  {
+   "id": "S3",
+   "size": "cu at fridge height",
+   "set": "kitchen night",
+   "key": 16,
+   "note": "'Kabar buruknya…': Pip chewing happily in the fridge light, unaware; plaster flakes drift down past his hood"
+  },
+  {
+   "id": "S4",
+   "size": "ins macro foot",
+   "set": "ceiling",
+   "key": 18,
+   "note": "one front foot from below: broad toe pads with lamellae pressed on the plaster; push in"
+  },
+  {
+   "id": "S5",
+   "size": "schematic close",
+   "set": "schematic",
+   "key": 56,
+   "note": "match cut: the middle toe becomes a line drawing; push in; fine hairs draw on, lamella by lamella"
+  },
+  {
+   "id": "S6",
+   "size": "mls from below",
+   "set": "ceiling",
+   "key": 40,
+   "note": "'Cukup buat badan beberapa gram': a real small pale cicak by the bulb lets go with three feet and hangs by one, unbothered"
+  },
+  {
+   "id": "S7",
+   "size": "schematic wide",
+   "set": "schematic",
+   "key": 96,
+   "note": "balance level: human vs the giant; then the silhouette fills with pad pattern to two fifths; the fill line locks with a ding after 'lengket'"
+  },
+  {
+   "id": "S8",
+   "size": "ecu eye",
+   "set": "ceiling",
+   "key": 10,
+   "note": "'Mustahil.': the pupil snaps to a slit; after the word the grip slips: a jolt, plaster rains past"
+  },
+  {
+   "id": "S9",
+   "size": "ws side",
+   "set": "kitchen night",
+   "key": 30,
+   "note": "the ceiling gives: chunks break off, it falls belly-up behind Pip; BUK, the bulb bursts, dark; music stops; Pip flinches and freezes"
+  },
+  {
+   "id": "S10",
+   "size": "cu at fridge height",
+   "set": "kitchen dark",
+   "key": 30,
+   "note": "silence: Pip frozen mid-bite in the fridge light; a huge mustard eye opens in the dark behind his shoulder on 'Tepat di belakangmu'"
+  },
+  {
+   "id": "S11",
+   "size": "ms side, dark",
+   "set": "kitchen dark",
+   "key": 12,
+   "note": "'Kabar buruknya?': Pip spins round and screams, cookie flying; the giant's head right there"
+  },
+  {
+   "id": "S12",
+   "size": "cu head profile",
+   "set": "kitchen dark",
+   "key": 8,
+   "note": "'Dia kaget.': the gecko startles: head jerks back, eye wide, mouth agape"
+  },
+  {
+   "id": "S13",
+   "size": "ws side, dark",
+   "set": "kitchen dark",
+   "key": 22,
+   "note": "'Ekornya lepas.': it bolts for the dark hall; the tail snaps off at the base and stays on the floor"
+  },
+  {
+   "id": "S14",
+   "size": "ins top-down",
+   "set": "kitchen floor",
+   "key": 30,
+   "note": "the 1.3 m tail across four and a half 30 cm floor tiles, wriggling; Pip's sneakers hop back at the top of frame"
+  },
+  {
+   "id": "S15",
+   "size": "ws low wide (= S1)",
+   "set": "kitchen night",
+   "key": 50,
+   "note": "LOOP: the same kitchen, bulb on and whole, a small ordinary cicak on the ceiling over Pip, still; on 'kan?' its head turns to camera; cut to frame 0"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "Kabar"
+  },
+  {
+   "shot": "S3",
+   "at": "Kabar"
+  },
+  {
+   "shot": "S4",
+   "at": "Cicak"
+  },
+  {
+   "shot": "S5",
+   "at": "bulu"
+  },
+  {
+   "shot": "S6",
+   "at": "Cukup"
+  },
+  {
+   "shot": "S7",
+   "at": "Tapi"
+  },
+  {
+   "shot": "S8",
+   "at": "Mustahil"
+  },
+  {
+   "shot": "S9",
+   "at": "Jadi"
+  },
+  {
+   "shot": "S10",
+   "at": "+42"
+  },
+  {
+   "shot": "S11",
+   "at": "Kabar"
+  },
+  {
+   "shot": "S12",
+   "at": "Dia"
+  },
+  {
+   "shot": "S13",
+   "at": "Ekornya"
+  },
+  {
+   "shot": "S14",
+   "at": "Panjangnya"
+  },
+  {
+   "shot": "S15",
+   "at": "Untung"
+  }
+ ],
+ "fx": [],
+ "sound": {
+  "clips": {
+   "v2_score": {
+    "file": "library/sfx/v2_score.wav"
+   },
+   "creak": {
+    "file": "library/sfx/creak.wav"
+   },
+   "crumble": {
+    "file": "library/sfx/crumble.wav"
+   },
+   "gecko_ck": {
+    "file": "library/sfx/gecko_ck.wav"
+   },
+   "gecko_startle": {
+    "file": "library/sfx/gecko_startle.wav"
+   },
+   "tail_slap": {
+    "file": "library/sfx/tail_slap.wav"
+   },
+   "crickets": {
+    "file": "library/sfx/crickets_v2.wav"
+   },
+   "fridge_room": {
+    "file": "library/sfx/fridge_v2.wav"
+   },
+   "crack": {
+    "file": "library/sfx/crack-3cbd3c57.mp3"
+   },
+   "ding": {
+    "file": "library/sfx/ding-a322cf81.mp3"
+   },
+   "big_step": {
+    "file": "library/sfx/big_step-3a4b1795.mp3"
+   },
+   "bulb_pop": {
+    "file": "library/sfx/bulb_pop-2ea0e2d7.mp3"
+   },
+   "fall_whoosh": {
+    "file": "library/sfx/fall_whoosh-07978690.mp3"
+   },
+   "pop": {
+    "file": "library/sfx/pop-99ba70e6.mp3"
+   }
+  },
+  "events": [
+   [
+    "f:0",
+    "creak",
+    0.4
+   ],
+   [
+    "S1+72",
+    "crack",
+    0.45,
+    "onset",
+    "S2+8"
+   ],
+   [
+    "S2+56",
+    "crumble",
+    0.4
+   ],
+   [
+    "S7+99",
+    "ding",
+    0.3,
+    "onset",
+    "S8"
+   ],
+   [
+    "S8+20",
+    "crack",
+    0.45,
+    "onset",
+    "S9+3"
+   ],
+   [
+    "S8+21",
+    "crumble",
+    0.35
+   ],
+   [
+    "S9+20",
+    "fall_whoosh",
+    0.14,
+    "peak"
+   ],
+   [
+    "S9+27",
+    "big_step",
+    1.0,
+    "onset",
+    "S10"
+   ],
+   [
+    "S9+27",
+    "bulb_pop",
+    0.6,
+    "onset",
+    "S10"
+   ],
+   [
+    "S9+28",
+    "crumble",
+    0.45
+   ],
+   [
+    "S10+44",
+    "gecko_ck",
+    0.55,
+    "onset",
+    "S11"
+   ],
+   [
+    "S12+19",
+    "gecko_startle",
+    0.5,
+    "onset",
+    "S13"
+   ],
+   [
+    "S13+24",
+    "pop",
+    0.5,
+    "onset",
+    "S14"
+   ],
+   [
+    "S13+26",
+    "tail_slap",
+    0.3,
+    "onset",
+    "S14"
+   ],
+   [
+    "S14+37",
+    "tail_slap",
+    0.45
+   ],
+   [
+    "S14+68",
+    "tail_slap",
+    0.4
+   ]
+  ],
+  "beds": [
+   [
+    "f:0",
+    "fridge_room",
+    0.55
+   ],
+   [
+    "f:0",
+    "crickets",
+    0.09,
+    "S9+27"
+   ],
+   [
+    "S11",
+    "crickets",
+    0.09
+   ]
+  ],
+  "music": {
+   "clip": "v2_score"
+  },
+  "levels": {
+   "sfx_lu": -2.0,
+   "music_lu": -12.0
+  }
+ },
+ "end": "s:25.25",
+ "voice": {
+  "provider": "own recording",
+  "file": "Cicak_v2___Brave_Cloud_speed_100.mp3",
+  "note": "voiceover from the user; timed with faster-whisper small (62/62 words); pauses cut to 0.3 s, the pause after 'Jadi dia jatuh.' lengthened to 1.0 s"
+ }
+}
