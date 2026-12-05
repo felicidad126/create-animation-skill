@@ -28,41 +28,20 @@ W, SENTS = load(words_path)
 
 # pause after a word, by the punctuation that ends it (seconds of silence)
 DEFAULT = {'…': 0.50, '.': 0.38, '?': 0.42, '!': 0.40, ':': 0.25, ',': 0.18}
-# pause by word pair "word|next" (lower case), where the story wants something else. Set for the take in use
-# ("Persistent Pencil, persona becanda"); pairs that are not in the script are simply never used.
+# pause by word pair "word|next" (lower case), where the story wants something else. Set for the take in use: the
+# final "Persistent Pencil" read (32.5 s). Its own rhythm is kept (KEEP_TAKE_PAUSES); only two pauses the film needs
+# are changed: room for the BUK after "Jadi dia jatuh." and the comic wait in "kecil... kan?", which it ran together.
+KEEP_TAKE_PAUSES = True
 PAIR = {
-    'komodo|kabar': 0.45,
-    'baiknya|dia': 0.25,
-    'jatuh|kabar': 0.35,
-    'buruknya|tunggu': 0.45,   # "Kabar buruknya... tunggu dulu." hangs
-    'dulu|cicak': 0.45,
-    'gram|seberat': 0.20,
-    'kamu|tapi': 0.45,
-    'manusia|empat': 0.40,
-    'lengket|jadi': 0.25,      # set up the joke ("jadi selotip berjalan")
-    'berjalan|mustahil': 0.40,
-    'mustahil|jadi': 0.40,
-    'jatuh|tepat': 0.85,       # room for the BUK, then silence
-    'belakangmu|kabar': 0.55,  # room for the gasp
-    'buruknya|dia': 0.30,
-    'kaget|ekornya': 0.30,
-    'lepas|panjangnya': 0.35,
-    'lebih|dan': 0.25,
-    'gerak|sendirian': 0.55,   # the joke's beat
-    'sendirian|untung': 0.55,
-    'kecil|kan': 0.60,         # the comic wait
+    'jatuh|tepat': 0.85,   # the BUK, then silence
+    'kecil|kan': 0.40,     # the comic wait before the loop line
 }
 # (tempo, gain dB) per sentence, keyed by its text (see voicetext.py)
 LINE = {
-    'kabar buruknya': (1.0, -1.0),            # the first, hanging one (the second is in SECOND)
-    'tepat di belakangmu': (0.97, -3.0),
-    'dia kaget': (1.03, 1.0),
-    'ekornya lepas': (1.03, 1.0),
-    'panjangnya semeter lebih dan masih gerak': (1.03, 1.0),
+    'tepat di belakangmu': (1.0, -2.0),   # closer, quieter (prosody.py also takes its pitch down)
 }
-SECOND = {'kabar buruknya': (1.03, 1.0)}
-# the whole read a touch faster: this take is slow (~2.5 words a second) and the film is long
-GLOBAL_TEMPO = 1.05
+SECOND = {}
+GLOBAL_TEMPO = 1.0
 LEAD, TAIL, PAD = 0.06, 0.25, 0.03
 
 
@@ -111,6 +90,8 @@ cuts = []
 for i in range(len(W) - 1):
     p = PAIR.get(f"{norm(W[i]['w'])}|{norm(W[i + 1]['w'])}")
     if p is None:
+        if KEEP_TAKE_PAUSES:
+            continue
         ends = [DEFAULT[c] for c in W[i]['p'] if c in DEFAULT]
         if not ends:
             continue

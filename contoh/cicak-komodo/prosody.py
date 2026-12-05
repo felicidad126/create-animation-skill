@@ -34,7 +34,7 @@ W, SENTS = load(words_path)
 # and close rather than bright. (The flat Brave Cloud read needed much more: accents and lengthening on the focus
 # words, the high starts taken down; see the git history of this file.)
 SENT = {
-    'bagaimana kalau cicak di rumahmu sebesar komodo': dict(end=('rise', 4.0)),
+    'bagaimana kalau cicak di rumahmu sebesar komodo': dict(end=('rise', 6.5)),
     'tepat di belakangmu': dict(off=-3.0, scale=0.5),
     'kan': dict(end=('rise', 9.0)),
 }

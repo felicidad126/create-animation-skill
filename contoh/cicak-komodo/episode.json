@@ -19,11 +19,11 @@
   },
   {
    "beat": "3 sains 1",
-   "text": "Cicak nempel pakai bulu super halus di telapak kakinya. Cukup buat badan beberapa gram, seberat HP kamu."
+   "text": "Bulu super halus di telapak kakinya. Cukup buat badan beberapa gram."
   },
   {
    "beat": "4 sains 2",
-   "text": "Tapi seberat manusia? Empat puluh persen kulitnya harus lengket, jadi selotip berjalan. Mustahil."
+   "text": "Seberat manusia? Empat puluh persen kulitnya harus lengket. Jadi… selotip berjalan? Mustahil!"
   },
   {
    "beat": "5 jatuh",
@@ -35,7 +35,7 @@
   },
   {
    "beat": "7 payoff",
-   "text": "Kabar buruknya? Dia kaget. Ekornya lepas. Panjangnya semeter lebih, dan masih gerak… sendirian."
+   "text": "Kabar buruknya? Dia kaget. Ekornya lepas. Panjangnya semeter lebih, masih gerak… sendirian."
   },
   {
    "beat": "8 loop",
@@ -206,7 +206,7 @@
   },
   {
    "shot": "S5",
-   "at": "Cicak"
+   "at": "Bulu"
   },
   {
    "shot": "S6",
@@ -214,7 +214,7 @@
   },
   {
    "shot": "S7",
-   "at": "Tapi"
+   "at": "Seberat"
   },
   {
    "shot": "S8",
@@ -246,7 +246,7 @@
   },
   {
    "shot": "S15",
-   "at": "dan"
+   "at": "masih"
   },
   {
    "shot": "S16",
@@ -385,58 +385,58 @@
     "Kabar#2"
    ],
    [
-    "f:489",
+    "f:438",
     "clink",
     0.24,
     "onset"
    ],
    [
-    "f:528",
+    "f:481",
     "ding",
     0.2,
     "onset",
     "lengket"
    ],
    [
-    "f:690",
+    "f:623",
     "crack",
     0.18,
     "onset"
    ],
    [
-    "f:692",
+    "f:625",
     "shatter",
     0.12,
     "onset"
    ],
    [
-    "f:705",
+    "f:638",
     "whoosh",
     0.12,
     "peak"
    ],
    [
-    "f:705",
+    "f:638",
     "boom",
     0.35,
     "onset",
     "Tepat"
    ],
    [
-    "f:705",
+    "f:638",
     "buk",
     1.0,
     "onset"
    ],
    [
-    "f:705",
+    "f:638",
     "shatter",
     0.9,
     "onset",
     "Tepat"
    ],
    [
-    "f:763",
+    "f:705",
     "gasp",
     0.19,
     "onset",
@@ -628,5 +628,5 @@
   ]
  },
  "end": "kan+20",
- "persona": "take \"Persistent Pencil, persona becanda\": skrip v2 dengan candaan (tunggu dulu, seberat HP kamu, selotip berjalan, sendirian)"
+ "persona": "take final \"Persistent Pencil\" (32,5 detik): skrip v2 dengan candaan (tunggu dulu, selotip berjalan, sendirian)"
 }

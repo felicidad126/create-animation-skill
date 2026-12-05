@@ -78,15 +78,15 @@ const k = (w: string, n = 1) => wf(w, n) - 2;
 export const HEADS = (): Head[] => [
   { from: 0, size: 80, corner: 'Bekasi, 22.00', lines: [[{ text: 'CICAK DI RUMAHMU' }], [{ text: 'SEBESAR ' }, { text: 'KOMODO?', accent: true }, { text: ' 🦎' }]] },
   { from: k('Kabar', 1), size: 66, lines: [[{ text: 'Kabar baiknya:' }], [{ text: 'dia bakal ' }, { text: 'jatuh.', accent: true }]] },
-  { from: k('Cicak', 2), size: 66, lines: [[{ text: 'Telapak cicak =' }], [{ text: 'bulu super halus', accent: true }]] },
-  { from: k('Tapi', 1), size: 66, lines: [[{ text: 'Seberat manusia?' }], [{ text: '40%', accent: true }, { text: ' kulitnya' }], [{ text: 'harus lengket' }]], stagger: [0, wfe('persen') - k('Tapi'), wfe('persen') - k('Tapi')] },
+  { from: k('Bulu', 1), size: 66, lines: [[{ text: 'Telapak cicak =' }], [{ text: 'bulu super halus', accent: true }]] },
+  { from: k('Seberat', 1), size: 66, lines: [[{ text: 'Seberat manusia?' }], [{ text: '40%', accent: true }, { text: ' kulitnya' }], [{ text: 'harus lengket' }]], stagger: [0, wfe('persen') - k('Seberat'), wfe('persen') - k('Seberat')] },
   { from: k('Jadi', 2), size: 72, lines: [[{ text: 'Jadi dia ' }, { text: 'jatuh.', accent: true }]] },
   { from: k('Tepat', 1), size: 72, lines: [[{ text: 'Tepat di ' }, { text: 'belakangmu.', accent: true }]] },
   {
     from: k('Kabar', 3),
     size: 60,
     lines: [[{ text: 'Kabar buruknya:' }], [{ text: 'ekornya lepas.' }], [{ text: '1 meter lebih.', accent: true }], [{ text: 'Masih gerak.', accent: true }]],
-    stagger: [0, k('Ekornya') - k('Kabar', 3), k('Panjangnya') - k('Kabar', 3), k('dan', 1) - k('Kabar', 3)],
+    stagger: [0, k('Ekornya') - k('Kabar', 3), k('Panjangnya') - k('Kabar', 3), k('masih', 1) - k('Kabar', 3)],
   },
   { from: k('Untung', 1), size: 66, lines: [[{ text: 'Kamu lari atau' }], [{ text: 'ambil sapu? 👇', accent: true }]] },
 ];
