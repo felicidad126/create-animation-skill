@@ -338,7 +338,7 @@ export const S6: React.FC<ShotProps> = ({ t, len, f }) => {
   };
   return (
     <ShotWrap f={f}>
-      <g transform={camT(960, kf(t, [[0, 690], [onPlate + 10, 690], [len, 700]], easeInOut), kf(t, [[0, 1.28], [onPlate + 10, 1.32], [len, 1.55]], easeInOut))}>
+      <g transform={camT(960, kf(t, [[0, 690], [onPlate + 10, 700], [len, 730]], easeInOut), kf(t, [[0, 1.28], [onPlate + 10, 1.32], [len, 1.45]], easeInOut))}>
         <rect x={-600} y={-900} width={3200} height={3000} fill="#3E3C3D" />
         {Array.from({ length: 14 }).map((_, i) => (
           <path key={i} d={`M ${-200 + rnd(41, i) * 2300} ${-400 + rnd(42, i) * 1900} q ${120 + rnd(43, i) * 200} ${40 + rnd(44, i) * 60} ${300 + rnd(45, i) * 300} ${-20 + rnd(46, i) * 80}`} stroke="#353334" strokeWidth={3} fill="none" opacity={0.8} />
@@ -422,6 +422,7 @@ export const S8: React.FC<ShotProps> = ({ t, len, f }) => {
   const belly = bodyAt(p, 0.3);
   const done = t >= lg;
   const cells = 10;
+  const MX = 1160; // the 40% meter's centre: well left of TikTok's right-hand button rail
   const lit = Math.min(4, Math.floor(fill * 4 + 1e-6));
   return (
     <ShotWrap f={f}>
@@ -446,12 +447,12 @@ export const S8: React.FC<ShotProps> = ({ t, len, f }) => {
         </g>
         {/* the share of skin as ten cells, four of them sticky */}
         {Array.from({ length: cells }).map((_, i) => {
-          const y = 1080 - i * 66;
+          const y = 950 - i * 62; // bottom cell above the subtitle line, top cell below the 3-line headline
           const on = i < lit;
           const pop = on ? backOut(clamp((fill * 4 - i) * 2)) : 0;
           return (
             <g key={i} opacity={clamp((t - 2 - i) / 4)}>
-              <rect x={1236} y={y - 52} width={60} height={56} rx={8} fill={on ? '#FFD447' : 'none'} stroke={on ? '#FFD447' : SCH.dim} strokeWidth={4} transform={`translate(${1266} ${y - 24}) scale(${on ? 0.9 + 0.1 * pop : 1}) translate(${-1266} ${-(y - 24)})`} />
+              <rect x={MX - 28} y={y - 50} width={56} height={52} rx={8} fill={on ? '#FFD447' : 'none'} stroke={on ? '#FFD447' : SCH.dim} strokeWidth={4} transform={`translate(${MX} ${y - 24}) scale(${on ? 0.9 + 0.1 * pop : 1}) translate(${-MX} ${-(y - 24)})`} />
             </g>
           );
         })}

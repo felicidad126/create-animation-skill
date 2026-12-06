@@ -26,15 +26,21 @@ SR = 48000
 src, words_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
 W, SENTS = load(words_path)
 
-# pause after a word, by the punctuation that ends it (seconds of silence)
-DEFAULT = {'…': 0.50, '.': 0.38, '?': 0.42, '!': 0.40, ':': 0.25, ',': 0.18}
-# pause by word pair "word|next" (lower case), where the story wants something else. Set for the take in use: the
-# final "Persistent Pencil" read (32.5 s). Its own rhythm is kept (KEEP_TAKE_PAUSES); only two pauses the film needs
-# are changed: room for the BUK after "Jadi dia jatuh." and the comic wait in "kecil... kan?", which it ran together.
-KEEP_TAKE_PAUSES = True
+# pause after a word, by the punctuation that ends it (seconds of silence). Muse puts ~0.43 s at every mark; the series
+# tightens them to 0.2 s and leaves the deliberate, dramatic ones as read (KEEP). Set for the take in use: the final
+# "Persistent Pencil" read of v2.1.
+DEFAULT = {'…': 0.20, '.': 0.20, '?': 0.20, '!': 0.20, ':': 0.20, ',': 0.20}
+# the take's own pauses that stay exactly as read (word pair "word|next", lower case)
+KEEP = {
+    'buruknya|tunggu',    # "Kabar buruknya... tunggu dulu."  the hang
+    'gerak|sendirian',    # "masih gerak... sendirian."       the joke's beat
+    'belakangmu|kabar',   # after the twist: room for the gasp
+}
+KEEP_TAKE_PAUSES = False  # True: keep every pause of the take except those in PAIR
+# pauses the film needs at a set length
 PAIR = {
-    'jatuh|tepat': 0.85,   # the BUK, then silence
-    'kecil|kan': 0.40,     # the comic wait before the loop line
+    'jatuh|tepat': 0.85,  # the BUK, then silence
+    'kecil|kan': 0.40,    # the comic wait before the loop line (the take ran these two together)
 }
 # (tempo, gain dB) per sentence, keyed by its text (see voicetext.py)
 LINE = {
@@ -61,7 +67,9 @@ def write(path, x):
 x = decode(src)
 hop = SR // 200  # 5 ms frames
 lv = 20 * np.log10(np.array([np.sqrt(np.mean(x[i:i + hop] ** 2) + 1e-12) for i in range(0, len(x), hop)]))
-quiet = lv < lv.max() - 45
+# a pause is everything that is not speech: below 35 dB under the peak, so the faint breaths and room hiss inside a
+# pause (around -50 dB) count as pause and go with it when it is tightened
+quiet = lv < lv.max() - 35
 
 
 def gap_between(i):
@@ -88,7 +96,10 @@ def gap_between(i):
 
 cuts = []
 for i in range(len(W) - 1):
-    p = PAIR.get(f"{norm(W[i]['w'])}|{norm(W[i + 1]['w'])}")
+    pair = f"{norm(W[i]['w'])}|{norm(W[i + 1]['w'])}"
+    if pair in KEEP:
+        continue
+    p = PAIR.get(pair)
     if p is None:
         if KEEP_TAKE_PAUSES:
             continue
@@ -96,6 +107,11 @@ for i in range(len(W) - 1):
         if not ends:
             continue
         p = max(ends)
+        g0, g1 = gap_between(i)
+        if (g1 - g0) / SR <= p:  # tightening only shortens: a pause already this short (or none) is left as read
+            continue
+        cuts.append((i, g0, g1, p))
+        continue
     g0, g1 = gap_between(i)
     cuts.append((i, g0, g1, p))
 

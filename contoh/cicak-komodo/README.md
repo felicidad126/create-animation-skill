@@ -1,15 +1,18 @@
 # Contoh: cicak-komodo ("Bagaimana kalau cicak di rumahmu sebesar komodo?", v2)
 
-Sumber episode 9:16 (±33,9 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
+Sumber episode 9:16 (±30,1 detik, 16 shot) dari skrip "Cicak Sebesar Komodo, Versi 2". Pertanyaannya muncul di frame
 pertama: cicak raksasa sudah menempel di plafon, tepat di atas stickman yang berdiri di depan kulkas terbuka. Setelah
 itu sains (bulu halus di telapak kaki, 3 g, 40% kulit harus lengket), lalu jatuh, "tepat di belakangmu", ekor putus,
 dan loop kembali ke frame 0.
 
-Narasinya take final **"Persistent Pencil"** (TTS, 32,5 detik): skrip v2 dengan candaan ("tunggu dulu", "jadi… selotip
-berjalan? Mustahil!", "sendirian"). `episode.json` (`script`) mengikuti persis apa yang diucapkan. Take ini sudah
-ekspresif, jadi ritmenya dipertahankan (`KEEP_TAKE_PAUSES` di `humanize_voice.py`); yang diubah hanya: "komodo?" dan
-"kan?" dibuat naik, "Tepat di belakangmu." direndahkan, jeda untuk BUK dan sebelum "kan?", dan ekor suara dikeringkan
-(±410 -> ±240 ms). Film: ±33,9 detik.
+Narasinya take final **"Persistent Pencil"** v2.1 (TTS bawaan Muse, 32,5 detik mentah): skrip v2 dengan candaan
+("tunggu dulu", "jadi… selotip berjalan? Mustahil!", "sendirian"). `episode.json` (`script`) mengikuti persis apa yang
+diucapkan. Jedanya **dirapatkan** seperti aturan seri: Muse memberi ±0,43 detik di setiap tanda baca; jeda antar kalimat
+dipotong jadi 0,2 detik (`DEFAULT` di `humanize_voice.py`), jeda dramatis dibiarkan apa adanya (`KEEP`: "Kabar
+buruknya… | tunggu dulu", "masih gerak… | sendirian", setelah "Tepat di belakangmu."), dan dua jeda yang dibutuhkan film
+dipasang (`PAIR`: hening BUK 0,85 detik, "kecil… | kan?" 0,4 detik). Napas dan desis tipis di dalam jeda ikut terpotong.
+Perapatan hanya memendekkan; jeda yang sudah pendek tidak ditambah. Selain itu "komodo?" dan "kan?" dibuat naik,
+"Tepat di belakangmu." direndahkan, dan ekor suara dikeringkan. Hasil: narasi 30,0 detik, film 30,1 detik.
 
 ## Isi folder
 
