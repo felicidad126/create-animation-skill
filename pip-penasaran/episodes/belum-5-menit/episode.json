@@ -1,0 +1,67 @@
+{
+ "id": "Belum5Menit",
+ "slug": "belum-5-menit",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Benarkah makanan yang jatuh belum lima menit itu aman?",
+ "title": [
+  "BENARKAH BELUM 5 MENIT",
+  "ITU AMAN?"
+ ],
+ "script": [
+  {
+   "beat": "1 hook",
+   "text": "Semangkamu jatuh ke lantai."
+  },
+  {
+   "beat": "2 problem: the decision",
+   "text": "Kamu pungut. Belum lima menit, kan?"
+  },
+  {
+   "beat": "3 twist: the test",
+   "text": "Peneliti sudah mengujinya, sampai lima menit penuh."
+  },
+  {
+   "beat": "3 twist: the fact",
+   "text": "Sebagian bakteri lantai sudah pindah... belum juga satu detik."
+  },
+  {
+   "beat": "4 payoff: the honest half",
+   "text": "Biasanya, makin lama makin banyak."
+  },
+  {
+   "beat": "5 question",
+   "text": "Kalau yang jatuh permen, masih kamu pungut?"
+  }
+ ],
+ "science": [
+  {
+   "claim": "Peneliti sudah mengujinya, sampai lima menit penuh.",
+   "working": "The longest contact time tested was 300 s = 5 min (times: <1, 5, 30, 300 s). Watermelon was one of the four foods, ceramic tile one of the four surfaces. 4 x 4 x 4 x 2 preparations = 128 scenarios x 20 = 2,560 measurements.",
+   "source": "Miranda RC, Schaffner DW (2016). Longer contact times increase cross-contamination of Enterobacter aerogenes from surfaces to food. Appl Environ Microbiol 82(21):6490-6496. doi:10.1128/AEM.01838-16. https://pmc.ncbi.nlm.nih.gov/articles/PMC5066366/ (read 2026-12-08). Rutgers release, 8 Sep 2016: 'less than one second, five, 30 and 300 seconds'."
+  },
+  {
+   "claim": "Sebagian bakteri lantai sudah pindah... belum juga satu detik.",
+   "working": "Abstract (Importance): 'Some transfer takes place “instantaneously,” at times of <1 s, disproving the five-second rule.' Schaffner (Rutgers release): 'Bacteria can contaminate instantaneously.' Measured: 1 ml of a harmless stand-in (E. aerogenes B199A, attachment similar to Salmonella) spread on a 5 x 5 cm test surface, about 10^7 CFU, dried 5 h; food dropped from 12.5 cm; transfer % = CFU on food / (CFU on food + CFU left on surface). 'Bakteri lantai' = the bacteria the researchers put on the test surface. The film does not say how dirty a real floor is, or that anyone gets ill.",
+   "source": "Miranda & Schaffner 2016 (above), Abstract and Methods; https://www.rutgers.edu/news/rutgers-researchers-debunk-five-second-rule-eating-food-floor-isnt-safe (read 2026-12-08)"
+  },
+  {
+   "claim": "Biasanya, makin lama makin banyak.",
+   "working": "Paper: 'Our data clearly show that contact time does influence bacterial transfer, with more bacteria transferred at longer times.' Release: 'longer food contact times usually result in the transfer of more bacteria'. Caveat kept by 'Biasanya': for watermelon in the TSB preparation 'there was no significant difference in bacterial transfer from any surface to watermelon at different contact times'; in the peptone preparation watermelon on tile ranged 15% to 91%.",
+   "source": "Miranda & Schaffner 2016, Results and Conclusions; Rutgers release (above)"
+  },
+  {
+   "claim": "(not said in this film; the closing question only points at it) gummy candy picked up the least",
+   "working": "Abstract: 'the least bacteria transferred to gummy candy (∼0.1 to 62%)'; watermelon the most: '(∼0.2 to 97%)'. Gummy still reached 63% on stainless steel at 300 s, so the film must not imply candy is safe. Material for Part 2.",
+   "source": "Miranda & Schaffner 2016, Abstract and Results"
+  }
+ ],
+ "cast": [
+  "pipHood",
+  "sis"
+ ],
+ "pace": "story",
+ "gaps": {
+  "pairs": {}
+ }
+}

@@ -102,13 +102,14 @@ A6 dibuang kalau hitungannya ternyata tidak mengejutkan.
 
 | # | Judul | Draf baris pertama | Fakta yang harus dibuktikan | Petunjuk sumber | Gambar |
 |---|---|---|---|---|---|
-| B1 | Benarkah belum 5 menit itu aman? | Gorenganmu jatuh ke lantai. Belum lima menit. | Bakteri bisa pindah dalam waktu kurang dari satu detik; basah-keringnya makanan dan jenis lantai menentukan | Miranda & Schaffner, 2016, *Applied and Environmental Microbiology* | Dapur, piring, gorengan baru. R |
+| B1 | Benarkah belum 5 menit itu aman? | Semangkamu jatuh ke lantai. | Bakteri bisa pindah dalam waktu kurang dari satu detik | Miranda & Schaffner, 2016, *Applied and Environmental Microbiology* (sudah dibaca) | Dapur, semangka dan permen jeli baru. S |
 | B2 | Benarkah gula bikin anak hiperaktif? | Adikmu makan tiga permen. Ibumu panik. | Gabungan uji buta-ganda tidak menemukan pengaruh gula pada perilaku anak | Wolraich dkk., 1995, *JAMA* | Dapur, ibu, adik, permen baru. R |
 | B3 | Benarkah membunyikan jari bikin rematik? | Krek. Kata ibumu, nanti rematik. | Seorang dokter membunyikan jari satu tangan saja selama puluhan tahun dan tidak menemukan beda | Unger, 1998, *Arthritis & Rheumatism* (satu orang); deWeber dkk., 2011 | Ruang belajar, ibu. R |
 | B4 | Benarkah petir tak menyambar dua kali? | Petir menyambar gedung itu. Lagi. | Gedung tinggi tersambar berkali-kali dalam setahun | data badan cuaca (NOAA; cari juga BMKG) | Atap, efek petir baru. S |
 
-Status tiap ide: baru → diriset → dinaskahkan → diproduksi → tayang. Semuanya masih **baru**, kecuali episode 1
-(Beku 5 Detik) yang sudah jadi.
+Status tiap ide: baru → diriset → dinaskahkan → diproduksi → tayang. Episode 1 (Beku 5 Detik) sudah jadi. B1 sudah
+**dinaskahkan**: naskah dan ledger fakta ada di `episodes/belum-5-menit/NASKAH.md`. Gorengan diganti semangka karena
+semangka ikut diuji di studinya, sedangkan gorengan tidak. Sisanya masih **baru**.
 
 ## 6. Alur kerja per episode
 
