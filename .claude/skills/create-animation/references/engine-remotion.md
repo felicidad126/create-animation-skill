@@ -127,7 +127,8 @@ hoodie with a kangaroo pocket and ribbed hem, a mustard-lined hood that frames t
 side-swept fringe under the hood, slate trousers, teal sneakers), `pipInk` (dark head), `mo` (friend: curls, olive
 jacket, headphones), `sis` (little sister, draw at ~0.7 scale), `mom`, `suit`. Every character shares one outline
 weight (`INK`, 7 at scale 1), catchlights in dark eyes, sneakers with a sole and, where the look sets `cheek`, soft
-cheeks. Optional `Look` roles: `pants` (legs, when they differ from the sleeves), `sole`, `cheek`, `lining` (hood
+cheeks. What is on the clothes (pocket, hem, zip, tie, drawstrings, the hood's opening) turns with `yaw` around an
+oval body, so in profile Pip shows the side of his hood and hoodie, not their front. Optional `Look` roles: `pants` (legs, when they differ from the sleeves), `sole`, `cheek`, `lining` (hood
 looks). Cast sheet: `npx remotion still src/index.ts Cast out/cast.png`; Pip's model sheet (turnaround, close-up,
 every expression): `npx remotion still src/index.ts PipSheet out/pip.png` (`--props='{"look":"pip"}'` for another
 look).

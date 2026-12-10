@@ -401,77 +401,121 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
   // the body: one rounded block from the shoulders to the hips, drawn at its turned width (strokes stay even)
   const kw = turnWidth(pose.yaw);
   const X = (v: number) => v * kw + pose.yaw * 6; // the outline
-  const F = (v: number) => (v + pose.yaw * 9) * kw + pose.yaw * 6; // details on the front, sliding toward the side he faces
+  // What sits on the clothes (pocket, hem, zip, tie, drawstrings, the hood's opening) turns with the body instead of
+  // staying flat to the screen: the body is an oval 45 wide and 27 deep, turned by yaw (1 = a quarter turn). A point
+  // `u` across the front (-45..45 seen face-on) slides round toward the side he faces and stops at the body's edge.
+  const th = (Math.max(-1, Math.min(1, pose.yaw)) * Math.PI) / 2;
+  const sinT = Math.sin(th);
+  const cosT = Math.cos(th);
+  const BW = 45;
+  const BD = 27;
+  const edge = Math.atan2(BW * Math.abs(cosT), BD * Math.abs(sinT)); // where the oval turns away from us
+  const uHi = sinT > 0 ? BW * Math.sin(edge) : BW;
+  const uLo = sinT < 0 ? -BW * Math.sin(edge) : -BW;
+  const onFront = (u: number) => u >= uLo - 0.5 && u <= uHi + 0.5;
+  const F = (u: number) => {
+    const c = Math.min(uHi, Math.max(uLo, u));
+    return c * cosT + BD * Math.sqrt(Math.max(0, 1 - (c / BW) ** 2)) * sinT + pose.yaw * 6;
+  };
+  // all the way round the oval (the hem): angle `a` (0 = front centre), its screen x, how near it comes to us
+  const ringX = (a: number) => BW * Math.sin(a) * cosT + BD * Math.cos(a) * sinT + pose.yaw * 6;
+  const ringNear = (a: number) => -BW * Math.sin(a) * sinT + BD * Math.cos(a) * cosT;
+  const a0 = Math.atan2(BW * cosT, BD * sinT); // the visible half of the ring runs from a0 - PI to a0
+  const ring = (n: number) => Array.from({ length: n + 1 }, (_, i) => a0 - Math.PI + (Math.PI * i) / n);
+  const hemY = (a: number) => -12 + (3.5 * Math.max(0, ringNear(a))) / BD; // nearer points sit lower: seen from a little above
   const body = `M ${X(-40)} -117 Q ${X(0)} -127 ${X(40)} -117 Q ${X(50)} -113 ${X(49)} -100 L ${X(45)} -8 Q ${X(45)} 4 ${X(34)} 5 Q ${X(0)} 10 ${X(-34)} 5 Q ${X(-45)} 4 ${X(-45)} -8 L ${X(-49)} -100 Q ${X(-50)} -113 ${X(-40)} -117 Z`;
-  const shade = `M ${F(14)} -124 Q ${X(34)} -124 ${X(40)} -117 Q ${X(50)} -113 ${X(49)} -100 L ${X(45)} -8 Q ${X(45)} 4 ${X(34)} 5 Q ${X(24)} 7.5 ${F(14)} 8.5 Q ${F(20)} -58 ${F(14)} -124 Z`;
+  const shade = `M ${X(14)} -124 Q ${X(34)} -124 ${X(40)} -117 Q ${X(50)} -113 ${X(49)} -100 L ${X(45)} -8 Q ${X(45)} 4 ${X(34)} 5 Q ${X(24)} 7.5 ${X(14)} 8.5 Q ${X(20)} -58 ${X(14)} -124 Z`;
+  const pocket = `M ${F(-31)} -12 L ${F(-23)} -46 Q ${F(0)} -51 ${F(23)} -46 L ${F(31)} -12`;
   const torso = (
     <g transform={`rotate(${pose.tilt})`}>
+      <defs>
+        <clipPath id={`${uid}b`}>
+          <path d={body} />
+        </clipPath>
+      </defs>
       <path d={body} fill={L.jacket} />
       <path d={shade} fill={L.jacketShade} opacity={0.55} />
-      {hood ? (
-        // a pullover: a kangaroo pocket and a ribbed hem, no zip
-        <g>
-          <path d={`M ${F(-31)} -12 L ${F(-23)} -46 Q ${F(0)} -51 ${F(23)} -46 L ${F(31)} -12 Z`} fill={L.jacketShade} opacity={0.6} />
-          <path d={`M ${F(-31)} -12 L ${F(-23)} -46 Q ${F(0)} -51 ${F(23)} -46 L ${F(31)} -12`} stroke={L.line} strokeWidth={INK * 0.6} fill="none" strokeLinejoin="round" />
-          <path d={`M ${F(-21)} -45 Q ${F(0)} -49 ${F(21)} -45`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={2.5} fill="none" strokeLinecap="round" />
-          <path d={`M ${X(-45)} -12 Q ${X(0)} -5 ${X(45)} -12`} stroke={L.line} strokeWidth={INK * 0.6} fill="none" />
-          <path d={[-34, -24, -14, -4, 6, 16, 26, 36].map((v) => `M ${F(v)} ${-6 + Math.abs(v) * 0.04} L ${F(v)} ${3 - Math.abs(v) * 0.08}`).join(' ')} stroke={L.line} strokeWidth={2} opacity={0.4} strokeLinecap="round" />
-        </g>
-      ) : (
-        <path d={`M ${F(0)} -118 L ${F(0)} 7`} stroke={L.jacketShade} strokeWidth={4} />
-      )}
-      {L.extra === 'suit' ? (
-        // a white shirt in the V of the jacket and a tie in the accent colour
-        <g>
-          <path d={`M ${F(-24)} -118 L ${F(0)} -54 L ${F(24)} -118 Z`} fill="#EDE8DE" />
-          <path d={`M ${F(-7)} -114 L ${F(7)} -114 L ${F(9)} -100 L ${F(5)} -64 L ${F(0)} -56 L ${F(-5)} -64 L ${F(-9)} -100 Z`} fill={L.accent} />
-          <path d={`M ${F(-26)} -118 L ${F(0)} -54 M ${F(26)} -118 L ${F(0)} -54`} stroke={L.line} strokeWidth={INK * 0.8} strokeLinecap="round" />
-        </g>
-      ) : hood ? null : (
-        <path d={`M ${F(-22)} -119 Q ${F(0)} -101 ${F(22)} -119`} stroke={L.accent} strokeWidth={6} fill="none" strokeLinecap="round" />
-      )}
+      <g clipPath={`url(#${uid}b)`}>
+        {hood ? (
+          // a pullover: a kangaroo pocket and a ribbed hem, no zip
+          <g>
+            <path d={`${pocket} Z`} fill={L.jacketShade} opacity={0.6} />
+            <path d={pocket} stroke={L.line} strokeWidth={INK * 0.6} fill="none" strokeLinejoin="round" />
+            {onFront(-21) && onFront(21) ? <path d={`M ${F(-21)} -45 Q ${F(0)} -49 ${F(21)} -45`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={2.5} fill="none" strokeLinecap="round" /> : null}
+            <path d={ring(16).map((a, i) => `${i ? 'L' : 'M'} ${ringX(a)} ${hemY(a)}`).join(' ')} stroke={L.line} strokeWidth={INK * 0.6} fill="none" strokeLinejoin="round" />
+            <path
+              d={Array.from({ length: 22 }, (_, k) => (k * 2 * Math.PI) / 22)
+                .filter((a) => ringNear(a) > 5)
+                .map((a) => `M ${ringX(a)} ${hemY(a) + 5} L ${ringX(a)} ${hemY(a) + 13}`)
+                .join(' ')}
+              stroke={L.line}
+              strokeWidth={2}
+              opacity={0.4}
+              strokeLinecap="round"
+            />
+          </g>
+        ) : onFront(0) ? (
+          <path d={`M ${F(0)} -118 L ${F(0)} 7`} stroke={L.jacketShade} strokeWidth={4} />
+        ) : null}
+        {L.extra === 'suit' ? (
+          // a white shirt in the V of the jacket and a tie in the accent colour
+          <g>
+            <path d={`M ${F(-24)} -118 L ${F(0)} -54 L ${F(24)} -118 Z`} fill="#EDE8DE" />
+            <path d={`M ${F(-7)} -114 L ${F(7)} -114 L ${F(9)} -100 L ${F(5)} -64 L ${F(0)} -56 L ${F(-5)} -64 L ${F(-9)} -100 Z`} fill={L.accent} />
+            <path d={`M ${F(-26)} -118 L ${F(0)} -54 M ${F(26)} -118 L ${F(0)} -54`} stroke={L.line} strokeWidth={INK * 0.8} strokeLinecap="round" />
+          </g>
+        ) : hood ? null : (
+          <path d={`M ${F(-22)} -119 Q ${F(0)} -101 ${F(22)} -119`} stroke={L.accent} strokeWidth={6} fill="none" strokeLinecap="round" />
+        )}
+      </g>
       <path d={body} fill="none" stroke={L.line} strokeWidth={INK} strokeLinejoin="round" />
     </g>
   );
 
-  // the hood: fabric round the head, its opening lined (mustard on Pip) so it frames the face, the drawstrings
-  // swinging a beat behind the body; the bulk of it slides behind the head as he turns
+  // the hood: fabric round the head, and an opening (lined in mustard on Pip) that frames the face. The opening turns
+  // with him like the clothes: face-on it rings the whole face; turned, it narrows and slides toward the side he
+  // faces, and the hood's side covers the back of the head, so in profile we see the side of a hood, not its front.
+  const ell = (x: number, y: number, rx: number, ry: number) => `M ${x - rx} ${y} A ${rx} ${ry} 0 1 0 ${x + rx} ${y} A ${rx} ${ry} 0 1 0 ${x - rx} ${y} Z`;
+  const turn = Math.abs(sinT);
+  const faceHole = { cx: 14 * sinT, cy: HY - 2, rx: Math.max(14, 66 * cosT), ry: 67 }; // the lining's inner edge
+  const rim = { cx: faceHole.cx, cy: HY - 3, rx: faceHole.rx + 10 + 5 * turn, ry: 76 }; // the lining's outer edge, where the fabric starts
+  const back = pose.yaw >= 0 ? 1 : -1; // the head's back is on the other side from where he faces
+  const sweep = back > 0 ? 0 : 1;
+  type E = { cx: number; cy: number; rx: number; ry: number };
+  const backArc = (e: E) => `M ${e.cx} ${e.cy - e.ry} A ${e.rx} ${e.ry} 0 0 ${sweep} ${e.cx} ${e.cy + e.ry}`;
+  const behind = (e: E) => `M ${e.cx} ${e.cy - 200} L ${e.cx} ${e.cy - e.ry} A ${e.rx} ${e.ry} 0 0 ${sweep} ${e.cx} ${e.cy + e.ry} L ${e.cx} ${e.cy + 200} L ${e.cx - back * 300} ${e.cy + 200} L ${e.cx - back * 300} ${e.cy - 200} Z`;
+  // the hood's outline narrows a little and slides back as he turns, so in profile its front sits flush with the face
+  const hx = (v: number) => v * (1 - 0.18 * turn) - pose.yaw * 10;
   const hoodBack = hood ? (
-    <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt * 0.5} 0 ${HY + 40})`}>
-      <g transform={`translate(${-pose.yaw * 8} 0)`}>
+    <g>
+      <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt} 0 ${HY + 40})`}>
         <path
-          d={`M -79 ${HY + 22} C -96 ${HY - 40} -62 ${HY - 90} 0 ${HY - 90} C 62 ${HY - 90} 96 ${HY - 40} 79 ${HY + 22} Q 66 -98 0 -103 Q -66 -98 -79 ${HY + 22} Z`}
+          d={`M ${hx(-79)} ${HY + 22} C ${hx(-96)} ${HY - 40} ${hx(-62)} ${HY - 90} ${hx(0)} ${HY - 90} C ${hx(62)} ${HY - 90} ${hx(96)} ${HY - 40} ${hx(79)} ${HY + 22} Q ${hx(66)} -98 ${hx(0)} -103 Q ${hx(-66)} -98 ${hx(-79)} ${HY + 22} Z`}
           fill={L.jacket}
           stroke={L.line}
           strokeWidth={INK}
           strokeLinejoin="round"
         />
-        <path d={`M -64 ${HY - 40} Q -48 ${HY - 80} 0 ${HY - 82}`} stroke="#FFFFFF" strokeOpacity={0.1} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <path d={`M ${hx(-64)} ${HY - 40} Q ${hx(-48)} ${HY - 80} ${hx(0)} ${HY - 82}`} stroke="#FFFFFF" strokeOpacity={0.1} strokeWidth={5} fill="none" strokeLinecap="round" />
       </g>
-      {(() => {
-        // the lining, with the top of it in the hood's own shadow (a crescent: the opening minus itself moved down)
-        const cx = pose.yaw * 3;
-        const ell = (x: number, y: number, rx: number, ry: number) => `M ${x - rx} ${y} A ${rx} ${ry} 0 1 0 ${x + rx} ${y} A ${rx} ${ry} 0 1 0 ${x - rx} ${y} Z`;
-        return (
-          <g>
-            <path d={ell(cx, HY - 3, 75, 76)} fill={L.lining ?? L.jacketShade} />
-            <path d={`${ell(cx, HY - 3, 75, 76)} ${ell(cx - pose.yaw * 2, HY + 4, 74, 73)}`} fill="#000" opacity={0.2} fillRule="evenodd" />
-            <path d={ell(cx, HY - 3, 75, 76)} fill="none" stroke={L.line} strokeWidth={INK} />
-          </g>
-        );
-      })()}
-      {(() => {
-        const sw = pose.sway * 0.7 - pose.tilt * 0.6;
-        const dx = (v: number) => v * kw + pose.yaw * 10;
-        return (
-          <g>
-            <path d={`M ${dx(-12)} -106 Q ${dx(-14) + sw * 0.3} -88 ${dx(-16) + sw} -66 M ${dx(12)} -106 Q ${dx(14) + sw * 0.3} -88 ${dx(16) + sw} -66`} stroke={L.accent} strokeWidth={5} strokeLinecap="round" fill="none" />
-            {[-16, 16].map((v) => (
-              <rect key={v} x={dx(v) + sw - 3.5} y={-68} width={7} height={11} rx={3} fill="#D9D2C4" stroke={L.line} strokeWidth={2.5} />
-            ))}
-          </g>
-        );
-      })()}
+      <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt * 0.5} 0 ${HY + 40})`}>
+        {(() => {
+          // the drawstrings hang from the opening at the front of the chest, so they go round with it; the one on the
+          // far side is drawn first and slips behind as he turns
+          const sw = pose.sway * 0.7 - pose.tilt * 0.6;
+          const dx = (u: number) => F(u) + 4 * sinT;
+          const strings = [-12, 12].sort((p, q) => (onFront(p) ? 1 : 0) - (onFront(q) ? 1 : 0) || Math.abs(F(q)) - Math.abs(F(p)));
+          return strings.map((u) => {
+            const s = Math.sign(u);
+            return (
+              <g key={u}>
+                <path d={`M ${dx(u)} -106 Q ${dx(u + s * 2) + sw * 0.3} -88 ${dx(u + s * 4) + sw} -66`} stroke={L.accent} strokeWidth={5} strokeLinecap="round" fill="none" />
+                <rect x={dx(u + s * 4) + sw - 3.5} y={-68} width={7} height={11} rx={3} fill="#D9D2C4" stroke={L.line} strokeWidth={2.5} />
+              </g>
+            );
+          });
+        })()}
+      </g>
     </g>
   ) : null;
 
@@ -481,7 +525,23 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
         <clipPath id={`${uid}h`}>
           <circle cx={HEAD.x} cy={HY} r={HEAD.r} />
         </clipPath>
+        <clipPath id={`${uid}d`}>
+          <circle cx={HEAD.x} cy={HY} r={HEAD.r + INK + 1} />
+        </clipPath>
+        <clipPath id={`${uid}f`}>
+          <circle cx={HEAD.x} cy={HY} r={HEAD.r + INK / 2} />
+        </clipPath>
+        <clipPath id={`${uid}r`}>
+          <path d={ell(rim.cx, rim.cy, rim.rx, rim.ry)} />
+        </clipPath>
       </defs>
+      {hood ? (
+        // the lining behind the face
+        <g>
+          <path d={ell(rim.cx, rim.cy, rim.rx, rim.ry)} fill={L.lining ?? L.jacketShade} />
+          <path d={ell(rim.cx, rim.cy, rim.rx, rim.ry)} fill="none" stroke={L.line} strokeWidth={INK} />
+        </g>
+      ) : null}
       <circle cx={HEAD.x} cy={HY} r={HEAD.r} fill={L.skin} />
       <path d={`M ${HEAD.x + 14} ${HY + 58} A ${HEAD.r} ${HEAD.r} 0 0 0 ${HEAD.x + 60} ${HY + 14} A 70 70 0 0 1 ${HEAD.x + 14} ${HY + 58} Z`} fill={L.skinShade} />
       {hood ? (
@@ -526,6 +586,26 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
         <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HY - 18} Q -64 ${HY - 70} 4 ${HY - 68} Q 64 ${HY - 64} 60 ${HY - 18} Q 52 ${HY - 44} 18 ${HY - 46} L 12 ${HY - 54} L 6 ${HY - 46} Q -44 ${HY - 46} -60 ${HY - 18} Z`} fill={L.hair} />
       ) : null}
       <Face expr={pose.expr} blink={pose.blink} look={pose.look} glasses={pose.glasses} yaw={pose.yaw} ink={L.face} glint={pose.glint} glintColor={pose.glintColor} cheek={L.cheek} />
+      {hood && turn > 0.02 ? (
+        // turned: the side of the hood covers the back of the head, its lined edge running down behind the face
+        <g clipPath={`url(#${uid}d)`}>
+          {/* the lined band between the two edges only (evenodd), so no lining bleeds through the fabric's soft edge */}
+          <path d={`${behind(faceHole)} ${behind(rim)}`} fill={L.lining ?? L.jacketShade} fillRule="evenodd" />
+          <path d={behind(rim)} fill={L.jacket} />
+          <path d={backArc(rim)} fill="none" stroke={L.line} strokeWidth={INK} />
+          {/* the face's edge only where it borders the face: above the head the lining just carries on */}
+          <g clipPath={`url(#${uid}f)`}>
+            <path d={backArc(faceHole)} fill="none" stroke={L.line} strokeWidth={INK} />
+          </g>
+        </g>
+      ) : null}
+      {hood ? (
+        // the top of the lining in the hood's own shadow: the rim minus itself moved down, kept inside the rim. Drawn
+        // once, over both the lining behind the head and the turned band, so the two meet without a seam.
+        <g clipPath={`url(#${uid}r)`}>
+          <path d={`${ell(rim.cx, rim.cy, rim.rx, rim.ry)} ${ell(rim.cx, rim.cy + 7, rim.rx - 1, rim.ry - 3)}`} fill="#000" opacity={0.2} fillRule="evenodd" />
+        </g>
+      ) : null}
       {L.extra === 'curls'
         ? [-150, -125, -100, -78, -55, -30].map((deg, k) => {
             const a = (deg * Math.PI) / 180;
