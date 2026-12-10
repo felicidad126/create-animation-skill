@@ -1,0 +1,292 @@
+{
+ "slug": "dengar-pikiran",
+ "title": "BAGAIMANA KALAU BISA DENGAR PIKIRAN?",
+ "fps": 30,
+ "total": 805,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 56,
+   "t0": 0,
+   "t1": 56,
+   "line": "Ulanganmu masih kosong."
+  },
+  {
+   "shot": "S2",
+   "a": 56,
+   "b": 78,
+   "t0": 0,
+   "t1": 22,
+   "line": "Dengar.",
+   "look": "dengar"
+  },
+  {
+   "shot": "S3",
+   "a": 78,
+   "b": 129,
+   "t0": 0,
+   "t1": 51,
+   "line": "Pikiran juara kelas:",
+   "look": "dengar"
+  },
+  {
+   "shot": "S4",
+   "a": 129,
+   "b": 140,
+   "t0": 0,
+   "t1": 11,
+   "line": "C."
+  },
+  {
+   "shot": "S5",
+   "a": 140,
+   "b": 198,
+   "t0": 0,
+   "t1": 58,
+   "line": "Adikmu bilang terserah."
+  },
+  {
+   "shot": "S6",
+   "a": 198,
+   "b": 221,
+   "t0": 0,
+   "t1": 23,
+   "line": "Dengar.",
+   "look": "dengar"
+  },
+  {
+   "shot": "S7",
+   "a": 221,
+   "b": 248,
+   "t0": 0,
+   "t1": 27,
+   "line": "Martabak."
+  },
+  {
+   "shot": "S8",
+   "a": 248,
+   "b": 309,
+   "t0": 0,
+   "t1": 61,
+   "line": "Mo bilang gambarmu keren."
+  },
+  {
+   "shot": "S9",
+   "a": 309,
+   "b": 332,
+   "t0": 0,
+   "t1": 23,
+   "line": "Dengar.",
+   "look": "dengar"
+  },
+  {
+   "shot": "S10",
+   "a": 332,
+   "b": 368,
+   "t0": 0,
+   "t1": 36,
+   "line": "Jelek banget."
+  },
+  {
+   "shot": "S11",
+   "a": 368,
+   "b": 488,
+   "t0": 0,
+   "t1": 120,
+   "line": "Bagaimana kalau kamu bisa mendengar pikiran orang?"
+  },
+  {
+   "shot": "S12",
+   "a": 488,
+   "b": 608,
+   "t0": 0,
+   "t1": 120,
+   "line": "Satu orang punya lebih dari enam ribu pikiran sehari.",
+   "look": "dengar"
+  },
+  {
+   "shot": "S13",
+   "a": 608,
+   "b": 636,
+   "t0": 0,
+   "t1": 28,
+   "line": "Itu nyata.",
+   "look": "dengar"
+  },
+  {
+   "shot": "S14",
+   "a": 636,
+   "b": 689,
+   "t0": 0,
+   "t1": 53,
+   "line": "Kelasmu? Tiga puluh",
+   "look": "dengar"
+  },
+  {
+   "shot": "S15",
+   "a": 689,
+   "b": 749,
+   "t0": 0,
+   "t1": 60,
+   "line": "orang. Aku tahu kamu bisa",
+   "look": "dengar"
+  },
+  {
+   "shot": "S16",
+   "a": 749,
+   "b": 805,
+   "t0": 0,
+   "t1": 56,
+   "line": "dengar."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "insert, top-down",
+   "key": 18,
+   "len": 56,
+   "first": 0,
+   "line": "Ulanganmu masih kosong.",
+   "note": "cold open: blank test paper on the school desk, the pencil in Pip's mitten taps twice, nothing written; the wall clock's shadow crosses the sheet"
+  },
+  {
+   "id": "S2",
+   "size": "close-up, low",
+   "key": 16,
+   "len": 22,
+   "first": 56,
+   "line": "Dengar.",
+   "note": "\"Dengar\": Pip's eyes glint amber; the room behind him dims one step and its murmur goes muffled; the power's look starts"
+  },
+  {
+   "id": "S3",
+   "size": "over-the-shoulder medium",
+   "key": 24,
+   "len": 51,
+   "first": 78,
+   "line": "Pikiran juara kelas:",
+   "note": "past Pip's dark hood (a third of the frame, blurred) to the top student at the desk in front, seen from behind, writing fast; thin amber rings leave the student's head and travel to Pip"
+  },
+  {
+   "id": "S4",
+   "size": "insert, top-down",
+   "key": 20,
+   "len": 11,
+   "first": 129,
+   "line": "C.",
+   "note": "Pip's pencil draws a big C on question 1, timed to the word; the only in-scene text in the film"
+  },
+  {
+   "id": "S5",
+   "size": "two-shot, medium, eye level",
+   "key": 22,
+   "len": 58,
+   "first": 140,
+   "line": "Adikmu bilang terserah.",
+   "note": "kitchen island at dusk: Pip holds out his phone, his little sister shrugs with both arms, \"terserah\""
+  },
+  {
+   "id": "S6",
+   "size": "close-up, high (Pip's eye line down to her)",
+   "key": 20,
+   "len": 23,
+   "first": 198,
+   "line": "Dengar.",
+   "note": "\"Dengar\": amber rings leave her head; her eyes slide sideways, a tiny lick of the lips"
+  },
+  {
+   "id": "S7",
+   "size": "insert, top-down",
+   "key": 18,
+   "len": 27,
+   "first": 221,
+   "line": "Martabak.",
+   "note": "\"Martabak\": a plain brown takeaway box on the island, the lid flips open, steam, her small mitten grabs the first piece"
+  },
+  {
+   "id": "S8",
+   "size": "medium two-shot",
+   "key": 24,
+   "len": 61,
+   "first": 248,
+   "line": "Mo bilang gambarmu keren.",
+   "note": "Pip's desk: Mo holds up Pip's drawing of the cat (the real cat asleep on the bed behind them), big grin, thumbs up"
+  },
+  {
+   "id": "S9",
+   "size": "close-up, low",
+   "key": 18,
+   "len": 23,
+   "first": 309,
+   "line": "Dengar.",
+   "note": "\"Dengar\": Mo's grin stays fixed while amber rings leave his head; the drawing still raised"
+  },
+  {
+   "id": "S10",
+   "size": "extreme close-up, eye level",
+   "key": 16,
+   "len": 36,
+   "first": 332,
+   "line": "Jelek banget.",
+   "note": "\"Jelek banget\": Pip's face drops from hopeful to hurt through a blink; drawstrings stop swinging"
+  },
+  {
+   "id": "S11",
+   "size": "tight wide, dusk",
+   "key": 40,
+   "len": 120,
+   "first": 368,
+   "line": "Bagaimana kalau kamu bisa mendengar pikiran orang?",
+   "note": "voiced title card over the city: Pip sits on the parapet; below, every lit window blinks one faint amber ring, one window at a time"
+  },
+  {
+   "id": "S12",
+   "size": "high wide",
+   "key": 36,
+   "len": 120,
+   "first": 488,
+   "line": "Satu orang punya lebih dari enam ribu pikiran sehari.",
+   "note": "\"Satu orang\": from above the rows, one student's head sends amber rings faster and faster, one ring per thought; the others are quiet for now"
+  },
+  {
+   "id": "S13",
+   "size": "close-up, profile, eye level",
+   "key": 24,
+   "len": 28,
+   "first": 608,
+   "line": "Itu nyata.",
+   "note": "\"Itu nyata\": Pip in profile watching that one student; rings keep passing his face, he counts with small eye flicks and stops counting"
+  },
+  {
+   "id": "S14",
+   "size": "medium-wide, frontal, from the board",
+   "key": 30,
+   "len": 53,
+   "first": 636,
+   "line": "Kelasmu? Tiga puluh",
+   "note": "\"Kelasmu?\": every head in the rows starts ringing; the rows run out of frame both sides; all rings converge on Pip in the middle row"
+  },
+  {
+   "id": "S15",
+   "size": "close-up",
+   "key": 40,
+   "len": 60,
+   "first": 689,
+   "line": "orang. Aku tahu kamu bisa",
+   "note": "Pip presses both hands over his ears (arms drawn after the character), rings collide; his test paper with the C lies on the desk; then everything stops at once: rings gone, sound gone; he lowers his hands, eyes open"
+  },
+  {
+   "id": "S16",
+   "size": "medium-long, through the classroom window",
+   "key": 34,
+   "len": 56,
+   "first": 749,
+   "line": "dengar.",
+   "note": "on \"dengar\": outside the dusk window a man in a dark suit stands still, looking straight at Pip; one slow amber ring leaves the man's head; hold"
+  }
+ ],
+ "fx": [],
+ "audio": {}
+}

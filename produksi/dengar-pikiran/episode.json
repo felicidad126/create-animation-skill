@@ -1,0 +1,394 @@
+{
+ "id": "DengarPikiran",
+ "slug": "dengar-pikiran",
+ "lang": "id",
+ "format": "9x16",
+ "topic": "Bagaimana kalau kamu bisa mendengar pikiran orang?",
+ "title": [
+  "BAGAIMANA KALAU",
+  "BISA DENGAR PIKIRAN?"
+ ],
+ "script": [
+  {
+   "beat": "1 cold open, demo 1 (kecil dan egois)",
+   "text": "Ulanganmu masih kosong. Dengar. Pikiran juara kelas: C."
+  },
+  {
+   "beat": "1 cold open, demo 2 (berguna)",
+   "text": "Adikmu bilang terserah. Dengar. Martabak."
+  },
+  {
+   "beat": "1 cold open, demo 3 (sedikit menyakitkan)",
+   "text": "Mo bilang gambarmu keren. Dengar. Jelek banget."
+  },
+  {
+   "beat": "2 premis (kartu judul bersuara)",
+   "text": "Bagaimana kalau kamu bisa mendengar pikiran orang?"
+  },
+  {
+   "beat": "4 turn: harga, satu fakta nyata",
+   "text": "Satu orang punya lebih dari enam ribu pikiran sehari. Itu nyata. Kelasmu? Tiga puluh orang."
+  },
+  {
+   "beat": "5-7 dilipat: ada yang tahu (ancaman)",
+   "text": "Aku tahu kamu bisa dengar."
+  }
+ ],
+ "science": [
+  {
+   "claim": "Satu orang punya lebih dari enam ribu pikiran sehari.",
+   "working": "Tseng & Poppenk (Queen's University), Nature Communications 2020: dengan fMRI mereka mendeteksi perpindahan \"keadaan otak\" (thought worms) dan memperkirakan rata-rata sekitar 6.200 pikiran per hari. 6.200 > 6.000, jadi \"lebih dari enam ribu\" dibulatkan ke arah yang jujur dan ukurannya tetap. Ini perkiraan dari perpindahan pola otak, bukan hitungan langsung isi pikiran: tulis \"perkiraan studi\" di deskripsi video.",
+   "source": "https://www.queensu.ca/gazette/stories/discovery-thought-worms-opens-window-mind (diambil 2026-12-10); DOI 10.1038/s41467-020-17255-9"
+  },
+  {
+   "claim": "Kelasmu? Tiga puluh orang.",
+   "working": "Bukan klaim fakta: jumlah murid di kelas Pip adalah latar cerita. Gambar tidak boleh membantahnya: jangan tampilkan kelas utuh dengan jumlah anak yang bisa dihitung selain 30; deretan bangku keluar dari bingkai.",
+   "source": "n/a (latar cerita)"
+  }
+ ],
+ "pace": "story",
+ "gaps": {
+  "pairs": {
+   "Dengar|Pikiran": 0.45,
+   "Dengar|Martabak": 0.45,
+   "Dengar|Jelek": 0.5,
+   "banget|Bagaimana": 0.5,
+   "nyata|Kelasmu": 0.45,
+   "orang|Aku": 1.2,
+   "C|Adikmu": 0.6
+  }
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "insert, top-down",
+   "set": "classroom",
+   "key": 18,
+   "note": "cold open: blank test paper on the school desk, the pencil in Pip's mitten taps twice, nothing written; the wall clock's shadow crosses the sheet"
+  },
+  {
+   "id": "S2",
+   "size": "close-up, low",
+   "set": "classroom",
+   "key": 16,
+   "note": "\"Dengar\": Pip's eyes glint amber; the room behind him dims one step and its murmur goes muffled; the power's look starts"
+  },
+  {
+   "id": "S3",
+   "size": "over-the-shoulder medium",
+   "set": "classroom",
+   "key": 24,
+   "note": "past Pip's dark hood (a third of the frame, blurred) to the top student at the desk in front, seen from behind, writing fast; thin amber rings leave the student's head and travel to Pip"
+  },
+  {
+   "id": "S4",
+   "size": "insert, top-down",
+   "set": "classroom",
+   "key": 20,
+   "note": "Pip's pencil draws a big C on question 1, timed to the word; the only in-scene text in the film"
+  },
+  {
+   "id": "S5",
+   "size": "two-shot, medium, eye level",
+   "set": "kitchen",
+   "key": 22,
+   "note": "kitchen island at dusk: Pip holds out his phone, his little sister shrugs with both arms, \"terserah\""
+  },
+  {
+   "id": "S6",
+   "size": "close-up, high (Pip's eye line down to her)",
+   "set": "kitchen",
+   "key": 20,
+   "note": "\"Dengar\": amber rings leave her head; her eyes slide sideways, a tiny lick of the lips"
+  },
+  {
+   "id": "S7",
+   "size": "insert, top-down",
+   "set": "kitchen",
+   "key": 18,
+   "note": "\"Martabak\": a plain brown takeaway box on the island, the lid flips open, steam, her small mitten grabs the first piece"
+  },
+  {
+   "id": "S8",
+   "size": "medium two-shot",
+   "set": "study",
+   "key": 24,
+   "note": "Pip's desk: Mo holds up Pip's drawing of the cat (the real cat asleep on the bed behind them), big grin, thumbs up"
+  },
+  {
+   "id": "S9",
+   "size": "close-up, low",
+   "set": "study",
+   "key": 18,
+   "note": "\"Dengar\": Mo's grin stays fixed while amber rings leave his head; the drawing still raised"
+  },
+  {
+   "id": "S10",
+   "size": "extreme close-up, eye level",
+   "set": "study",
+   "key": 16,
+   "note": "\"Jelek banget\": Pip's face drops from hopeful to hurt through a blink; drawstrings stop swinging"
+  },
+  {
+   "id": "S11",
+   "size": "tight wide, dusk",
+   "set": "rooftop",
+   "key": 40,
+   "note": "voiced title card over the city: Pip sits on the parapet; below, every lit window blinks one faint amber ring, one window at a time"
+  },
+  {
+   "id": "S12",
+   "size": "high wide",
+   "set": "classroom",
+   "key": 36,
+   "note": "\"Satu orang\": from above the rows, one student's head sends amber rings faster and faster, one ring per thought; the others are quiet for now"
+  },
+  {
+   "id": "S13",
+   "size": "close-up, profile, eye level",
+   "set": "classroom",
+   "key": 24,
+   "note": "\"Itu nyata\": Pip in profile watching that one student; rings keep passing his face, he counts with small eye flicks and stops counting"
+  },
+  {
+   "id": "S14",
+   "size": "medium-wide, frontal, from the board",
+   "set": "classroom",
+   "key": 30,
+   "note": "\"Kelasmu?\": every head in the rows starts ringing; the rows run out of frame both sides; all rings converge on Pip in the middle row"
+  },
+  {
+   "id": "S15",
+   "size": "close-up",
+   "set": "classroom",
+   "key": 40,
+   "note": "Pip presses both hands over his ears (arms drawn after the character), rings collide; his test paper with the C lies on the desk; then everything stops at once: rings gone, sound gone; he lowers his hands, eyes open"
+  },
+  {
+   "id": "S16",
+   "size": "medium-long, through the classroom window",
+   "set": "classroom",
+   "key": 34,
+   "note": "on \"dengar\": outside the dusk window a man in a dark suit stands still, looking straight at Pip; one slow amber ring leaves the man's head; hold"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "Dengar",
+   "look": "dengar"
+  },
+  {
+   "shot": "S3",
+   "at": "Pikiran",
+   "look": "dengar"
+  },
+  {
+   "shot": "S4",
+   "at": "C"
+  },
+  {
+   "shot": "S5",
+   "at": "Adikmu"
+  },
+  {
+   "shot": "S6",
+   "at": "Dengar",
+   "look": "dengar"
+  },
+  {
+   "shot": "S7",
+   "at": "Martabak"
+  },
+  {
+   "shot": "S8",
+   "at": "Mo"
+  },
+  {
+   "shot": "S9",
+   "at": "Dengar",
+   "look": "dengar"
+  },
+  {
+   "shot": "S10",
+   "at": "Jelek"
+  },
+  {
+   "shot": "S11",
+   "at": "Bagaimana"
+  },
+  {
+   "shot": "S12",
+   "at": "Satu",
+   "look": "dengar"
+  },
+  {
+   "shot": "S13",
+   "at": "Itu",
+   "look": "dengar"
+  },
+  {
+   "shot": "S14",
+   "at": "Kelasmu",
+   "look": "dengar"
+  },
+  {
+   "shot": "S15",
+   "at": "orang",
+   "look": "dengar"
+  },
+  {
+   "shot": "S16",
+   "at": "dengar"
+  }
+ ],
+ "fx": [],
+ "sound": {
+  "clips": {
+   "class_murmur": {
+    "file": "library/sfx/class_murmur-9d579e51.mp3"
+   },
+   "room_tone": {
+    "file": "library/sfx/room_tone-e711a45f.mp3"
+   },
+   "roof_wind": {
+    "file": "library/sfx/roof_wind-cedc7edc.mp3"
+   },
+   "music": {
+    "file": "library/sfx/music-4cdabe20.mp3"
+   },
+   "power_hum": {
+    "file": "library/sfx/power_hum-ae629acb.mp3"
+   },
+   "select_draw": {
+    "file": "library/sfx/select_draw-234903d8.mp3"
+   },
+   "pop": {
+    "file": "library/sfx/pop-99ba70e6.mp3"
+   },
+   "paper_land": {
+    "file": "library/sfx/paper_land-e0d75d32.mp3"
+   },
+   "title_boom": {
+    "file": "library/sfx/title_boom-91f4f23e.mp3"
+   },
+   "switch_off": {
+    "file": "library/sfx/switch_off-9588c15a.mp3"
+   },
+   "drone_hit": {
+    "file": "library/sfx/drone_hit-75f05067.mp3"
+   },
+   "whisper_wall": {
+    "file": "library/sfx/whisper_wall.wav"
+   }
+  },
+  "beds": [
+   [
+    "f:0",
+    "class_murmur",
+    0.5,
+    "S5"
+   ],
+   [
+    "S5",
+    "room_tone",
+    0.45,
+    "S11"
+   ],
+   [
+    "S11",
+    "roof_wind",
+    0.45,
+    "S12"
+   ],
+   [
+    "S12",
+    "class_murmur",
+    0.4,
+    "S15+20"
+   ]
+  ],
+  "events": [
+   [
+    "S1+6",
+    "paper_land",
+    0.2
+   ],
+   [
+    "S2+2",
+    "power_hum",
+    0.35,
+    "onset",
+    "S4"
+   ],
+   [
+    "S4+4",
+    "select_draw",
+    0.35
+   ],
+   [
+    "S6+2",
+    "power_hum",
+    0.35,
+    "onset",
+    "S7"
+   ],
+   [
+    "S7+6",
+    "pop",
+    0.4
+   ],
+   [
+    "S9+2",
+    "power_hum",
+    0.35,
+    "onset",
+    "S10+20"
+   ],
+   [
+    "S11",
+    "title_boom",
+    0.35,
+    "peak"
+   ],
+   [
+    "S12+2",
+    "power_hum",
+    0.3,
+    "onset",
+    "S15+20"
+   ],
+   [
+    "S14+4",
+    "whisper_wall",
+    0.5,
+    "onset",
+    "S15+20"
+   ],
+   [
+    "S15+20",
+    "switch_off",
+    0.3
+   ],
+   [
+    "S16+4",
+    "drone_hit",
+    0.45
+   ]
+  ],
+  "music": {
+   "clip": "music",
+   "until": "S12"
+  },
+  "levels": {
+   "sfx_lu": -1.0,
+   "music_lu": -10.5
+  }
+ },
+ "end": "dengar#4+54",
+ "slop_ok": {}
+}
