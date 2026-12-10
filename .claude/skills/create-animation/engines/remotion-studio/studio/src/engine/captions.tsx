@@ -29,7 +29,7 @@ export type CaptionStyle = {
 
 type Chunk = { text: string; a: number; b: number };
 
-/** Group words into one-line chunks: break at sentence ends, at commas when the line is half full, or at maxChars. */
+/** Group words into one-line chunks: break at sentence ends, at commas once the line is a quarter full, or at maxChars. */
 export const chunkWords = (words: Word[], maxChars: number): { text: string; s: number; e: number }[] => {
   const out: { text: string; s: number; e: number }[] = [];
   let cur: Word[] = [];
@@ -45,7 +45,7 @@ export const chunkWords = (words: Word[], maxChars: number): { text: string; s: 
     cur.push(w);
     const p = w.p ?? '';
     const lenNow = len + w.w.length;
-    if (/[.!?…]/.test(p) || (/[,;:—]/.test(p) && lenNow > maxChars * 0.5)) flush();
+    if (/[.!?…]/.test(p) || (/[,;:—]/.test(p) && lenNow > maxChars * 0.25)) flush();
   }
   flush();
   return out;

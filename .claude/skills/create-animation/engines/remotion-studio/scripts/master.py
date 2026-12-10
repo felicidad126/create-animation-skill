@@ -51,7 +51,7 @@ words = load_json(ep_dir(slug) / 'words.json', []) or []
 
 
 def chunks(ws, max_chars):
-    """Mirror of chunkWords in src/engine/captions.tsx: break at sentence ends, at commas past half a line, or at max."""
+    """Mirror of chunkWords in src/engine/captions.tsx: break at sentence ends, at commas past a quarter of a line, or at max."""
     out, cur = [], []
 
     def flush():
@@ -66,7 +66,7 @@ def chunks(ws, max_chars):
             flush()
         cur.append(w)
         p = w.get('p', '')
-        if re.search(r'[.!?…]', p) or (re.search(r'[,;:—]', p) and n + len(w['w']) > max_chars * 0.5):
+        if re.search(r'[.!?…]', p) or (re.search(r'[,;:—]', p) and n + len(w['w']) > max_chars * 0.25):
             flush()
     flush()
     return out
