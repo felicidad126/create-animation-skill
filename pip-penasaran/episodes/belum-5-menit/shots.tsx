@@ -125,6 +125,7 @@ const CountHand: React.FC<{ x: number; y: number; s?: number; rot?: number; n: n
           <path d="M -34 0 L -40 120 L 40 120 L 34 0 Z" fill={sleeve} />
           <path d="M 8 0 L 34 0 L 40 120 L 14 120 Z" fill={sleeveSh} stroke="none" />
           <rect x={-42} y={-12} width={84} height={22} rx={8} fill={sleeveSh} />
+          <rect x={-40} y={-4} width={80} height={12} rx={6} fill="#F28C6A" />
         </g>
       ) : null}
       {/* the thumb grows out of the palm's lower left (her right hand, palm out); the palm, drawn after, covers its root */}
@@ -136,7 +137,7 @@ const CountHand: React.FC<{ x: number; y: number; s?: number; rot?: number; n: n
       {fingers.map((fx, i) => {
         const up = i < n;
         const L = up ? lens[i] : 12;
-        return <rect key={i} x={fx - 9} y={-64 - L} width={18} height={L + 20} rx={9} fill={up ? SKIN : SKIN_SH} />;
+        return <rect key={i} x={fx - 9} y={-64 - L} width={18} height={L + 20} rx={9} fill={up ? SKIN : SKIN_SH} transform={up ? `rotate(${(i - 1.5) * 9} ${fx} -60)` : undefined} />;
       })}
       <rect x={-40} y={-74} width={80} height={80} rx={24} fill={SKIN} />
       {/* the folded fingers' knuckles over the palm */}
@@ -171,6 +172,7 @@ const PinchHand: React.FC<{ x: number; y: number; s?: number; rot?: number; open
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} stroke={INK} strokeWidth={6} strokeLinejoin="round">
     <path d="M 60 -150 L 260 -330 L 330 -250 L 120 -70 Z" fill={TEAL} />
     <path d="M 100 -100 L 300 -280 L 330 -250 L 120 -70 Z" fill={TEAL_SH} stroke="none" />
+    <path d="M 92 -150 L 142 -105" stroke="#F28C6A" strokeWidth={16} strokeLinecap="round" />
     <ellipse cx={70} cy={-100} rx={64} ry={54} fill={SKIN} />
     <path d="M 22 -126 Q -4 -110 -6 -18 L 14 -16 Q 22 -88 44 -110 Z" fill={SKIN} transform={`rotate(${open * 16} 30 -110)`} />
     <path d="M 40 -64 Q 20 -40 8 -14 L 26 -8 Q 40 -34 62 -52 Z" fill={SKIN_SH} transform={`rotate(${-open * 22} 52 -58)`} />
@@ -325,15 +327,15 @@ export const S2: React.FC<ShotProps> = ({ t, len }) => {
 // five fingers and nods.
 export const S3: React.FC<ShotProps> = ({ t, len }) => {
   const pip = poseAt(t, [
-    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.35, look: 0.5, armR: { a: 120, b: 30 }, armL: { a: 14, b: -8 } } },
-    { f: 6, p: { armR: { a: 134, b: 24 } }, ease: easeOut },
+    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.35, look: 0.5, armR: { a: 132, b: 30 }, armL: { a: 14, b: -8 } } },
+    { f: 6, p: { armR: { a: 150, b: 16 } }, ease: easeOut },
     { f: 30, p: { yaw: 0.4, look: 0.8, headTilt: 4 } },
   ]);
   const sisPose = poseAt(t, [
     { f: 0, p: { x: SIS_AT.x, y: SIS_AT.y, scale: SIS_AT.scale * 0.74, yaw: -0.4, look: -0.6, armL: { a: 24, b: -8 }, armR: { a: 12, b: -6 } } },
     { f: 4, p: { armL: { a: 14, b: -14 } } },
-    { f: 12, p: { armL: { a: 146, b: 18 } }, ease: easeOut },
-    { f: 15, p: { armL: { a: 140, b: 16 } } },
+    { f: 12, p: { armL: { a: 112, b: 52 } }, ease: easeOut },
+    { f: 15, p: { armL: { a: 108, b: 50 } } },
   ]);
   const nod = Math.sin(clamp((t - 18) / 16, 0, 1) * Math.PI * 2) * 6;
   const hand = toWorld(pip, joints(pip).armR.end);
@@ -347,7 +349,7 @@ export const S3: React.FC<ShotProps> = ({ t, len }) => {
       <Hero look={HERO} pose={{ ...pip, y: pip.y + l.y, ...faceAt(t, [[0, 'happy'], [26, 'smug']]) }} shadow={0} rimId="rimR" />
       <Hero look={SIS} pose={{ ...sisPose, headTilt: nod, ...faceAt(t, [[0, 'neutral'], [14, 'happy']]) }} shadow={0} rimId="rimR" />
       <Slice x={hand.x + 8} y={hand.y + 12} s={0.34} rot={-12} seed={7} />
-      {showFive ? <CountHand x={sh.x} y={sh.y} s={0.34} rot={handRot} n={5} sleeve={null} flip /> : null}
+      {showFive ? <CountHand x={sh.x} y={sh.y} s={0.42} rot={handRot} n={5} sleeve={null} flip /> : null}
       <KitchenIsland />
       <Foreground blur={10}>
         <path d="M 1120 1200 Q 1150 930 1260 880 L 1400 880 L 1400 1200 Z" fill="#120E16" />
@@ -370,17 +372,20 @@ export const S4: React.FC<ShotProps> = ({ t, len }) => {
   const lit = kf(t, [[4, 0], [36, 1]], easeOut);
   const b = patchBox();
   const pip = poseAt(t, [
-    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.4, look: 0.8, headTilt: 4, armR: { a: 134, b: 24 }, armL: { a: 14, b: -8 } } },
+    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.4, look: 0.8, headTilt: 4, armR: { a: 150, b: 16 }, armL: { a: 14, b: -8 } } },
     { f: 4, p: { headTilt: 2 } },
-    { f: 20, p: { yaw: 0.6, look: 0.8, headTilt: 14, tilt: 4, armR: { a: 34, b: -14 } }, ease: easeInOut },
+    { f: 20, p: { yaw: 0.6, look: 0.8, headTilt: 14, tilt: 4, armR: { a: 142, b: 20 } }, ease: easeInOut },
     { f: 44, p: { headTilt: 17, tilt: 6 } },
   ]);
   const sis = poseAt(t, [
-    { f: 0, p: { x: SIS_AT.x, y: SIS_AT.y, scale: SIS_AT.scale * 0.74, yaw: -0.4, look: -0.6, headTilt: 0, armL: { a: 140, b: 16 } } },
-    { f: 18, p: { yaw: -0.1, look: 0.2, headTilt: -14, tilt: 5, armL: { a: 24, b: -10 } }, ease: easeInOut },
+    { f: 0, p: { x: SIS_AT.x, y: SIS_AT.y, scale: SIS_AT.scale * 0.74, yaw: -0.4, look: -0.6, headTilt: 0, armL: { a: 108, b: 50 } } },
+    { f: 8, p: { armL: { a: 60, b: 100 } }, ease: easeInOut },
+    { f: 18, p: { yaw: -0.1, look: 0.2, headTilt: -14, tilt: 5, armL: { a: 20, b: -10 } }, ease: easeInOut },
     { f: 44, p: { headTilt: -18 } },
   ]);
   const hand = toWorld(pip, joints(pip).armR.end);
+  const sisHand = toWorld(sis, joints(sis).armL.end);
+  const sisRot = sis.armL.a + sis.armL.b - 180 + (sis.tilt || 0);
   // the specks spread in from the patch's middle
   const spread = (k: number) => ({ x0: lerp((b.x0 + b.x1) / 2, b.x0 + 10, k), x1: lerp((b.x0 + b.x1) / 2, b.x1 - 10, k) });
   const sp = spread(lit);
@@ -390,6 +395,7 @@ export const S4: React.FC<ShotProps> = ({ t, len }) => {
       <Hero look={HERO} pose={{ ...pip, y: pip.y + life(t, 4).y, headTilt: (pip.headTilt || 0) + Math.sin(t / 11) * 3, ...faceAt(t, [[0, 'smug'], [10, 'worried']]) }} shadow={0} rimId="rimR" />
       <Hero look={SIS} pose={{ ...sis, y: sis.y + life(t, 12).y, headTilt: (sis.headTilt || 0) + Math.sin(t / 9) * 3, ...faceAt(t, [[0, 'happy'], [12, 'neutral']]) }} shadow={0} rimId="rimR" />
       <Slice x={hand.x + 6} y={hand.y + 10} s={0.3} rot={-12 + t * 0.4} seed={7} />
+      {t < 8 ? <CountHand x={sisHand.x} y={sisHand.y} s={0.34} rot={sisRot} n={5} sleeve={null} flip /> : null}
       <KitchenIsland />
       <LabDark k={dark} />
       <polygon points={patchPoly()} fill={SPECK} opacity={0.07 * lit} />
@@ -427,12 +433,12 @@ export const S5: React.FC<ShotProps> = ({ t, len }) => {
       })}
       <path d={`M ${cx} ${cy} L ${cx} ${cy - R * 0.45}`} stroke="#1E1824" strokeWidth={16} strokeLinecap="round" transform={`rotate(${4 * 30 + 15} ${cx} ${cy})`} />
       <path d={`M ${cx} ${cy} L ${cx} ${cy - R * 0.7}`} stroke="#1E1824" strokeWidth={11} strokeLinecap="round" transform={`rotate(${min * 6} ${cx} ${cy})`} />
-      {[0.18, 0.12, 0.07].map((o, i) => (
-        <path key={i} d={`M ${cx} ${cy} L ${cx} ${cy - R * 0.76}`} stroke="#C2553E" strokeWidth={8} opacity={o} transform={`rotate(${sec - (i + 1) * 9} ${cx} ${cy})`} />
-      ))}
-      <path d={`M ${cx} ${cy + 30} L ${cx} ${cy - R * 0.76}`} stroke="#C2553E" strokeWidth={8} strokeLinecap="round" transform={`rotate(${sec} ${cx} ${cy})`} />
       <circle cx={cx} cy={cy} r={12} fill="#1E1824" />
       <LabDark k={1} />
+      {[0.3, 0.18, 0.1].map((o, i) => (
+        <path key={i} d={`M ${cx} ${cy} L ${cx} ${cy - R * 0.76}`} stroke="#FF6A50" strokeWidth={9} opacity={o} transform={`rotate(${sec - (i + 1) * 9} ${cx} ${cy})`} />
+      ))}
+      <path d={`M ${cx} ${cy + 30} L ${cx} ${cy - R * 0.76}`} stroke="#FF6A50" strokeWidth={9} strokeLinecap="round" transform={`rotate(${sec} ${cx} ${cy})`} />
       {/* the face catches a little of the cold light, so it still reads */}
       <circle cx={cx} cy={cy} r={R - 20} fill="#9FB0FF" opacity={0.1} />
     </g>
@@ -449,7 +455,7 @@ export const S6: React.FC<ShotProps> = ({ t, len }) => {
   const leap = clamp((t - TOUCH) / 10, 0, 1);
   const n = 26;
   return (
-    <g transform={camT(960, 560, kf(t, [[0, 1.08], [len, 1.3]], easeInOut))}>
+    <g transform={camT(960, 560, 1.16)}>
       <FloorLow hy={420} id="f6" py={760} pool={0.6} />
       <LabDark k={1} />
       <defs>
@@ -486,7 +492,8 @@ export const S6: React.FC<ShotProps> = ({ t, len }) => {
 // speckled; behind it, out of focus, the sister's hand shows one finger.
 export const S7: React.FC<ShotProps> = ({ t, len }) => {
   const up = kf(t, [[0, 0], [12, 1]], easeOut);
-  const fx = kf(t, [[2, 1520], [18, 1190]], easeOut);
+  const fx = 1180;
+  const fy = kf(t, [[2, 1080], [18, 400]], easeOut);
   return (
     <g transform={camT(960, 560, kf(t, [[0, 1.0], [len, 1.06]]))}>
       <rect x={-200} y={-800} width={2400} height={2600} fill="#22252E" />
@@ -497,7 +504,7 @@ export const S7: React.FC<ShotProps> = ({ t, len }) => {
       </Foreground>
       <LabDark k={1} />
       <g opacity={0.85}>
-        <CountHand x={fx} y={400 + kf(t, [[2, 90], [18, 0]], easeOut) + Math.sin(t / 8) * 6} s={1.2} rot={kf(t, [[2, 12], [18, -8]], easeOut)} n={1} />
+        <CountHand x={fx} y={fy + Math.sin(t / 8) * 6} s={1.2} rot={kf(t, [[2, 10], [18, -8]], easeOut)} n={1} />
       </g>
       <FloorSpecks x0={420} x1={1500} y0={960} y1={1300} n={60} seed={71} r={7} t={t} />
       <Slice x={lerp(940, 900, up)} y={lerp(1250, 640, up)} s={1.9} rot={lerp(20, -14, up) + Math.sin(t / 7) * 3 * up} sq={0.96} specks={0.42} seed={7} wet={0.4} tw={t} />
@@ -530,7 +537,7 @@ export const S8: React.FC<ShotProps> = ({ t, len }) => {
 export const S9: React.FC<ShotProps> = ({ t, len }) => {
   const dark = kf(t, [[0, 1], [7, 0]], easeOut);
   const pip = poseAt(t, [
-    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.45, look: 0.9, tilt: 0, headTilt: 0, armR: { a: 96, b: 10 } } },
+    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.45, look: 0.9, tilt: 0, headTilt: 0, armR: { a: 112, b: 10 } } },
     { f: 8, p: { tilt: -4, headTilt: -10, armR: { a: 116, b: 12 } }, ease: easeOut },
     { f: 22, p: { tilt: -6, headTilt: -14, look: 1 } },
   ]);
@@ -567,7 +574,7 @@ export const S10: React.FC<ShotProps> = ({ t, len }) => {
       <FloorTop id="f10" ox={40} oy={70} />
       <ellipse cx={980 + lerp(60, 6, fall)} cy={gy + lerp(150, 10, fall)} rx={lerp(60, 44, fall)} ry={lerp(42, 34, fall)} fill="#000" opacity={lerp(0.22, 0.45, fall)} />
       <Gummy x={(t < DROP ? tip.x + sway * 0.5 : 980)} y={(t < DROP ? tip.y + 48 : gy - bounce)} s={gs} rot={t < DROP ? sway : 4} />
-      <PinchHand x={tip.x} y={tip.y} s={1.6} rot={-10} open={kf(t, [[DROP - 2, 0], [DROP + 3, 1]], easeOut)} />
+      <PinchHand x={tip.x} y={tip.y} s={1.3} rot={-10} open={kf(t, [[DROP - 2, 0], [DROP + 3, 1]], easeOut)} />
     </g>
   );
 };
@@ -588,7 +595,7 @@ export const S11: React.FC<ShotProps> = ({ t, len }) => {
   const l = life(t, 21);
   const face = faceAt(t, [[0, 'worried']]); // the doubt stays; the change is that he looks up and asks us
   return (
-    <g transform={camT(PIP_AT.x + 14, PIP_AT.y - 135 * PIP_AT.scale, kf(t, [[0, 4.2], [len, 4.45]]))}>
+    <g transform={camT(PIP_AT.x - 4, PIP_AT.y - 130 * PIP_AT.scale, kf(t, [[0, 3.7], [len, 3.9]]))}>
       <g filter="url(#blur6)">
         <Kitchen t={t + 260} id="k11" />
       </g>

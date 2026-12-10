@@ -99,3 +99,26 @@ pembuat (frame dan pengukuran), **tidak** oleh kritikus independen.
 | 11 | Satu jari saat "belum juga satu detik" bisa dibaca sebagai detik | pilihan: penanda jari adik (lima, satu, naik lagi) | tidak diubah | dibiarkan, disebut ke pemilik |
 | 12 | Mix dual-mono; akhir memudar ke hening | pilihan: aman untuk speaker HP; akhir yang "bernapas" | tidak diubah | dibiarkan |
 | 13 | Detik pertama: semangka di tepi meja tanpa wajah, jatuh mulai 1,2 s | sebagian benar | tidak diubah | dibiarkan, disebut ke pemilik |
+
+## Putaran 4 · kritikus 4 (atas permintaan pemilik) · file 53fa75141920aa66 · verdict: one more pass
+
+Pemilik meminta perbaikan pasca-putaran 3 dicek kritikus independen. Skor: Point 4, First second 3, Drawing 3,
+Style 4, Motion 3, Seams 3, Pacing 4, Sound 4, Specific 4, Finish 3. Tidak ada P0.
+
+Cek ulang 10 perbaikan pasca-putaran 3: **beres** 5 (pendaratan semangka, detak jam di jeda, jepitan membuka, lengan
+navy, ketukan lebih pelan); **sebagian** 4 (lima jari, tangan saat potongan ke S4, kamera S6, angkat bahu);
+**hampir masih ada** 1 (Pip menurunkan semangka). Cek pembuat sesudah putaran 3 melewatkan regresi: tangan lima jari
+menempel di semangka, dan semangka melintas di wajah adik.
+
+| # | Masalah (waktu) | Cek pembuat | Perbaikan | Status |
+|---|---|---|---|---|
+| 1 | P1 · Tangan "lima" kecil, jari rapat, menempel di kulit semangka (3,47–4,50 s) | benar (f110, f130) | Pip memegang semangka lebih tinggi di sisinya; tangan adik di samping wajahnya, lebih besar, jari merenggang | diperbaiki, menunggu kritikus 5 |
+| 2 | P1 · Semangka melintas di wajah adik saat Pip menurunkannya; lengan adik menjulur ke Pip (4,87–4,97 s) | benar (f145, f148) | di mode lab Pip tetap memegang semangka di atas; adik melipat siku dulu baru menurunkan tangan | diperbaiki, menunggu kritikus 5 |
+| 3 | Tangan terbuka jadi kepalan di sanggul saat potongan ke S4 | benar | tangan lima jari tetap terbuka 8 frame pertama S4 | diperbaiki, menunggu kritikus 5 |
+| 4 | Semangka S6 naik 39 px sebelum jatuh, walau kamera tak naik-turun | benar: dorongan zoom ke tengah frame mengangkat benda di atas tengah | zoom S6 dibuat tetap | diperbaiki, menunggu kritikus 5 |
+| 5 | Lengan angkat bahu melewati tepi frame dan zona tombol | benar | kamera sedikit lebih lebar dan di tengah | diperbaiki, menunggu kritikus 5 |
+| 6 | Jari satu masuk lewat zona tombol | benar | naik dari bawah di x 1180 | diperbaiki, menunggu kritikus 5 |
+| 7 | Jarum detik kurang kontras | benar | digambar terang (#FF6A50) di atas gelapnya mode lab | diperbaiki, menunggu kritikus 5 |
+| 8 | Tangan adik yang menjatuhkan permen sama dengan tangan Pip | benar (efek samping lengan navy) | tangan adik lebih kecil, ikat rambut koral (warna aksennya) di pergelangan | diperbaiki, menunggu kritikus 5 |
+| 9 | Subtitle "kan?" muncul sesudah kata diucapkan | **salah**: energi suara menunjukkan "kan?" di 4,28–4,52 s, subtitle muncul 4,20 s | tidak ada | dibantah |
+| 10 | S9 dibuka dengan semangka di wajah adik | benar (f460–462) | pose awal sudah tinggi | diperbaiki, menunggu kritikus 5 |
