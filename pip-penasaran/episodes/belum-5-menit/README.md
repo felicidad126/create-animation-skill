@@ -8,9 +8,11 @@
 | `shots.tsx` | gambar tiap shot dan prop baru episode ini: `Slice` (semangka), `Gummy` (permen jeli), `CountHand` (tangan adik yang menghitung), `PinchHand`, `PipArm`, lantai sisipan, dan `LabDark` (mode lab) |
 | `index.tsx`, `timeline.json`, `words.json` | registrasi episode dan timing |
 
-**Status:** storyboard menunggu persetujuan. `words.json` dan `timeline.json` masih **timing perkiraan** (2,91 kata
-per detik, dikalibrasi dari rekaman Beku 5 Detik, ditambah jeda 1,3 detik sebelum "Kalau"). Begitu narasi asli
-direkam, keduanya ditulis ulang oleh `voice_local.py` dan `plan.py`.
+**Status:** narasi asli sudah masuk (rekaman `Narasi_semangka_jatuh.mp3`, timing dengan whisper `small`, 36 dari 38
+kata cocok langsung; dua "lima" yang terdengar sebagai "5" dihitung dari kata di sekitarnya). Jeda sebelum "Kalau"
+ditambah 0,85 detik hening untuk adegan S9; isi rekaman tidak diubah. Film 21,1 detik, -14,1 LUFS, puncak -1,48 dBTP.
+`belum-5-menit.srt` adalah subtitle untuk diunggah ke platform. `audio/` berisi dua klip buatan episode ini (bunyi
+"plak" dan musik latar dari `bgm.py`); salin ke `library/sfx/` studio sebelum `sfx.py`.
 
 ## Memasang ke studio
 

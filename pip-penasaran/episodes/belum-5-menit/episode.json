@@ -65,7 +65,7 @@
    "id": "S1",
    "size": "insert, floor level",
    "set": "kitchen insert",
-   "key": 47,
+   "key": 56,
    "note": "a wet watermelon slice slides off the island's edge and slaps flat on the floor tiles"
   },
   {
@@ -86,8 +86,8 @@
    "id": "S4",
    "size": "wide, high",
    "set": "kitchen, lab mode",
-   "key": 40,
-   "note": "the lights drop to lab mode; a square test patch on the floor glows with specks"
+   "key": 44,
+   "note": "the lights snap off to lab mode; Pip and his sister look down at a square test patch on the floor, where specks spread"
   },
   {
    "id": "S5",
@@ -100,7 +100,7 @@
    "id": "S6",
    "size": "extreme close, floor level",
    "set": "floor, lab mode",
-   "key": 46,
+   "key": 68,
    "note": "slow motion: the slice lands on the patch; at contact, specks leap onto it"
   },
   {
@@ -114,7 +114,7 @@
    "id": "S8",
    "size": "close insert, high",
    "set": "floor, lab mode",
-   "key": 54,
+   "key": 58,
    "note": "her fingers count up to five; with each, more specks on the slice lying on the patch"
   },
   {
@@ -154,7 +154,7 @@
   },
   {
    "shot": "S4",
-   "at": "Peneliti"
+   "at": "kan+10"
   },
   {
    "shot": "S5",
@@ -174,7 +174,7 @@
   },
   {
    "shot": "S9",
-   "at": "banyak+20"
+   "at": "banyak+16"
   },
   {
    "shot": "S10",
@@ -191,39 +191,80 @@
    "room_tone": {
     "file": "library/sfx/room_tone-e711a45f.mp3"
    },
-   "title_boom": {
-    "file": "library/sfx/title_boom-91f4f23e.mp3"
+   "switch_off": {
+    "file": "library/sfx/switch_off-9588c15a.mp3"
    },
-   "music": {
-    "file": "library/sfx/music-4cdabe20.mp3"
+   "counter_tick": {
+    "file": "library/sfx/counter_tick-37ca9370.mp3"
+   },
+   "land": {
+    "file": "library/sfx/land-c5089052.mp3"
+   },
+   "slap": {
+    "file": "library/sfx/b5m_slap.wav"
+   },
+   "score": {
+    "file": "library/sfx/b5m_score.wav"
    }
   },
-  "events": [
+  "beds": [
    [
     "f:0",
     "room_tone",
-    0.12,
-    "onset",
-    "S3"
+    0.6,
+    "S4"
    ],
    [
-    "S3",
-    "title_boom",
-    0.6,
-    "peak"
+    "S9+2",
+    "room_tone",
+    0.6
+   ]
+  ],
+  "events": [
+   [
+    "S1+52",
+    "slap",
+    0.6
+   ],
+   [
+    "S4+4",
+    "switch_off",
+    0.5,
+    "onset",
+    "Peneliti"
+   ],
+   [
+    "S5+2",
+    "counter_tick",
+    0.12,
+    "onset",
+    "S6"
+   ],
+   [
+    "S6+64",
+    "land",
+    0.3
+   ],
+   [
+    "S9",
+    "switch_off",
+    0.5
    ]
   ],
   "music": {
-   "clip": "music"
+   "clip": "score"
   },
   "levels": {
-   "sfx_lu": 1.5,
-   "music_lu": -9.5
-  }
+   "sfx_lu": -1.0,
+   "music_lu": -12.0
+  },
+  "deliberate": "Hits in pauses flagged by mixcheck because the voice is quiet there, not because a word is covered: the switch click 0.1 s after 'kan?' (S4) and after 'banyak' (S9), the touch after 'pindah' (S6)."
  },
  "cast": [
   "pipHood",
   "sis"
  ],
- "tail": 2.3
+ "tail": 2.3,
+ "note_voice": "Own recording (Narasi_semangka_jatuh.mp3), timed by voice_local.py with whisper small; 0.85 s of silence inserted before \"Kalau\" for the S9 beat.",
+ "sound_plan": "Room tone in the kitchen; lab mode's signature is the light switch (same clip when the lights drop at S4 and come back at S9); the slap lands in the pause after 'lantai', the touch in the pause after 'pindah'; the clock ticks under S5 low. Score (bgm.py, free): a light F-major music box, out on the switch, a D-minor drone through lab mode, the music box back after the lights return, its own fade at the end. No whooshes on cuts, no riser."
 }
