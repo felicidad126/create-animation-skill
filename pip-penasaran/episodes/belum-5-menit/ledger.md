@@ -74,3 +74,28 @@ Finish 3. Cek ulang daftar putaran 1: jam **beres** (jarum menit +29,5° ≈ 4,9
 | 11 | Jam S5 dan awal S6 lambat | sebagian | dorongan kamera S5 lebih kuat (1,0 → 1,36); S6 kini bergerak saat jatuh | diperbaiki |
 | 12 | S8: semangka yang sudah diangkat tergeletak lagi di petak | pilihan cerita: S8 memperagakan "kalau dibiarkan lebih lama" | tidak diubah | tidak diubah |
 | 13 | Jarum jam (jam) diam | benar, tak terlihat penonton | tidak diubah | tidak diubah |
+
+## Putaran 3 · kritikus 3 · file eec73959e96d0ab6 · verdict: one more pass (putaran terakhir)
+
+Skor kritikus: Point 4, First second 3, Drawing 4, Style 4, Motion 3, Seams 3, Pacing 4, Sound 4, Specific 4,
+Finish 3. Cek ulang daftar putaran 2: S9, subtitle, "Biasanya," dan hitungan jari, celah audio **beres**; lengan adik,
+semangka melayang, akhir film **sebagian**; detak jam dan jari satu **masih ada**. Tidak ada P0.
+
+Sesuai skill, putaran kritikus berhenti di sini. Perbaikan di bawah dibuat **sesudah** putaran 3 dan hanya dicek oleh
+pembuat (frame dan pengukuran), **tidak** oleh kritikus independen.
+
+| # | Masalah (waktu) | Cek pembuat | Perbaikan | Status |
+|---|---|---|---|---|
+| 1 | P1 · Lima jari adik di bawah kolom tombol kanan (3,47–4,53 s); terbaca seperti melambai | benar: tangan yang jauh dari kamera, x 925–1005 | adik mengangkat tangan yang dekat kamera (kiri), di antara dia dan Pip; jempol menyatu dengan telapak | diperbaiki, cek sendiri |
+| 2 | Tangan jadi kepalan di sanggul saat potongan ke S4 | benar | S4 mulai dari pose tangan kiri yang sama | diperbaiki, cek sendiri |
+| 3 | Detak jam masih di bawah kalimat 3 | benar | detak dimulai 12 frame setelah "penuh", di jeda | diperbaiki |
+| 4 | Semangka S1 berganti bentuk dalam 1 frame saat mendarat | benar | pipih dan berputar bertahap selama jatuh | diperbaiki, cek sendiri |
+| 5 | Kamera S6 naik sehingga semangka yang jatuh tampak naik | benar | kamera tidak naik-turun lagi | diperbaiki |
+| 6 | Jepitan tidak membuka saat permen dilepas | benar | jari membuka saat dilepas | diperbaiki, cek sendiri |
+| 7 | Di mode lab Pip seolah menyuapi adik | benar | Pip menurunkan semangka ke sisinya | diperbaiki, cek sendiri |
+| 8 | Lengan teal di shot dekat, lengan navy di rig | benar | lengan di shot dekat jadi navy | diperbaiki |
+| 9 | Angkat bahu tanpa antisipasi; tangan kanan di zona tombol | benar | bahu turun dulu, terbuka dalam 9 frame; kamera digeser | diperbaiki, cek sendiri |
+| 10 | Ketukan permen sekeras "plak" semangka | benar | gain 0,35 → 0,2 | diperbaiki |
+| 11 | Satu jari saat "belum juga satu detik" bisa dibaca sebagai detik | pilihan: penanda jari adik (lima, satu, naik lagi) | tidak diubah | dibiarkan, disebut ke pemilik |
+| 12 | Mix dual-mono; akhir memudar ke hening | pilihan: aman untuk speaker HP; akhir yang "bernapas" | tidak diubah | dibiarkan |
+| 13 | Detik pertama: semangka di tepi meja tanpa wajah, jatuh mulai 1,2 s | sebagian benar | tidak diubah | dibiarkan, disebut ke pemilik |
