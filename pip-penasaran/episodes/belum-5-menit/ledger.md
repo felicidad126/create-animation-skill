@@ -159,3 +159,27 @@ Sisa masalah P2 (terlihat saat dijeda atau kecil):
 | 5 | Genggaman Pip tak terlihat | semangka digambar di belakang Pip, kulitnya di dalam sarung tangannya sendiri (percobaan pertama, lingkaran di atas semangka, terlihat seperti bola mata dan dibuang) |
 | 6 | Subtitle hilang saat angkat bahu | opsi engine baru `holdLast`: kalimat terakhir bertahan sampai akhir (juga di `.srt`) |
 | 7 | Detik pertama lambat; ujung semangka masuk pita atas | semangka bergeser di tepi meja sejak frame 0, jatuh mulai frame 20; kamera mengikuti dengan easeIn |
+
+## Putaran 6 · kritikus 6 · file 21d9fe7d10e16013 · verdict: ship
+
+Skor kritikus: Point 4, First second 3, Drawing 4, Style 4, Motion 3, Seams 4, Pacing 4, Sound 3, Specific 4,
+Finish 4 (rata-rata 3,7). Tidak ada P0 dan P1.
+
+Cek ulang tujuh sisa P2 putaran 5: **beres** 4 (lima jari sepanjang mode lab tanpa ganti kepalan; genggaman Pip
+terlihat; subtitle terakhir bertahan sampai akhir; semangka tak masuk pita atas di pembuka); **sebagian** 3 (angkat
+bahu: tangan kanan aman, tapi pose-T masih satu frame dan tangan kiri terpotong tepi kiri 2 frame; S9: semangka dan
+wajah adik aman, sanggul jauhnya masih di x 962–993; tangan penjatuh permen: ikat koral terbaca sebagai manset oranye,
+sanggul di sudut tertutup tombol platform).
+
+Sisa P2 (hanya terlihat saat dijeda), sebagian akibat perbaikan putaran ini:
+
+| # | Masalah (waktu) | Penyebab |
+|---|---|---|
+| 1 | Lengan adik memanjang dan mendatar sebentar saat mulai mengangkat tangan, lalu tangan "pop" jadi lima jari (3,30–3,47 s) | interpolasi sudut lengan; tangan berjari baru muncul di frame 10 |
+| 2 | Ujung jari adik menyentuh kulit semangka di akhir mode lab (6,20–6,77 s) | Pip condong dan tangannya turun, tangan adik tetap |
+| 3 | Ujung lengan penjatuh permen kotak, tak tersambung ke tubuh, di depan sanggul yang buram | lengan digambar sebagai persegi |
+| 4 | Pose-T satu frame dan tangan kiri terpotong di angkat bahu (19,43–19,47 s) | interpolasi lengan lewat horizontal |
+| 5 | Semangka di pembuka tampak melayang di depan tepi meja; geserannya berhenti mendadak di frame 20 | tanpa bayangan kontak; geser linear |
+| 6 | Sanggul adik di zona tombol kanan (15,4–16,5 s) | sisa item 3 |
+| 7 | Bunyi "plak" dan bunyi mendarat hampir seluruhnya di bawah 200 Hz, lemah di speaker HP | klip pustaka berfrekuensi rendah |
+| 8 | Semangka naik 14 px sebelum jatuh di S6 | goyangan melayang |

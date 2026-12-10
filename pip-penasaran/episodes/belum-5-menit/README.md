@@ -9,9 +9,9 @@
 | `index.tsx`, `timeline.json`, `words.json` | registrasi episode dan timing |
 
 **Status:** film final selesai, menunggu ditonton pemilik dengan suara (persetujuan 3). 21,1 detik, 1080×1920,
-30 fps, H.264 + AAC 48 kHz, -14,0 LUFS, puncak -1,4 dBFS, 633 frame, tanpa layar hitam, sha256 `f88ed73b9dd7e9a6…`.
-Lima putaran kritikus independen; putaran terakhir: verdict **ship**, tanpa P0 dan P1. Gerbang skor skill belum penuh
-(Finish 3); sisa masalah kecil tercatat di `ledger.md`. File MP4 (±17,7 MB) tidak disimpan di repo.
+30 fps, H.264 + AAC 48 kHz, -14,0 LUFS, puncak -1,4 dBFS, 633 frame, tanpa layar hitam, sha256 `21d9fe7d10e16013…`.
+Enam putaran kritikus independen; dua terakhir verdict **ship**, tanpa P0 dan P1. Gerbang skor skill belum penuh
+(Finish 4, rata-rata 3,7); sisa masalah kecil tercatat di `ledger.md`. File MP4 (±17,7 MB) tidak disimpan di repo.
 
 Narasi: rekaman pemilik (`Narasi_semangka_jatuh.mp3`), timing dengan whisper `small`. Lalu tiga ubahan pada
 `public/<slug>/voice.wav` dan `words.json`: jeda 0,85 detik sebelum "Kalau", kalimat terakhir dinaikkan 4 dB, dan
