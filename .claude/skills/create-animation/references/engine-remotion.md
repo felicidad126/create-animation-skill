@@ -192,7 +192,7 @@ story's own device needs one (a power's HUD while it runs, a title over the prem
 **Captions.** `captions: { words }` in `defineEpisode` (import `./words.json`) draws plain subtitles: one line, white
 with a dark outline, no highlight, changing with the words (chunks break at sentence ends, at commas past a quarter of a line,
 or at `maxChars`: 28 wide, 20 tall, about 2-4 words). Defaults put the line at 86 % of the height in 16:9 and 74 % in tall frames
-(above the Shorts/Reels/TikTok UI). Options: `maxChars`, `y`, `size`, `lead` (frames early, default 2), `tail`,
+(above the Shorts/Reels/TikTok UI). Options: `maxChars`, `y`, `x` (0.45 centres a tall frame's line on its safe area), `size`, `lead` (frames early, default 2), `tail`,
 `color`, `outline`, `upper`. Check on stills that no caption covers a face; move `y` for that shot range if it does.
 
 ## 7. Voice paths

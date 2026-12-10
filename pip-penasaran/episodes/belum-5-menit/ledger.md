@@ -51,3 +51,26 @@ Finish 3. Setiap P0 dan P1 dicek dulu oleh pembuat sebelum diperbaiki.
 | 13 | P2 · Tetesan jus membeku 3 frame sebelum potongan | benar | tetesan selesai dalam 8 frame | diperbaiki |
 | 14 | P2 · Akhir audio tanpa fade (sambungan loop) | benar | fade 0,4 s di akhir saat pemotongan | diperbaiki |
 | 15 | Default: cahaya tepi oranye + vignette, satu tetes keringat, sisipan jam | — | dipertahankan: tampilan seri; satu-satunya tanda reaksi; jam memang ada di dinding dapur | tidak diubah |
+
+## Putaran 2 · kritikus 2 · file 1dff9a14f02c3f91 · verdict: one more pass
+
+Skor kritikus: Point 4, First second 3, Drawing 3, Style 4, Motion 3, Seams 3, Pacing 3, Sound 4, Specific 4,
+Finish 3. Cek ulang daftar putaran 1: jam **beres** (jarum menit +29,5° ≈ 4,9 menit); semangka S6 **beres**; permen
+**beres**; subtitle, kalimat terakhir, tetesan jus, fade akhir **beres**; kilat terang sebelum lampu padam
+**sebagian**; lengan adik di S3 **sebagian**; akhir film **sebagian**; adik di S9 **sebagian**.
+
+| # | Masalah (waktu) | Cek pembuat | Perbaikan | Status |
+|---|---|---|---|---|
+| 1 | Kerasnya suara -17 LUFS (P2) | **salah**: ebur128 dan loudnorm sama-sama -14,0 LUFS, -1,4 dBTP | tidak ada | dibantah |
+| 2 | Lengan adik berayun 150° dalam 4 frame, tangan duduk di atas kepala tanpa lengan (f97–135); kepalan di sanggul saat potongan ke S4 | benar: lengan lurus ke atas tersembunyi di balik kepala | lengan naik ke samping dengan antisipasi (a 140, b 22), tangan menempel di ujungnya; S4 mulai dari pose yang sama | diperbaiki |
+| 3 | Adik di S9 di zona tombol kanan, wajah terpotong; tetes keringat kedua | benar | kamera digeser; adik pakai wajah cemas (tanpa keringat) | diperbaiki |
+| 4 | Subtitle panjang masuk zona tombol kanan (sampai x 981) | benar | opsi engine baru `x` (pusat horizontal); film ini 0,45 dan ukuran 58 px | diperbaiki |
+| 5 | "sudah pindah" terucap saat semangka masih di udara; melayang 2,2 s | benar sebagian: "pindah" sebenarnya 10,56–10,94 s | semangka diam lalu jatuh selama "sudah pindah", menyentuh lantai saat kata selesai (bunyi tetap di jeda) | diperbaiki |
+| 6 | "Biasanya," cuma 0,6 s dan diganti saat masih diucapkan | benar: whisper menaruh "makin" 0,28 s terlalu awal (energi suara: "Biasanya," 13,06–13,82, "makin" 13,94) | timing kata dibetulkan manual; hitungan jari S8 dipindah ke kata yang benar | diperbaiki |
+| 7 | Celah sunyi 20–30 ms sebelum klik kedua | benar: musik gelap habis sebelum musik terang masuk | keduanya bersilang; suara dapur kembali di frame pertama S9 | diperbaiki |
+| 8 | Akhir film hanya wajah diam 1,7 s, tidak bertanya | benar | medium close-up: Pip menatap penonton lalu mengangkat bahu dengan telapak terbuka | diperbaiki |
+| 9 | Detak jam masih terdengar di bawah kalimat 3 | benar | gain 0,07 → 0,05 | diperbaiki |
+| 10 | Jari satu masuk lurus; semangka S4 tampak diletakkan di meja | benar | jari masuk melengkung; semangka tetap di udara | diperbaiki |
+| 11 | Jam S5 dan awal S6 lambat | sebagian | dorongan kamera S5 lebih kuat (1,0 → 1,36); S6 kini bergerak saat jatuh | diperbaiki |
+| 12 | S8: semangka yang sudah diangkat tergeletak lagi di petak | pilihan cerita: S8 memperagakan "kalau dibiarkan lebih lama" | tidak diubah | tidak diubah |
+| 13 | Jarum jam (jam) diam | benar, tak terlihat penonton | tidak diubah | tidak diubah |

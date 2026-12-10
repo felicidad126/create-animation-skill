@@ -15,6 +15,9 @@ export type CaptionStyle = {
   /** the line's vertical centre as a fraction of the frame height (default 0.86 for 16:9, 0.74 for tall frames,
    *  which keeps it above the platform UI at the bottom of Shorts, Reels and TikTok) */
   y?: number;
+  /** the line's horizontal centre as a fraction of the frame width (default 0.5; about 0.45 centres it on a tall frame's
+   *  safe area, clear of the button column on the right) */
+  x?: number;
   /** font size in px (default: 4.8% of the shorter side for wide frames (52 px at 1080), 5.8% for tall ones (63 px at 1080 across)) */
   size?: number;
   /** frames the caption appears before its first word (default 2) */
@@ -70,13 +73,15 @@ export const Captions: React.FC<{ f: number; fps: number; w: number; h: number; 
   const size = style.size ?? Math.round(Math.min(w, h) * (tall ? 0.058 : 0.048));
   const outline = style.outline ?? '#0B0A12';
   const stroke = Math.max(2, Math.round(size * 0.09));
+  const cx = (style.x ?? 0.5) * w;
+  const half = Math.min(cx, w - cx) - w * 0.06; // the box keeps a 6 % margin from the nearer edge
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       <div
         style={{
           position: 'absolute',
-          left: w * 0.06,
-          right: w * 0.06,
+          left: cx - half,
+          width: half * 2,
           top: h * (style.y ?? (tall ? 0.74 : 0.86)) - size * 0.6,
           textAlign: 'center',
           fontFamily: FONT.title,
