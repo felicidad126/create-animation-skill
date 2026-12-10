@@ -29,24 +29,33 @@ export type Look = {
   shoe: string;
   face: string;
   hair: string;
+  pants?: string; // the legs, when they differ from the sleeves (`limb` colours both when unset)
+  sole?: string; // the shoe's sole (a light rubber sole when unset)
+  cheek?: string; // a soft blush under the eyes (none when unset)
+  lining?: string; // the inside of the hood, framing the face (hood looks only; a dark shade when unset)
   extra?: 'hood' | 'curls' | 'bunches' | 'bob' | 'suit';
 };
 export type CastName = 'pip' | 'pipHood' | 'pipInk' | 'mo' | 'sis' | 'mom' | 'suit';
 export const LOOKS: Record<CastName, Look> = {
-  // A: Pip as built
-  pip: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: C.jacket, jacketShade: C.jacketShade, accent: C.jacketShade, limb: C.limb, line: C.ink, shoe: C.shoe, face: C.ink, hair: C.ink },
-  // B: Pip in a dark hoodie with mustard drawstrings: the body goes dark and catches the rim light, the head stays the brightest thing
-  pipHood: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#2E2B3D', jacketShade: '#24212F', accent: C.jacket, limb: '#2E2B3D', line: '#121019', shoe: C.shoe, face: C.ink, hair: C.ink, extra: 'hood' },
+  // A: Pip as built, in the mustard vest: light limbs with a dark outline so they read on the dark sets
+  pip: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: C.jacket, jacketShade: C.jacketShade, accent: C.jacketShade, limb: C.limb, pants: '#3B4258', line: C.ink, shoe: C.shoe, face: C.ink, hair: C.ink, cheek: '#F2A48C' },
+  // B (the hero): Pip in a dark pullover hoodie, mustard drawstrings and a mustard-lined hood that frames the face,
+  // slate trousers so hoodie and legs separate. The body goes dark and catches the rim light; the head stays the
+  // brightest thing and the mustard is the one saturated colour.
+  pipHood: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#2E2B3D', jacketShade: '#221F2D', accent: C.jacket, limb: '#2E2B3D', pants: '#3B4258', line: '#121019', shoe: C.shoe, face: C.ink, hair: '#2A2433', cheek: '#F2A48C', lining: C.jacket, extra: 'hood' },
   // C: a dark head with light features, the genre's high-contrast convention, in Pip's mustard
   pipInk: { skin: '#26232F', skinShade: '#1C1A24', hand: '#26232F', jacket: C.jacket, jacketShade: C.jacketShade, accent: C.jacketShade, limb: '#26232F', line: '#121019', shoe: C.shoe, face: '#F6EFE3', hair: '#26232F' },
   // Mo, Pip's friend: a second recurring character with his own costume (curly hair, headphones round his neck)
-  mo: { skin: '#C98E68', skinShade: '#B07A58', hand: '#C98E68', jacket: '#5E6E46', jacketShade: '#4C5A38', accent: '#E9C46A', limb: '#3A3446', line: '#1A1622', shoe: '#D9534F', face: C.ink, hair: '#2A1C18', extra: 'curls' },
+  mo: { skin: '#C98E68', skinShade: '#B07A58', hand: '#C98E68', jacket: '#5E6E46', jacketShade: '#4C5A38', accent: '#E9C46A', limb: '#3A3446', line: '#1A1622', shoe: '#D9534F', face: C.ink, hair: '#2A1C18', cheek: '#B8644C', extra: 'curls' },
   // the formula's recurring cast (beats 5 and 6): Pip's little sister (draw her at about 0.7 of Pip's scale), his mum,
   // and the man in a suit who notices the power. All three are ours: plain shapes, no famous silhouettes.
-  sis: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#3E8C86', jacketShade: '#2F6E69', accent: '#F28C6A', limb: '#3A3446', line: '#14121C', shoe: '#F28C6A', face: C.ink, hair: '#3A2620', extra: 'bunches' },
-  mom: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#8A5A6A', jacketShade: '#704858', accent: '#E9C46A', limb: '#3A3446', line: '#14121C', shoe: '#5A4A6A', face: C.ink, hair: '#5A3226', extra: 'bob' },
-  suit: { skin: '#D9C6AE', skinShade: '#C2AE96', hand: '#D9C6AE', jacket: '#2B2F3A', jacketShade: '#20232C', accent: '#A8323E', limb: '#2B2F3A', line: '#0E0F14', shoe: '#14151A', face: C.ink, hair: '#17141A', extra: 'suit' },
+  sis: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#3E8C86', jacketShade: '#2F6E69', accent: '#F28C6A', limb: '#3A3446', line: '#14121C', shoe: '#F28C6A', face: C.ink, hair: '#3A2620', cheek: '#F29A86', extra: 'bunches' },
+  mom: { skin: C.skin, skinShade: C.skinShade, hand: C.skin, jacket: '#8A5A6A', jacketShade: '#704858', accent: '#E9C46A', limb: '#3A3446', line: '#14121C', shoe: '#5A4A6A', face: C.ink, hair: '#5A3226', cheek: '#EE9F8A', extra: 'bob' },
+  suit: { skin: '#D9C6AE', skinShade: '#C2AE96', hand: '#D9C6AE', jacket: '#2B2F3A', jacketShade: '#20232C', accent: '#A8323E', limb: '#2B2F3A', line: '#0E0F14', shoe: '#14151A', sole: '#3A3B44', face: C.ink, hair: '#17141A', extra: 'suit' },
 };
+
+/** One outline weight for the whole cast, at scale 1 (visual-grammar §2a), so every character matches in every shot. */
+export const INK = 7;
 
 // ---------- the hero ----------
 /** Mitten hands: open (a palm and a thumb) or pointing (a fist with the index finger out). */
@@ -219,8 +228,15 @@ export const reachAngle = (pose: Pose, target: P) => {
   return world - pose.tilt;
 };
 
-const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number; yaw?: number; ink?: string; glint?: number; glintColor?: string }> = ({ expr, blink, look, glasses, yaw = 0, ink = C.ink, glint = 0, glintColor = '#8FF0FF' }) => {
+/** Relative brightness of a #rrggbb colour, 0 (black) to 1 (white). */
+const lum = (hex: string) => {
+  const n = parseInt(hex.slice(1, 7), 16);
+  return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+};
+
+const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number; yaw?: number; ink?: string; glint?: number; glintColor?: string; cheek?: string }> = ({ expr, blink, look, glasses, yaw = 0, ink = C.ink, glint = 0, glintColor = '#8FF0FF', cheek }) => {
   const ex = look * 7;
+  const catchlight = lum(ink) < 0.4; // a white sparkle in dark eyes; a light-featured face (look C) has none
   const ay = Math.min(1, Math.abs(yaw));
   const farHidden = ay > 0.72;
   const farSide = yaw > 0 ? -1 : 1; // facing screen-right hides the screen-left eye
@@ -248,6 +264,7 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
       <g>
         <ellipse cx={cx + ex} cy={eyeY + (lid ? 3 : 0)} rx={rx} ry={ry} fill={ink} />
         {big && open > 0.5 ? <circle cx={cx + ex + 3.5} cy={eyeY - 4} r={3.4} fill="#fff" /> : null}
+        {!big && !lid && catchlight && open > 0.6 ? <circle cx={cx + ex + 2.2} cy={eyeY - 3.6} r={2.2} fill="#fff" /> : null}
         {lid ? <path d={expr === 'tired' ? `M ${cx - 13} ${eyeY - 1} Q ${cx} ${eyeY - 5} ${cx + 13} ${eyeY - 1}` : `M ${cx - 12} ${eyeY - 4} L ${cx + 12} ${eyeY - 2}`} stroke={ink} strokeWidth={4} strokeLinecap="round" fill="none" /> : null}
         {expr === 'tired' ? <path d={`M ${cx - 12} ${eyeY + 14} Q ${cx} ${eyeY + 21} ${cx + 12} ${eyeY + 14}`} stroke="#8C7AA6" strokeWidth={4.5} fill="none" strokeLinecap="round" opacity={0.85} /> : null}
       </g>
@@ -278,6 +295,14 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
   };
   return (
     <g transform={`translate(${yaw * 30} 0) scale(${1 - 0.28 * ay} 1)`}>
+      {/* soft cheeks under the eyes, a little higher when the face smiles */}
+      {cheek
+        ? [-34, 34].map((cx) =>
+            farHidden && Math.sign(cx) === farSide ? null : (
+              <ellipse key={`ck${cx}`} cx={cx} cy={eyeY + (expr === 'happy' ? 15 : 19)} rx={10} ry={6} fill={cheek} opacity={0.42} />
+            ),
+          )
+        : null}
       {eye(-21)}
       {eye(21)}
       {brows[expr] ? <path d={brows[expr]} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" /> : null}
@@ -312,131 +337,220 @@ const Face: React.FC<{ expr: Expr; blink: number; look: number; glasses: number;
 export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?: Look }> = ({ pose, shadow = 1, rimId = 'rimR', look = LOOKS.pipHood }) => {
   const j = joints(pose);
   const L = look;
-  // limbs are light with a dark outline, so they read on the dark sets (navy limbs vanished on navy walls)
-  const limb = (o: { root: P; mid: P; end: P }, w: number) => {
+  const uid = `rig${React.useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const ay = Math.min(1, Math.abs(pose.yaw));
+  const hood = L.extra === 'hood';
+  const HY = HEAD.y;
+  // limbs: a colour core over an ink edge, so they read on the dark sets (navy limbs vanished on navy walls)
+  const limb = (o: { root: P; mid: P; end: P }, w: number, colour: string) => {
     const d = `M ${o.root.x} ${o.root.y} L ${o.mid.x} ${o.mid.y} L ${o.end.x} ${o.end.y}`;
     return (
       <g>
-        <path d={d} stroke={L.line} strokeWidth={w + 7} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={d} stroke={L.limb} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={L.line} strokeWidth={w + INK * 1.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={colour} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     );
   };
-  const shoe = (o: { root: P; mid: P; end: P }) => (
-    <ellipse cx={o.end.x + pose.facing * 9} cy={o.end.y + 4} rx={22} ry={11} fill={L.shoe} stroke={L.line} strokeWidth={4} />
-  );
+  // a low sneaker with a light rubber sole, toe in the facing direction; foreshortened when the body faces us
+  const shoe = (o: { end: P }) => {
+    const k = pose.facing * (0.62 + 0.38 * ay);
+    const X = (v: number) => o.end.x + v * k;
+    const Y = (v: number) => o.end.y + v;
+    return (
+      <g>
+        <path
+          d={`M ${X(-15)} ${Y(-4)} Q ${X(-16)} ${Y(-13)} ${X(-5)} ${Y(-13)} Q ${X(5)} ${Y(-13)} ${X(11)} ${Y(-7)} Q ${X(27)} ${Y(-5)} ${X(31)} ${Y(3)} L ${X(31)} ${Y(8)} L ${X(-16)} ${Y(8)} Z`}
+          fill={L.shoe}
+          stroke={L.line}
+          strokeWidth={INK}
+          strokeLinejoin="round"
+        />
+        <path
+          d={`M ${X(-18)} ${Y(6)} L ${X(33)} ${Y(6)} Q ${X(35)} ${Y(15)} ${X(28)} ${Y(15)} L ${X(-13)} ${Y(15)} Q ${X(-19)} ${Y(15)} ${X(-18)} ${Y(6)} Z`}
+          fill={L.sole ?? '#EFE8DC'}
+          stroke={L.line}
+          strokeWidth={INK}
+          strokeLinejoin="round"
+        />
+      </g>
+    );
+  };
   // a mitten along the forearm: the palm, the thumb toward the body, two knuckle marks; or a pointing fist
   const hand = (o: { mid: P; end: P }, side: 1 | -1, kind: HandKind) => {
     const ang = (Math.atan2(o.end.x - o.mid.x, o.end.y - o.mid.y) * 180) / Math.PI;
+    const hw = INK * 0.8;
     return (
       <g transform={`translate(${o.end.x} ${o.end.y}) rotate(${-ang})`}>
         {kind === 'point' ? (
           <g>
-            <rect x={-4} y={10} width={8} height={24} rx={4} fill={L.hand} stroke={L.line} strokeWidth={3.5} />
-            <path d="M -11 -2 Q -14 14 -6 18 L 7 18 Q 14 14 11 -2 Z" fill={L.hand} stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
-            <ellipse cx={side * 10} cy={6} rx={4.5} ry={7} fill={L.hand} stroke={L.line} strokeWidth={3.5} />
+            <rect x={-4.5} y={10} width={9} height={25} rx={4.5} fill={L.hand} stroke={L.line} strokeWidth={hw} />
+            <path d="M -12 -2 Q -15 15 -6 19 L 7 19 Q 15 15 12 -2 Z" fill={L.hand} stroke={L.line} strokeWidth={hw} strokeLinejoin="round" />
+            <ellipse cx={side * 11} cy={6} rx={5} ry={7.5} fill={L.hand} stroke={L.line} strokeWidth={hw} />
           </g>
         ) : (
           <g>
-            <ellipse cx={side * 10} cy={3} rx={5.5} ry={9} transform={`rotate(${side * -28} ${side * 10} 3)`} fill={L.hand} stroke={L.line} strokeWidth={4} />
-            <ellipse cx={0} cy={10} rx={11} ry={15} fill={L.hand} stroke={L.line} strokeWidth={4} />
-            <path d="M -4 17 L -4 23 M 3 18 L 3 24" stroke={L.line} strokeWidth={2} opacity={0.45} strokeLinecap="round" />
+            <ellipse cx={side * 11} cy={3} rx={6} ry={9.5} transform={`rotate(${side * -28} ${side * 11} 3)`} fill={L.hand} stroke={L.line} strokeWidth={hw} />
+            <ellipse cx={0} cy={10} rx={12} ry={15.5} fill={L.hand} stroke={L.line} strokeWidth={hw} />
+            <path d="M -4 18 L -4 24 M 3 19 L 3 25" stroke={L.line} strokeWidth={2.2} opacity={0.45} strokeLinecap="round" />
           </g>
         )}
       </g>
     );
   };
+
+  // the body: one rounded block from the shoulders to the hips, drawn at its turned width (strokes stay even)
   const kw = turnWidth(pose.yaw);
+  const X = (v: number) => v * kw + pose.yaw * 6; // the outline
+  const F = (v: number) => (v + pose.yaw * 9) * kw + pose.yaw * 6; // details on the front, sliding toward the side he faces
+  const body = `M ${X(-40)} -117 Q ${X(0)} -127 ${X(40)} -117 Q ${X(50)} -113 ${X(49)} -100 L ${X(45)} -8 Q ${X(45)} 4 ${X(34)} 5 Q ${X(0)} 10 ${X(-34)} 5 Q ${X(-45)} 4 ${X(-45)} -8 L ${X(-49)} -100 Q ${X(-50)} -113 ${X(-40)} -117 Z`;
+  const shade = `M ${F(14)} -124 Q ${X(34)} -124 ${X(40)} -117 Q ${X(50)} -113 ${X(49)} -100 L ${X(45)} -8 Q ${X(45)} 4 ${X(34)} 5 Q ${X(24)} 7.5 ${F(14)} 8.5 Q ${F(20)} -58 ${F(14)} -124 Z`;
   const torso = (
-    <g transform={`rotate(${pose.tilt}) translate(${pose.yaw * 6} 0) scale(${kw} 1)`}>
-      <path d="M -46 -112 Q 0 -124 46 -112 L 40 2 Q 0 12 -40 2 Z" fill={L.jacket} stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
-      <path d="M 10 -116 Q 30 -114 46 -112 L 40 2 Q 26 8 12 9 Z" fill={L.jacketShade} opacity={0.55} />
-      <path d="M 0 -112 L 0 4" stroke={L.jacketShade} strokeWidth={4} />
+    <g transform={`rotate(${pose.tilt})`}>
+      <path d={body} fill={L.jacket} />
+      <path d={shade} fill={L.jacketShade} opacity={0.55} />
+      {hood ? (
+        // a pullover: a kangaroo pocket and a ribbed hem, no zip
+        <g>
+          <path d={`M ${F(-31)} -12 L ${F(-23)} -46 Q ${F(0)} -51 ${F(23)} -46 L ${F(31)} -12 Z`} fill={L.jacketShade} opacity={0.6} />
+          <path d={`M ${F(-31)} -12 L ${F(-23)} -46 Q ${F(0)} -51 ${F(23)} -46 L ${F(31)} -12`} stroke={L.line} strokeWidth={INK * 0.6} fill="none" strokeLinejoin="round" />
+          <path d={`M ${F(-21)} -45 Q ${F(0)} -49 ${F(21)} -45`} stroke="#FFFFFF" strokeOpacity={0.12} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+          <path d={`M ${X(-45)} -12 Q ${X(0)} -5 ${X(45)} -12`} stroke={L.line} strokeWidth={INK * 0.6} fill="none" />
+          <path d={[-34, -24, -14, -4, 6, 16, 26, 36].map((v) => `M ${F(v)} ${-6 + Math.abs(v) * 0.04} L ${F(v)} ${3 - Math.abs(v) * 0.08}`).join(' ')} stroke={L.line} strokeWidth={2} opacity={0.4} strokeLinecap="round" />
+        </g>
+      ) : (
+        <path d={`M ${F(0)} -118 L ${F(0)} 7`} stroke={L.jacketShade} strokeWidth={4} />
+      )}
       {L.extra === 'suit' ? (
         // a white shirt in the V of the jacket and a tie in the accent colour
         <g>
-          <path d="M -24 -116 L 0 -54 L 24 -116 Z" fill="#EDE8DE" />
-          <path d="M -7 -112 L 7 -112 L 9 -100 L 5 -64 L 0 -56 L -5 -64 L -9 -100 Z" fill={L.accent} />
-          <path d="M -26 -116 L 0 -54 M 26 -116 L 0 -54" stroke={L.line} strokeWidth={4} />
+          <path d={`M ${F(-24)} -118 L ${F(0)} -54 L ${F(24)} -118 Z`} fill="#EDE8DE" />
+          <path d={`M ${F(-7)} -114 L ${F(7)} -114 L ${F(9)} -100 L ${F(5)} -64 L ${F(0)} -56 L ${F(-5)} -64 L ${F(-9)} -100 Z`} fill={L.accent} />
+          <path d={`M ${F(-26)} -118 L ${F(0)} -54 M ${F(26)} -118 L ${F(0)} -54`} stroke={L.line} strokeWidth={INK * 0.8} strokeLinecap="round" />
         </g>
-      ) : (
-        <path d="M -22 -118 Q 0 -100 22 -118" stroke={L.accent} strokeWidth={6} fill="none" strokeLinecap="round" />
+      ) : hood ? null : (
+        <path d={`M ${F(-22)} -119 Q ${F(0)} -101 ${F(22)} -119`} stroke={L.accent} strokeWidth={6} fill="none" strokeLinecap="round" />
       )}
+      <path d={body} fill="none" stroke={L.line} strokeWidth={INK} strokeLinejoin="round" />
     </g>
   );
+
+  // the hood: fabric round the head, its opening lined (mustard on Pip) so it frames the face, the drawstrings
+  // swinging a beat behind the body; the bulk of it slides behind the head as he turns
+  const hoodBack = hood ? (
+    <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt * 0.5} 0 ${HY + 40})`}>
+      <g transform={`translate(${-pose.yaw * 8} 0)`}>
+        <path
+          d={`M -79 ${HY + 22} C -96 ${HY - 40} -62 ${HY - 90} 0 ${HY - 90} C 62 ${HY - 90} 96 ${HY - 40} 79 ${HY + 22} Q 66 -98 0 -103 Q -66 -98 -79 ${HY + 22} Z`}
+          fill={L.jacket}
+          stroke={L.line}
+          strokeWidth={INK}
+          strokeLinejoin="round"
+        />
+        <path d={`M -64 ${HY - 40} Q -48 ${HY - 80} 0 ${HY - 82}`} stroke="#FFFFFF" strokeOpacity={0.1} strokeWidth={5} fill="none" strokeLinecap="round" />
+      </g>
+      {(() => {
+        // the lining, with the top of it in the hood's own shadow (a crescent: the opening minus itself moved down)
+        const cx = pose.yaw * 3;
+        const ell = (x: number, y: number, rx: number, ry: number) => `M ${x - rx} ${y} A ${rx} ${ry} 0 1 0 ${x + rx} ${y} A ${rx} ${ry} 0 1 0 ${x - rx} ${y} Z`;
+        return (
+          <g>
+            <path d={ell(cx, HY - 3, 75, 76)} fill={L.lining ?? L.jacketShade} />
+            <path d={`${ell(cx, HY - 3, 75, 76)} ${ell(cx - pose.yaw * 2, HY + 4, 74, 73)}`} fill="#000" opacity={0.2} fillRule="evenodd" />
+            <path d={ell(cx, HY - 3, 75, 76)} fill="none" stroke={L.line} strokeWidth={INK} />
+          </g>
+        );
+      })()}
+      {(() => {
+        const sw = pose.sway * 0.7 - pose.tilt * 0.6;
+        const dx = (v: number) => v * kw + pose.yaw * 10;
+        return (
+          <g>
+            <path d={`M ${dx(-12)} -106 Q ${dx(-14) + sw * 0.3} -88 ${dx(-16) + sw} -66 M ${dx(12)} -106 Q ${dx(14) + sw * 0.3} -88 ${dx(16) + sw} -66`} stroke={L.accent} strokeWidth={5} strokeLinecap="round" fill="none" />
+            {[-16, 16].map((v) => (
+              <rect key={v} x={dx(v) + sw - 3.5} y={-68} width={7} height={11} rx={3} fill="#D9D2C4" stroke={L.line} strokeWidth={2.5} />
+            ))}
+          </g>
+        );
+      })()}
+    </g>
+  ) : null;
+
   const head = (
-    <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt} 0 ${HEAD.y + 40})`}>
-      <circle cx={HEAD.x} cy={HEAD.y} r={HEAD.r} fill={L.skin} stroke={L.line} strokeWidth={4} />
-      <path d={`M ${HEAD.x + 14} ${HEAD.y + 58} A ${HEAD.r} ${HEAD.r} 0 0 0 ${HEAD.x + 60} ${HEAD.y + 14} A 70 70 0 0 1 ${HEAD.x + 14} ${HEAD.y + 58} Z`} fill={L.skinShade} />
-      {L.extra === 'bunches' || L.extra === 'bob' || L.extra === 'suit' ? null : (
-        <path transform={`translate(${-pose.yaw * 16} 0)`} d={`M -6 ${HEAD.y - 60} q 10 -26 30 -18 q -16 2 -14 16 q -8 -10 -16 2 Z`} fill={L.hair} />
+    <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt} 0 ${HY + 40})`}>
+      <defs>
+        <clipPath id={`${uid}h`}>
+          <circle cx={HEAD.x} cy={HY} r={HEAD.r} />
+        </clipPath>
+      </defs>
+      <circle cx={HEAD.x} cy={HY} r={HEAD.r} fill={L.skin} />
+      <path d={`M ${HEAD.x + 14} ${HY + 58} A ${HEAD.r} ${HEAD.r} 0 0 0 ${HEAD.x + 60} ${HY + 14} A 70 70 0 0 1 ${HEAD.x + 14} ${HY + 58} Z`} fill={L.skinShade} />
+      {hood ? (
+        // a side-swept fringe peeking out under the hood, sliding with the face as he turns
+        <g clipPath={`url(#${uid}h)`}>
+          <path
+            transform={`translate(${pose.yaw * 22} 0)`}
+            d={`M -80 ${HY - 90} L 80 ${HY - 90} L 80 ${HY - 64} Q 52 ${HY - 62} 30 ${HY - 54} C 20 ${HY - 50} 10 ${HY - 45} -2 ${HY - 41} C 2 ${HY - 48} -4 ${HY - 52} -12 ${HY - 55} C -22 ${HY - 50} -32 ${HY - 42} -42 ${HY - 36} C -40 ${HY - 44} -46 ${HY - 48} -54 ${HY - 48} Q -70 ${HY - 46} -80 ${HY - 40} Z`}
+            fill={L.hair}
+          />
+        </g>
+      ) : null}
+      <circle cx={HEAD.x} cy={HY} r={HEAD.r} fill="none" stroke={L.line} strokeWidth={INK} />
+      {L.extra === 'bunches' || L.extra === 'bob' || L.extra === 'suit' || hood ? null : (
+        <path transform={`translate(${-pose.yaw * 16} 0)`} d={`M -6 ${HY - 60} q 10 -26 30 -18 q -16 2 -14 16 q -8 -10 -16 2 Z`} fill={L.hair} />
       )}
       {L.extra === 'bunches' ? (
         // a fringe cap and two bunches tied with coral bands; the bunches swing a little with sway
         <g>
           {[-1, 1].map((sd) => (
-            <g key={sd} transform={`rotate(${pose.sway * 0.5} ${sd * 58} ${HEAD.y - 30})`}>
-              <circle cx={sd * 72 - pose.yaw * 10} cy={HEAD.y - 24} r={24} fill={L.hair} stroke={L.line} strokeWidth={4} />
-              <circle cx={sd * 55 - pose.yaw * 10} cy={HEAD.y - 30} r={8} fill={L.accent} />
+            <g key={sd} transform={`rotate(${pose.sway * 0.5} ${sd * 58} ${HY - 30})`}>
+              <circle cx={sd * 72 - pose.yaw * 10} cy={HY - 24} r={24} fill={L.hair} stroke={L.line} strokeWidth={INK} />
+              <circle cx={sd * 55 - pose.yaw * 10} cy={HY - 30} r={8} fill={L.accent} />
             </g>
           ))}
-          <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HEAD.y - 22} Q -62 ${HEAD.y - 66} 0 ${HEAD.y - 66} Q 62 ${HEAD.y - 66} 60 ${HEAD.y - 22} Q 40 ${HEAD.y - 46} 14 ${HEAD.y - 40} Q 0 ${HEAD.y - 50} -14 ${HEAD.y - 40} Q -40 ${HEAD.y - 46} -60 ${HEAD.y - 22} Z`} fill={L.hair} />
+          <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HY - 22} Q -62 ${HY - 66} 0 ${HY - 66} Q 62 ${HY - 66} 60 ${HY - 22} Q 40 ${HY - 46} 14 ${HY - 40} Q 0 ${HY - 50} -14 ${HY - 40} Q -40 ${HY - 46} -60 ${HY - 22} Z`} fill={L.hair} />
         </g>
       ) : null}
       {L.extra === 'bob' ? (
         // a chin-length bob framing the face, a side parting
         <path
           transform={`translate(${-pose.yaw * 12} 0)`}
-          d={`M -74 ${HEAD.y + 34} Q -84 ${HEAD.y - 70} 0 ${HEAD.y - 72} Q 84 ${HEAD.y - 70} 74 ${HEAD.y + 34} L 56 ${HEAD.y + 34} Q 60 ${HEAD.y - 20} 40 ${HEAD.y - 40} Q 10 ${HEAD.y - 34} -16 ${HEAD.y - 48} Q -52 ${HEAD.y - 30} -56 ${HEAD.y + 34} Z`}
+          d={`M -74 ${HY + 34} Q -84 ${HY - 70} 0 ${HY - 72} Q 84 ${HY - 70} 74 ${HY + 34} L 56 ${HY + 34} Q 60 ${HY - 20} 40 ${HY - 40} Q 10 ${HY - 34} -16 ${HY - 48} Q -52 ${HY - 30} -56 ${HY + 34} Z`}
           fill={L.hair}
           stroke={L.line}
-          strokeWidth={4}
+          strokeWidth={INK}
           strokeLinejoin="round"
         />
       ) : null}
       {L.extra === 'suit' ? (
         // short combed-back hair with a hard side parting
-        <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HEAD.y - 18} Q -64 ${HEAD.y - 70} 4 ${HEAD.y - 68} Q 64 ${HEAD.y - 64} 60 ${HEAD.y - 18} Q 52 ${HEAD.y - 44} 18 ${HEAD.y - 46} L 12 ${HEAD.y - 54} L 6 ${HEAD.y - 46} Q -44 ${HEAD.y - 46} -60 ${HEAD.y - 18} Z`} fill={L.hair} />
+        <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HY - 18} Q -64 ${HY - 70} 4 ${HY - 68} Q 64 ${HY - 64} 60 ${HY - 18} Q 52 ${HY - 44} 18 ${HY - 46} L 12 ${HY - 54} L 6 ${HY - 46} Q -44 ${HY - 46} -60 ${HY - 18} Z`} fill={L.hair} />
       ) : null}
-      <Face expr={pose.expr} blink={pose.blink} look={pose.look} glasses={pose.glasses} yaw={pose.yaw} ink={L.face} glint={pose.glint} glintColor={pose.glintColor} />
+      <Face expr={pose.expr} blink={pose.blink} look={pose.look} glasses={pose.glasses} yaw={pose.yaw} ink={L.face} glint={pose.glint} glintColor={pose.glintColor} cheek={L.cheek} />
       {L.extra === 'curls'
         ? [-150, -125, -100, -78, -55, -30].map((deg, k) => {
             const a = (deg * Math.PI) / 180;
-            return <circle key={k} cx={Math.cos(a) * 54} cy={HEAD.y + Math.sin(a) * 54} r={24} fill={L.hair} />;
+            return <circle key={k} cx={Math.cos(a) * 54} cy={HY + Math.sin(a) * 54} r={24} fill={L.hair} />;
           })
         : null}
     </g>
   );
+  const legColour = L.pants ?? L.limb;
   return (
     <g>
       {shadow > 0 ? <ellipse cx={pose.x} cy={pose.y + LEG_LEN * pose.scale + 10} rx={70 * pose.scale} ry={12 * pose.scale} fill="#000" opacity={0.25 * shadow} /> : null}
       <g transform={`translate(${pose.x} ${pose.y}) scale(${pose.scale}) rotate(${pose.spin} 0 -90)`} filter={`url(#${rimId})`}>
         <g transform={`translate(0 ${LEG_LEN}) scale(${1 + 0.6 * pose.squash} ${1 - pose.squash}) translate(0 ${-LEG_LEN})`}>
           {/* the far side is drawn first, so a turned body overlaps itself the right way */}
-          {pose.yaw < 0 ? <>{limb(j.legR, 12)}{shoe(j.legR)}{limb(j.legL, 12)}{shoe(j.legL)}</> : <>{limb(j.legL, 12)}{shoe(j.legL)}{limb(j.legR, 12)}{shoe(j.legR)}</>}
-          {pose.yaw < 0 ? <>{limb(j.armR, 11)}{hand(j.armR, -1, pose.handR)}</> : <>{limb(j.armL, 11)}{hand(j.armL, 1, pose.handL)}</>}
+          {pose.yaw < 0 ? <>{limb(j.legR, 11, legColour)}{shoe(j.legR)}{limb(j.legL, 11, legColour)}{shoe(j.legL)}</> : <>{limb(j.legL, 11, legColour)}{shoe(j.legL)}{limb(j.legR, 11, legColour)}{shoe(j.legR)}</>}
+          {pose.yaw < 0 ? <>{limb(j.armR, 10, L.limb)}{hand(j.armR, -1, pose.handR)}</> : <>{limb(j.armL, 10, L.limb)}{hand(j.armL, 1, pose.handL)}</>}
           {torso}
-          {pose.yaw < 0 ? <>{limb(j.armL, 11)}{hand(j.armL, 1, pose.handL)}</> : <>{limb(j.armR, 11)}{hand(j.armR, -1, pose.handR)}</>}
-          {L.extra === 'hood' ? (
-            <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt * 0.5} 0 ${HEAD.y + 40})`}>
-              <path d={`M -70 ${HEAD.y + 14} Q -80 ${HEAD.y - 74} 0 ${HEAD.y - 80} Q 80 ${HEAD.y - 74} 70 ${HEAD.y + 14} Q 52 -100 0 -106 Q -52 -100 -70 ${HEAD.y + 14} Z`} fill={L.jacket} stroke={L.line} strokeWidth={4} />
-              {(() => {
-                const sw = pose.sway * 0.7 - pose.tilt * 0.6;
-                return (
-                  <g>
-                    <path d={`M -12 -108 Q ${-14 + sw * 0.3} -88 ${-16 + sw} -66 M 12 -108 Q ${14 + sw * 0.3} -88 ${16 + sw} -66`} stroke={L.accent} strokeWidth={5} strokeLinecap="round" fill="none" />
-                    <circle cx={-16 + sw} cy={-64} r={5} fill={L.accent} />
-                    <circle cx={16 + sw} cy={-64} r={5} fill={L.accent} />
-                  </g>
-                );
-              })()}
-            </g>
-          ) : null}
+          {pose.yaw < 0 ? <>{limb(j.armL, 10, L.limb)}{hand(j.armL, 1, pose.handL)}</> : <>{limb(j.armR, 10, L.limb)}{hand(j.armR, -1, pose.handR)}</>}
+          {hoodBack}
           {L.extra === 'curls' ? (
             <g transform={`rotate(${pose.tilt})`}>
               <path d="M -46 -110 Q 0 -86 46 -110" stroke="#E06A5A" strokeWidth={8} fill="none" strokeLinecap="round" />
-              <rect x={-60} y={-126} width={20} height={32} rx={8} fill="#E06A5A" stroke={L.line} strokeWidth={4} />
-              <rect x={40} y={-126} width={20} height={32} rx={8} fill="#E06A5A" stroke={L.line} strokeWidth={4} />
+              <rect x={-60} y={-126} width={20} height={32} rx={8} fill="#E06A5A" stroke={L.line} strokeWidth={INK} />
+              <rect x={40} y={-126} width={20} height={32} rx={8} fill="#E06A5A" stroke={L.line} strokeWidth={INK} />
             </g>
           ) : null}
           {head}
@@ -445,7 +559,6 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
     </g>
   );
 };
-
 
 /** A character is the rig in a costume: <Actor> is the same as <Hero>, named for scenes with more than one person. */
 export const Actor = Hero;

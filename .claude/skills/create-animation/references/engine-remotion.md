@@ -122,9 +122,15 @@ export const S4: React.FC<ShotProps> = ({ t, len }) => {
 
 ## 5. The kit (import everything from `'../../engine'`)
 
-**Cast (`rig.tsx`).** One rig, a costume per character in `LOOKS`: `pip`, `pipHood` (the default hero: dark hoodie,
-mustard drawstrings), `pipInk` (dark head), `mo` (friend: curls, olive jacket, headphones), `sis` (little sister,
-draw at ~0.7 scale), `mom`, `suit`. Cast sheet: `npx remotion still src/index.ts Cast out/cast.png`.
+**Cast (`rig.tsx`).** One rig, a costume per character in `LOOKS`: `pip`, `pipHood` (the default hero: dark pullover
+hoodie with a kangaroo pocket and ribbed hem, a mustard-lined hood that frames the face, mustard drawstrings, a
+side-swept fringe under the hood, slate trousers, teal sneakers), `pipInk` (dark head), `mo` (friend: curls, olive
+jacket, headphones), `sis` (little sister, draw at ~0.7 scale), `mom`, `suit`. Every character shares one outline
+weight (`INK`, 7 at scale 1), catchlights in dark eyes, sneakers with a sole and, where the look sets `cheek`, soft
+cheeks. Optional `Look` roles: `pants` (legs, when they differ from the sleeves), `sole`, `cheek`, `lining` (hood
+looks). Cast sheet: `npx remotion still src/index.ts Cast out/cast.png`; Pip's model sheet (turnaround, close-up,
+every expression): `npx remotion still src/index.ts PipSheet out/pip.png` (`--props='{"look":"pip"}'` for another
+look).
 
 `<Hero look pose rimId shadow />` (alias `Actor`). Pose fields:
 
@@ -264,7 +270,9 @@ windows; check a flag on a word's last syllable in finer windows before moving a
 - **A set:** build it with the room kit in `src/engine/sets/<name>.tsx`, export it from `engine/index.ts`, note its
   coordinates, and copy it back into `<engine>/studio/src/engine/sets/` so the next film has it.
 - **A character:** a new `Look` in `LOOKS` (colours + an `extra` piece drawn in `Hero`), checked on the cast sheet for
-  contrast on dark sets and for resemblance to any famous character (change it if it drifts toward one).
+  contrast on dark sets and for resemblance to any famous character (change it if it drifts toward one). Changing how
+  the rig draws (not its joints: `HEAD`, the limb lengths and `joints()` stay fixed so props and poses in old episodes
+  still land) means re-rendering `Cast`, `PipSheet` and both example boards, and comparing them with the old ones.
 - **A look:** in the episode's `index.tsx`; move it to `ui.tsx` once a second episode wants it.
 - **A prop:** in `props.tsx`, drawn in the same style (flat fill, shade, rim, contact shadow).
 - **A different art style** (not dusk stick figures): keep the engine (episode, timeline, captions, scripts) and write
