@@ -147,3 +147,15 @@ Sisa masalah P2 (terlihat saat dijeda atau kecil):
 | 5 | Genggaman Pip pada semangka tak terlihat (3,1–6,8 s) | lengan gelap menyatu dengan hoodie |
 | 6 | Subtitle hilang saat angkat bahu, 1,7 s terakhir tanpa teks | aturan subtitle hilang di jeda panjang |
 | 7 | Detik pertama: semangka baru jatuh di 1,2 s; ujungnya masuk pita atas 14 % (f34–43) | kamera mulai di tepi meja |
+
+### Perbaikan sisa P2 putaran 5 (atas permintaan pemilik), menunggu kritikus 6
+
+| # | Masalah | Perbaikan |
+|---|---|---|
+| 1 | Tangan adik berganti kepalan, lalu menjulur ke Pip (f144–149) | adik tetap mengangkat lima jarinya sepanjang mode lab; tangan dinaikkan sedikit agar berjarak dari wajah Pip |
+| 2 | Angkat bahu: pose-T satu frame, tangan kanan di garis x 929 | Pip dibingkai di kiri tengah; lengan naik lebih cepat (7 frame, easeOut) |
+| 3 | S9: semangka bersinggungan dengan sanggul adik, adik masuk zona tombol | semangka tinggi di sisi Pip; adik bergeser ke kiri; kamera sedikit lebih lebar |
+| 4 | Tangan penjatuh permen tak jelas milik adik | ikat rambut koral lebih besar; sanggul adik yang buram mengintip dari sudut; tangan datang dari atas |
+| 5 | Genggaman Pip tak terlihat | semangka digambar di belakang Pip, kulitnya di dalam sarung tangannya sendiri (percobaan pertama, lingkaran di atas semangka, terlihat seperti bola mata dan dibuang) |
+| 6 | Subtitle hilang saat angkat bahu | opsi engine baru `holdLast`: kalimat terakhir bertahan sampai akhir (juga di `.srt`) |
+| 7 | Detik pertama lambat; ujung semangka masuk pita atas | semangka bergeser di tepi meja sejak frame 0, jatuh mulai frame 20; kamera mengikuti dengan easeIn |
