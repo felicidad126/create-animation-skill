@@ -8,11 +8,19 @@
 | `shots.tsx` | gambar tiap shot dan prop baru episode ini: `Slice` (semangka), `Gummy` (permen jeli), `CountHand` (tangan adik yang menghitung), `PinchHand`, `PipArm`, lantai sisipan, dan `LabDark` (mode lab) |
 | `index.tsx`, `timeline.json`, `words.json` | registrasi episode dan timing |
 
-**Status:** narasi asli sudah masuk (rekaman `Narasi_semangka_jatuh.mp3`, timing dengan whisper `small`, 36 dari 38
-kata cocok langsung; dua "lima" yang terdengar sebagai "5" dihitung dari kata di sekitarnya). Jeda sebelum "Kalau"
-ditambah 0,85 detik hening untuk adegan S9; isi rekaman tidak diubah. Film 21,1 detik, -14,1 LUFS, puncak -1,48 dBTP.
-`belum-5-menit.srt` adalah subtitle untuk diunggah ke platform. `audio/` berisi dua klip buatan episode ini (bunyi
-"plak" dan musik latar dari `bgm.py`); salin ke `library/sfx/` studio sebelum `sfx.py`.
+**Status:** film final selesai, menunggu ditonton pemilik dengan suara (persetujuan 3). 21,1 detik, 1080×1920,
+30 fps, H.264 + AAC 48 kHz, -14,0 LUFS, puncak -1,4 dBFS, 633 frame, tanpa layar hitam. Tiga putaran kritikus
+independen plus satu putaran perbaikan yang hanya dicek pembuat; rinciannya di `ledger.md`. File MP4 (17,8 MB) tidak
+disimpan di repo.
+
+Narasi: rekaman pemilik (`Narasi_semangka_jatuh.mp3`), timing dengan whisper `small`. Lalu tiga ubahan pada
+`public/<slug>/voice.wav` dan `words.json`: jeda 0,85 detik sebelum "Kalau", kalimat terakhir dinaikkan 4 dB, dan
+timing "Biasanya", "makin", "pindah" dibetulkan dari energi suara karena whisper meleset 0,16–0,28 detik. Menjalankan
+ulang `voice_local.py` membatalkan ketiganya. Rekaman suara tidak disimpan di repo (repo publik).
+
+`belum-5-menit.srt` adalah subtitle untuk diunggah ke platform. `audio/` berisi tiga klip buatan episode ini (bunyi
+"plak", ketukan permen, dan musik latar dari `bgm.py`); salin ke `library/sfx/` studio sebelum `sfx.py`.
+`POSTING.md` berisi judul, caption, deskripsi dengan sumber, dan tagar.
 
 ## Memasang ke studio
 
