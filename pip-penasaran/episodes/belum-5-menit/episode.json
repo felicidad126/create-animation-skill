@@ -122,21 +122,21 @@
    "size": "medium",
    "set": "kitchen",
    "key": 30,
-   "note": "the lights come back; Pip holds the slice at arm's length"
+   "note": "the lights come back; Pip holds the slice up and away, his sister leans back"
   },
   {
    "id": "S10",
    "size": "insert, high",
    "set": "kitchen floor",
-   "key": 24,
-   "note": "the sister dangles a gummy sweet between two fingers over the floor"
+   "key": 36,
+   "note": "her fingers let a gummy bear go over the tiles; it drops and bounces"
   },
   {
    "id": "S11",
    "size": "close-up, low",
    "set": "kitchen",
-   "key": 40,
-   "note": "Pip looks down at the sweet, then at us"
+   "key": 60,
+   "note": "Pip looks down at the sweet, then up at us, one brow raised"
   }
  ],
  "edit": [
@@ -205,6 +205,9 @@
    },
    "score": {
     "file": "library/sfx/b5m_score.wav"
+   },
+   "tap": {
+    "file": "library/sfx/b5m_tap.wav"
    }
   },
   "beds": [
@@ -212,10 +215,10 @@
     "f:0",
     "room_tone",
     0.6,
-    "S4"
+    "S4+2"
    ],
    [
-    "S9+2",
+    "S9",
     "room_tone",
     0.6
    ]
@@ -227,28 +230,35 @@
     0.6
    ],
    [
-    "S4+4",
+    "S4",
     "switch_off",
     0.5,
     "onset",
-    "Peneliti"
+    "S4+6"
    ],
    [
     "S5+2",
     "counter_tick",
-    0.12,
+    0.05,
     "onset",
     "S6"
    ],
    [
-    "S6+64",
+    "S6+63",
     "land",
     0.3
    ],
    [
     "S9",
     "switch_off",
-    0.5
+    0.5,
+    "onset",
+    "S9+6"
+   ],
+   [
+    "S10+36",
+    "tap",
+    0.35
    ]
   ],
   "music": {
@@ -265,6 +275,6 @@
   "sis"
  ],
  "tail": 2.3,
- "note_voice": "Own recording (Narasi_semangka_jatuh.mp3), timed by voice_local.py with whisper small; 0.85 s of silence inserted before \"Kalau\" for the S9 beat.",
+ "note_voice": "Own recording (Narasi_semangka_jatuh.mp3), timed by voice_local.py with whisper small; then two edits to public/<slug>/voice.wav: 0.85 s of silence inserted before \"Kalau\" for the S9 beat, and the last line (\"masih kamu pungut?\") lifted 4 dB because it was recorded about 6 dB softer. Re-running voice_local.py undoes both.",
  "sound_plan": "Room tone in the kitchen; lab mode's signature is the light switch (same clip when the lights drop at S4 and come back at S9); the slap lands in the pause after 'lantai', the touch in the pause after 'pindah'; the clock ticks under S5 low. Score (bgm.py, free): a light F-major music box, out on the switch, a D-minor drone through lab mode, the music box back after the lights return, its own fade at the end. No whooshes on cuts, no riser."
 }

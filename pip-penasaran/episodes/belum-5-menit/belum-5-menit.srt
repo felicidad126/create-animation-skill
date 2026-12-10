@@ -1,59 +1,51 @@
 1
-00:00:00,123 --> 00:00:01,113
-Semangkamu jatuh ke
+00:00:00,123 --> 00:00:02,033
+Semangkamu jatuh ke lantai.
 
 2
-00:00:01,113 --> 00:00:02,033
-lantai.
-
-3
 00:00:02,033 --> 00:00:03,123
 Kamu pungut.
 
-4
+3
 00:00:03,123 --> 00:00:04,203
 Belum lima menit,
 
-5
+4
 00:00:04,203 --> 00:00:05,043
 kan?
 
+5
+00:00:05,043 --> 00:00:06,803
+Peneliti sudah mengujinya,
+
 6
-00:00:05,043 --> 00:00:05,743
-Peneliti sudah
-
-7
-00:00:05,743 --> 00:00:06,803
-mengujinya,
-
-8
 00:00:06,803 --> 00:00:08,873
 sampai lima menit penuh.
 
-9
+7
 00:00:08,873 --> 00:00:10,133
 Sebagian bakteri lantai
 
-10
+8
 00:00:10,133 --> 00:00:11,363
 sudah pindah...
 
-11
+9
 00:00:11,363 --> 00:00:12,993
 belum juga satu detik.
 
+10
+00:00:12,993 --> 00:00:13,873
+Biasanya,
+
+11
+00:00:13,873 --> 00:00:15,800
+makin lama makin banyak.
+
 12
-00:00:12,993 --> 00:00:14,413
-Biasanya, makin lama
-
-13
-00:00:14,413 --> 00:00:16,533
-makin banyak.
-
-14
 00:00:16,533 --> 00:00:17,913
 Kalau yang jatuh permen,
 
-15
+13
 00:00:17,913 --> 00:00:19,410
 masih kamu pungut?

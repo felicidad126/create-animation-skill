@@ -173,32 +173,32 @@
    "len": 36,
    "first": 460,
    "line": "",
-   "note": "the lights come back; Pip holds the slice at arm's length"
+   "note": "the lights come back; Pip holds the slice up and away, his sister leans back"
   },
   {
    "id": "S10",
    "size": "insert, high",
-   "key": 24,
+   "key": 36,
    "len": 41,
    "first": 496,
    "line": "Kalau yang jatuh permen,",
-   "note": "the sister dangles a gummy sweet between two fingers over the floor"
+   "note": "her fingers let a gummy bear go over the tiles; it drops and bounces"
   },
   {
    "id": "S11",
    "size": "close-up, low",
-   "key": 40,
+   "key": 60,
    "len": 96,
    "first": 537,
    "line": "masih kamu pungut?",
-   "note": "Pip looks down at the sweet, then at us"
+   "note": "Pip looks down at the sweet, then up at us, one brow raised"
   }
  ],
  "fx": [],
  "audio": {
-  "voiceVol": 0.713,
-  "sfxVol": 0.8,
-  "musicVol": 0.0764,
+  "voiceVol": 0.8,
+  "sfxVol": 0.7552,
+  "musicVol": 0.0887,
   "voice": "belum-5-menit/voice.wav",
   "sfx": "belum-5-menit/sfx.wav",
   "music": "belum-5-menit/music.wav"
