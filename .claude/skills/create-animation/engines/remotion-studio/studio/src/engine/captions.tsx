@@ -60,7 +60,9 @@ export const Captions: React.FC<{ f: number; fps: number; w: number; h: number; 
   const chunks: Chunk[] = raw.map((c, i) => {
     const a = Math.round(c.s * fps) - lead;
     const next = raw[i + 1];
-    const b = next ? Math.round(next.s * fps) - lead : Math.round((c.e + tail) * fps);
+    // a chunk runs into the next one, unless the voice pauses for longer than the hold plus 0.4 s: then it clears
+    const held = Math.round((c.e + tail) * fps);
+    const b = next ? (Math.round(next.s * fps) - lead - held > Math.round(0.4 * fps) ? held : Math.round(next.s * fps) - lead) : held;
     return { text: style.upper ? c.text.toUpperCase() : c.text, a, b };
   });
   const cur = chunks.find((c) => f >= c.a && f < c.b);

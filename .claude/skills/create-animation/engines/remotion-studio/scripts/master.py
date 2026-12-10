@@ -85,7 +85,9 @@ if words:
     lead = 2 / tl['fps']
     rows, short = [], []
     for i, (text, a, b) in enumerate(cs):
-        end = cs[i + 1][1] - lead if i + 1 < len(cs) else b + 0.6
+        # as on screen: run into the next chunk, unless the pause is longer than the 0.6 s hold plus 0.4 s
+        nxt = cs[i + 1][1] - lead if i + 1 < len(cs) else None
+        end = b + 0.6 if nxt is None or nxt - (b + 0.6) > 0.4 else nxt
         rows.append(f'{i + 1}\n{stamp(a - lead)} --> {stamp(end)}\n{text}\n')
         if end - (a - lead) < 0.7:
             short.append(f'{text!r} ({end - (a - lead):.2f} s)')
