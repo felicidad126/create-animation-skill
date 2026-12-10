@@ -1,0 +1,199 @@
+{
+ "slug": "belum-5-menit",
+ "title": "BENARKAH BELUM 5 MENIT ITU AMAN?",
+ "fps": 30,
+ "total": 660,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 63,
+   "t0": 0,
+   "t1": 63,
+   "line": "Semangkamu jatuh ke lantai."
+  },
+  {
+   "shot": "S2",
+   "a": 63,
+   "b": 93,
+   "t0": 0,
+   "t1": 30,
+   "line": "Kamu pungut."
+  },
+  {
+   "shot": "S3",
+   "a": 93,
+   "b": 150,
+   "t0": 0,
+   "t1": 57,
+   "line": "Belum lima menit, kan?"
+  },
+  {
+   "shot": "S4",
+   "a": 150,
+   "b": 206,
+   "t0": 0,
+   "t1": 56,
+   "line": "Peneliti sudah mengujinya,"
+  },
+  {
+   "shot": "S5",
+   "a": 206,
+   "b": 260,
+   "t0": 0,
+   "t1": 54,
+   "line": "sampai lima menit penuh."
+  },
+  {
+   "shot": "S6",
+   "a": 260,
+   "b": 340,
+   "t0": 0,
+   "t1": 80,
+   "line": "Sebagian bakteri lantai sudah pindah..."
+  },
+  {
+   "shot": "S7",
+   "a": 340,
+   "b": 389,
+   "t0": 0,
+   "t1": 49,
+   "line": "belum juga satu detik."
+  },
+  {
+   "shot": "S8",
+   "a": 389,
+   "b": 464,
+   "t0": 0,
+   "t1": 75,
+   "line": "Biasanya, makin lama makin banyak."
+  },
+  {
+   "shot": "S9",
+   "a": 464,
+   "b": 505,
+   "t0": 0,
+   "t1": 41,
+   "line": ""
+  },
+  {
+   "shot": "S10",
+   "a": 505,
+   "b": 556,
+   "t0": 0,
+   "t1": 51,
+   "line": "Kalau yang jatuh permen,"
+  },
+  {
+   "shot": "S11",
+   "a": 556,
+   "b": 660,
+   "t0": 0,
+   "t1": 104,
+   "line": "masih kamu pungut?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "insert, floor level",
+   "key": 47,
+   "len": 63,
+   "first": 0,
+   "line": "Semangkamu jatuh ke lantai.",
+   "note": "a wet watermelon slice slides off the island's edge and slaps flat on the floor tiles"
+  },
+  {
+   "id": "S2",
+   "size": "insert, top down",
+   "key": 12,
+   "len": 30,
+   "first": 63,
+   "line": "Kamu pungut.",
+   "note": "Pip's hand drops in and snatches the slice off the tiles"
+  },
+  {
+   "id": "S3",
+   "size": "medium two-shot",
+   "key": 34,
+   "len": 57,
+   "first": 93,
+   "line": "Belum lima menit, kan?",
+   "note": "Pip holds the slice up; his sister holds up five fingers: 'belum lima menit'"
+  },
+  {
+   "id": "S4",
+   "size": "wide, high",
+   "key": 40,
+   "len": 56,
+   "first": 150,
+   "line": "Peneliti sudah mengujinya,",
+   "note": "the lights drop to lab mode; a square test patch on the floor glows with specks"
+  },
+  {
+   "id": "S5",
+   "size": "insert",
+   "key": 40,
+   "len": 54,
+   "first": 206,
+   "line": "sampai lima menit penuh.",
+   "note": "the wall clock's minute hand sweeps five minutes"
+  },
+  {
+   "id": "S6",
+   "size": "extreme close, floor level",
+   "key": 46,
+   "len": 80,
+   "first": 260,
+   "line": "Sebagian bakteri lantai sudah pindah...",
+   "note": "slow motion: the slice lands on the patch; at contact, specks leap onto it"
+  },
+  {
+   "id": "S7",
+   "size": "medium close, low",
+   "key": 30,
+   "len": 49,
+   "first": 340,
+   "line": "belum juga satu detik.",
+   "note": "the slice lifts away, its underside already speckled; behind, the sister's hand shows one finger"
+  },
+  {
+   "id": "S8",
+   "size": "close insert, high",
+   "key": 54,
+   "len": 75,
+   "first": 389,
+   "line": "Biasanya, makin lama makin banyak.",
+   "note": "her fingers count up to five; with each, more specks on the slice lying on the patch"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 30,
+   "len": 41,
+   "first": 464,
+   "line": "",
+   "note": "the lights come back; Pip holds the slice at arm's length"
+  },
+  {
+   "id": "S10",
+   "size": "insert, high",
+   "key": 24,
+   "len": 51,
+   "first": 505,
+   "line": "Kalau yang jatuh permen,",
+   "note": "the sister dangles a gummy sweet between two fingers over the floor"
+  },
+  {
+   "id": "S11",
+   "size": "close-up, low",
+   "key": 40,
+   "len": 104,
+   "first": 556,
+   "line": "masih kamu pungut?",
+   "note": "Pip looks down at the sweet, then at us"
+  }
+ ],
+ "fx": [],
+ "audio": {}
+}

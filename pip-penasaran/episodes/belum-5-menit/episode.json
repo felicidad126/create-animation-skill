@@ -56,12 +56,174 @@
    "source": "Miranda & Schaffner 2016, Abstract and Results"
   }
  ],
+ "pace": "story",
+ "gaps": {
+  "pairs": {}
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "size": "insert, floor level",
+   "set": "kitchen insert",
+   "key": 47,
+   "note": "a wet watermelon slice slides off the island's edge and slaps flat on the floor tiles"
+  },
+  {
+   "id": "S2",
+   "size": "insert, top down",
+   "set": "kitchen floor",
+   "key": 12,
+   "note": "Pip's hand drops in and snatches the slice off the tiles"
+  },
+  {
+   "id": "S3",
+   "size": "medium two-shot",
+   "set": "kitchen",
+   "key": 34,
+   "note": "Pip holds the slice up; his sister holds up five fingers: 'belum lima menit'"
+  },
+  {
+   "id": "S4",
+   "size": "wide, high",
+   "set": "kitchen, lab mode",
+   "key": 40,
+   "note": "the lights drop to lab mode; a square test patch on the floor glows with specks"
+  },
+  {
+   "id": "S5",
+   "size": "insert",
+   "set": "kitchen clock, lab mode",
+   "key": 40,
+   "note": "the wall clock's minute hand sweeps five minutes"
+  },
+  {
+   "id": "S6",
+   "size": "extreme close, floor level",
+   "set": "floor, lab mode",
+   "key": 46,
+   "note": "slow motion: the slice lands on the patch; at contact, specks leap onto it"
+  },
+  {
+   "id": "S7",
+   "size": "medium close, low",
+   "set": "kitchen, lab mode",
+   "key": 30,
+   "note": "the slice lifts away, its underside already speckled; behind, the sister's hand shows one finger"
+  },
+  {
+   "id": "S8",
+   "size": "close insert, high",
+   "set": "floor, lab mode",
+   "key": 54,
+   "note": "her fingers count up to five; with each, more specks on the slice lying on the patch"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "set": "kitchen",
+   "key": 30,
+   "note": "the lights come back; Pip holds the slice at arm's length"
+  },
+  {
+   "id": "S10",
+   "size": "insert, high",
+   "set": "kitchen floor",
+   "key": 24,
+   "note": "the sister dangles a gummy sweet between two fingers over the floor"
+  },
+  {
+   "id": "S11",
+   "size": "close-up, low",
+   "set": "kitchen",
+   "key": 40,
+   "note": "Pip looks down at the sweet, then at us"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "Kamu"
+  },
+  {
+   "shot": "S3",
+   "at": "Belum"
+  },
+  {
+   "shot": "S4",
+   "at": "Peneliti"
+  },
+  {
+   "shot": "S5",
+   "at": "sampai"
+  },
+  {
+   "shot": "S6",
+   "at": "Sebagian"
+  },
+  {
+   "shot": "S7",
+   "at": "belum"
+  },
+  {
+   "shot": "S8",
+   "at": "Biasanya"
+  },
+  {
+   "shot": "S9",
+   "at": "banyak+20"
+  },
+  {
+   "shot": "S10",
+   "at": "Kalau"
+  },
+  {
+   "shot": "S11",
+   "at": "masih"
+  }
+ ],
+ "fx": [],
+ "sound": {
+  "clips": {
+   "room_tone": {
+    "file": "library/sfx/room_tone-e711a45f.mp3"
+   },
+   "title_boom": {
+    "file": "library/sfx/title_boom-91f4f23e.mp3"
+   },
+   "music": {
+    "file": "library/sfx/music-4cdabe20.mp3"
+   }
+  },
+  "events": [
+   [
+    "f:0",
+    "room_tone",
+    0.12,
+    "onset",
+    "S3"
+   ],
+   [
+    "S3",
+    "title_boom",
+    0.6,
+    "peak"
+   ]
+  ],
+  "music": {
+   "clip": "music"
+  },
+  "levels": {
+   "sfx_lu": 1.5,
+   "music_lu": -9.5
+  }
+ },
  "cast": [
   "pipHood",
   "sis"
  ],
- "pace": "story",
- "gaps": {
-  "pairs": {}
- }
+ "tail": 2.3
 }

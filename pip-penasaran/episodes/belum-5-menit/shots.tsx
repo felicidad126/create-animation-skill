@@ -1,0 +1,543 @@
+import React from 'react';
+import {
+  Hero, LOOKS, poseAt, faceAt, kf, easeOut, easeIn, easeInOut, backOut, camT, Kitchen, KitchenIsland, KITCHEN, stand,
+  Foreground, ShotProps, joints, toWorld, clamp, lerp, rnd, settle,
+} from '../../engine';
+
+// "Benarkah belum 5 menit itu aman?" (9:16). Pip and his sister in the kitchen. The film's own device is "lab mode":
+// the kitchen lights drop to a cold dark and the test bacteria show as lime specks. The specks are a drawing
+// convention for what the researchers measured, not a tool anyone in the scene holds (no UV torch), so the film
+// doesn't suggest bacteria can be seen that way. Token: the sister's fingers (five, then one, then counting up, then
+// two pinching a sweet). Pip's hand always enters from the left, hers from the right. Every shot is a pure function
+// of its own clock t.
+
+const HERO = LOOKS.pipHood;
+const SIS = LOOKS.sis;
+const INK = '#14121C';
+const SKIN = '#F6EFE3';
+const SKIN_SH = '#E2D3BE';
+const HOOD = '#2E2B3D';
+const HOOD_SH = '#24212F';
+const TEAL = '#3E8C86';
+const TEAL_SH = '#2F6E69';
+const SPECK = '#C8FF6E';
+const LAB = '#0A0B24';
+const FLOOR = '#3A3640';
+const FLOOR_LINE = '#28252D';
+const CAB = '#4F5F5A';
+const CAB_DK = '#3E4B47';
+const WARM = '#FFB46A';
+
+// Where the two stand behind the island (room shots), and the floor's test patch in front of it.
+const PIP_AT = stand(KITCHEN, 0.42, 0.4);
+const SIS_AT = stand(KITCHEN, 0.57, 0.4);
+const PATCH: [number, number][] = [[0.42, 0.63], [0.58, 0.63], [0.58, 0.71], [0.42, 0.71]];
+
+const life = (t: number, seed: number) => ({
+  y: Math.sin((t + seed) / 9) * 3,
+  blink: (t + seed * 7) % 70 < 3 ? 1 : 0,
+});
+
+// ------------------------------------------------------------------------------------------------ props
+
+/** Points inside the slice's flesh (local coords, apex up), for specks. */
+const fleshPt = (seed: number, i: number) => {
+  const v = Math.sqrt(rnd(seed, i)); // 0 at the apex, 1 at the rind
+  const u = rnd(seed + 1, i) * 2 - 1;
+  return { x: u * 92 * v, y: -132 + v * 118 + Math.abs(u) * 4 };
+};
+
+/**
+ * A wedge of watermelon seen face-on (apex up, rind along the bottom). Origin: the middle of the rind. `sq` squashes
+ * it vertically for a slice lying flat seen from above; `th` draws its thickness under the face. `specks` 0..1 covers
+ * the visible face with lab-mode specks.
+ */
+const Slice: React.FC<{ x: number; y: number; s?: number; rot?: number; sq?: number; th?: number; specks?: number; seed?: number; wet?: number }> = ({
+  x, y, s = 1, rot = 0, sq = 1, th = 0, specks = 0, seed = 5, wet = 1,
+}) => {
+  const outer = 'M -128 -6 L 0 -162 L 128 -6 Q 0 78 -128 -6 Z';
+  const rind = 'M -114 -8 L 0 -148 L 114 -8 Q 0 62 -114 -8 Z';
+  const flesh = 'M -100 -12 L 0 -136 L 100 -12 Q 0 44 -100 -12 Z';
+  const n = Math.round(clamp(specks, 0, 1) * 46);
+  const cid = `fl${seed}`;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s} ${s * sq}) rotate(${rot})`}>
+      <defs>
+        <clipPath id={cid}>
+          <path d={flesh} />
+        </clipPath>
+      </defs>
+      {th > 0 ? <path d={outer} fill="#1C3A22" transform={`translate(0 ${th})`} /> : null}
+      <path d={outer} fill="#2F6B3A" />
+      <path d="M -128 -6 Q 0 78 128 -6" stroke="#4F8A4E" strokeWidth={5} fill="none" opacity={0.7} />
+      <path d={rind} fill="#D3E8B4" />
+      <path d={flesh} fill="#E4485A" />
+      <g clipPath={`url(#${cid})`}>
+        <path d="M -100 -12 Q 0 44 100 -12 L 100 30 L -100 30 Z" fill="#C9354A" transform="translate(0 -26)" opacity={0.55} />
+        <path d="M -40 -110 L -96 -14" stroke="#FFFFFF" strokeWidth={9} opacity={0.3 * wet} strokeLinecap="round" />
+        {[[-38, -52], [22, -70], [-8, -98], [46, -36], [-62, -30], [6, -40]].map(([sx, sy], i) => (
+          <ellipse key={i} cx={sx} cy={sy} rx={5} ry={8} fill="#1E1418" transform={`rotate(${sx * 0.4} ${sx} ${sy})`} />
+        ))}
+        {Array.from({ length: n }).map((_, i) => {
+          const p = fleshPt(seed + 11, i);
+          const r = 3 + rnd(seed + 13, i) * 4;
+          return (
+            <g key={`s${i}`}>
+              <circle cx={p.x} cy={p.y} r={r * 2.6} fill={SPECK} opacity={0.18} />
+              <circle cx={p.x} cy={p.y} r={r} fill={SPECK} />
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
+};
+
+/** A red gummy sweet, sugared. Origin: its centre. */
+const Gummy: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <path d="M 0 34 Q -34 10 -30 -12 Q -26 -34 0 -28 Q 26 -34 30 -12 Q 34 10 0 34 Z" fill="#D8324A" />
+    <path d="M 0 34 Q 30 8 30 -12 Q 24 14 0 34 Z" fill="#A8213A" />
+    <path d="M -18 -18 Q -12 -26 -2 -24" stroke="#FFFFFF" strokeWidth={5} fill="none" opacity={0.5} strokeLinecap="round" />
+    {Array.from({ length: 14 }).map((_, i) => (
+      <circle key={i} cx={(rnd(71, i) - 0.5) * 50} cy={(rnd(72, i) - 0.5) * 50} r={1.8} fill="#FFFFFF" opacity={0.55} />
+    ))}
+  </g>
+);
+
+/**
+ * A hand held up, palm to camera, counting: `n` fingers up (index first, thumb last), the rest folded. Origin: the
+ * wrist. Drawn at insert scale with the cast's ink line; `sleeve` is the cuff colour.
+ */
+const CountHand: React.FC<{ x: number; y: number; s?: number; rot?: number; n: number; sleeve?: string; sleeveSh?: string }> = ({
+  x, y, s = 1, rot = 0, n, sleeve = TEAL, sleeveSh = TEAL_SH,
+}) => {
+  const fingers = [-27, -9, 9, 27];
+  const lens = [50, 56, 52, 42];
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} stroke={INK} strokeWidth={6} strokeLinejoin="round">
+      <path d="M -34 0 L -40 120 L 40 120 L 34 0 Z" fill={sleeve} />
+      <path d="M 8 0 L 34 0 L 40 120 L 14 120 Z" fill={sleeveSh} stroke="none" />
+      <rect x={-42} y={-12} width={84} height={22} rx={8} fill={sleeveSh} />
+      {/* the thumb, from the palm's left side (her right hand, palm out) */}
+      {n >= 5 ? (
+        <rect x={-62} y={-92} width={20} height={58} rx={10} fill={SKIN} transform="rotate(-24 -52 -40)" />
+      ) : (
+        <rect x={-50} y={-66} width={20} height={34} rx={10} fill={SKIN} transform="rotate(40 -40 -48)" />
+      )}
+      {fingers.map((fx, i) => {
+        const up = i < n;
+        const L = up ? lens[i] : 12;
+        return <rect key={i} x={fx - 9} y={-64 - L} width={18} height={L + 20} rx={9} fill={up ? SKIN : SKIN_SH} />;
+      })}
+      <rect x={-40} y={-74} width={80} height={80} rx={24} fill={SKIN} />
+      {/* the folded fingers' knuckles over the palm */}
+      {fingers.map((fx, i) => (i < n ? null : <path key={`k${i}`} d={`M ${fx - 8} -66 Q ${fx} -56 ${fx + 8} -66`} fill="none" strokeWidth={4} />))}
+      <path d="M -24 -18 Q 0 -8 22 -20" fill="none" stroke={SKIN_SH} strokeWidth={5} />
+    </g>
+  );
+};
+
+/** Pip's hand coming in from the left: a hoodie sleeve along a path and a mitten with a thumb. */
+const PipArm: React.FC<{ from: { x: number; y: number }; to: { x: number; y: number }; w?: number; grip?: number }> = ({ from, to, w = 120, grip = 0 }) => {
+  const ang = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+  const mid = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 - 20 };
+  const d = `M ${from.x} ${from.y} Q ${mid.x} ${mid.y} ${to.x} ${to.y}`;
+  const r = w * 0.4;
+  return (
+    <g>
+      <path d={d} stroke={INK} strokeWidth={w + 12} fill="none" strokeLinecap="round" />
+      <path d={d} stroke={HOOD} strokeWidth={w} fill="none" strokeLinecap="round" />
+      <path d={d} stroke={HOOD_SH} strokeWidth={w * 0.35} fill="none" strokeLinecap="round" transform="translate(0 18)" />
+      <g transform={`translate(${to.x} ${to.y}) rotate(${ang})`} stroke={INK} strokeWidth={6}>
+        <rect x={-w * 0.1} y={-w * 0.5} width={w * 0.3} height={w} rx={w * 0.12} fill={HOOD_SH} />
+        <ellipse cx={r * 1.1} cy={0} rx={r * 1.05 - grip * 6} ry={r * 0.95} fill={SKIN} />
+        <ellipse cx={r * 0.9} cy={-r * (0.95 - grip * 0.35)} rx={r * 0.34} ry={r * 0.5} fill={SKIN} transform={`rotate(-30 ${r * 0.9} ${-r * 0.9})`} />
+      </g>
+    </g>
+  );
+};
+
+/** The sister's hand from the right, pinching something between thumb and index (origin: the fingertips). */
+const PinchHand: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} stroke={INK} strokeWidth={6} strokeLinejoin="round">
+    <path d="M 60 -150 L 260 -330 L 330 -250 L 120 -70 Z" fill={TEAL} />
+    <path d="M 100 -100 L 300 -280 L 330 -250 L 120 -70 Z" fill={TEAL_SH} stroke="none" />
+    <ellipse cx={70} cy={-100} rx={64} ry={54} fill={SKIN} />
+    <path d="M 22 -126 Q -4 -110 -6 -18 L 14 -16 Q 22 -88 44 -110 Z" fill={SKIN} />
+    <path d="M 40 -64 Q 20 -40 8 -14 L 26 -8 Q 40 -34 62 -52 Z" fill={SKIN_SH} />
+  </g>
+);
+
+/** Floor tiles seen from low, receding to a horizon at `hy` (frame coordinates), lit by a warm pool at (px, py). */
+const FloorLow: React.FC<{ hy: number; px?: number; py?: number; pool?: number; id: string }> = ({ hy, px = 960, py = 900, pool = 1, id }) => {
+  const rows: number[] = [];
+  for (let k = 0; k < 14; k++) rows.push(hy + 1600 * Math.pow(k / 13, 2.2));
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${id}pool`}>
+          <stop offset="0%" stopColor={WARM} stopOpacity={0.32} />
+          <stop offset="100%" stopColor={WARM} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <rect x={-200} y={hy} width={2400} height={2000} fill={FLOOR} />
+      {rows.map((y, i) => (
+        <path key={`r${i}`} d={`M -200 ${y} L 2200 ${y}`} stroke={FLOOR_LINE} strokeWidth={2 + i * 0.5} />
+      ))}
+      {Array.from({ length: 31 }).map((_, i) => {
+        const x = 960 + (i - 15) * 60;
+        return <path key={`c${i}`} d={`M ${x} ${hy} L ${960 + (x - 960) * 9} ${hy + 1600}`} stroke={FLOOR_LINE} strokeWidth={3} />;
+      })}
+      <ellipse cx={px} cy={py} rx={700 * pool} ry={260 * pool} fill={`url(#${id}pool)`} />
+    </g>
+  );
+};
+
+/** Floor tiles from straight above (frame coordinates), with a warm pool. */
+const FloorTop: React.FC<{ id: string; ox?: number; oy?: number; tile?: number }> = ({ id, ox = 0, oy = 0, tile = 230 }) => (
+  <g>
+    <defs>
+      <radialGradient id={`${id}pool`}>
+        <stop offset="0%" stopColor={WARM} stopOpacity={0.28} />
+        <stop offset="100%" stopColor={WARM} stopOpacity={0} />
+      </radialGradient>
+    </defs>
+    <rect x={-200} y={-600} width={2400} height={2400} fill={FLOOR} />
+    {Array.from({ length: 14 }).map((_, i) => (
+      <g key={i}>
+        <path d={`M ${-200 + ((i * tile + ox) % (tile * 14))} -600 l 0 2400`} stroke={FLOOR_LINE} strokeWidth={6} />
+        <path d={`M -200 ${-600 + ((i * tile + oy) % (tile * 14))} l 2400 0`} stroke={FLOOR_LINE} strokeWidth={6} />
+      </g>
+    ))}
+    <ellipse cx={980} cy={520} rx={760} ry={820} fill={`url(#${id}pool)`} />
+  </g>
+);
+
+/** Lime specks scattered over a region of floor (frame coordinates), each with a soft halo; `k` fades them in. */
+const FloorSpecks: React.FC<{ x0: number; x1: number; y0: number; y1: number; n: number; seed: number; k?: number; r?: number }> = ({ x0, x1, y0, y1, n, seed, k = 1, r = 5 }) => (
+  <g opacity={k}>
+    {Array.from({ length: n }).map((_, i) => {
+      const x = lerp(x0, x1, rnd(seed, i));
+      const y = lerp(y0, y1, rnd(seed + 1, i));
+      const rr = r * (0.6 + rnd(seed + 2, i) * 0.8) * (0.55 + 0.45 * ((y - y0) / Math.max(1, y1 - y0)));
+      return (
+        <g key={i}>
+          <circle cx={x} cy={y} r={rr * 3} fill={SPECK} opacity={0.14} />
+          <circle cx={x} cy={y} r={rr} fill={SPECK} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+/** Lab mode: the kitchen's own light drained to a cold dark, drawn over the set (glowing things go on top). */
+const LabDark: React.FC<{ k: number }> = ({ k }) =>
+  k > 0 ? (
+    <g>
+      <rect x={-1500} y={-1500} width={5000} height={4500} fill={LAB} opacity={0.74 * k} />
+      <rect x={-1500} y={-1500} width={5000} height={4500} fill="#3A4AA8" opacity={0.16 * k} style={{ mixBlendMode: 'screen' }} />
+    </g>
+  ) : null;
+
+/** The island's front seen close and low, filling the top of an insert: worktop lip at `y`, doors below, kick plate. */
+const IslandFrontLow: React.FC<{ y: number; floorY: number }> = ({ y, floorY }) => (
+  <g>
+    <rect x={-200} y={-800} width={2400} height={y + 800} fill="#2A262E" />
+    <rect x={-200} y={y - 70} width={2400} height={70} fill="#B9AE9C" />
+    <rect x={-200} y={y} width={2400} height={34} fill="#8E8474" />
+    <rect x={-200} y={y} width={2400} height={4} fill={WARM} opacity={0.6} />
+    <rect x={-200} y={y + 34} width={2400} height={floorY - y - 70} fill={CAB} />
+    <rect x={-200} y={y + 34} width={2400} height={60} fill="#000" opacity={0.25} />
+    {[380, 720, 1060, 1400].map((dx) => (
+      <g key={dx}>
+        <rect x={dx - 150} y={y + 60} width={300} height={floorY - y - 120} rx={6} fill="none" stroke={CAB_DK} strokeWidth={6} />
+        <rect x={dx + 110} y={y + 90} width={12} height={70} rx={6} fill="#C9B48A" />
+      </g>
+    ))}
+    <rect x={-200} y={floorY - 36} width={2400} height={36} fill="#1E1A22" />
+  </g>
+);
+
+// ------------------------------------------------------------------------------------------------ shots
+
+// S1 "Semangkamu jatuh ke lantai.": low and close at the island's foot. The slice is already tipping over the lip at
+// frame 0; it drops and slaps flat on the tiles on "lantai" (frame 41), juice jumping.
+export const S1: React.FC<ShotProps> = ({ t, len }) => {
+  const LAND = 41;
+  const tip = kf(t, [[0, 0], [10, 1]], easeIn);
+  const fall = kf(t, [[8, 0], [LAND, 1]], easeIn);
+  const landed = t >= LAND;
+  const sx = landed ? 1000 : lerp(860 + tip * 50, 1000, fall);
+  const sy = landed ? 790 : lerp(-110, 790, fall);
+  const rot = landed ? 18 : lerp(-8 + tip * 24, 18, fall) + fall * 50;
+  const sq = landed ? 0.3 + settle(t - LAND, 0.06) : lerp(1, 0.55, fall);
+  const sp = 1.5 * (landed ? 1 + Math.max(0, 1 - (t - LAND) / 4) * 0.18 : 1);
+  const drops = clamp((t - LAND) / 14, 0, 1);
+  return (
+    <g transform={camT(960, kf(t, [[0, 170], [12, 200], [40, 590], [len, 610]], easeInOut), kf(t, [[0, 1.25], [len, 1.3]]))}>
+      <FloorLow hy={560} id="f1" py={820} />
+      <IslandFrontLow y={-120} floorY={560} />
+      {landed ? <ellipse cx={1010} cy={806} rx={150 * sp} ry={34} fill="#000" opacity={0.4} /> : null}
+      <Slice x={sx} y={sy} s={sp} rot={rot} sq={sq} th={landed ? 16 : 0} seed={7} />
+      {landed && drops < 1
+        ? [[-140, -1], [150, 1], [-60, -0.4], [90, 0.5]].map(([dx, dir], i) => (
+            <ellipse key={i} cx={1000 + dx * (0.6 + drops)} cy={770 - Math.sin(drops * Math.PI) * (110 + i * 24)} rx={9} ry={12} fill="#E4485A" opacity={1 - drops * 0.6} transform={`rotate(${dir * 30} ${1000 + dx} 740)`} />
+          ))
+        : null}
+      <Foreground blur={10}>
+        <path d="M 300 1500 Q 420 1180 640 1120 L 640 1500 Z" fill="#141018" />
+      </Foreground>
+    </g>
+  );
+};
+
+// S2 "Kamu pungut.": from straight above, Pip's hand drops in from the left and snatches the slice off the tiles.
+export const S2: React.FC<ShotProps> = ({ t, len }) => {
+  const GRAB = 9;
+  const reach = kf(t, [[0, 0], [GRAB, 1]], easeOut);
+  const lift = kf(t, [[GRAB + 3, 0], [len, 1]], easeIn);
+  const hand = { x: lerp(420, 860, reach) - lift * 140, y: lerp(260, 540, reach) - lift * 380 };
+  const held = t >= GRAB + 2;
+  return (
+    <g transform={camT(960, 560, kf(t, [[0, 1.0], [len, 1.04]]))}>
+      <FloorTop id="f2" ox={40} oy={70} />
+      {!held ? <ellipse cx={995} cy={690} rx={230} ry={160} fill="#000" opacity={0.35} /> : <ellipse cx={995} cy={690} rx={230 * (1 - lift)} ry={160 * (1 - lift)} fill="#000" opacity={0.25 * (1 - lift)} />}
+      {/* a smear of juice where it landed */}
+      <ellipse cx={985} cy={670} rx={170} ry={110} fill="#E4485A" opacity={0.18} />
+      <Slice x={held ? hand.x + 130 : 990} y={held ? hand.y + 170 : 710} s={held ? 1.5 + lift * 0.3 : 1.5} rot={held ? 30 - lift * 20 : 30} seed={7} />
+      <PipArm from={{ x: 260, y: 20 }} to={hand} w={170} grip={held ? 1 : 0} />
+    </g>
+  );
+};
+
+// S3 "Belum lima menit, kan?": the two behind the island. Pip holds the slice up, quite pleased; his sister holds up
+// five fingers and nods.
+export const S3: React.FC<ShotProps> = ({ t, len }) => {
+  const pip = poseAt(t, [
+    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.35, look: 0.5, armR: { a: 120, b: 30 }, armL: { a: 14, b: -8 } } },
+    { f: 6, p: { armR: { a: 134, b: 24 } }, ease: easeOut },
+    { f: 30, p: { yaw: 0.4, look: 0.8, headTilt: 4 } },
+  ]);
+  const sisPose = poseAt(t, [
+    { f: 0, p: { x: SIS_AT.x, y: SIS_AT.y, scale: SIS_AT.scale * 0.74, yaw: -0.4, look: -0.6, armR: { a: 40, b: -10 }, armL: { a: 12, b: -6 } } },
+    { f: 4, p: { armR: { a: 30, b: -20 } } },
+    { f: 12, p: { armR: { a: 156, b: 18 } }, ease: easeOut },
+    { f: 16, p: { armR: { a: 150, b: 22 } } },
+  ]);
+  const nod = Math.sin(clamp((t - 18) / 16, 0, 1) * Math.PI * 2) * 6;
+  const hand = toWorld(pip, joints(pip).armR.end);
+  const sh = toWorld(sisPose, joints(sisPose).armR.end);
+  const l = life(t, 5);
+  const showFive = t >= 12;
+  return (
+    <g transform={camT(948, 610, kf(t, [[0, 2.22], [len, 2.32]]))}>
+      <Kitchen t={t + 60} id="k3" />
+      <Hero look={HERO} pose={{ ...pip, y: pip.y + l.y, ...faceAt(t, [[0, 'happy'], [26, 'smug']]) }} shadow={0} rimId="rimR" />
+      <Hero look={SIS} pose={{ ...sisPose, headTilt: nod, ...faceAt(t, [[0, 'neutral'], [14, 'happy']]) }} shadow={0} rimId="rimR" />
+      <Slice x={hand.x + 8} y={hand.y + 12} s={0.34} rot={-12} seed={7} />
+      {showFive ? <CountHand x={sh.x + 4} y={sh.y + 26} s={0.42} rot={-8} n={5} /> : null}
+      <KitchenIsland />
+      <Foreground blur={10}>
+        <path d="M 1120 1200 Q 1150 930 1260 880 L 1400 880 L 1400 1200 Z" fill="#120E16" />
+      </Foreground>
+    </g>
+  );
+};
+
+/** The kitchen floor patch, in room coordinates, as a polygon and its bounds. */
+const patchPoly = () => KITCHEN.Q(PATCH.map(([u, w]) => [u, 1, w] as [number, number, number]));
+const patchBox = () => {
+  const ps = PATCH.map(([u, w]) => KITCHEN.P(u, 1, w));
+  return { x0: Math.min(...ps.map((p) => p.x)), x1: Math.max(...ps.map((p) => p.x)), y0: Math.min(...ps.map((p) => p.y)), y1: Math.max(...ps.map((p) => p.y)) };
+};
+
+// S4 "Peneliti sudah mengujinya,": the wide. The kitchen drops into lab mode; on the floor in front of the island a
+// square test patch lights up with specks. The two stand behind the island, dark.
+export const S4: React.FC<ShotProps> = ({ t, len }) => {
+  const dark = kf(t, [[0, 0], [8, 1]], easeOut);
+  const lit = kf(t, [[10, 0], [26, 1]], easeOut);
+  const b = patchBox();
+  const pip = { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.6, look: 0.7, headTilt: 8, armR: { a: 40, b: -20 }, armL: { a: 14, b: -8 } };
+  return (
+    <g transform={camT(960, 760, kf(t, [[0, 1.85], [len, 1.95]]))}>
+      <Kitchen t={t + 120} id="k4" />
+      <Hero look={HERO} pose={{ ...poseAt(0, [{ f: 0, p: pip }]), ...faceAt(t, [[0, 'worried']]) }} shadow={0} rimId="rimR" />
+      <Hero look={SIS} pose={{ ...poseAt(0, [{ f: 0, p: { x: SIS_AT.x, y: SIS_AT.y, scale: SIS_AT.scale * 0.74, yaw: -0.2, look: 0.4, headTilt: -6 } }]), ...faceAt(t, [[0, 'neutral']]) }} shadow={0} rimId="rimR" />
+      <KitchenIsland />
+      <Slice x={1012} y={b.y0 - 6} s={0.32} rot={12} sq={0.32} th={12} seed={7} />
+      <LabDark k={dark} />
+      <polygon points={patchPoly()} fill={SPECK} opacity={0.07 * lit} />
+      <polygon points={patchPoly()} fill="none" stroke="#D9D0BE" strokeWidth={5} opacity={0.22 + 0.1 * lit} />
+      <FloorSpecks x0={b.x0 + 10} x1={b.x1 - 10} y0={b.y0 + 4} y1={b.y1 - 4} n={70} seed={41} k={lit} r={3.2} />
+    </g>
+  );
+};
+
+// S5 "sampai lima menit penuh.": the kitchen's wall clock, close, in lab dark. The minute hand sweeps five minutes; the
+// second hand goes round five times.
+export const S5: React.FC<ShotProps> = ({ t, len }) => {
+  const p = kf(t, [[2, 0], [len - 4, 1]], easeInOut);
+  const min = 60 + p * 30;
+  const sec = p * 360 * 5;
+  const R = 210;
+  const cx = 960, cy = 420;
+  return (
+    <g transform={camT(960, 470, kf(t, [[0, 1.0], [len, 1.06]]))}>
+      <rect x={-200} y={-800} width={2400} height={2600} fill="#3B4148" />
+      {/* the shelf under the clock, with jars, out of focus */}
+      <Foreground blur={6}>
+        <rect x={500} y={760} width={980} height={26} fill="#6A4E40" />
+        {[600, 720, 840, 1100, 1240].map((x, i) => (
+          <rect key={i} x={x} y={640 - (i % 2) * 30} width={80} height={120 + (i % 2) * 30} rx={14} fill={['#C98E58', '#9FB49A', '#D9C69A', '#B9705A', '#8FA6B9'][i]} />
+        ))}
+      </Foreground>
+      <ellipse cx={cx + 18} cy={cy + 22} rx={R + 8} ry={R + 8} fill="#000" opacity={0.3} />
+      <circle cx={cx} cy={cy} r={R} fill="#EFE2CC" />
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke="#1E1824" strokeWidth={34} />
+      {Array.from({ length: 60 }).map((_, i) => {
+        const a = (i * 6 * Math.PI) / 180;
+        const r0 = i % 5 === 0 ? R - 52 : R - 36;
+        return <path key={i} d={`M ${cx + Math.sin(a) * r0} ${cy - Math.cos(a) * r0} L ${cx + Math.sin(a) * (R - 24)} ${cy - Math.cos(a) * (R - 24)}`} stroke="#1E1824" strokeWidth={i % 5 === 0 ? 9 : 3} strokeLinecap="round" />;
+      })}
+      <path d={`M ${cx} ${cy} L ${cx} ${cy - R * 0.45}`} stroke="#1E1824" strokeWidth={16} strokeLinecap="round" transform={`rotate(${4 * 30 + 15} ${cx} ${cy})`} />
+      <path d={`M ${cx} ${cy} L ${cx} ${cy - R * 0.7}`} stroke="#1E1824" strokeWidth={11} strokeLinecap="round" transform={`rotate(${min * 6} ${cx} ${cy})`} />
+      <path d={`M ${cx} ${cy + 30} L ${cx} ${cy - R * 0.76}`} stroke="#C2553E" strokeWidth={4} strokeLinecap="round" transform={`rotate(${sec} ${cx} ${cy})`} />
+      <circle cx={cx} cy={cy} r={12} fill="#1E1824" />
+      <LabDark k={1} />
+      {/* the face catches a little of the cold light, so it still reads */}
+      <circle cx={cx} cy={cy} r={R - 20} fill="#9FB0FF" opacity={0.1} />
+    </g>
+  );
+};
+
+// S6 "Sebagian bakteri lantai sudah pindah...": at floor level in lab dark, slow motion. The slice sinks onto the patch;
+// at the touch (frame 40) specks leap from the tiles onto its underside.
+export const S6: React.FC<ShotProps> = ({ t, len }) => {
+  const TOUCH = 40;
+  const down = kf(t, [[0, 0], [TOUCH, 1]], easeIn);
+  const y = lerp(380, 700, down);
+  const leap = clamp((t - TOUCH) / 10, 0, 1);
+  const n = 26;
+  return (
+    <g transform={camT(960, 560, kf(t, [[0, 1.12], [len, 1.2]]))}>
+      <FloorLow hy={420} id="f6" py={760} pool={0.6} />
+      <LabDark k={1} />
+      <FloorSpecks x0={560} x1={1380} y0={560} y1={900} n={140} seed={61} r={6} />
+      <ellipse cx={980} cy={728} rx={230 * (0.7 + down * 0.3)} ry={30} fill="#000" opacity={0.5 * down} />
+      <Slice x={980} y={y} s={1.5} rot={6} sq={0.26} th={30} seed={7} wet={0.4} />
+      {/* the leap: specks from the tiles right under the slice jump up and stick to its underside edge */}
+      {t >= TOUCH
+        ? Array.from({ length: n }).map((_, i) => {
+            const x0 = lerp(790, 1170, rnd(65, i));
+            const yy = lerp(760, 712 + rnd(66, i) * 8, easeOut(leap));
+            return (
+              <g key={i}>
+                <path d={`M ${x0} ${yy} L ${x0} ${yy + 26 * (1 - leap)}`} stroke={SPECK} strokeWidth={3} opacity={0.6 * (1 - leap)} />
+                <circle cx={x0} cy={yy} r={5} fill={SPECK} />
+                <circle cx={x0} cy={yy} r={14} fill={SPECK} opacity={0.15} />
+              </g>
+            );
+          })
+        : null}
+    </g>
+  );
+};
+
+// S7 "...belum juga satu detik.": low, the slice lifted away from the patch and tilted to show its underside, already
+// speckled; behind it, out of focus, the sister's hand shows one finger.
+export const S7: React.FC<ShotProps> = ({ t, len }) => {
+  const up = kf(t, [[0, 0], [12, 1]], easeOut);
+  const fy = kf(t, [[4, 1500], [16, 700]], backOut);
+  return (
+    <g transform={camT(960, 560, kf(t, [[0, 1.0], [len, 1.06]]))}>
+      <rect x={-200} y={-800} width={2400} height={2600} fill="#22252E" />
+      <Foreground blur={10}>
+        <rect x={-200} y={430} width={2400} height={500} fill={CAB} />
+        <rect x={-200} y={410} width={2400} height={30} fill="#8E8474" />
+        <rect x={-200} y={930} width={2400} height={800} fill={FLOOR} />
+      </Foreground>
+      <LabDark k={1} />
+      <g opacity={0.85}>
+        <CountHand x={1190} y={fy - 300} s={1.2} rot={-8} n={1} />
+      </g>
+      <FloorSpecks x0={420} x1={1500} y0={960} y1={1300} n={60} seed={71} r={7} />
+      <Slice x={lerp(940, 900, up)} y={lerp(1250, 640, up)} s={1.9} rot={lerp(20, -14, up)} sq={0.96} specks={0.42} seed={7} wet={0.4} />
+      <PipArm from={{ x: 380, y: 1380 }} to={{ x: lerp(760, 700, up), y: lerp(1300, 700, up) }} w={150} grip={1} />
+    </g>
+  );
+};
+
+// S8 "Biasanya, makin lama makin banyak.": high and close: her hand counts up (two, three, four, five) in front of the
+// slice lying on the patch; with each count more specks show on it. Counts land on the words.
+export const S8: React.FC<ShotProps> = ({ t, len }) => {
+  const n = t < 20 ? 2 : t < 32 ? 3 : t < 42 ? 4 : 5;
+  const flick = (at: number) => (t >= at && t < at + 3 ? 1 : 0);
+  const bump = [0, 20, 32, 42].reduce((a, at) => a + flick(at), 0);
+  return (
+    <g transform={camT(960, 520, kf(t, [[0, 1.0], [len, 1.05]]))}>
+      <FloorTop id="f8" ox={110} oy={20} tile={260} />
+      <LabDark k={1} />
+      <rect x={560} y={200} width={700} height={700} fill={SPECK} opacity={0.05} />
+      <rect x={560} y={200} width={700} height={700} fill="none" stroke="#D9D0BE" strokeWidth={12} opacity={0.3} />
+      <FloorSpecks x0={580} x1={1240} y0={220} y1={880} n={90} seed={81} r={6} />
+      <Slice x={860} y={640} s={1.45} rot={-20} sq={0.9} specks={0.16 + (n - 1) * 0.2} seed={9} wet={0.3} />
+      <CountHand x={1160} y={860 - bump * 10} s={2.0} rot={-14} n={n} />
+    </g>
+  );
+};
+
+// S9 (no words): the lights come back. Pip holds the slice at arm's length and looks at it.
+export const S9: React.FC<ShotProps> = ({ t, len }) => {
+  const dark = kf(t, [[0, 1], [7, 0]], easeOut);
+  const pip = poseAt(t, [
+    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.45, look: 0.9, tilt: 0, headTilt: 0, armR: { a: 52, b: 0 } } },
+    { f: 8, p: { tilt: -4, headTilt: -10, armR: { a: 66, b: 2 } }, ease: easeOut },
+    { f: 22, p: { tilt: -6, headTilt: -14, look: 1 } },
+  ]);
+  const hand = toWorld(pip, joints(pip).armR.end);
+  const l = life(t, 9);
+  return (
+    <g transform={camT(PIP_AT.x + 70, 585, kf(t, [[0, 2.5], [len, 2.62]]))}>
+      <Kitchen t={t + 200} id="k9" />
+      <Hero look={HERO} pose={{ ...pip, y: pip.y + l.y, ...faceAt(t, [[0, 'worried'], [16, 'oops']]) }} shadow={0} rimId="rimR" />
+      <Slice x={hand.x + 30} y={hand.y + 20} s={0.36} rot={70} seed={7} />
+      <KitchenIsland />
+      <LabDark k={dark} />
+    </g>
+  );
+};
+
+// S10 "Kalau yang jatuh permen,": from above, her hand comes in from the right and dangles a gummy sweet over the tiles.
+export const S10: React.FC<ShotProps> = ({ t, len }) => {
+  const inn = kf(t, [[0, 0], [10, 1]], easeOut);
+  const sway = Math.sin(t / 7) * 6 * clamp(t / 10, 0, 1);
+  const tip = { x: lerp(1400, 980, inn), y: lerp(160, 420, inn) };
+  return (
+    <g transform={camT(960, 560, kf(t, [[0, 1.0], [len, 1.04]]))}>
+      <FloorTop id="f10" ox={40} oy={70} />
+      <ellipse cx={tip.x + 40} cy={tip.y + 260} rx={64} ry={46} fill="#000" opacity={0.3} />
+      <Gummy x={tip.x + sway * 0.5} y={tip.y + 80} s={2.5} rot={sway} />
+      <PinchHand x={tip.x} y={tip.y} s={1.6} rot={-10} />
+    </g>
+  );
+};
+
+// S11 "masih kamu pungut?": close on Pip, a touch low. He looks down at the sweet, then up at us. Hold, then fade.
+export const S11: React.FC<ShotProps> = ({ t, len }) => {
+  const pip = poseAt(t, [
+    { f: 0, p: { x: PIP_AT.x, y: PIP_AT.y, scale: PIP_AT.scale, yaw: 0.35, look: 0.8, headTilt: -12 } },
+    { f: 26, p: { yaw: 0.25, look: 0.6, headTilt: -10 } },
+    { f: 36, p: { yaw: 0.05, look: 0.05, headTilt: 2 }, ease: easeOut },
+    { f: 40, p: { headTilt: 0 } },
+  ]);
+  const l = life(t, 21);
+  return (
+    <g transform={camT(PIP_AT.x + 8, PIP_AT.y - 170 * PIP_AT.scale, kf(t, [[0, 6.2], [len, 6.6]]))}>
+      <g filter="url(#blur6)">
+        <Kitchen t={t + 260} id="k11" />
+      </g>
+      <Hero look={HERO} pose={{ ...pip, y: pip.y + l.y, ...faceAt(t, [[0, 'worried'], [38, 'neutral']]), blink: l.blink }} shadow={0} rimId="rimR" />
+    </g>
+  );
+};
