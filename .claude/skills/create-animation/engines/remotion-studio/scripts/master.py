@@ -82,12 +82,15 @@ if words:
     # the same line length the film's captions use: an explicit maxChars in index.tsx, else the engine's default
     m = re.search(r'maxChars:\s*(\d+)', (ep_dir(slug) / 'index.tsx').read_text(encoding='utf-8'))
     cs = chunks(words, int(m.group(1)) if m else (20 if tall else 28))
+    hold_last = re.search(r'holdLast:\s*true', (ep_dir(slug) / 'index.tsx').read_text(encoding='utf-8')) is not None
     lead = 2 / tl['fps']
     rows, short = [], []
     for i, (text, a, b) in enumerate(cs):
         # as on screen: run into the next chunk, unless the pause is longer than the 0.6 s hold plus 0.4 s
         nxt = cs[i + 1][1] - lead if i + 1 < len(cs) else None
         end = b + 0.6 if nxt is None or nxt - (b + 0.6) > 0.4 else nxt
+        if nxt is None and hold_last:
+            end = tl['total'] / tl['fps']
         rows.append(f'{i + 1}\n{stamp(a - lead)} --> {stamp(end)}\n{text}\n')
         if end - (a - lead) < 0.7:
             short.append(f'{text!r} ({end - (a - lead):.2f} s)')

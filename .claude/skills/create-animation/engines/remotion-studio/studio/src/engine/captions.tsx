@@ -24,6 +24,8 @@ export type CaptionStyle = {
   lead?: number;
   /** hold the last chunk this many seconds after its last word (default 0.6) */
   tail?: number;
+  /** keep the last chunk on screen to the end of the film (a closing question stays readable with the sound off) */
+  holdLast?: boolean;
   color?: string;
   outline?: string;
   /** upper-case everything (default false: sentence case reads calmer) */
@@ -65,7 +67,7 @@ export const Captions: React.FC<{ f: number; fps: number; w: number; h: number; 
     const next = raw[i + 1];
     // a chunk runs into the next one, unless the voice pauses for longer than the hold plus 0.4 s: then it clears
     const held = Math.round((c.e + tail) * fps);
-    const b = next ? (Math.round(next.s * fps) - lead - held > Math.round(0.4 * fps) ? held : Math.round(next.s * fps) - lead) : held;
+    const b = next ? (Math.round(next.s * fps) - lead - held > Math.round(0.4 * fps) ? held : Math.round(next.s * fps) - lead) : style.holdLast ? Number.MAX_SAFE_INTEGER : held;
     return { text: style.upper ? c.text.toUpperCase() : c.text, a, b };
   });
   const cur = chunks.find((c) => f >= c.a && f < c.b);
