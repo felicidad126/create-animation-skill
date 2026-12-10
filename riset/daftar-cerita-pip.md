@@ -26,7 +26,7 @@ Cara membaca:
 | 7 | Tidak bisa merasakan sakit | kondisi nyata (mutasi gen SCN9A) | belum ada | sedang | ide, sensitif |
 | 8 | Ingat semuanya | sekitar 60 orang teridentifikasi punya HSAM | belum ada | rendah | ide |
 | 9 | Bisa bicara dengan kucing | kucing dewasa jarang mengeong ke kucing lain | belum ada | rendah | ide |
-| 10 | Tidak perlu tidur | rekor 11 hari tanpa tidur, sulit mengingat sejak hari ke-3 | lemah | rendah | ide, perlu twist |
+| 10 | Tidak perlu tidur | remaja yang bertahan 11 hari tanpa tidur mulai sulit mengingat di hari ke-3 | lemah | rendah | ide, perlu twist |
 
 Urutan produksi yang disarankan setelah episode 1: **2 lalu 3** (satu pasang, bisa jadi Part 1 dan Part 2),
 lalu **4**. Cerita 6, 8, 9 murah dibuat dan cocok untuk mengisi jadwal; 5 paling mahal karena butuh set baru.
@@ -60,7 +60,7 @@ Sudah direncanakan lengkap: lihat `produksi/dengar-pikiran/BRIEF.md`.
   ([Gizmodo](https://gizmodo.com/5789332/in-search-of-the-worlds-tallest-human)).
 - **Hitungan**: dari 150 cm, Pip melewati 2,72 m dalam sekitar 2 menit (122 detik). Satu jam: tambah 36 m, setinggi
   gedung sekitar 12 lantai (anggap 3 m per lantai).
-- **Draf turn**: "Manusia tertinggi di dunia, dua koma tujuh meter. Dia butuh penyangga untuk berjalan. Itu nyata.
+- **Draf turn**: "Manusia tertinggi yang pernah tercatat, dua koma tujuh meter. Dia butuh penyangga untuk berjalan. Itu nyata.
   Kamu? Dua menit lagi."
 - **Akhir**: ancaman. "Dan kamu belum berhenti tumbuh." Pip di atap, kepalanya sudah sejajar menara air.
 - **Pemeran dan set**: Pip, adik, Ibu. `Study` (plafon), `Kitchen` (lemari atas), `Rooftop`. Rig sudah punya
@@ -242,7 +242,8 @@ Sudah direncanakan lengkap: lihat `produksi/dengar-pikiran/BRIEF.md`.
   ([NPR, 2024](https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record)). Fakta cadangan: saat tidur,
   ruang antar sel di otak tikus melebar lebih dari 60% dan sisa metabolisme dibersihkan lebih cepat
   ([Xie dkk., *Science* 2013](https://pubmed.ncbi.nlm.nih.gov/24136970/)).
-- **Draf turn**: "Rekor manusia tanpa tidur: sebelas hari. Hari ketiga, dia mulai sulit mengingat. Itu nyata."
+- **Draf turn**: "Seorang remaja pernah bertahan sebelas hari tanpa tidur. Hari ketiga, dia mulai sulit mengingat.
+  Itu nyata." (Jangan sebut "rekor": rekor Gardner dipecahkan pada 1986.)
 - **Akhir**: ancaman. Hari ketiga, Pip menatap adiknya dan ragu memanggil namanya.
 - **Pemeran dan set**: Pip, adik, Ibu. `Bedroom` (malam, `AlarmClock`, `WallCalendar` dengan tanggal dicoret) sudah
   ada di kit, jadi ini cerita termurah di daftar.
