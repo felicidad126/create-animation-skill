@@ -122,3 +122,28 @@ menempel di semangka, dan semangka melintas di wajah adik.
 | 8 | Tangan adik yang menjatuhkan permen sama dengan tangan Pip | benar (efek samping lengan navy) | tangan adik lebih kecil, ikat rambut koral (warna aksennya) di pergelangan | diperbaiki, menunggu kritikus 5 |
 | 9 | Subtitle "kan?" muncul sesudah kata diucapkan | **salah**: energi suara menunjukkan "kan?" di 4,28–4,52 s, subtitle muncul 4,20 s | tidak ada | dibantah |
 | 10 | S9 dibuka dengan semangka di wajah adik | benar (f460–462) | pose awal sudah tinggi | diperbaiki, menunggu kritikus 5 |
+
+## Putaran 5 · kritikus 5 · file f88ed73b9dd7e9a6 · verdict: ship
+
+Skor kritikus: Point 4, First second 3, Drawing 4, Style 4, Motion 3, Seams 4, Pacing 4, Sound 4, Specific 4,
+Finish 3. Tidak ada P0 dan P1.
+
+Cek ulang putaran 4: tangan lima jari **beres** (jarak ke semangka 35–40 px, jari merenggang, terbaca di 360 px);
+semangka S6 **beres** (melayang 15 px, tidak naik 39 px lagi); jari satu **beres**; jarum detik **beres** (29° per
+frame tetap, tanpa strobo); semangka di wajah adik saat di mode lab **beres**. **Sebagian**: lengan adik saat turun
+(tangan berganti jadi kepalan di f144, lalu menjulur ke Pip), angkat bahu (satu frame pose-T, tangan kanan akhir
+masih menyentuh garis x 929), tangan adik vs Pip (ikat rambut koral terlalu kecil di layar HP), S9 (semangka
+bersinggungan dengan sanggul adik).
+
+Gerbang ship di skill (setiap aspek ≥ 3, Finish 5, rata-rata ≥ 4) **belum terpenuhi**: Finish 3, rata-rata 3,7.
+Sisa masalah P2 (terlihat saat dijeda atau kecil):
+
+| # | Masalah (waktu) | Penyebab |
+|---|---|---|
+| 1 | Tangan adik jadi kepalan setengah ukuran dalam 1 frame, lalu menjulur ke Pip (4,80–4,97 s) | tangan berjari hanya digambar 8 frame pertama S4 |
+| 2 | Angkat bahu lewat pose-T satu frame; tangan kanan akhir di x 847–956 (19,5 s sampai akhir) | pose simetris di tengah frame |
+| 3 | Semangka bersinggungan dengan sanggul adik; wajah adik sampai x ±965–1000 (15,3–16,5 s) | adik terlalu dekat dan terlalu kanan |
+| 4 | Tangan penjatuh permen terbaca "sebuah tangan", belum jelas milik adik (16,5–17,9 s) | ikat rambut koral ±4 px di layar HP |
+| 5 | Genggaman Pip pada semangka tak terlihat (3,1–6,8 s) | lengan gelap menyatu dengan hoodie |
+| 6 | Subtitle hilang saat angkat bahu, 1,7 s terakhir tanpa teks | aturan subtitle hilang di jeda panjang |
+| 7 | Detik pertama: semangka baru jatuh di 1,2 s; ujungnya masuk pita atas 14 % (f34–43) | kamera mulai di tepi meja |
