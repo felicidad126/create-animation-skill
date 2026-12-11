@@ -351,6 +351,28 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
       </g>
     );
   };
+  // an arm: the sleeve, on a suit a white shirt cuff showing at the wrist, then the hand
+  const arm = (o: { root: P; mid: P; end: P }, side: 1 | -1, kind: HandKind) => {
+    let cuff: React.ReactNode = null;
+    if (L.extra === 'suit') {
+      const len = Math.hypot(o.end.x - o.mid.x, o.end.y - o.mid.y) || 1;
+      const a = { x: o.end.x - ((o.end.x - o.mid.x) / len) * 14, y: o.end.y - ((o.end.y - o.mid.y) / len) * 14 };
+      const d = `M ${a.x} ${a.y} L ${o.end.x} ${o.end.y}`;
+      cuff = (
+        <g>
+          <path d={d} stroke={L.line} strokeWidth={10 + INK * 1.5} fill="none" />
+          <path d={d} stroke="#EDE8DE" strokeWidth={10} fill="none" />
+        </g>
+      );
+    }
+    return (
+      <>
+        {limb(o, 10, L.limb)}
+        {cuff}
+        {hand(o, side, kind)}
+      </>
+    );
+  };
   // a low sneaker with a light rubber sole, toe in the facing direction; foreshortened when the body faces us
   const shoe = (o: { end: P }) => {
     const k = pose.facing * (0.62 + 0.38 * ay);
@@ -458,11 +480,27 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
           <path d={`M ${F(0)} -118 L ${F(0)} 7`} stroke={L.jacketShade} strokeWidth={4} />
         ) : null}
         {L.extra === 'suit' ? (
-          // a white shirt in the V of the jacket and a tie in the accent colour
+          // a white shirt and a tie in the V of the jacket, notched lapels, two buttons on the closing edge, flap
+          // pockets and a breast pocket: all of it on the turning body, so a turned suit shows its side, not its front
           <g>
             <path d={`M ${F(-24)} -118 L ${F(0)} -54 L ${F(24)} -118 Z`} fill="#EDE8DE" />
             <path d={`M ${F(-7)} -114 L ${F(7)} -114 L ${F(9)} -100 L ${F(5)} -64 L ${F(0)} -56 L ${F(-5)} -64 L ${F(-9)} -100 Z`} fill={L.accent} />
-            <path d={`M ${F(-26)} -118 L ${F(0)} -54 M ${F(26)} -118 L ${F(0)} -54`} stroke={L.line} strokeWidth={INK * 0.8} strokeLinecap="round" />
+            {[-1, 1].map((sd) => (
+              <path
+                key={`lapel${sd}`}
+                d={`M ${F(sd * 24)} -118 L ${F(sd * 2)} -56 L ${F(sd * 15)} -76 L ${F(sd * 33)} -100 L ${F(sd * 27)} -104 L ${F(sd * 35)} -112 L ${F(sd * 33)} -120 Z`}
+                fill={L.jacketShade}
+                stroke={L.line}
+                strokeWidth={INK * 0.55}
+                strokeLinejoin="round"
+              />
+            ))}
+            <path d={`M ${F(0)} -54 L ${F(0)} 7`} stroke={L.line} strokeWidth={INK * 0.55} />
+            {onFront(4) ? [-40, -22].map((y) => <circle key={`btn${y}`} cx={F(4)} cy={y} r={3.4} fill={L.jacketShade} stroke={L.line} strokeWidth={2} />) : null}
+            {[-1, 1].map((sd) => (
+              <path key={`flap${sd}`} d={`M ${F(sd * 16)} -28 L ${F(sd * 38)} -28 L ${F(sd * 38)} -19 L ${F(sd * 16)} -19 Z`} fill={L.jacketShade} stroke={L.line} strokeWidth={INK * 0.5} strokeLinejoin="round" />
+            ))}
+            {onFront(18) ? <path d={`M ${F(18)} -92 L ${F(32)} -92`} stroke={L.line} strokeWidth={INK * 0.5} strokeLinecap="round" /> : null}
           </g>
         ) : hood ? null : (
           <path d={`M ${F(-22)} -119 Q ${F(0)} -101 ${F(22)} -119`} stroke={L.accent} strokeWidth={6} fill="none" strokeLinecap="round" />
@@ -519,6 +557,27 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
     </g>
   ) : null;
 
+  // the hair over the back of a turned head: everything behind the face's edge (an oval that narrows and slides
+  // toward the side he faces, like the hood's opening) down to the temple, then a hairline that curves round
+  // behind the ear and down to the nape
+  const hairBack = (() => {
+    const cx = 16 * sinT;
+    const cy = HY - 6;
+    const rx = Math.max(26, 80 * cosT);
+    const ry = 74;
+    const pts = [`M ${cx} ${HY - 200}`, `L ${cx} ${cy - ry}`];
+    let ex = cx - back * rx;
+    for (let i = 1; i <= 32; i++) {
+      const t = -Math.PI / 2 + (Math.PI * i) / 32;
+      const y = cy + ry * Math.sin(t);
+      if (y > HY - 8) break;
+      ex = cx - back * rx * Math.cos(t);
+      pts.push(`L ${ex} ${y}`);
+    }
+    const far = -back * (HEAD.r + 30);
+    pts.push(`Q ${ex - back * 6} ${HY + 30} ${far} ${HY + 40}`, `L ${far} ${HY - 200}`, 'Z');
+    return pts.join(' ');
+  })();
   const head = (
     <g transform={`rotate(${pose.tilt}) rotate(${pose.headTilt} 0 ${HY + 40})`}>
       <defs>
@@ -527,6 +586,9 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
         </clipPath>
         <clipPath id={`${uid}d`}>
           <circle cx={HEAD.x} cy={HY} r={HEAD.r + INK + 1} />
+        </clipPath>
+        <clipPath id={`${uid}c`}>
+          <circle cx={HEAD.x} cy={HY} r={HEAD.r + 8} />
         </clipPath>
         <clipPath id={`${uid}f`}>
           <circle cx={HEAD.x} cy={HY} r={HEAD.r + INK / 2} />
@@ -582,8 +644,12 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
         />
       ) : null}
       {L.extra === 'suit' ? (
-        // short combed-back hair with a hard side parting
-        <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 ${HY - 18} Q -64 ${HY - 70} 4 ${HY - 68} Q 64 ${HY - 64} 60 ${HY - 18} Q 52 ${HY - 44} 18 ${HY - 46} L 12 ${HY - 54} L 6 ${HY - 46} Q -44 ${HY - 46} -60 ${HY - 18} Z`} fill={L.hair} />
+        // short combed-back hair with a hard side parting. It turns with the head: the hairline slides with the face,
+        // and turned, the hair covers the back of the head down to the nape (kept to the head's round, never sticking out)
+        <g clipPath={`url(#${uid}c)`}>
+          <path transform={`translate(${pose.yaw * 18} 0)`} d={`M -60 ${HY - 18} Q -64 ${HY - 70} 4 ${HY - 68} Q 64 ${HY - 64} 60 ${HY - 18} Q 52 ${HY - 44} 18 ${HY - 46} L 12 ${HY - 54} L 6 ${HY - 46} Q -44 ${HY - 46} -60 ${HY - 18} Z`} fill={L.hair} />
+          {turn > 0.02 ? <path d={hairBack} fill={L.hair} /> : null}
+        </g>
       ) : null}
       <Face expr={pose.expr} blink={pose.blink} look={pose.look} glasses={pose.glasses} yaw={pose.yaw} ink={L.face} glint={pose.glint} glintColor={pose.glintColor} cheek={L.cheek} />
       {hood && turn > 0.02 ? (
@@ -615,16 +681,20 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
     </g>
   );
   const legColour = L.pants ?? L.limb;
+  const nearL = pose.yaw > 0; // which side comes toward us as he turns
   return (
     <g>
       {shadow > 0 ? <ellipse cx={pose.x} cy={pose.y + LEG_LEN * pose.scale + 10} rx={70 * pose.scale} ry={12 * pose.scale} fill="#000" opacity={0.25 * shadow} /> : null}
       <g transform={`translate(${pose.x} ${pose.y}) scale(${pose.scale}) rotate(${pose.spin} 0 -90)`} filter={`url(#${rimId})`}>
         <g transform={`translate(0 ${LEG_LEN}) scale(${1 + 0.6 * pose.squash} ${1 - pose.squash}) translate(0 ${-LEG_LEN})`}>
-          {/* the far side is drawn first, so a turned body overlaps itself the right way */}
-          {pose.yaw < 0 ? <>{limb(j.legR, 11, legColour)}{shoe(j.legR)}{limb(j.legL, 11, legColour)}{shoe(j.legL)}</> : <>{limb(j.legL, 11, legColour)}{shoe(j.legL)}{limb(j.legR, 11, legColour)}{shoe(j.legR)}</>}
-          {pose.yaw < 0 ? <>{limb(j.armR, 10, L.limb)}{hand(j.armR, -1, pose.handR)}</> : <>{limb(j.armL, 10, L.limb)}{hand(j.armL, 1, pose.handL)}</>}
+          {/* The far side is drawn first, so a turned body overlaps itself the right way. Turned to face right, his
+              left side (the screen-right arm and leg) swings away behind the chest and his right side comes toward us,
+              hanging over the body's side; facing left, the other way round. The arm on the side he faces still
+              reaches and points past the chest: only its root hides behind the body. */}
+          {nearL ? <>{limb(j.legR, 11, legColour)}{shoe(j.legR)}{limb(j.legL, 11, legColour)}{shoe(j.legL)}</> : <>{limb(j.legL, 11, legColour)}{shoe(j.legL)}{limb(j.legR, 11, legColour)}{shoe(j.legR)}</>}
+          {nearL ? arm(j.armR, -1, pose.handR) : arm(j.armL, 1, pose.handL)}
           {torso}
-          {pose.yaw < 0 ? <>{limb(j.armL, 10, L.limb)}{hand(j.armL, 1, pose.handL)}</> : <>{limb(j.armR, 10, L.limb)}{hand(j.armR, -1, pose.handR)}</>}
+          {nearL ? arm(j.armL, 1, pose.handL) : arm(j.armR, -1, pose.handR)}
           {hoodBack}
           {L.extra === 'curls' ? (
             <g transform={`rotate(${pose.tilt})`}>

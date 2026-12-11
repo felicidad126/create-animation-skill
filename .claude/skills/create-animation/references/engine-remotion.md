@@ -128,7 +128,8 @@ side-swept fringe under the hood, slate trousers, teal sneakers), `pipInk` (dark
 jacket, headphones), `sis` (little sister, draw at ~0.7 scale), `mom`, `suit`. Every character shares one outline
 weight (`INK`, 7 at scale 1), catchlights in dark eyes, sneakers with a sole and, where the look sets `cheek`, soft
 cheeks. What is on the clothes (pocket, hem, zip, tie, drawstrings, the hood's opening) turns with `yaw` around an
-oval body, so in profile Pip shows the side of his hood and hoodie, not their front. Optional `Look` roles: `pants` (legs, when they differ from the sleeves), `sole`, `cheek`, `lining` (hood
+oval body, so in profile Pip shows the side of his hood and hoodie, not their front; the suit's lapels, buttons,
+pockets, white cuffs and combed hair turn the same way. Optional `Look` roles: `pants` (legs, when they differ from the sleeves), `sole`, `cheek`, `lining` (hood
 looks). Cast sheet: `npx remotion still src/index.ts Cast out/cast.png`; Pip's model sheet (turnaround, close-up,
 every expression): `npx remotion still src/index.ts PipSheet out/pip.png` (`--props='{"look":"pip"}'` for another
 look).
@@ -288,7 +289,9 @@ windows; check a flag on a word's last syllable in finer windows before moving a
 - `LightVeil` too strong → ~0.28 in a wide that must show the floor, 0.42-0.5 elsewhere; a hole the size of the wall
   flattens the room: keep each hole the size of its pool of light.
 - Something as bright as the face (a pale fridge) competes with it → props a step darker than the character.
-- The far arm hides behind the head/hood with `yaw < 0` → raise the near arm (`armL`).
+- A raised or pointing hand lost behind the head/hood → use the arm on the side he faces (`armL` with `yaw < 0`,
+  `armR` with `yaw > 0`). Turned, that arm is the far one: the rig draws its root behind the chest, but the arm
+  reaches into the open space in front of him, clear of the hood; the other arm hangs over the body's side.
 - A hand can't touch the head (the head draws after the arms) → in close-ups leave the rig's arms down and draw the
   arm after the character (sleeve path + mitten), as the copy-paste inserts do.
 - Props near a hand read as the hand → clear space round hands; an arm entering an insert is big (sleeve 100-130 wide,
