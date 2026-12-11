@@ -94,8 +94,9 @@ White round head, ink outline, stick limbs, one costume colour. Two shipped rigs
   side it faces. Front-on is for direct address and payoff close-ups.
 - **Seated figures go in profile**: thighs forward (upper leg about 80 degrees), shins back down
   (about -80), hips on the seat edge. Front-on sitting reads as standing in front of the chair.
-- **The raised hand is the near one.** When the figure faces left, the far arm hides behind the
-  body; raise the near arm.
+- **The raised hand is on the side the figure faces.** Turned three-quarter, that arm is the far
+  one: its shoulder tucks behind the chest, but it reaches into the open space in front of the
+  figure and reads clearly. The near arm hangs over the side of the body, toward the back.
 - **A hand cannot touch the head** on a rig that draws the head after the arms: the mitten vanishes
   behind it and a raised arm reads as a wave. In a close-up, leave the rig's arms down and draw a
   sleeve and mitten yourself after the character; in a medium, act it with the head and a jolt.
