@@ -29,8 +29,21 @@ export type CaptionStyle = {
 
 type Chunk = { text: string; a: number; b: number };
 
+/** Glue words the script hyphenates ("backup-nya", "rata-rata") back into one word, so a caption never shows
+ *  "backup nya" or breaks between the halves. The tokenizer splits them because cue words can't hold a "-". */
+export const joinHyphens = (words: Word[]): Word[] => {
+  const out: Word[] = [];
+  for (const w of words) {
+    const prev = out[out.length - 1];
+    if (prev && prev.p === '-') out[out.length - 1] = { w: `${prev.w}-${w.w}`, s: prev.s, e: w.e, p: w.p };
+    else out.push({ ...w });
+  }
+  return out;
+};
+
 /** Group words into one-line chunks: break at sentence ends, at commas when the line is half full, or at maxChars. */
-export const chunkWords = (words: Word[], maxChars: number): { text: string; s: number; e: number }[] => {
+export const chunkWords = (allWords: Word[], maxChars: number): { text: string; s: number; e: number }[] => {
+  const words = joinHyphens(allWords);
   const out: { text: string; s: number; e: number }[] = [];
   let cur: Word[] = [];
   const flush = () => {

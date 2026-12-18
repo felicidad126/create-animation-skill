@@ -50,8 +50,21 @@ report = {
 words = load_json(ep_dir(slug) / 'words.json', []) or []
 
 
+def join_hyphens(ws):
+    """Mirror of joinHyphens in captions.tsx: "backup" + "-" + "nya" becomes one word "backup-nya"."""
+    out = []
+    for w in ws:
+        if out and out[-1].get('p', '') == '-':
+            prev = out[-1]
+            out[-1] = {'w': prev['w'] + '-' + w['w'], 's': prev['s'], 'e': w['e'], 'p': w.get('p', '')}
+        else:
+            out.append(dict(w))
+    return out
+
+
 def chunks(ws, max_chars):
     """Mirror of chunkWords in src/engine/captions.tsx: break at sentence ends, at commas past half a line, or at max."""
+    ws = join_hyphens(ws)
     out, cur = [], []
 
     def flush():
