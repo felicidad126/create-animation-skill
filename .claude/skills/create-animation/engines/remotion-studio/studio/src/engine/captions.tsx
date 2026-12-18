@@ -52,6 +52,12 @@ const SENT_END = /[.!?…]/;
 const CLAUSE = /[,;:—]/;
 /** seconds a line has to stay up to be read; a sentence whose first-pass lines leave one up for less is re-broken */
 const MIN_READ = 0.7;
+/** number words (Indonesian and English): a line should not end on one, so "tiga hari" or "seratus persen" stay together */
+const NUM = new Set(
+  ('nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas seratus seribu sejuta puluh belas ratus ribu ' +
+    'juta miliar triliun zero one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty ' +
+    'sixty seventy eighty ninety hundred thousand million billion').split(' '),
+);
 
 const lineText = (ws: Word[]) => ws.map((w) => w.w + (w.p ?? '').replace(/[^.,!?…:;'"’)]/g, '')).join(' ');
 
@@ -76,9 +82,10 @@ const greedyLines = (sent: Word[], maxChars: number): Word[][] => {
   return out;
 };
 
-/** Second pass, for a sentence the first pass leaves with a line too brief to read (a one- or two-word tail such as
- *  "empat lima." after "Senin pagi, jam enam"): pick the breaks that make the lines most even, with a small pull
- *  toward commas, a heavy cost for any line up under MIN_READ s, and the first pass's own break on a tie. */
+/** Second pass, for a sentence the first pass leaves with a line too brief to read or with an orphan (a one- or
+ *  two-word tail such as "empat lima." after "Senin pagi, jam enam"): pick the breaks that make the lines most even,
+ *  with a small pull toward commas, a cost for ending a line on a number word, a heavy cost for any line up under
+ *  MIN_READ s, and the first pass's own break on a tie. */
 const balancedLines = (s: Word[], maxChars: number, after: number, keep: Set<number>): Word[][] => {
   const m = s.length;
   const best: number[] = [0, ...Array(m).fill(Infinity)];
@@ -90,6 +97,8 @@ const balancedLines = (s: Word[], maxChars: number, after: number, keep: Set<num
       let c = Math.max(0, maxChars - len) ** 2;
       if (j < m && CLAUSE.test(s[j - 1].p ?? '')) c -= (maxChars * maxChars) / 8;
       if (keep.has(j)) c -= 1;
+      const last = s[j - 1];
+      if (j < m && !last.p && (NUM.has(last.w.toLowerCase()) || /^\d+$/.test(last.w))) c += (maxChars * maxChars) / 4;
       const d = (j < m ? s[j].s : after) - s[i].s;
       if (d < MIN_READ) c += maxChars * maxChars * (MIN_READ - d) * 10;
       if (best[i] + c < best[j]) {
@@ -104,7 +113,8 @@ const balancedLines = (s: Word[], maxChars: number, after: number, keep: Set<num
 };
 
 /** Group words into one-line chunks, sentence by sentence: fill lines up to maxChars, breaking at the sentence end and
- *  at commas past half a line; where that leaves a line up under MIN_READ s, re-break that sentence evenly. */
+ *  at commas past half a line; where that leaves a line up under MIN_READ s or an orphan (a last line of one or two
+ *  words, at most half a line), re-break that sentence evenly. */
 export const chunkWords = (allWords: Word[], maxChars: number): { text: string; s: number; e: number }[] => {
   const words = joinHyphens(allWords);
   const sents: Word[][] = [];
@@ -122,7 +132,9 @@ export const chunkWords = (allWords: Word[], maxChars: number): { text: string; 
     const after = k + 1 < sents.length ? sents[k + 1][0].s : s[s.length - 1].e + 0.6;
     let lines = greedyLines(s, maxChars);
     const starts = [...lines.map((l) => l[0].s), after];
-    if (lines.some((_, i) => starts[i + 1] - starts[i] < MIN_READ)) {
+    const tail = lines[lines.length - 1];
+    const orphan = lines.length > 1 && tail.length <= 2 && tail.reduce((n, w) => n + w.w.length, 0) + tail.length - 1 <= maxChars / 2;
+    if (orphan || lines.some((_, i) => starts[i + 1] - starts[i] < MIN_READ)) {
       const keep = new Set<number>();
       let n = 0;
       for (const l of lines) keep.add((n += l.length));
