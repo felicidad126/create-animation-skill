@@ -21,10 +21,17 @@ export type CaptionStyle = {
   lead?: number;
   /** hold the last chunk this many seconds after its last word (default 0.6) */
   tail?: number;
+  /** across a long pause, take a line down this many seconds after its last word instead of holding it until the next
+   *  line (default: hold it, as before), when that leaves at least 0.3 s blank. Keeps a finished line from riding over a
+   *  cut into the next picture. */
+  linger?: number;
   color?: string;
   outline?: string;
   /** upper-case everything (default false: sentence case reads calmer) */
   upper?: boolean;
+  /** a soft dark glow round the letters, 0..1 (default 0): keeps the line readable over pale paper or bright props
+   *  without a box behind it */
+  halo?: number;
 };
 
 type Chunk = { text: string; a: number; b: number };
@@ -73,7 +80,9 @@ export const Captions: React.FC<{ f: number; fps: number; w: number; h: number; 
   const chunks: Chunk[] = raw.map((c, i) => {
     const a = Math.round(c.s * fps) - lead;
     const next = raw[i + 1];
-    const b = next ? Math.round(next.s * fps) - lead : Math.round((c.e + tail) * fps);
+    const hold = next ? Math.round(next.s * fps) - lead : Math.round((c.e + tail) * fps);
+    const early = style.linger !== undefined ? Math.round((c.e + style.linger) * fps) : hold;
+    const b = next && hold - early >= Math.round(0.3 * fps) ? early : hold; // a blank shorter than 0.3 s would read as a flicker
     return { text: style.upper ? c.text.toUpperCase() : c.text, a, b };
   });
   const cur = chunks.find((c) => f >= c.a && f < c.b);
@@ -97,7 +106,10 @@ export const Captions: React.FC<{ f: number; fps: number; w: number; h: number; 
           color: style.color ?? '#FFFFFF',
           WebkitTextStroke: `${stroke}px ${outline}`,
           paintOrder: 'stroke fill',
-          textShadow: `0 ${Math.round(size * 0.06)}px ${Math.round(size * 0.18)}px rgba(0,0,0,0.55)`,
+          textShadow: [
+            `0 ${Math.round(size * 0.06)}px ${Math.round(size * 0.18)}px rgba(0,0,0,0.55)`,
+            ...(style.halo ? [`0 0 ${Math.round(size * 0.3)}px rgba(0,0,0,${style.halo})`, `0 0 ${Math.round(size * 0.6)}px rgba(0,0,0,${style.halo * 0.8})`] : []),
+          ].join(', '),
         }}
       >
         {cur.text}
