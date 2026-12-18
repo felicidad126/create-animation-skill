@@ -48,26 +48,88 @@ export const joinHyphens = (words: Word[]): Word[] => {
   return out;
 };
 
-/** Group words into one-line chunks: break at sentence ends, at commas when the line is half full, or at maxChars. */
-export const chunkWords = (allWords: Word[], maxChars: number): { text: string; s: number; e: number }[] => {
-  const words = joinHyphens(allWords);
-  const out: { text: string; s: number; e: number }[] = [];
+const SENT_END = /[.!?…]/;
+const CLAUSE = /[,;:—]/;
+/** seconds a line has to stay up to be read; a sentence whose first-pass lines leave one up for less is re-broken */
+const MIN_READ = 0.7;
+
+const lineText = (ws: Word[]) => ws.map((w) => w.w + (w.p ?? '').replace(/[^.,!?…:;'"’)]/g, '')).join(' ');
+
+/** First pass: fill each line up to maxChars, breaking at the sentence end and at a comma once the line is half full. */
+const greedyLines = (sent: Word[], maxChars: number): Word[][] => {
+  const out: Word[][] = [];
   let cur: Word[] = [];
-  const flush = () => {
-    if (!cur.length) return;
-    const text = cur.map((w) => w.w + (w.p ?? '').replace(/[^.,!?…:;'"’)]/g, '')).join(' ');
-    out.push({ text, s: cur[0].s, e: cur[cur.length - 1].e });
-    cur = [];
-  };
-  for (const w of words) {
+  for (const w of sent) {
     const len = cur.reduce((n, x) => n + x.w.length + 1, 0);
-    if (cur.length && len + w.w.length > maxChars) flush();
+    if (cur.length && len + w.w.length > maxChars) {
+      out.push(cur);
+      cur = [];
+    }
     cur.push(w);
     const p = w.p ?? '';
-    const lenNow = len + w.w.length;
-    if (/[.!?…]/.test(p) || (/[,;:—]/.test(p) && lenNow > maxChars * 0.5)) flush();
+    if (SENT_END.test(p) || (CLAUSE.test(p) && len + w.w.length > maxChars * 0.5)) {
+      out.push(cur);
+      cur = [];
+    }
   }
-  flush();
+  if (cur.length) out.push(cur);
+  return out;
+};
+
+/** Second pass, for a sentence the first pass leaves with a line too brief to read (a one- or two-word tail such as
+ *  "empat lima." after "Senin pagi, jam enam"): pick the breaks that make the lines most even, with a small pull
+ *  toward commas, a heavy cost for any line up under MIN_READ s, and the first pass's own break on a tie. */
+const balancedLines = (s: Word[], maxChars: number, after: number, keep: Set<number>): Word[][] => {
+  const m = s.length;
+  const best: number[] = [0, ...Array(m).fill(Infinity)];
+  const back: number[] = Array(m + 1).fill(0);
+  for (let j = 1; j <= m; j++) {
+    for (let i = 0; i < j; i++) {
+      const len = s.slice(i, j).reduce((n, w) => n + w.w.length, 0) + j - i - 1;
+      if (len > maxChars && j - i > 1) continue;
+      let c = Math.max(0, maxChars - len) ** 2;
+      if (j < m && CLAUSE.test(s[j - 1].p ?? '')) c -= (maxChars * maxChars) / 8;
+      if (keep.has(j)) c -= 1;
+      const d = (j < m ? s[j].s : after) - s[i].s;
+      if (d < MIN_READ) c += maxChars * maxChars * (MIN_READ - d) * 10;
+      if (best[i] + c < best[j]) {
+        best[j] = best[i] + c;
+        back[j] = i;
+      }
+    }
+  }
+  const lines: Word[][] = [];
+  for (let j = m; j > 0; j = back[j]) lines.unshift(s.slice(back[j], j));
+  return lines;
+};
+
+/** Group words into one-line chunks, sentence by sentence: fill lines up to maxChars, breaking at the sentence end and
+ *  at commas past half a line; where that leaves a line up under MIN_READ s, re-break that sentence evenly. */
+export const chunkWords = (allWords: Word[], maxChars: number): { text: string; s: number; e: number }[] => {
+  const words = joinHyphens(allWords);
+  const sents: Word[][] = [];
+  let cur: Word[] = [];
+  for (const w of words) {
+    cur.push(w);
+    if (SENT_END.test(w.p ?? '')) {
+      sents.push(cur);
+      cur = [];
+    }
+  }
+  if (cur.length) sents.push(cur);
+  const out: { text: string; s: number; e: number }[] = [];
+  sents.forEach((s, k) => {
+    const after = k + 1 < sents.length ? sents[k + 1][0].s : s[s.length - 1].e + 0.6;
+    let lines = greedyLines(s, maxChars);
+    const starts = [...lines.map((l) => l[0].s), after];
+    if (lines.some((_, i) => starts[i + 1] - starts[i] < MIN_READ)) {
+      const keep = new Set<number>();
+      let n = 0;
+      for (const l of lines) keep.add((n += l.length));
+      lines = balancedLines(s, maxChars, after, keep);
+    }
+    for (const l of lines) out.push({ text: lineText(l), s: l[0].s, e: l[l.length - 1].e });
+  });
   return out;
 };
 

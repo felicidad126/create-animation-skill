@@ -62,26 +62,82 @@ def join_hyphens(ws):
     return out
 
 
-def chunks(ws, max_chars):
-    """Mirror of chunkWords in src/engine/captions.tsx: break at sentence ends, at commas past half a line, or at max."""
-    ws = join_hyphens(ws)
+SENT_END, CLAUSE = re.compile(r'[.!?…]'), re.compile(r'[,;:—]')
+MIN_READ = 0.7  # seconds a line has to stay up to be read
+
+
+def line_text(ws):
+    return ' '.join(w['w'] + re.sub(r"[^.,!?…:;'\"’)]", '', w.get('p', '')) for w in ws)
+
+
+def greedy_lines(sent, max_chars):
+    """Mirror of greedyLines in captions.tsx: fill up to max_chars, break at the sentence end and at commas past half."""
     out, cur = [], []
-
-    def flush():
-        if cur:
-            text = ' '.join(w['w'] + re.sub(r"[^.,!?…:;'\"’)]", '', w.get('p', '')) for w in cur)
-            out.append((text, cur[0]['s'], cur[-1]['e']))
-            cur.clear()
-
-    for w in ws:
+    for w in sent:
         n = sum(len(x['w']) + 1 for x in cur)
         if cur and n + len(w['w']) > max_chars:
-            flush()
+            out.append(cur)
+            cur = []
         cur.append(w)
         p = w.get('p', '')
-        if re.search(r'[.!?…]', p) or (re.search(r'[,;:—]', p) and n + len(w['w']) > max_chars * 0.5):
-            flush()
-    flush()
+        if SENT_END.search(p) or (CLAUSE.search(p) and n + len(w['w']) > max_chars * 0.5):
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def balanced_lines(s, max_chars, after, keep):
+    """Mirror of balancedLines in captions.tsx: the most even breaks, a pull toward commas, a heavy cost for lines up
+    under MIN_READ s, and the first pass's break on a tie."""
+    m = len(s)
+    best, back = [0.0] + [float('inf')] * m, [0] * (m + 1)
+    for j in range(1, m + 1):
+        for i in range(j):
+            n = sum(len(w['w']) for w in s[i:j]) + j - i - 1
+            if n > max_chars and j - i > 1:
+                continue
+            c = max(0, max_chars - n) ** 2
+            if j < m and CLAUSE.search(s[j - 1].get('p', '')):
+                c -= max_chars * max_chars / 8
+            if j in keep:
+                c -= 1
+            d = (s[j]['s'] if j < m else after) - s[i]['s']
+            if d < MIN_READ:
+                c += max_chars * max_chars * (MIN_READ - d) * 10
+            if best[i] + c < best[j]:
+                best[j], back[j] = best[i] + c, i
+    lines, j = [], m
+    while j > 0:
+        lines.insert(0, s[back[j]:j])
+        j = back[j]
+    return lines
+
+
+def chunks(ws, max_chars):
+    """Mirror of chunkWords in src/engine/captions.tsx: per sentence, fill lines up to max_chars (breaking at commas
+    past half a line); where that leaves a line up under MIN_READ s, re-break the sentence evenly."""
+    sents, cur = [], []
+    for w in join_hyphens(ws):
+        cur.append(w)
+        if SENT_END.search(w.get('p', '')):
+            sents.append(cur)
+            cur = []
+    if cur:
+        sents.append(cur)
+    out = []
+    for k, s in enumerate(sents):
+        after = sents[k + 1][0]['s'] if k + 1 < len(sents) else s[-1]['e'] + 0.6
+        lines = greedy_lines(s, max_chars)
+        starts = [l[0]['s'] for l in lines] + [after]
+        if any(starts[i + 1] - starts[i] < MIN_READ for i in range(len(lines))):
+            keep, n = set(), 0
+            for l in lines:
+                n += len(l)
+                keep.add(n)
+            lines = balanced_lines(s, max_chars, after, keep)
+        out += [(line_text(l), l[0]['s'], l[-1]['e']) for l in lines]
     return out
 
 
