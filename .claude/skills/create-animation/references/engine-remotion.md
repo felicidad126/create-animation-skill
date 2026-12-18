@@ -117,7 +117,10 @@ export const S4: React.FC<ShotProps> = ({ t, len }) => {
 - `index.tsx` holds `defineEpisode(id, { timeline, shots, looks, format, captions, grain, vignette, bg })` and is
   registered in `src/episodes/index.ts` (new_episode.py does both).
 - A **look** is a visual state while segments with that look run: `{ grade: (lv) => cssFilter, jitter, Overlay:
-  ({ f, lv, p, n }) => svg }`; `p` runs 0→1 through the run, `n` counts runs. Example: `episodes/rewind/index.tsx`.
+  ({ f, lv, p, n }) => svg, fade }`; `p` runs 0→1 through the run, `n` counts runs; it eases on and off over `fade`
+  frames (default 2; `0` = fully on from its first frame, for a line of hook text that must already be up on frame 0).
+  Example: `episodes/rewind/index.tsx`. The overlay draws in the frame's own pixels offset into the world's viewBox:
+  in 9:16, frame pixel (x, y) is (420 + x, -420 + y).
 - `fx` from episode.json: `flash` (one frame, then 35 % the next) and `shake` (`len`, `amp`).
 
 ## 5. The kit (import everything from `'../../engine'`)
@@ -199,9 +202,10 @@ story's own device needs one (a power's HUD while it runs, a title over the prem
 
 **Captions.** `captions: { words }` in `defineEpisode` (import `./words.json`) draws plain subtitles: one line, white
 with a dark outline, no highlight, changing with the words (chunks break at sentence ends, at commas past half a line,
-or at `maxChars`: 28 wide, 20 tall, about 2-4 words; a sentence that would leave a line up under 0.7 s, or end on an
-orphan of one or two short words, is re-broken into even lines that prefer its commas and never end on a number word,
-so "seratus persen" stays on one line). Defaults put the line at 86 % of the height in
+or at `maxChars`: 28 wide, 20 tall, about 2-4 words; a sentence that would leave a line up under 0.7 s, end on an
+orphan of one or two short words, or say a number across two lines ("tiga / ratus sehari") is re-broken into even
+lines that prefer its commas, avoid ending on a number word and avoid splitting a number or a capitalised name
+("Biznet / Gio"), so "seratus persen" and "jam enam empat lima" stay on one line). Defaults put the line at 86 % of the height in
 16:9 and 74 % in tall frames (above the Shorts/Reels/TikTok UI). Options: `maxChars`, `y`, `size`, `lead` (frames
 early, default 2), `tail`, `linger` (take a line down this many seconds after its last word across a long pause),
 `halo` (0..1, a soft dark glow for pale backgrounds), `color`, `outline`, `upper`. `master.py` writes the `.srt` with

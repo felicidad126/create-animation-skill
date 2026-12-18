@@ -70,6 +70,14 @@ NUM = set(('nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh seb
            'thirty forty fifty sixty seventy eighty ninety hundred thousand million billion').split())
 
 
+def is_num(w):
+    return w['w'].lower() in NUM or w['w'].isdigit()
+
+
+def is_name(w):
+    return w['w'][:1].isupper()
+
+
 def line_text(ws):
     return ' '.join(w['w'] + re.sub(r"[^.,!?…:;'\"’)]", '', w.get('p', '')) for w in ws)
 
@@ -94,8 +102,10 @@ def greedy_lines(sent, max_chars):
 
 def balanced_lines(s, max_chars, after, keep):
     """Mirror of balancedLines in captions.tsx: the most even breaks, a pull toward commas, a cost for ending a line on a
-    number word, a heavy cost for lines up under MIN_READ s, and the first pass's break on a tie."""
+    number word (the heaviest inside a number), a heavy cost for lines up under MIN_READ s, a cost for splitting a name,
+    and the first pass's break on a tie."""
     m = len(s)
+    named = bool(SENT_END.search(s[-1].get('p', '')))  # capitals only mark a name in punctuated text
     best, back = [0.0] + [float('inf')] * m, [0] * (m + 1)
     for j in range(1, m + 1):
         for i in range(j):
@@ -108,8 +118,10 @@ def balanced_lines(s, max_chars, after, keep):
             if j in keep:
                 c -= 1
             last = s[j - 1]
-            if j < m and not last.get('p', '') and (last['w'].lower() in NUM or last['w'].isdigit()):
-                c += max_chars * max_chars / 4
+            if j < m and not last.get('p', '') and is_num(last):
+                c += max_chars * max_chars * (0.5 if is_num(s[j]) else 0.25)  # inside a number: worse
+            if named and 1 < j < m and not last.get('p', '') and is_name(last) and is_name(s[j]):
+                c += max_chars * max_chars  # inside a name (Biznet Gio)
             d = (s[j]['s'] if j < m else after) - s[i]['s']
             if d < MIN_READ:
                 c += max_chars * max_chars * (MIN_READ - d) * 10
@@ -124,7 +136,8 @@ def balanced_lines(s, max_chars, after, keep):
 
 def chunks(ws, max_chars):
     """Mirror of chunkWords in src/engine/captions.tsx: per sentence, fill lines up to max_chars (breaking at commas
-    past half a line); where that leaves a line up under MIN_READ s or an orphan tail, re-break the sentence evenly."""
+    past half a line); where that leaves a line up under MIN_READ s, an orphan tail or a number said across two lines,
+    re-break the sentence evenly."""
     sents, cur = [], []
     for w in join_hyphens(ws):
         cur.append(w)
@@ -140,7 +153,8 @@ def chunks(ws, max_chars):
         starts = [l[0]['s'] for l in lines] + [after]
         tail = lines[-1]
         orphan = len(lines) > 1 and len(tail) <= 2 and sum(len(w['w']) for w in tail) + len(tail) - 1 <= max_chars / 2
-        if orphan or any(starts[i + 1] - starts[i] < MIN_READ for i in range(len(lines))):
+        split = any(not l[-1].get('p', '') and is_num(l[-1]) and is_num(n[0]) for l, n in zip(lines, lines[1:]))
+        if orphan or split or any(starts[i + 1] - starts[i] < MIN_READ for i in range(len(lines))):
             keep, n = set(), 0
             for l in lines:
                 n += len(l)

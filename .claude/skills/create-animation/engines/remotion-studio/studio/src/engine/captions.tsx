@@ -59,6 +59,9 @@ const NUM = new Set(
     'sixty seventy eighty ninety hundred thousand million billion').split(' '),
 );
 
+const isNum = (w: Word) => NUM.has(w.w.toLowerCase()) || /^\d+$/.test(w.w);
+const isName = (w: Word) => /^\p{Lu}/u.test(w.w);
+
 const lineText = (ws: Word[]) => ws.map((w) => w.w + (w.p ?? '').replace(/[^.,!?…:;'"’)]/g, '')).join(' ');
 
 /** First pass: fill each line up to maxChars, breaking at the sentence end and at a comma once the line is half full. */
@@ -84,10 +87,12 @@ const greedyLines = (sent: Word[], maxChars: number): Word[][] => {
 
 /** Second pass, for a sentence the first pass leaves with a line too brief to read or with an orphan (a one- or
  *  two-word tail such as "empat lima." after "Senin pagi, jam enam"): pick the breaks that make the lines most even,
- *  with a small pull toward commas, a cost for ending a line on a number word, a heavy cost for any line up under
- *  MIN_READ s, and the first pass's own break on a tie. */
+ *  with a small pull toward commas, a cost for ending a line on a number word (the heaviest of all inside a number:
+ *  "tiga / ratus"), a heavy cost for any line up under MIN_READ s, a cost for splitting a name ("Biznet / Gio"), and
+ *  the first pass's own break on a tie. */
 const balancedLines = (s: Word[], maxChars: number, after: number, keep: Set<number>): Word[][] => {
   const m = s.length;
+  const named = SENT_END.test(s[m - 1].p ?? ''); // capitals only mark a name in punctuated text
   const best: number[] = [0, ...Array(m).fill(Infinity)];
   const back: number[] = Array(m + 1).fill(0);
   for (let j = 1; j <= m; j++) {
@@ -98,7 +103,8 @@ const balancedLines = (s: Word[], maxChars: number, after: number, keep: Set<num
       if (j < m && CLAUSE.test(s[j - 1].p ?? '')) c -= (maxChars * maxChars) / 8;
       if (keep.has(j)) c -= 1;
       const last = s[j - 1];
-      if (j < m && !last.p && (NUM.has(last.w.toLowerCase()) || /^\d+$/.test(last.w))) c += (maxChars * maxChars) / 4;
+      if (j < m && !last.p && isNum(last)) c += (maxChars * maxChars) * (isNum(s[j]) ? 0.5 : 0.25); // inside a number: worse
+      if (named && j < m && j > 1 && !last.p && isName(last) && isName(s[j])) c += maxChars * maxChars; // inside a name (Biznet Gio)
       const d = (j < m ? s[j].s : after) - s[i].s;
       if (d < MIN_READ) c += maxChars * maxChars * (MIN_READ - d) * 10;
       if (best[i] + c < best[j]) {
@@ -113,8 +119,8 @@ const balancedLines = (s: Word[], maxChars: number, after: number, keep: Set<num
 };
 
 /** Group words into one-line chunks, sentence by sentence: fill lines up to maxChars, breaking at the sentence end and
- *  at commas past half a line; where that leaves a line up under MIN_READ s or an orphan (a last line of one or two
- *  words, at most half a line), re-break that sentence evenly. */
+ *  at commas past half a line; where that leaves a line up under MIN_READ s, an orphan (a last line of one or two
+ *  words, at most half a line) or a number said across two lines, re-break that sentence evenly. */
 export const chunkWords = (allWords: Word[], maxChars: number): { text: string; s: number; e: number }[] => {
   const words = joinHyphens(allWords);
   const sents: Word[][] = [];
@@ -134,7 +140,9 @@ export const chunkWords = (allWords: Word[], maxChars: number): { text: string; 
     const starts = [...lines.map((l) => l[0].s), after];
     const tail = lines[lines.length - 1];
     const orphan = lines.length > 1 && tail.length <= 2 && tail.reduce((n, w) => n + w.w.length, 0) + tail.length - 1 <= maxChars / 2;
-    if (orphan || lines.some((_, i) => starts[i + 1] - starts[i] < MIN_READ)) {
+    // a number said across two lines ("jam enam / empat lima", "tiga / ratus sehari")
+    const split = lines.some((l, i) => i + 1 < lines.length && !l[l.length - 1].p && isNum(l[l.length - 1]) && isNum(lines[i + 1][0]));
+    if (orphan || split || lines.some((_, i) => starts[i + 1] - starts[i] < MIN_READ)) {
       const keep = new Set<number>();
       let n = 0;
       for (const l of lines) keep.add((n += l.length));

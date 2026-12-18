@@ -57,6 +57,8 @@ export type LookDef = {
   grade?: (lv: number) => string;
   jitter?: number; // sideways picture jitter in px at full strength
   Overlay?: React.FC<{ f: number; lv: number; p: number; n: number }>; // p: progress through this run, n: which run (0, 1, 2...)
+  fade?: number; // frames the look takes to come on and to go off (default 2); 0: fully on from its first frame to its last,
+  // for an overlay that must already be up on frame 0 (a hook line on screen)
 };
 
 const segAt = (tl: Timeline, f: number) => tl.segments.find((s) => f >= s.a && f < s.b) ?? tl.segments[tl.segments.length - 1];
@@ -139,7 +141,8 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline: tl, shots, looks = {
   const info = tl.shots.find((s) => s.id === seg.shot);
   const run = lookRuns(tl).find((r) => f >= r.a && f < r.b);
   const def = run ? looks[run.look] : undefined;
-  const lv = run ? Math.min(clamp((f - run.a + 1) / 2), clamp((run.b - f) / 2)) : 0;
+  const fade = def?.fade ?? 2;
+  const lv = !run ? 0 : fade > 0 ? Math.min(clamp((f - run.a + 1) / fade), clamp((run.b - f) / fade)) : 1;
   const jitter = def?.jitter && lv > 0 ? Math.sin(f * 13.7) * def.jitter * lv : 0;
   const { flash, x, y } = fxAt(tl, f);
   const A = tl.audio;
