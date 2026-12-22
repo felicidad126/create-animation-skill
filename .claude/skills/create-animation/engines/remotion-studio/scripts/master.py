@@ -56,7 +56,7 @@ def join_hyphens(ws):
     for w in ws:
         if out and out[-1].get('p', '') == '-':
             prev = out[-1]
-            out[-1] = {'w': prev['w'] + '-' + w['w'], 's': prev['s'], 'e': w['e'], 'p': w.get('p', '')}
+            out[-1] = {'w': prev['w'] + '-' + w['w'], 's': prev['s'], 'e': w['e'], 'p': w.get('p', ''), 'br': w.get('br')}
         else:
             out.append(dict(w))
     return out
@@ -141,7 +141,7 @@ def chunks(ws, max_chars):
     sents, cur = [], []
     for w in join_hyphens(ws):
         cur.append(w)
-        if SENT_END.search(w.get('p', '')):
+        if SENT_END.search(w.get('p', '')) or w.get('br'):
             sents.append(cur)
             cur = []
     if cur:

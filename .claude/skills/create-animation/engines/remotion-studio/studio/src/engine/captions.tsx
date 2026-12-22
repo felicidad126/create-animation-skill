@@ -7,7 +7,8 @@ import { FONT } from './fonts';
 // over a face, changing exactly with the words. The text comes from the script (words.json holds the script's own
 // words), the times from the voice.
 
-export type Word = { w: string; s: number; e: number; p?: string };
+/** `br`: end the caption line after this word (to keep a phrase together where the automatic breaks would split it) */
+export type Word = { w: string; s: number; e: number; p?: string; br?: boolean };
 export type CaptionStyle = {
   words: Word[];
   /** most characters on one line before a new chunk starts (default 28 for 16:9, 20 for tall frames: about 2-4 words) */
@@ -42,7 +43,7 @@ export const joinHyphens = (words: Word[]): Word[] => {
   const out: Word[] = [];
   for (const w of words) {
     const prev = out[out.length - 1];
-    if (prev && prev.p === '-') out[out.length - 1] = { w: `${prev.w}-${w.w}`, s: prev.s, e: w.e, p: w.p };
+    if (prev && prev.p === '-') out[out.length - 1] = { w: `${prev.w}-${w.w}`, s: prev.s, e: w.e, p: w.p, br: w.br };
     else out.push({ ...w });
   }
   return out;
@@ -127,7 +128,7 @@ export const chunkWords = (allWords: Word[], maxChars: number): { text: string; 
   let cur: Word[] = [];
   for (const w of words) {
     cur.push(w);
-    if (SENT_END.test(w.p ?? '')) {
+    if (SENT_END.test(w.p ?? '') || w.br) {
       sents.push(cur);
       cur = [];
     }

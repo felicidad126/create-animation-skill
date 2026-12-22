@@ -205,7 +205,8 @@ with a dark outline, no highlight, changing with the words (chunks break at sent
 or at `maxChars`: 28 wide, 20 tall, about 2-4 words; a sentence that would leave a line up under 0.7 s, end on an
 orphan of one or two short words, or say a number across two lines ("tiga / ratus sehari") is re-broken into even
 lines that prefer its commas, avoid ending on a number word and avoid splitting a number or a capitalised name
-("Biznet / Gio"), so "seratus persen" and "jam enam empat lima" stay on one line). Defaults put the line at 86 % of the height in
+("Biznet / Gio"), so "seratus persen" and "jam enam empat lima" stay on one line; `"br": true` on a word in words.json ends the line
+there by hand). Defaults put the line at 86 % of the height in
 16:9 and 74 % in tall frames (above the Shorts/Reels/TikTok UI). Options: `maxChars`, `y`, `size`, `lead` (frames
 early, default 2), `tail`, `linger` (take a line down this many seconds after its last word across a long pause),
 `halo` (0..1, a soft dark glow for pale backgrounds), `color`, `outline`, `upper`. `master.py` writes the `.srt` with
